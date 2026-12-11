@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class OperatorAction | Quartz.NET 4.x API reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class OperatorAction | Quartz.NET 4.x API reference ">
+      
+      <meta name="description" content="One change an operator asked for: who asked, through what, which operation, and on what. Added in 4.10.">
+      <link rel="icon" href="..//favicon.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/quartznet/quartznet/new/main/apiSpec/new?filename=Quartz_OperatorAction.md&amp;value=---%0Auid%3A%20Quartz.OperatorAction%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="..//favicon.svg" alt="Quartz.NET">
+            Quartz.NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Quartz.OperatorAction">
+
+
+
+  <h1 id="Quartz_OperatorAction" data-uid="Quartz.OperatorAction" class="text-break">
+    <span dir="auto">Class OperatorAction</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Quartz.html">Quartz</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Quartz.AspNetCore.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>One change an operator asked for: who asked, through what, which operation, and on what. Added in 4.10.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed record OperatorAction : IEquatable&lt;OperatorAction&gt;</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">OperatorAction</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Quartz.OperatorAction.html">OperatorAction</a>&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Quartz_OperatorAction_Access_" data-uid="Quartz.OperatorAction.Access*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_Access" data-uid="Quartz.OperatorAction.Access">
+    <span dir="auto">Access</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The operator role the action needs: <a class="xref" href="Quartz.SchedulerAccess.html#Quartz_SchedulerAccess_Administer">Administer</a> for a run that carries job
+data, as the operation policy was asked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public required SchedulerAccess Access { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Quartz.SchedulerAccess.html">SchedulerAccess</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_CalendarName_" data-uid="Quartz.OperatorAction.CalendarName*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_CalendarName" data-uid="Quartz.OperatorAction.CalendarName">
+    <span dir="auto">CalendarName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The calendar the action names, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? CalendarName { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_Channel_" data-uid="Quartz.OperatorAction.Channel*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_Channel" data-uid="Quartz.OperatorAction.Channel">
+    <span dir="auto">Channel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The surface the operator acted through.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public required OperatorChannel Channel { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Quartz.OperatorChannel.html">OperatorChannel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_Client_" data-uid="Quartz.OperatorAction.Client*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_Client" data-uid="Quartz.OperatorAction.Client">
+    <span dir="auto">Client</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>An MCP client's name for itself, as it stated it, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Client { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_FireInstanceId_" data-uid="Quartz.OperatorAction.FireInstanceId*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_FireInstanceId" data-uid="Quartz.OperatorAction.FireInstanceId">
+    <span dir="auto">FireInstanceId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L137"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The firing an interrupt names, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? FireInstanceId { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_Group_" data-uid="Quartz.OperatorAction.Group*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_Group" data-uid="Quartz.OperatorAction.Group">
+    <span dir="auto">Group</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L131"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The group filter a group operation names — <code>PauseJobs</code>, <code>ResumeTriggers</code>,
+<code>DeleteJobsByGroup</code> — as given, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>. On a group operation,
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> is every group.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NameMatcher? Group { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Quartz.NameMatcher.html">NameMatcher</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_Jobs_" data-uid="Quartz.OperatorAction.Jobs*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_Jobs" data-uid="Quartz.OperatorAction.Jobs">
+    <span dir="auto">Jobs</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L121"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every job the action names: one, or each key of a set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;JobKey&gt; Jobs { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Quartz.JobKey.html">JobKey</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_Operation_" data-uid="Quartz.OperatorAction.Operation*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_Operation" data-uid="Quartz.OperatorAction.Operation">
+    <span dir="auto">Operation</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The operation, by the HTTP API route's name, which is also its operation id: <code>PauseTrigger</code>,
+<code>TriggerJob</code>, <code>Shutdown</code>. <a class="xref" href="Quartz.SchedulerResource.html#Quartz_SchedulerResource_Operation">Operation</a> carries the same word.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public required string Operation { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_Reason_" data-uid="Quartz.OperatorAction.Reason*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_Reason" data-uid="Quartz.OperatorAction.Reason">
+    <span dir="auto">Reason</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A pause's reason, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Reason { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_RequestedBy_" data-uid="Quartz.OperatorAction.RequestedBy*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_RequestedBy" data-uid="Quartz.OperatorAction.RequestedBy">
+    <span dir="auto">RequestedBy</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L151"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Who the scheduler records as having asked, for a run, a backfill or a pause: the dashboard's visitor, the
+HTTP body's <code>requestedBy</code> or the authenticated caller, or <code>&lt;user&gt; via MCP</code>. An auditor's
+<a class="xref" href="Quartz.OperatorActionDecision.html#Quartz_OperatorActionDecision_Allow_System_String_">Allow(string?)</a> replaces it, and the action
+<a class="xref" href="Quartz.IOperatorActionAuditor.html#Quartz_IOperatorActionAuditor_Record_Quartz_OperatorAction_Quartz_OperatorActionOutcome_System_Threading_CancellationToken_">Record(OperatorAction, OperatorActionOutcome, CancellationToken)</a> gets carries the replacement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? RequestedBy { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Quartz_OperatorAction_RequestedBy_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>On the HTTP API it is the caller's word. <a class="xref" href="Quartz.OperatorAction.html#Quartz_OperatorAction_User">User</a> is who called, so an auditor that must refuse a
+caller naming somebody else compares the two. On a refusal <a class="xref" href="Quartz.IOperatorActionAuditor.html#Quartz_IOperatorActionAuditor_Record_Quartz_OperatorAction_Quartz_OperatorActionOutcome_System_Threading_CancellationToken_">Record(OperatorAction, OperatorActionOutcome, CancellationToken)</a> receives
+the requester as asked, not one an auditor allowed: a caller can send a value shaped like an auditor's own
+id, so an auditor that finds its entry by it checks that the entry is still open and is this action's.</p>
+</div>
+
+
+
+
+  <a id="Quartz_OperatorAction_SchedulerName_" data-uid="Quartz.OperatorAction.SchedulerName*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_SchedulerName" data-uid="Quartz.OperatorAction.SchedulerName">
+    <span dir="auto">SchedulerName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The scheduler's name, as <a class="xref" href="Quartz.SchedulerResource.html#Quartz_SchedulerResource_SchedulerName">SchedulerName</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public required string SchedulerName { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_Target_" data-uid="Quartz.OperatorAction.Target*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_Target" data-uid="Quartz.OperatorAction.Target">
+    <span dir="auto">Target</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The target the scheduler is reached through, as <a class="xref" href="Quartz.SchedulerResource.html#Quartz_SchedulerResource_Target">Target</a>, or
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? Target { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_Triggers_" data-uid="Quartz.OperatorAction.Triggers*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_Triggers" data-uid="Quartz.OperatorAction.Triggers">
+    <span dir="auto">Triggers</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L124"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every trigger the action names: one, or each key of a set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;TriggerKey&gt; Triggers { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Quartz.TriggerKey.html">TriggerKey</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Quartz_OperatorAction_User_" data-uid="Quartz.OperatorAction.User*" data-overload></a>
+
+  <h3 id="Quartz_OperatorAction_User" data-uid="Quartz.OperatorAction.User">
+    <span dir="auto">User</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Who asked: the dashboard circuit's principal, or the request's. A dashboard calling another host over
+HTTP is, at that host, its own credential, with the operator in <a class="xref" href="Quartz.OperatorAction.html#Quartz_OperatorAction_RequestedBy">RequestedBy</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public required ClaimsPrincipal User { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.security.claims.claimsprincipal">ClaimsPrincipal</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/quartznet/quartznet/blob/main/src/Quartz.AspNetCore/OperatorActionAuditor.cs/#L85" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Quartz.NET 4.x API reference &middot; <a href="https://www.quartz-scheduler.net/documentation/">Documentation</a> &middot; <a href="https://github.com/quartznet/quartznet">GitHub</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

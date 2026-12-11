@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class JobSuccessRequirementExtensions | Quartz.NET 4.x API reference </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class JobSuccessRequirementExtensions | Quartz.NET 4.x API reference ">
+      
+      <meta name="description" content="Declares on a job that it must have succeeded recently, and reads that declaration back (#4502).">
+      <link rel="icon" href="..//favicon.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/quartznet/quartznet/new/main/apiSpec/new?filename=Quartz_JobSuccessRequirementExtensions.md&amp;value=---%0Auid%3A%20Quartz.JobSuccessRequirementExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="..//favicon.svg" alt="Quartz.NET">
+            Quartz.NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Quartz.JobSuccessRequirementExtensions">
+
+
+
+  <h1 id="Quartz_JobSuccessRequirementExtensions" data-uid="Quartz.JobSuccessRequirementExtensions" class="text-break">
+    <span dir="auto">Class JobSuccessRequirementExtensions</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz/JobSuccessRequirementExtensions.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Quartz.html">Quartz</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Quartz.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Declares on a job that it must have succeeded recently, and reads that declaration back (#4502).</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class JobSuccessRequirementExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">JobSuccessRequirementExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Quartz_JobSuccessRequirementExtensions_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+The window belongs to the job, not to its type: the same type can run hourly for one tenant and nightly for
+another. So it is stored in the job's data map, under <a class="xref" href="Quartz.SchedulerConstants.html#Quartz_SchedulerConstants_SuccessWithin">SuccessWithin</a> and
+<a class="xref" href="Quartz.SchedulerConstants.html#Quartz_SchedulerConstants_SuccessWithinStatus">SuccessWithinStatus</a>, as strings. That travels with the stored job through
+every store, serializer and wire format, and every node and reader of a cluster sees it. A job that clears
+its own data map loses it.
+</p>
+<p>
+The health check, the dashboard, the HTTP API and MCP all judge it, through
+<a class="xref" href="Quartz.SchedulerJobHealthExtensions.html#Quartz_SchedulerJobHealthExtensions_GetJobHealth_Quartz_IScheduler_Quartz_JobHealthQuery_System_Threading_CancellationToken_">GetJobHealth(IScheduler, JobHealthQuery?, CancellationToken)</a>. A
+<a class="xref" href="Quartz.QuartzHealthCheckOptions.html#Quartz_QuartzHealthCheckOptions_RequiredJobs">RequiredJobs</a> entry for the same job wins over the declaration:
+configuration overrides code.
+</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Quartz_JobSuccessRequirementExtensions_GetSuccessRequirement_" data-uid="Quartz.JobSuccessRequirementExtensions.GetSuccessRequirement*" data-overload></a>
+
+  <h3 id="Quartz_JobSuccessRequirementExtensions_GetSuccessRequirement_Quartz_IJobDetail_" data-uid="Quartz.JobSuccessRequirementExtensions.GetSuccessRequirement(Quartz.IJobDetail)">
+    <span dir="auto">GetSuccessRequirement(IJobDetail)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz/JobSuccessRequirementExtensions.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The success window declared on the job, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when it declares none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JobSuccessRequirement? GetSuccessRequirement(this IJobDetail job)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>job</code> <a class="xref" href="Quartz.IJobDetail.html">IJobDetail</a></dt>
+    <dd><p>The job.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Quartz.JobSuccessRequirement.html">JobSuccessRequirement</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Quartz_JobSuccessRequirementExtensions_GetSuccessRequirement_Quartz_IJobDetail__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A window that does not parse, or is not positive, reads as no requirement. A status that does not name
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.diagnostics.healthchecks.healthstatus#microsoft-extensions-diagnostics-healthchecks-healthstatus-unhealthy">Unhealthy</a> reads as <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.diagnostics.healthchecks.healthstatus#microsoft-extensions-diagnostics-healthchecks-healthstatus-degraded">Degraded</a>.</p>
+</div>
+
+
+
+
+  <a id="Quartz_JobSuccessRequirementExtensions_RequireSuccessWithin_" data-uid="Quartz.JobSuccessRequirementExtensions.RequireSuccessWithin*" data-overload></a>
+
+  <h3 id="Quartz_JobSuccessRequirementExtensions_RequireSuccessWithin__1_Quartz_IJobConfigurator___0__System_TimeSpan_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus_" data-uid="Quartz.JobSuccessRequirementExtensions.RequireSuccessWithin``1(Quartz.IJobConfigurator{``0},System.TimeSpan,Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus)">
+    <span dir="auto">RequireSuccessWithin&lt;TJob&gt;(IJobConfigurator&lt;TJob&gt;, TimeSpan, HealthStatus)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz/JobSuccessRequirementExtensions.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requires the job to have succeeded within <code class="paramref">within</code>, replacing any requirement the
+builder already declared.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IJobConfigurator&lt;TJob&gt; RequireSuccessWithin&lt;TJob&gt;(this IJobConfigurator&lt;TJob&gt; configurator, TimeSpan within, HealthStatus status = HealthStatus.Degraded) where TJob : IJob</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configurator</code> <a class="xref" href="Quartz.IJobConfigurator-1.html">IJobConfigurator</a>&lt;TJob&gt;</dt>
+    <dd><p>The job being configured.</p>
+</dd>
+    <dt><code>within</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd><p>How long ago its last success may have fired. Must be positive.</p>
+</dd>
+    <dt><code>status</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.diagnostics.healthchecks.healthstatus">HealthStatus</a></dt>
+    <dd><p>What the job is while the requirement is not met: <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.diagnostics.healthchecks.healthstatus#microsoft-extensions-diagnostics-healthchecks-healthstatus-degraded">Degraded</a> or
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.diagnostics.healthchecks.healthstatus#microsoft-extensions-diagnostics-healthchecks-healthstatus-unhealthy">Unhealthy</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Quartz.IJobConfigurator-1.html">IJobConfigurator</a>&lt;TJob&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TJob</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Quartz_JobSuccessRequirementExtensions_RequireSuccessWithin_" data-uid="Quartz.JobSuccessRequirementExtensions.RequireSuccessWithin*" data-overload></a>
+
+  <h3 id="Quartz_JobSuccessRequirementExtensions_RequireSuccessWithin__1_Quartz_JobBuilder___0__System_TimeSpan_Microsoft_Extensions_Diagnostics_HealthChecks_HealthStatus_" data-uid="Quartz.JobSuccessRequirementExtensions.RequireSuccessWithin``1(Quartz.JobBuilder{``0},System.TimeSpan,Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus)">
+    <span dir="auto">RequireSuccessWithin&lt;TJob&gt;(JobBuilder&lt;TJob&gt;, TimeSpan, HealthStatus)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/quartznet/quartznet/blob/main/src/Quartz/JobSuccessRequirementExtensions.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requires the job to have succeeded within <code class="paramref">within</code>, replacing any requirement the
+builder already declared.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JobBuilder&lt;TJob&gt; RequireSuccessWithin&lt;TJob&gt;(this JobBuilder&lt;TJob&gt; builder, TimeSpan within, HealthStatus status = HealthStatus.Degraded) where TJob : IJob</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>builder</code> <a class="xref" href="Quartz.JobBuilder-1.html">JobBuilder</a>&lt;TJob&gt;</dt>
+    <dd><p>The job being built.</p>
+</dd>
+    <dt><code>within</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd><p>How long ago its last success may have fired. Must be positive.</p>
+</dd>
+    <dt><code>status</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.diagnostics.healthchecks.healthstatus">HealthStatus</a></dt>
+    <dd><p>What the job is while the requirement is not met: <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.diagnostics.healthchecks.healthstatus#microsoft-extensions-diagnostics-healthchecks-healthstatus-degraded">Degraded</a> or
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.diagnostics.healthchecks.healthstatus#microsoft-extensions-diagnostics-healthchecks-healthstatus-unhealthy">Unhealthy</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Quartz.JobBuilder-1.html">JobBuilder</a>&lt;TJob&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TJob</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p><code class="paramref">within</code> is not positive, or <code class="paramref">status</code> is <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.diagnostics.healthchecks.healthstatus#microsoft-extensions-diagnostics-healthchecks-healthstatus-healthy">Healthy</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/quartznet/quartznet/blob/main/src/Quartz/JobSuccessRequirementExtensions.cs/#L45" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Quartz.NET 4.x API reference &middot; <a href="https://www.quartz-scheduler.net/documentation/">Documentation</a> &middot; <a href="https://github.com/quartznet/quartznet">GitHub</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
