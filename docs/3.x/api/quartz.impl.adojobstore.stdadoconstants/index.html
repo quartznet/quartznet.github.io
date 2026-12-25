@@ -1,0 +1,2137 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StdAdoConstants class | Quartz.NET</title>
+  <meta name="description" content="This class extends AdoConstants to include the query string constants in use by the StdAdoDelegate class.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/">
+
+
+  <meta property="og:title" content="StdAdoConstants class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="This class extends AdoConstants to include the query string constants in use by the StdAdoDelegate class.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>3.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/">4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/" aria-current="true" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 3.x API">
+      <ul>
+        <li><a href="/docs/3.x/api/">Quartz.NET 3.x API</a></li>
+        <li><a href="/docs/3.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/3.x/api/quartz.aspnetcore/">Quartz.<wbr>AspNetCore</a></li>
+        <li><a href="/docs/3.x/api/quartz.converters/">Quartz.<wbr>Converters</a></li>
+        <li><a href="/docs/3.x/api/quartz.core/">Quartz.<wbr>Core</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components/">Quartz.<wbr>Dashboard.<wbr>Components</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.layout/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Layout</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.pages/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Pages</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.shared/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Shared</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a>
+          <ul><li><a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/">AdoConstants</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.adojobstoreutil/">AdoJobStoreUtil</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.adoutil/">AdoUtil</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.calendarintervaltriggerpersistencedelegate/">CalendarIntervalTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.connectionandtransactionholder/">ConnectionAndTransactionHolder</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.crontriggerpersistencedelegate/">CronTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.dbsemaphore/">DBSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.dailytimeintervaltriggerpersistencedelegate/">DailyTimeIntervalTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.delegateinitializationargs/">DelegateInitializationArgs</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.firebirddelegate/">FirebirdDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.firedtriggerrecord/">FiredTriggerRecord</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/">IDbAccessor</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.idriverdelegate/">IDriverDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.isemaphore/">ISemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.itableprefixaware/">ITablePrefixAware</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.itriggerpersistencedelegate/">ITriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.invalidconfigurationexception/">InvalidConfigurationException</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.jobstorecmt/">JobStoreCMT</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.jobstoresupport/">JobStoreSupport</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.jobstoretx/">JobStoreTX</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.lockexception/">LockException</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.mysqldelegate/">MySQLDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.nosuchdelegateexception/">NoSuchDelegateException</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.oracledelegate/">OracleDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.postgresqldelegate/">PostgreSQLDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.postgresqlrowlocksemaphore/">PostgreSQLRowLockSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.recovermisfiredjobsresult/">RecoverMisfiredJobsResult</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.recurrencetriggerpersistencedelegate/">RecurrenceTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.sqlitedelegate/">SQLiteDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.schedulerstaterecord/">SchedulerStateRecord</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.simplepropertiestriggerpersistencedelegatesupport/">SimplePropertiesTriggerPersistenceDelegateSupport</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.simplepropertiestriggerproperties/">SimplePropertiesTriggerProperties</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.simplesemaphore/">SimpleSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.simpletriggerpersistencedelegate/">SimpleTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.sqlserverdelegate/">SqlServerDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/" aria-current="page">StdAdoConstants</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadodelegate/">StdAdoDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.stdrowlocksemaphore/">StdRowLockSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.triggeracquireresult/">TriggerAcquireResult</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.triggerpropertybundle/">TriggerPropertyBundle</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.triggerstatus/">TriggerStatus</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.updatelockrowsemaphore/">UpdateLockRowSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.updatelockrowsemaphoremot/">UpdateLockRowSemaphoreMOT</a></li></ul></li>
+        <li><a href="/docs/3.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.matchers/">Quartz.<wbr>Impl.<wbr>Matchers</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.redis/">Quartz.<wbr>Impl.<wbr>Redis</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.job/">Quartz.<wbr>Job</a></li>
+        <li><a href="/docs/3.x/api/quartz.listener/">Quartz.<wbr>Listener</a></li>
+        <li><a href="/docs/3.x/api/quartz.logging/">Quartz.<wbr>Logging</a></li>
+        <li><a href="/docs/3.x/api/quartz.logging.logproviders/">Quartz.<wbr>Logging.<wbr>LogProviders</a></li>
+        <li><a href="/docs/3.x/api/quartz.opentelemetry.instrumentation/">Quartz.<wbr>OpenTelemetry.<wbr>Instrumentation</a></li>
+        <li><a href="/docs/3.x/api/quartz.opentracing/">Quartz.<wbr>OpenTracing</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.history/">Quartz.<wbr>Plugin.<wbr>History</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.interrupt/">Quartz.<wbr>Plugin.<wbr>Interrupt</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.json/">Quartz.<wbr>Plugin.<wbr>Json</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.management/">Quartz.<wbr>Plugin.<wbr>Management</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.timezoneconverter/">Quartz.<wbr>Plugin.<wbr>TimeZoneConverter</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.xml/">Quartz.<wbr>Plugin.<wbr>Xml</a></li>
+        <li><a href="/docs/3.x/api/quartz.serialization.json.triggers/">Quartz.<wbr>Serialization.<wbr>Json.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/3.x/api/quartz.simpl/">Quartz.<wbr>Simpl</a></li>
+        <li><a href="/docs/3.x/api/quartz.spi/">Quartz.<wbr>Spi</a></li>
+        <li><a href="/docs/3.x/api/quartz.triggers/">Quartz.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.util/">Quartz.<wbr>Util</a></li>
+        <li><a href="/docs/3.x/api/quartz.xml/">Quartz.<wbr>Xml</a></li>
+        <li><a href="/docs/3.x/api/quartz.xml.jobschedulingdata20/">Quartz.<wbr>Xml.<wbr>JobSchedulingData20</a></li>
+        <li><a href="/docs/3.x/api/microsoft.extensions.dependencyinjection/">Microsoft.<wbr>Extensions.<wbr>DependencyInjection</a></li>
+        <li><a href="/docs/3.x/api/opentelemetry.trace/">OpenTelemetry.<wbr>Trace</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/3.x/api/">Quartz.NET 3.x API</a> <span aria-hidden="true">/</span> <a href="/docs/3.x/api/quartz.impl.adojobstore/">Quartz.Impl.AdoJobStore</a>
+</nav>
+<h1 id="stdadoconstants-class">StdAdoConstants class<a class="heading-anchor" href="#stdadoconstants-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">This class extends <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/"><code>AdoConstants</code></a> to include the query string constants in use by the <a href="/docs/3.x/api/quartz.impl.adojobstore.stdadodelegate/"><code>StdAdoDelegate</code></a> class.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">class</span> <span class="api-name">StdAdoConstants</span> : <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/">AdoConstants</a></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/3.x/api/quartz.impl.adojobstore/">Quartz.Impl.AdoJobStore</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code><a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/">AdoConstants</a></code> → <code>StdAdoConstants</code></dd>
+  <dt>Derived</dt><dd><code><a href="/docs/3.x/api/quartz.impl.adojobstore.dbsemaphore/">DBSemaphore</a></code>, <code><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadodelegate/">StdAdoDelegate</a></code></dd>
+</dl>
+
+
+<h2 id="api-constructors">Constructors<a class="heading-anchor" href="#api-constructors"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#ctor"><code>StdAdoConstants()</code></a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="ctor">StdAdoConstants()<a class="heading-anchor" href="#ctor"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-name">StdAdoConstants</span>()</code></pre>
+
+
+
+</section>
+
+<h2 id="api-fields">Fields<a class="heading-anchor" href="#api-fields"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#autopinsentinel"><code>AutoPinSentinel</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;*&quot;</code></td>
+      <td>Sentinel stored in PREFERRED_NODE to request auto-pin that has not yet been claimed by any node. Distinct from a node name, and never itself flagged as auto-claimed.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlcountmisfiredtriggersinstates"><code>SqlCountMisfiredTriggersInStates</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeleteallblobtriggers"><code>SqlDeleteAllBlobTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeleteallcalendars"><code>SqlDeleteAllCalendars</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeleteallcrontriggers"><code>SqlDeleteAllCronTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletealljobdetails"><code>SqlDeleteAllJobDetails</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeleteallpausedtriggergrps"><code>SqlDeleteAllPausedTriggerGrps</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeleteallsimpletriggers"><code>SqlDeleteAllSimpleTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeleteallsimproptriggers"><code>SqlDeleteAllSimpropTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletealltriggers"><code>SqlDeleteAllTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeleteblobtrigger"><code>SqlDeleteBlobTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletecalendar"><code>SqlDeleteCalendar</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletecrontrigger"><code>SqlDeleteCronTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletefiredtrigger"><code>SqlDeleteFiredTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletefiredtriggers"><code>SqlDeleteFiredTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletefiredtriggersforjob"><code>SqlDeleteFiredTriggersForJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletefiredtriggersfortrigger"><code>SqlDeleteFiredTriggersForTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeleteinstancesfiredtriggers"><code>SqlDeleteInstancesFiredTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletejobdetail"><code>SqlDeleteJobDetail</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletepausedtriggergroup"><code>SqlDeletePausedTriggerGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Deletes the paused trigger groups matching a pattern produced by <code>StdAdoDelegate.ToSqlLikeClause</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletepausedtriggergroupequals"><code>SqlDeletePausedTriggerGroupEquals</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Deletes a paused trigger group named literally. This is what a group name that is not a pattern — including the <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#allgroupspaused"><code>AdoConstants.AllGroupsPaused</code></a> sentinel, whose underscores would otherwise act as wildcards — has to run.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletepausedtriggergroups"><code>SqlDeletePausedTriggerGroups</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeleteschedulerstate"><code>SqlDeleteSchedulerState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletesimpletrigger"><code>SqlDeleteSimpleTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqldeletetrigger"><code>SqlDeleteTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlinsertblobtrigger"><code>SqlInsertBlobTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlinsertcalendar"><code>SqlInsertCalendar</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlinsertcrontrigger"><code>SqlInsertCronTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlinsertfiredtrigger"><code>SqlInsertFiredTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlinsertjobdetail"><code>SqlInsertJobDetail</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlinsertpausedtriggergroup"><code>SqlInsertPausedTriggerGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlinsertschedulerstate"><code>SqlInsertSchedulerState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlinsertsimpletrigger"><code>SqlInsertSimpleTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlinserttrigger"><code>SqlInsertTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqllikeescapecharacter"><code>SqlLikeEscapeCharacter</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.char">char</a></code> = <code>&#x27;!&#x27;</code></td>
+      <td>Escape character for the group-name patterns <code>StdAdoDelegate.ToSqlLikeClause</code> produces, so that a group literally named <code>50%</code> or <code>a_b</code> matches itself instead of acting as a wildcard.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqllikeescapeclause"><code>SqlLikeEscapeClause</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>The ANSI <code>ESCAPE</code> clause naming <a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqllikeescapecharacter"><code>StdAdoConstants.SqlLikeEscapeCharacter</code></a>. Every statement that binds a pattern from <code>StdAdoDelegate.ToSqlLikeClause</code> ends its LIKE with this.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlprobeexecutiongroupcolumn"><code>SqlProbeExecutionGroupColumn</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlprobemisfireorigfiretimecolumn"><code>SqlProbeMisfireOrigFireTimeColumn</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlprobepreferrednodecolumn"><code>SqlProbePreferredNodeColumn</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlprobetriggerstablereachable"><code>SqlProbeTriggersTableReachable</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlrepintriggersfromdeadnode"><code>SqlRepinTriggersFromDeadNode</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectblobtrigger"><code>SqlSelectBlobTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectcalendar"><code>SqlSelectCalendar</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectcalendarexistence"><code>SqlSelectCalendarExistence</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectcalendars"><code>SqlSelectCalendars</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectcountexecutingfiredtriggersofjob"><code>SqlSelectCountExecutingFiredTriggersOfJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectcountexecutingfiredtriggersoftrigger"><code>SqlSelectCountExecutingFiredTriggersOfTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectcrontriggers"><code>SqlSelectCronTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectfiredtrigger"><code>SqlSelectFiredTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectfiredtriggergroup"><code>SqlSelectFiredTriggerGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectfiredtriggerinstancenames"><code>SqlSelectFiredTriggerInstanceNames</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectfiredtriggersofjob"><code>SqlSelectFiredTriggersOfJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectfiredtriggersofjobgroup"><code>SqlSelectFiredTriggersOfJobGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecthasmisfiredtriggersinstate"><code>SqlSelectHasMisfiredTriggersInState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectinstancesfiredtriggers"><code>SqlSelectInstancesFiredTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectinstancesrecoverablefiredtriggers"><code>SqlSelectInstancesRecoverableFiredTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectjobdetail"><code>SqlSelectJobDetail</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectjobexecutioncount"><code>SqlSelectJobExecutionCount</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectjobexistence"><code>SqlSelectJobExistence</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectjobfortrigger"><code>SqlSelectJobForTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>The job a trigger belongs to, as far as the trigger paths need it.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectjobgroups"><code>SqlSelectJobGroups</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectjobsingroup"><code>SqlSelectJobsInGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectjobsingrouplike"><code>SqlSelectJobsInGroupLike</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectmisfiredtriggers"><code>SqlSelectMisfiredTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectmisfiredtriggersingroupinstate"><code>SqlSelectMisfiredTriggersInGroupInState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectmisfiredtriggersinstate"><code>SqlSelectMisfiredTriggersInState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectnexttriggertoacquire"><code>SqlSelectNextTriggerToAcquire</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectnexttriggertoacquirewithexecutiongroup"><code>SqlSelectNextTriggerToAcquireWithExecutionGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectnexttriggertoacquirewithpreferrednode"><code>SqlSelectNextTriggerToAcquireWithPreferredNode</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectnexttriggertoacquirewithpreferrednodeonly"><code>SqlSelectNextTriggerToAcquireWithPreferredNodeOnly</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectnumcalendars"><code>SqlSelectNumCalendars</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectnumjobs"><code>SqlSelectNumJobs</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectnumtriggers"><code>SqlSelectNumTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectnumtriggersforjob"><code>SqlSelectNumTriggersForJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectnumtriggersingroup"><code>SqlSelectNumTriggersInGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectpausedtriggergroup"><code>SqlSelectPausedTriggerGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectpausedtriggergroups"><code>SqlSelectPausedTriggerGroups</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectreferencedcalendar"><code>SqlSelectReferencedCalendar</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectschedulerstate"><code>SqlSelectSchedulerState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectschedulerstates"><code>SqlSelectSchedulerStates</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselectsimpletrigger"><code>SqlSelectSimpleTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttrigger"><code>SqlSelectTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggerdata"><code>SqlSelectTriggerData</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggerexecutiongroup"><code>SqlSelectTriggerExecutionGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggerexistence"><code>SqlSelectTriggerExistence</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggerforfiretime"><code>SqlSelectTriggerForFireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggergroups"><code>SqlSelectTriggerGroups</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggergroupsequals"><code>SqlSelectTriggerGroupsEquals</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Selects the trigger group named literally; the equality form of <a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggergroupsfiltered"><code>StdAdoConstants.SqlSelectTriggerGroupsFiltered</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggergroupsfiltered"><code>SqlSelectTriggerGroupsFiltered</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggerpreferrednode"><code>SqlSelectTriggerPreferredNode</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggerstate"><code>SqlSelectTriggerState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggerstatus"><code>SqlSelectTriggerStatus</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggertype"><code>SqlSelectTriggerType</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggerwithmisfireorigfiretime"><code>SqlSelectTriggerWithMisfireOrigFireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggersforcalendar"><code>SqlSelectTriggersForCalendar</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggersforjob"><code>SqlSelectTriggersForJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggersingroup"><code>SqlSelectTriggersInGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggersingrouplike"><code>SqlSelectTriggersInGroupLike</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggersinstate"><code>SqlSelectTriggersInState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdateblobtrigger"><code>SqlUpdateBlobTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatecalendar"><code>SqlUpdateCalendar</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatecrontrigger"><code>SqlUpdateCronTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatefiredtrigger"><code>SqlUpdateFiredTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatejobdata"><code>SqlUpdateJobData</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatejobdetail"><code>SqlUpdateJobDetail</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatejobtriggerstates"><code>SqlUpdateJobTriggerStates</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatejobtriggerstatesfromotherstate"><code>SqlUpdateJobTriggerStatesFromOtherState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatemisfireorigfiretime"><code>SqlUpdateMisfireOrigFireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdateschedulerstate"><code>SqlUpdateSchedulerState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatesimpletrigger"><code>SqlUpdateSimpleTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetrigger"><code>SqlUpdateTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggerexecutiongroup"><code>SqlUpdateTriggerExecutionGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggergroupstatefromstate"><code>SqlUpdateTriggerGroupStateFromState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggergroupstatefromstateequals"><code>SqlUpdateTriggerGroupStateFromStateEquals</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Equality form of <a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggergroupstatefromstate"><code>StdAdoConstants.SqlUpdateTriggerGroupStateFromState</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggergroupstatefromstates"><code>SqlUpdateTriggerGroupStateFromStates</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggergroupstatefromstatesequals"><code>SqlUpdateTriggerGroupStateFromStatesEquals</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Equality form of <a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggergroupstatefromstates"><code>StdAdoConstants.SqlUpdateTriggerGroupStateFromStates</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggermisfire"><code>SqlUpdateTriggerMisfire</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggermisfirewithorigfiretime"><code>SqlUpdateTriggerMisfireWithOrigFireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggerpreferrednode"><code>SqlUpdateTriggerPreferredNode</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggerpreferrednodeconditional"><code>SqlUpdateTriggerPreferredNodeConditional</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggerskipdata"><code>SqlUpdateTriggerSkipData</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggerstate"><code>SqlUpdateTriggerState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggerstatefromstate"><code>SqlUpdateTriggerStateFromState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggerstatefromstatewithnextfiretime"><code>SqlUpdateTriggerStateFromStateWithNextFireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggerstatefromstates"><code>SqlUpdateTriggerStateFromStates</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggerstatesfromotherstates"><code>SqlUpdateTriggerStatesFromOtherStates</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#tableprefixsubst"><code>TablePrefixSubst</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;{0}&quot;</code></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="autopinsentinel">AutoPinSentinel<a class="heading-anchor" href="#autopinsentinel"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Sentinel stored in PREFERRED_NODE to request auto-pin that has not yet been claimed by any node. Distinct from a node name, and never itself flagged as auto-claimed.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">AutoPinSentinel</span> = <span class="api-literal">&quot;*&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlcountmisfiredtriggersinstates">SqlCountMisfiredTriggersInStates<a class="heading-anchor" href="#sqlcountmisfiredtriggersinstates"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlCountMisfiredTriggersInStates</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeleteallblobtriggers">SqlDeleteAllBlobTriggers<a class="heading-anchor" href="#sqldeleteallblobtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteAllBlobTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeleteallcalendars">SqlDeleteAllCalendars<a class="heading-anchor" href="#sqldeleteallcalendars"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteAllCalendars</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeleteallcrontriggers">SqlDeleteAllCronTriggers<a class="heading-anchor" href="#sqldeleteallcrontriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteAllCronTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletealljobdetails">SqlDeleteAllJobDetails<a class="heading-anchor" href="#sqldeletealljobdetails"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteAllJobDetails</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeleteallpausedtriggergrps">SqlDeleteAllPausedTriggerGrps<a class="heading-anchor" href="#sqldeleteallpausedtriggergrps"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteAllPausedTriggerGrps</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeleteallsimpletriggers">SqlDeleteAllSimpleTriggers<a class="heading-anchor" href="#sqldeleteallsimpletriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteAllSimpleTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeleteallsimproptriggers">SqlDeleteAllSimpropTriggers<a class="heading-anchor" href="#sqldeleteallsimproptriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteAllSimpropTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletealltriggers">SqlDeleteAllTriggers<a class="heading-anchor" href="#sqldeletealltriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteAllTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeleteblobtrigger">SqlDeleteBlobTrigger<a class="heading-anchor" href="#sqldeleteblobtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteBlobTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletecalendar">SqlDeleteCalendar<a class="heading-anchor" href="#sqldeletecalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteCalendar</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletecrontrigger">SqlDeleteCronTrigger<a class="heading-anchor" href="#sqldeletecrontrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteCronTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletefiredtrigger">SqlDeleteFiredTrigger<a class="heading-anchor" href="#sqldeletefiredtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteFiredTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletefiredtriggers">SqlDeleteFiredTriggers<a class="heading-anchor" href="#sqldeletefiredtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteFiredTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletefiredtriggersforjob">SqlDeleteFiredTriggersForJob<a class="heading-anchor" href="#sqldeletefiredtriggersforjob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteFiredTriggersForJob</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletefiredtriggersfortrigger">SqlDeleteFiredTriggersForTrigger<a class="heading-anchor" href="#sqldeletefiredtriggersfortrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteFiredTriggersForTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeleteinstancesfiredtriggers">SqlDeleteInstancesFiredTriggers<a class="heading-anchor" href="#sqldeleteinstancesfiredtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteInstancesFiredTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletejobdetail">SqlDeleteJobDetail<a class="heading-anchor" href="#sqldeletejobdetail"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteJobDetail</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletepausedtriggergroup">SqlDeletePausedTriggerGroup<a class="heading-anchor" href="#sqldeletepausedtriggergroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Deletes the paused trigger groups matching a pattern produced by <code>StdAdoDelegate.ToSqlLikeClause</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeletePausedTriggerGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletepausedtriggergroupequals">SqlDeletePausedTriggerGroupEquals<a class="heading-anchor" href="#sqldeletepausedtriggergroupequals"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Deletes a paused trigger group named literally. This is what a group name that is not a pattern — including the <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#allgroupspaused"><code>AdoConstants.AllGroupsPaused</code></a> sentinel, whose underscores would otherwise act as wildcards — has to run.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeletePausedTriggerGroupEquals</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletepausedtriggergroups">SqlDeletePausedTriggerGroups<a class="heading-anchor" href="#sqldeletepausedtriggergroups"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeletePausedTriggerGroups</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeleteschedulerstate">SqlDeleteSchedulerState<a class="heading-anchor" href="#sqldeleteschedulerstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteSchedulerState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletesimpletrigger">SqlDeleteSimpleTrigger<a class="heading-anchor" href="#sqldeletesimpletrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteSimpleTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqldeletetrigger">SqlDeleteTrigger<a class="heading-anchor" href="#sqldeletetrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlDeleteTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlinsertblobtrigger">SqlInsertBlobTrigger<a class="heading-anchor" href="#sqlinsertblobtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlInsertBlobTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlinsertcalendar">SqlInsertCalendar<a class="heading-anchor" href="#sqlinsertcalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlInsertCalendar</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlinsertcrontrigger">SqlInsertCronTrigger<a class="heading-anchor" href="#sqlinsertcrontrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlInsertCronTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlinsertfiredtrigger">SqlInsertFiredTrigger<a class="heading-anchor" href="#sqlinsertfiredtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlInsertFiredTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlinsertjobdetail">SqlInsertJobDetail<a class="heading-anchor" href="#sqlinsertjobdetail"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlInsertJobDetail</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlinsertpausedtriggergroup">SqlInsertPausedTriggerGroup<a class="heading-anchor" href="#sqlinsertpausedtriggergroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlInsertPausedTriggerGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlinsertschedulerstate">SqlInsertSchedulerState<a class="heading-anchor" href="#sqlinsertschedulerstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlInsertSchedulerState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlinsertsimpletrigger">SqlInsertSimpleTrigger<a class="heading-anchor" href="#sqlinsertsimpletrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlInsertSimpleTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlinserttrigger">SqlInsertTrigger<a class="heading-anchor" href="#sqlinserttrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlInsertTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqllikeescapecharacter">SqlLikeEscapeCharacter<a class="heading-anchor" href="#sqllikeescapecharacter"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Escape character for the group-name patterns <code>StdAdoDelegate.ToSqlLikeClause</code> produces, so that a group literally named <code>50%</code> or <code>a_b</code> matches itself instead of acting as a wildcard.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.char">char</a> <span class="api-name">SqlLikeEscapeCharacter</span> = <span class="api-literal">&#39;!&#39;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Deliberately not the conventional backslash: MySQL applies C-style escaping inside string literals, where <code>ESCAPE &#39;\&#39;</code> is a syntax error (it would need <code>ESCAPE &#39;\\&#39;</code>, which in turn is wrong everywhere else). <code>!</code> is an ordinary character in a string literal on every supported dialect, so one statement text serves them all.</div>
+</section>
+
+<section class="api-member">
+<h3 id="sqllikeescapeclause">SqlLikeEscapeClause<a class="heading-anchor" href="#sqllikeescapeclause"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The ANSI <code>ESCAPE</code> clause naming <a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqllikeescapecharacter"><code>StdAdoConstants.SqlLikeEscapeCharacter</code></a>. Every statement that binds a pattern from <code>StdAdoDelegate.ToSqlLikeClause</code> ends its LIKE with this.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlLikeEscapeClause</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><code>ESCAPE</code> is ANSI SQL and is accepted by SQL Server, PostgreSQL, MySQL, SQLite, Oracle and Firebird alike.</div>
+</section>
+
+<section class="api-member">
+<h3 id="sqlprobeexecutiongroupcolumn">SqlProbeExecutionGroupColumn<a class="heading-anchor" href="#sqlprobeexecutiongroupcolumn"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlProbeExecutionGroupColumn</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlprobemisfireorigfiretimecolumn">SqlProbeMisfireOrigFireTimeColumn<a class="heading-anchor" href="#sqlprobemisfireorigfiretimecolumn"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlProbeMisfireOrigFireTimeColumn</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlprobepreferrednodecolumn">SqlProbePreferredNodeColumn<a class="heading-anchor" href="#sqlprobepreferrednodecolumn"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlProbePreferredNodeColumn</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlprobetriggerstablereachable">SqlProbeTriggersTableReachable<a class="heading-anchor" href="#sqlprobetriggerstablereachable"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlProbeTriggersTableReachable</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlrepintriggersfromdeadnode">SqlRepinTriggersFromDeadNode<a class="heading-anchor" href="#sqlrepintriggersfromdeadnode"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlRepinTriggersFromDeadNode</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectblobtrigger">SqlSelectBlobTrigger<a class="heading-anchor" href="#sqlselectblobtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectBlobTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectcalendar">SqlSelectCalendar<a class="heading-anchor" href="#sqlselectcalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectCalendar</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectcalendarexistence">SqlSelectCalendarExistence<a class="heading-anchor" href="#sqlselectcalendarexistence"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectCalendarExistence</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectcalendars">SqlSelectCalendars<a class="heading-anchor" href="#sqlselectcalendars"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectCalendars</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectcountexecutingfiredtriggersofjob">SqlSelectCountExecutingFiredTriggersOfJob<a class="heading-anchor" href="#sqlselectcountexecutingfiredtriggersofjob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectCountExecutingFiredTriggersOfJob</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectcountexecutingfiredtriggersoftrigger">SqlSelectCountExecutingFiredTriggersOfTrigger<a class="heading-anchor" href="#sqlselectcountexecutingfiredtriggersoftrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectCountExecutingFiredTriggersOfTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectcrontriggers">SqlSelectCronTriggers<a class="heading-anchor" href="#sqlselectcrontriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectCronTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectfiredtrigger">SqlSelectFiredTrigger<a class="heading-anchor" href="#sqlselectfiredtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectFiredTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectfiredtriggergroup">SqlSelectFiredTriggerGroup<a class="heading-anchor" href="#sqlselectfiredtriggergroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectFiredTriggerGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectfiredtriggerinstancenames">SqlSelectFiredTriggerInstanceNames<a class="heading-anchor" href="#sqlselectfiredtriggerinstancenames"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectFiredTriggerInstanceNames</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectfiredtriggersofjob">SqlSelectFiredTriggersOfJob<a class="heading-anchor" href="#sqlselectfiredtriggersofjob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectFiredTriggersOfJob</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectfiredtriggersofjobgroup">SqlSelectFiredTriggersOfJobGroup<a class="heading-anchor" href="#sqlselectfiredtriggersofjobgroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectFiredTriggersOfJobGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecthasmisfiredtriggersinstate">SqlSelectHasMisfiredTriggersInState<a class="heading-anchor" href="#sqlselecthasmisfiredtriggersinstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectHasMisfiredTriggersInState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectinstancesfiredtriggers">SqlSelectInstancesFiredTriggers<a class="heading-anchor" href="#sqlselectinstancesfiredtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectInstancesFiredTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectinstancesrecoverablefiredtriggers">SqlSelectInstancesRecoverableFiredTriggers<a class="heading-anchor" href="#sqlselectinstancesrecoverablefiredtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectInstancesRecoverableFiredTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectjobdetail">SqlSelectJobDetail<a class="heading-anchor" href="#sqlselectjobdetail"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectJobDetail</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectjobexecutioncount">SqlSelectJobExecutionCount<a class="heading-anchor" href="#sqlselectjobexecutioncount"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectJobExecutionCount</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectjobexistence">SqlSelectJobExistence<a class="heading-anchor" href="#sqlselectjobexistence"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectJobExistence</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectjobfortrigger">SqlSelectJobForTrigger<a class="heading-anchor" href="#sqlselectjobfortrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The job a trigger belongs to, as far as the trigger paths need it.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectJobForTrigger</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><code>IS_NONCONCURRENT</code> and <code>IS_UPDATE_DATA</code> are selected because the two attribute flags have to be answerable without the job&#39;s CLR type: <code>JobStoreSupport.StoreTrigger</code> decides between <code>WAITING</code> and <code>BLOCKED</code> from <a href="/docs/3.x/api/quartz.ijobdetail/#concurrentexecutiondisallowed"><code>IJobDetail.ConcurrentExecutionDisallowed</code></a>, and a detail built without them falls back to reading the attribute off the type — which answers <code>false</code> in a process that cannot load it, or off whatever placeholder its type loader substituted (#3705).</div>
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectjobgroups">SqlSelectJobGroups<a class="heading-anchor" href="#sqlselectjobgroups"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectJobGroups</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectjobsingroup">SqlSelectJobsInGroup<a class="heading-anchor" href="#sqlselectjobsingroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectJobsInGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectjobsingrouplike">SqlSelectJobsInGroupLike<a class="heading-anchor" href="#sqlselectjobsingrouplike"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectJobsInGroupLike</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectmisfiredtriggers">SqlSelectMisfiredTriggers<a class="heading-anchor" href="#sqlselectmisfiredtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectMisfiredTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectmisfiredtriggersingroupinstate">SqlSelectMisfiredTriggersInGroupInState<a class="heading-anchor" href="#sqlselectmisfiredtriggersingroupinstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectMisfiredTriggersInGroupInState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectmisfiredtriggersinstate">SqlSelectMisfiredTriggersInState<a class="heading-anchor" href="#sqlselectmisfiredtriggersinstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectMisfiredTriggersInState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectnexttriggertoacquire">SqlSelectNextTriggerToAcquire<a class="heading-anchor" href="#sqlselectnexttriggertoacquire"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectNextTriggerToAcquire</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectnexttriggertoacquirewithexecutiongroup">SqlSelectNextTriggerToAcquireWithExecutionGroup<a class="heading-anchor" href="#sqlselectnexttriggertoacquirewithexecutiongroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectNextTriggerToAcquireWithExecutionGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectnexttriggertoacquirewithpreferrednode">SqlSelectNextTriggerToAcquireWithPreferredNode<a class="heading-anchor" href="#sqlselectnexttriggertoacquirewithpreferrednode"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectNextTriggerToAcquireWithPreferredNode</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectnexttriggertoacquirewithpreferrednodeonly">SqlSelectNextTriggerToAcquireWithPreferredNodeOnly<a class="heading-anchor" href="#sqlselectnexttriggertoacquirewithpreferrednodeonly"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectNextTriggerToAcquireWithPreferredNodeOnly</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectnumcalendars">SqlSelectNumCalendars<a class="heading-anchor" href="#sqlselectnumcalendars"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectNumCalendars</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectnumjobs">SqlSelectNumJobs<a class="heading-anchor" href="#sqlselectnumjobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectNumJobs</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectnumtriggers">SqlSelectNumTriggers<a class="heading-anchor" href="#sqlselectnumtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectNumTriggers</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectnumtriggersforjob">SqlSelectNumTriggersForJob<a class="heading-anchor" href="#sqlselectnumtriggersforjob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectNumTriggersForJob</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectnumtriggersingroup">SqlSelectNumTriggersInGroup<a class="heading-anchor" href="#sqlselectnumtriggersingroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectNumTriggersInGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectpausedtriggergroup">SqlSelectPausedTriggerGroup<a class="heading-anchor" href="#sqlselectpausedtriggergroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectPausedTriggerGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectpausedtriggergroups">SqlSelectPausedTriggerGroups<a class="heading-anchor" href="#sqlselectpausedtriggergroups"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectPausedTriggerGroups</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectreferencedcalendar">SqlSelectReferencedCalendar<a class="heading-anchor" href="#sqlselectreferencedcalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectReferencedCalendar</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectschedulerstate">SqlSelectSchedulerState<a class="heading-anchor" href="#sqlselectschedulerstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectSchedulerState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectschedulerstates">SqlSelectSchedulerStates<a class="heading-anchor" href="#sqlselectschedulerstates"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectSchedulerStates</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselectsimpletrigger">SqlSelectSimpleTrigger<a class="heading-anchor" href="#sqlselectsimpletrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectSimpleTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttrigger">SqlSelectTrigger<a class="heading-anchor" href="#sqlselecttrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggerdata">SqlSelectTriggerData<a class="heading-anchor" href="#sqlselecttriggerdata"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerData</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggerexecutiongroup">SqlSelectTriggerExecutionGroup<a class="heading-anchor" href="#sqlselecttriggerexecutiongroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerExecutionGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggerexistence">SqlSelectTriggerExistence<a class="heading-anchor" href="#sqlselecttriggerexistence"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerExistence</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggerforfiretime">SqlSelectTriggerForFireTime<a class="heading-anchor" href="#sqlselecttriggerforfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerForFireTime</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggergroups">SqlSelectTriggerGroups<a class="heading-anchor" href="#sqlselecttriggergroups"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerGroups</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggergroupsequals">SqlSelectTriggerGroupsEquals<a class="heading-anchor" href="#sqlselecttriggergroupsequals"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Selects the trigger group named literally; the equality form of <a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlselecttriggergroupsfiltered"><code>StdAdoConstants.SqlSelectTriggerGroupsFiltered</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerGroupsEquals</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggergroupsfiltered">SqlSelectTriggerGroupsFiltered<a class="heading-anchor" href="#sqlselecttriggergroupsfiltered"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerGroupsFiltered</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggerpreferrednode">SqlSelectTriggerPreferredNode<a class="heading-anchor" href="#sqlselecttriggerpreferrednode"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerPreferredNode</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggerstate">SqlSelectTriggerState<a class="heading-anchor" href="#sqlselecttriggerstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggerstatus">SqlSelectTriggerStatus<a class="heading-anchor" href="#sqlselecttriggerstatus"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerStatus</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggertype">SqlSelectTriggerType<a class="heading-anchor" href="#sqlselecttriggertype"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerType</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggerwithmisfireorigfiretime">SqlSelectTriggerWithMisfireOrigFireTime<a class="heading-anchor" href="#sqlselecttriggerwithmisfireorigfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggerWithMisfireOrigFireTime</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggersforcalendar">SqlSelectTriggersForCalendar<a class="heading-anchor" href="#sqlselecttriggersforcalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggersForCalendar</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggersforjob">SqlSelectTriggersForJob<a class="heading-anchor" href="#sqlselecttriggersforjob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggersForJob</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggersingroup">SqlSelectTriggersInGroup<a class="heading-anchor" href="#sqlselecttriggersingroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggersInGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggersingrouplike">SqlSelectTriggersInGroupLike<a class="heading-anchor" href="#sqlselecttriggersingrouplike"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggersInGroupLike</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlselecttriggersinstate">SqlSelectTriggersInState<a class="heading-anchor" href="#sqlselecttriggersinstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlSelectTriggersInState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdateblobtrigger">SqlUpdateBlobTrigger<a class="heading-anchor" href="#sqlupdateblobtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateBlobTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatecalendar">SqlUpdateCalendar<a class="heading-anchor" href="#sqlupdatecalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateCalendar</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatecrontrigger">SqlUpdateCronTrigger<a class="heading-anchor" href="#sqlupdatecrontrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateCronTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatefiredtrigger">SqlUpdateFiredTrigger<a class="heading-anchor" href="#sqlupdatefiredtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateFiredTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatejobdata">SqlUpdateJobData<a class="heading-anchor" href="#sqlupdatejobdata"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateJobData</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatejobdetail">SqlUpdateJobDetail<a class="heading-anchor" href="#sqlupdatejobdetail"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateJobDetail</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatejobtriggerstates">SqlUpdateJobTriggerStates<a class="heading-anchor" href="#sqlupdatejobtriggerstates"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateJobTriggerStates</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatejobtriggerstatesfromotherstate">SqlUpdateJobTriggerStatesFromOtherState<a class="heading-anchor" href="#sqlupdatejobtriggerstatesfromotherstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateJobTriggerStatesFromOtherState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatemisfireorigfiretime">SqlUpdateMisfireOrigFireTime<a class="heading-anchor" href="#sqlupdatemisfireorigfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateMisfireOrigFireTime</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdateschedulerstate">SqlUpdateSchedulerState<a class="heading-anchor" href="#sqlupdateschedulerstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateSchedulerState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatesimpletrigger">SqlUpdateSimpleTrigger<a class="heading-anchor" href="#sqlupdatesimpletrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateSimpleTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetrigger">SqlUpdateTrigger<a class="heading-anchor" href="#sqlupdatetrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTrigger</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggerexecutiongroup">SqlUpdateTriggerExecutionGroup<a class="heading-anchor" href="#sqlupdatetriggerexecutiongroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerExecutionGroup</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggergroupstatefromstate">SqlUpdateTriggerGroupStateFromState<a class="heading-anchor" href="#sqlupdatetriggergroupstatefromstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerGroupStateFromState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggergroupstatefromstateequals">SqlUpdateTriggerGroupStateFromStateEquals<a class="heading-anchor" href="#sqlupdatetriggergroupstatefromstateequals"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Equality form of <a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggergroupstatefromstate"><code>StdAdoConstants.SqlUpdateTriggerGroupStateFromState</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerGroupStateFromStateEquals</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggergroupstatefromstates">SqlUpdateTriggerGroupStateFromStates<a class="heading-anchor" href="#sqlupdatetriggergroupstatefromstates"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerGroupStateFromStates</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggergroupstatefromstatesequals">SqlUpdateTriggerGroupStateFromStatesEquals<a class="heading-anchor" href="#sqlupdatetriggergroupstatefromstatesequals"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Equality form of <a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/#sqlupdatetriggergroupstatefromstates"><code>StdAdoConstants.SqlUpdateTriggerGroupStateFromStates</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerGroupStateFromStatesEquals</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggermisfire">SqlUpdateTriggerMisfire<a class="heading-anchor" href="#sqlupdatetriggermisfire"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerMisfire</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggermisfirewithorigfiretime">SqlUpdateTriggerMisfireWithOrigFireTime<a class="heading-anchor" href="#sqlupdatetriggermisfirewithorigfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerMisfireWithOrigFireTime</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggerpreferrednode">SqlUpdateTriggerPreferredNode<a class="heading-anchor" href="#sqlupdatetriggerpreferrednode"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerPreferredNode</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggerpreferrednodeconditional">SqlUpdateTriggerPreferredNodeConditional<a class="heading-anchor" href="#sqlupdatetriggerpreferrednodeconditional"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerPreferredNodeConditional</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggerskipdata">SqlUpdateTriggerSkipData<a class="heading-anchor" href="#sqlupdatetriggerskipdata"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerSkipData</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggerstate">SqlUpdateTriggerState<a class="heading-anchor" href="#sqlupdatetriggerstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggerstatefromstate">SqlUpdateTriggerStateFromState<a class="heading-anchor" href="#sqlupdatetriggerstatefromstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerStateFromState</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggerstatefromstatewithnextfiretime">SqlUpdateTriggerStateFromStateWithNextFireTime<a class="heading-anchor" href="#sqlupdatetriggerstatefromstatewithnextfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerStateFromStateWithNextFireTime</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggerstatefromstates">SqlUpdateTriggerStateFromStates<a class="heading-anchor" href="#sqlupdatetriggerstatefromstates"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerStateFromStates</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="sqlupdatetriggerstatesfromotherstates">SqlUpdateTriggerStatesFromOtherStates<a class="heading-anchor" href="#sqlupdatetriggerstatesfromotherstates"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">readonly</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SqlUpdateTriggerStatesFromOtherStates</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tableprefixsubst">TablePrefixSubst<a class="heading-anchor" href="#tableprefixsubst"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TablePrefixSubst</span> = <span class="api-literal">&quot;{0}&quot;</span></code></pre>
+
+
+
+</section>
+
+
+<h2 id="api-inherited-members">Inherited members<a class="heading-anchor" href="#api-inherited-members"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<dl class="api-facts" data-search-ignore>
+  <dt>From <code><a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/">AdoConstants</a></code></dt>
+  <dd><a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#aliascolumnnextfiretime"><code>AliasColumnNextFireTime</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#allgroupspaused"><code>AllGroupsPaused</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnblob"><code>ColumnBlob</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columncalendar"><code>ColumnCalendar</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columncalendarname"><code>ColumnCalendarName</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columncheckininterval"><code>ColumnCheckinInterval</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columncronexpression"><code>ColumnCronExpression</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columndescription"><code>ColumnDescription</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnendtime"><code>ColumnEndTime</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnentryid"><code>ColumnEntryId</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnentrystate"><code>ColumnEntryState</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnexecutiongroup"><code>ColumnExecutionGroup</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnfiredtime"><code>ColumnFiredTime</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columninstancename"><code>ColumnInstanceName</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnisdurable"><code>ColumnIsDurable</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnisnonconcurrent"><code>ColumnIsNonConcurrent</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnisupdatedata"><code>ColumnIsUpdateData</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnjobclass"><code>ColumnJobClass</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnjobdatamap"><code>ColumnJobDataMap</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnjobgroup"><code>ColumnJobGroup</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnjobname"><code>ColumnJobName</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnlastcheckintime"><code>ColumnLastCheckinTime</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnlockname"><code>ColumnLockName</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnmifireinstruction"><code>ColumnMifireInstruction</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnmisfireoriginalfiretime"><code>ColumnMisfireOriginalFireTime</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnnextfiretime"><code>ColumnNextFireTime</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnpreferrednode"><code>ColumnPreferredNode</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnpreferrednodeauto"><code>ColumnPreferredNodeAuto</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnpreviousfiretime"><code>ColumnPreviousFireTime</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnpriority"><code>ColumnPriority</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnrepeatcount"><code>ColumnRepeatCount</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnrepeatinterval"><code>ColumnRepeatInterval</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnrequestsrecovery"><code>ColumnRequestsRecovery</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnscheduledtime"><code>ColumnScheduledTime</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnschedulername"><code>ColumnSchedulerName</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columnstarttime"><code>ColumnStartTime</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columntimezoneid"><code>ColumnTimeZoneId</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columntimestriggered"><code>ColumnTimesTriggered</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columntriggergroup"><code>ColumnTriggerGroup</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columntriggername"><code>ColumnTriggerName</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columntriggerstate"><code>ColumnTriggerState</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#columntriggertype"><code>ColumnTriggerType</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#defaulttableprefix"><code>DefaultTablePrefix</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#stateacquired"><code>StateAcquired</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#stateblocked"><code>StateBlocked</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#statecomplete"><code>StateComplete</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#statedeleted"><code>StateDeleted</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#stateerror"><code>StateError</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#stateexecuting"><code>StateExecuting</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#statepaused"><code>StatePaused</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#statepausedblocked"><code>StatePausedBlocked</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#statewaiting"><code>StateWaiting</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tableblobtriggers"><code>TableBlobTriggers</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tablecalendars"><code>TableCalendars</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tablecrontriggers"><code>TableCronTriggers</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>TableFiredTriggers</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>TableJobDetails</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tablelocks"><code>TableLocks</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedtriggers"><code>TablePausedTriggers</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tableschedulerstate"><code>TableSchedulerState</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tablesimplepropertiestriggers"><code>TableSimplePropertiesTriggers</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tablesimpletriggers"><code>TableSimpleTriggers</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>TableTriggers</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#triggertypeblob"><code>TriggerTypeBlob</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#triggertypecalendarinterval"><code>TriggerTypeCalendarInterval</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#triggertypecron"><code>TriggerTypeCron</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#triggertypedailytimeinterval"><code>TriggerTypeDailyTimeInterval</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#triggertyperecurrence"><code>TriggerTypeRecurrence</code></a>, <a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/#triggertypesimple"><code>TriggerTypeSimple</code></a></dd>
+</dl>
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-constructors">Constructors</a><ul><li><a href="#ctor">StdAdoConstants()</a></li></ul></li><li><a href="#api-fields">Fields</a><ul><li><a href="#autopinsentinel">AutoPinSentinel</a></li><li><a href="#sqlcountmisfiredtriggersinstates">SqlCountMisfiredTriggersInStates</a></li><li><a href="#sqldeleteallblobtriggers">SqlDeleteAllBlobTriggers</a></li><li><a href="#sqldeleteallcalendars">SqlDeleteAllCalendars</a></li><li><a href="#sqldeleteallcrontriggers">SqlDeleteAllCronTriggers</a></li><li><a href="#sqldeletealljobdetails">SqlDeleteAllJobDetails</a></li><li><a href="#sqldeleteallpausedtriggergrps">SqlDeleteAllPausedTriggerGrps</a></li><li><a href="#sqldeleteallsimpletriggers">SqlDeleteAllSimpleTriggers</a></li><li><a href="#sqldeleteallsimproptriggers">SqlDeleteAllSimpropTriggers</a></li><li><a href="#sqldeletealltriggers">SqlDeleteAllTriggers</a></li><li><a href="#sqldeleteblobtrigger">SqlDeleteBlobTrigger</a></li><li><a href="#sqldeletecalendar">SqlDeleteCalendar</a></li><li><a href="#sqldeletecrontrigger">SqlDeleteCronTrigger</a></li><li><a href="#sqldeletefiredtrigger">SqlDeleteFiredTrigger</a></li><li><a href="#sqldeletefiredtriggers">SqlDeleteFiredTriggers</a></li><li><a href="#sqldeletefiredtriggersforjob">SqlDeleteFiredTriggersForJob</a></li><li><a href="#sqldeletefiredtriggersfortrigger">SqlDeleteFiredTriggersForTrigger</a></li><li><a href="#sqldeleteinstancesfiredtriggers">SqlDeleteInstancesFiredTriggers</a></li><li><a href="#sqldeletejobdetail">SqlDeleteJobDetail</a></li><li><a href="#sqldeletepausedtriggergroup">SqlDeletePausedTriggerGroup</a></li><li><a href="#sqldeletepausedtriggergroupequals">SqlDeletePausedTriggerGroupEquals</a></li><li><a href="#sqldeletepausedtriggergroups">SqlDeletePausedTriggerGroups</a></li><li><a href="#sqldeleteschedulerstate">SqlDeleteSchedulerState</a></li><li><a href="#sqldeletesimpletrigger">SqlDeleteSimpleTrigger</a></li><li><a href="#sqldeletetrigger">SqlDeleteTrigger</a></li><li><a href="#sqlinsertblobtrigger">SqlInsertBlobTrigger</a></li><li><a href="#sqlinsertcalendar">SqlInsertCalendar</a></li><li><a href="#sqlinsertcrontrigger">SqlInsertCronTrigger</a></li><li><a href="#sqlinsertfiredtrigger">SqlInsertFiredTrigger</a></li><li><a href="#sqlinsertjobdetail">SqlInsertJobDetail</a></li><li><a href="#sqlinsertpausedtriggergroup">SqlInsertPausedTriggerGroup</a></li><li><a href="#sqlinsertschedulerstate">SqlInsertSchedulerState</a></li><li><a href="#sqlinsertsimpletrigger">SqlInsertSimpleTrigger</a></li><li><a href="#sqlinserttrigger">SqlInsertTrigger</a></li><li><a href="#sqllikeescapecharacter">SqlLikeEscapeCharacter</a></li><li><a href="#sqllikeescapeclause">SqlLikeEscapeClause</a></li><li><a href="#sqlprobeexecutiongroupcolumn">SqlProbeExecutionGroupColumn</a></li><li><a href="#sqlprobemisfireorigfiretimecolumn">SqlProbeMisfireOrigFireTimeColumn</a></li><li><a href="#sqlprobepreferrednodecolumn">SqlProbePreferredNodeColumn</a></li><li><a href="#sqlprobetriggerstablereachable">SqlProbeTriggersTableReachable</a></li><li><a href="#sqlrepintriggersfromdeadnode">SqlRepinTriggersFromDeadNode</a></li><li><a href="#sqlselectblobtrigger">SqlSelectBlobTrigger</a></li><li><a href="#sqlselectcalendar">SqlSelectCalendar</a></li><li><a href="#sqlselectcalendarexistence">SqlSelectCalendarExistence</a></li><li><a href="#sqlselectcalendars">SqlSelectCalendars</a></li><li><a href="#sqlselectcountexecutingfiredtriggersofjob">SqlSelectCountExecutingFiredTriggersOfJob</a></li><li><a href="#sqlselectcountexecutingfiredtriggersoftrigger">SqlSelectCountExecutingFiredTriggersOfTrigger</a></li><li><a href="#sqlselectcrontriggers">SqlSelectCronTriggers</a></li><li><a href="#sqlselectfiredtrigger">SqlSelectFiredTrigger</a></li><li><a href="#sqlselectfiredtriggergroup">SqlSelectFiredTriggerGroup</a></li><li><a href="#sqlselectfiredtriggerinstancenames">SqlSelectFiredTriggerInstanceNames</a></li><li><a href="#sqlselectfiredtriggersofjob">SqlSelectFiredTriggersOfJob</a></li><li><a href="#sqlselectfiredtriggersofjobgroup">SqlSelectFiredTriggersOfJobGroup</a></li><li><a href="#sqlselecthasmisfiredtriggersinstate">SqlSelectHasMisfiredTriggersInState</a></li><li><a href="#sqlselectinstancesfiredtriggers">SqlSelectInstancesFiredTriggers</a></li><li><a href="#sqlselectinstancesrecoverablefiredtriggers">SqlSelectInstancesRecoverableFiredTriggers</a></li><li><a href="#sqlselectjobdetail">SqlSelectJobDetail</a></li><li><a href="#sqlselectjobexecutioncount">SqlSelectJobExecutionCount</a></li><li><a href="#sqlselectjobexistence">SqlSelectJobExistence</a></li><li><a href="#sqlselectjobfortrigger">SqlSelectJobForTrigger</a></li><li><a href="#sqlselectjobgroups">SqlSelectJobGroups</a></li><li><a href="#sqlselectjobsingroup">SqlSelectJobsInGroup</a></li><li><a href="#sqlselectjobsingrouplike">SqlSelectJobsInGroupLike</a></li><li><a href="#sqlselectmisfiredtriggers">SqlSelectMisfiredTriggers</a></li><li><a href="#sqlselectmisfiredtriggersingroupinstate">SqlSelectMisfiredTriggersInGroupInState</a></li><li><a href="#sqlselectmisfiredtriggersinstate">SqlSelectMisfiredTriggersInState</a></li><li><a href="#sqlselectnexttriggertoacquire">SqlSelectNextTriggerToAcquire</a></li><li><a href="#sqlselectnexttriggertoacquirewithexecutiongroup">SqlSelectNextTriggerToAcquireWithExecutionGroup</a></li><li><a href="#sqlselectnexttriggertoacquirewithpreferrednode">SqlSelectNextTriggerToAcquireWithPreferredNode</a></li><li><a href="#sqlselectnexttriggertoacquirewithpreferrednodeonly">SqlSelectNextTriggerToAcquireWithPreferredNodeOnly</a></li><li><a href="#sqlselectnumcalendars">SqlSelectNumCalendars</a></li><li><a href="#sqlselectnumjobs">SqlSelectNumJobs</a></li><li><a href="#sqlselectnumtriggers">SqlSelectNumTriggers</a></li><li><a href="#sqlselectnumtriggersforjob">SqlSelectNumTriggersForJob</a></li><li><a href="#sqlselectnumtriggersingroup">SqlSelectNumTriggersInGroup</a></li><li><a href="#sqlselectpausedtriggergroup">SqlSelectPausedTriggerGroup</a></li><li><a href="#sqlselectpausedtriggergroups">SqlSelectPausedTriggerGroups</a></li><li><a href="#sqlselectreferencedcalendar">SqlSelectReferencedCalendar</a></li><li><a href="#sqlselectschedulerstate">SqlSelectSchedulerState</a></li><li><a href="#sqlselectschedulerstates">SqlSelectSchedulerStates</a></li><li><a href="#sqlselectsimpletrigger">SqlSelectSimpleTrigger</a></li><li><a href="#sqlselecttrigger">SqlSelectTrigger</a></li><li><a href="#sqlselecttriggerdata">SqlSelectTriggerData</a></li><li><a href="#sqlselecttriggerexecutiongroup">SqlSelectTriggerExecutionGroup</a></li><li><a href="#sqlselecttriggerexistence">SqlSelectTriggerExistence</a></li><li><a href="#sqlselecttriggerforfiretime">SqlSelectTriggerForFireTime</a></li><li><a href="#sqlselecttriggergroups">SqlSelectTriggerGroups</a></li><li><a href="#sqlselecttriggergroupsequals">SqlSelectTriggerGroupsEquals</a></li><li><a href="#sqlselecttriggergroupsfiltered">SqlSelectTriggerGroupsFiltered</a></li><li><a href="#sqlselecttriggerpreferrednode">SqlSelectTriggerPreferredNode</a></li><li><a href="#sqlselecttriggerstate">SqlSelectTriggerState</a></li><li><a href="#sqlselecttriggerstatus">SqlSelectTriggerStatus</a></li><li><a href="#sqlselecttriggertype">SqlSelectTriggerType</a></li><li><a href="#sqlselecttriggerwithmisfireorigfiretime">SqlSelectTriggerWithMisfireOrigFireTime</a></li><li><a href="#sqlselecttriggersforcalendar">SqlSelectTriggersForCalendar</a></li><li><a href="#sqlselecttriggersforjob">SqlSelectTriggersForJob</a></li><li><a href="#sqlselecttriggersingroup">SqlSelectTriggersInGroup</a></li><li><a href="#sqlselecttriggersingrouplike">SqlSelectTriggersInGroupLike</a></li><li><a href="#sqlselecttriggersinstate">SqlSelectTriggersInState</a></li><li><a href="#sqlupdateblobtrigger">SqlUpdateBlobTrigger</a></li><li><a href="#sqlupdatecalendar">SqlUpdateCalendar</a></li><li><a href="#sqlupdatecrontrigger">SqlUpdateCronTrigger</a></li><li><a href="#sqlupdatefiredtrigger">SqlUpdateFiredTrigger</a></li><li><a href="#sqlupdatejobdata">SqlUpdateJobData</a></li><li><a href="#sqlupdatejobdetail">SqlUpdateJobDetail</a></li><li><a href="#sqlupdatejobtriggerstates">SqlUpdateJobTriggerStates</a></li><li><a href="#sqlupdatejobtriggerstatesfromotherstate">SqlUpdateJobTriggerStatesFromOtherState</a></li><li><a href="#sqlupdatemisfireorigfiretime">SqlUpdateMisfireOrigFireTime</a></li><li><a href="#sqlupdateschedulerstate">SqlUpdateSchedulerState</a></li><li><a href="#sqlupdatesimpletrigger">SqlUpdateSimpleTrigger</a></li><li><a href="#sqlupdatetrigger">SqlUpdateTrigger</a></li><li><a href="#sqlupdatetriggerexecutiongroup">SqlUpdateTriggerExecutionGroup</a></li><li><a href="#sqlupdatetriggergroupstatefromstate">SqlUpdateTriggerGroupStateFromState</a></li><li><a href="#sqlupdatetriggergroupstatefromstateequals">SqlUpdateTriggerGroupStateFromStateEquals</a></li><li><a href="#sqlupdatetriggergroupstatefromstates">SqlUpdateTriggerGroupStateFromStates</a></li><li><a href="#sqlupdatetriggergroupstatefromstatesequals">SqlUpdateTriggerGroupStateFromStatesEquals</a></li><li><a href="#sqlupdatetriggermisfire">SqlUpdateTriggerMisfire</a></li><li><a href="#sqlupdatetriggermisfirewithorigfiretime">SqlUpdateTriggerMisfireWithOrigFireTime</a></li><li><a href="#sqlupdatetriggerpreferrednode">SqlUpdateTriggerPreferredNode</a></li><li><a href="#sqlupdatetriggerpreferrednodeconditional">SqlUpdateTriggerPreferredNodeConditional</a></li><li><a href="#sqlupdatetriggerskipdata">SqlUpdateTriggerSkipData</a></li><li><a href="#sqlupdatetriggerstate">SqlUpdateTriggerState</a></li><li><a href="#sqlupdatetriggerstatefromstate">SqlUpdateTriggerStateFromState</a></li><li><a href="#sqlupdatetriggerstatefromstatewithnextfiretime">SqlUpdateTriggerStateFromStateWithNextFireTime</a></li><li><a href="#sqlupdatetriggerstatefromstates">SqlUpdateTriggerStateFromStates</a></li><li><a href="#sqlupdatetriggerstatesfromotherstates">SqlUpdateTriggerStatesFromOtherStates</a></li><li><a href="#tableprefixsubst">TablePrefixSubst</a></li></ul></li><li><a href="#api-inherited-members">Inherited members</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-3.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

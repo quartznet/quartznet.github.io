@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration, Resource Usage and SchedulerFactory | Quartz.NET</title>
+  <meta name="description" content="The parts a scheduler is made of, and the factory that puts them together.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/configuration/">
+
+
+  <meta property="og:title" content="Configuration, Resource Usage and SchedulerFactory">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="The parts a scheduler is made of, and the factory that puts them together.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>3.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/configuration/" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/tutorial/configuration-resource-usage-and-scheduler-factory/" aria-current="true" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/configuration-resource-usage-and-scheduler-factory/" data-same-page>2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/configuration-resource-usage-and-scheduler-factory/" data-same-page>1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/3.x/">Overview</a></li>
+<li><a href="/docs/3.x/quick-start/">Quartz 3 Quick Start</a></li>
+<li><details><summary>Tutorial</summary><ul>
+<li><a href="/docs/3.x/tutorial/">Overview</a></li>
+<li><a href="/docs/3.x/tutorial/using-quartz/">Using Quartz</a></li>
+<li><a href="/docs/3.x/tutorial/overview/">Library Overview</a></li>
+<li><a href="/docs/3.x/tutorial/jobs-and-triggers/">Jobs And Triggers</a></li>
+<li><a href="/docs/3.x/tutorial/more-about-jobs/">More About Jobs</a></li>
+<li><a href="/docs/3.x/tutorial/more-about-triggers/">More About Triggers</a></li>
+<li><a href="/docs/3.x/tutorial/execution-groups/">Execution Groups</a></li>
+<li><a href="/docs/3.x/tutorial/node-affinity/">Node Affinity (Preferred Node)</a></li>
+<li><a href="/docs/3.x/tutorial/simpletriggers/">Simple Triggers</a></li>
+<li><a href="/docs/3.x/tutorial/crontriggers/">Cron Triggers</a></li>
+<li><a href="/docs/3.x/tutorial/recurrencetrigger/">RecurrenceTrigger</a></li>
+<li><a href="/docs/3.x/tutorial/trigger-and-job-listeners/">Trigger and Job Listeners</a></li>
+<li><a href="/docs/3.x/tutorial/scheduler-listeners/">Scheduler Listeners</a></li>
+<li><a href="/docs/3.x/tutorial/job-stores/">Job Stores</a></li>
+<li><a href="/docs/3.x/tutorial/scheduler-builder/">Tuning the Scheduler</a></li>
+<li><a href="/docs/3.x/tutorial/configuration-resource-usage-and-scheduler-factory/" aria-current="page">Configuration, Resource Usage and SchedulerFactory</a></li>
+<li><a href="/docs/3.x/tutorial/advanced-enterprise-features/">Advanced (Enterprise) Features</a></li>
+</ul>
+</details></li>
+<li><a href="/docs/3.x/configuration/reference/">Configuration Reference</a></li>
+<li><a href="/docs/3.x/packages/json-configuration/">JSON Configuration</a></li>
+<li><a href="/docs/3.x/multi-tenancy/">Multi-Tenancy</a></li>
+<li><a href="/docs/3.x/faq/">Frequently Asked Questions</a></li>
+<li><a href="/docs/3.x/best-practices/">Best Practices</a></li>
+<li><a href="/docs/3.x/tenancy-patterns/">Tenancy Patterns</a></li>
+<li><a href="/docs/3.x/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/3.x/api/">API reference</a></li>
+<li><a href="/docs/3.x/db/">Database Schema</a></li>
+<li><a href="/docs/3.x/db/schema-changes/">Database Schema Changes</a></li>
+<li><a href="/docs/3.x/migration-guide/">Migration Guide</a></li>
+<li><a href="/docs/3.x/miscellaneous-features/">Miscellaneous Features</a></li>
+</ul>
+</details></li>
+<li><details open><summary>How-tos</summary><ul>
+<li><a href="/docs/3.x/how-tos/one-off-job/">One-Off Job</a></li>
+<li><a href="/docs/3.x/how-tos/multiple-triggers/">Multiple Triggers</a></li>
+<li><a href="/docs/3.x/how-tos/job-template/">Job Template</a></li>
+<li><a href="/docs/3.x/how-tos/crontrigger/">Using the CronTrigger</a></li>
+<li><a href="/docs/3.x/how-tos/rescheduling-jobs/">Rescheduling Jobs</a></li>
+</ul>
+</details></li>
+<li><details open><summary>Packages</summary><ul>
+<li><details open><summary>Quartz Core Additions</summary><ul>
+<li><a href="/docs/3.x/packages/dashboard/">Dashboard</a></li>
+<li><a href="/docs/3.x/packages/quartz-jobs/">Jobs</a></li>
+<li><a href="/docs/3.x/packages/system-text-json/">Serialization (System.Text.Json)</a></li>
+<li><a href="/docs/3.x/packages/json-serialization/">Serialization (Newtonsoft Json.NET)</a></li>
+<li><a href="/docs/3.x/packages/quartz-plugins/">Plugins</a></li>
+</ul>
+</details></li>
+<li><details open><summary>Integrations</summary><ul>
+<li><a href="/docs/3.x/packages/aspnet-core-integration/">ASP.NET Core Integration</a></li>
+<li><a href="/docs/3.x/packages/hosted-services-integration/">Hosted Services Integration</a></li>
+<li><a href="/docs/3.x/packages/microsoft-di-integration/">Microsoft DI Integration</a></li>
+<li><a href="/docs/3.x/packages/multiple-schedulers/">Multiple Schedulers with Microsoft DI</a></li>
+<li><a href="/docs/3.x/packages/opentelemetry-integration/">OpenTelemetry Integration</a></li>
+<li><a href="/docs/3.x/packages/opentracing-integration/">OpenTracing Integration</a></li>
+<li><a href="/docs/3.x/packages/redis/">Redis Lock Handler</a></li>
+<li><a href="/docs/3.x/packages/timezoneconverter-integration/">TimeZoneConverter Integration</a></li>
+</ul>
+</details></li>
+<li><a href="/docs/3.x/packages/quartz-3rd-party-plugins/">3rd Party Plugins for Quartz</a></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+<aside class="version-banner version-banner--maintained" data-search-ignore>
+  <strong>3.x is maintained</strong>, and runs on .NET Framework and .NET Standard too. <a href="/docs/4.x/configuration/">See this page in 4.x</a>
+</aside>
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Start</li>
+    <li><a href="/docs/3.x/tutorial/">Tutorial</a></li>
+    <li><span aria-current="page">Configuration, Resource Usage and SchedulerFactory</span></li>
+  </ol>
+</nav>
+
+      <div class="prose">
+<h1 id="configuration-resource-usage-and-schedulerfactory">Configuration, Resource Usage and SchedulerFactory<a class="heading-anchor" href="#configuration-resource-usage-and-schedulerfactory"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+<p class="lede">The parts a scheduler is made of, and the factory that puts them together.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#stdschedulerfactory">StdSchedulerFactory</a></li><li><a href="#directschedulerfactory">DirectSchedulerFactory</a></li><li><a href="#logging">Logging</a><ul><li><a href="#liblog">LibLog</a></li><li><a href="#microsoft-extensions-logging-abstractions">Microsoft.Extensions.Logging.Abstractions</a></li></ul></li></ul></nav>
+</details>
+<p>Quartz is modular. Before it can work, these components must be configured and put together:</p>
+<ul>
+<li>ThreadPool</li>
+<li>JobStore</li>
+<li>DataSources (if necessary)</li>
+<li>The Scheduler itself</li>
+</ul>
+<p>The default thread pool, <code>DefaultThreadPool</code>, runs jobs as tasks on the <a href="https://docs.microsoft.com/en-us/dotnet/standard/threading/the-managed-thread-pool">CLR's managed thread pool</a>. Its max concurrency limits how many tasks it schedules to the CLR thread pool at once. See the <a href="/docs/3.x/configuration/reference/#threadpool">configuration reference</a> to configure it.</p>
+<p>JobStores and DataSources are covered in <a href="/docs/3.x/tutorial/job-stores/">Job Stores</a>. All JobStores implement the <code>IJobStore</code> interface; if no bundled JobStore fits your needs, write your own.</p>
+<p>The Scheduler itself needs a name and instances of a JobStore and ThreadPool.</p>
+<h2 id="stdschedulerfactory">StdSchedulerFactory<a class="heading-anchor" href="#stdschedulerfactory"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>StdSchedulerFactory</code> implements <code>ISchedulerFactory</code>. It creates and initializes a Quartz Scheduler from a set of properties (<code>NameValueCollection</code>), usually loaded from a file but also accepted directly from your program. <code>GetScheduler()</code> creates the scheduler, initializes it (and its ThreadPool, JobStore and DataSources), and returns its public interface.</p>
+<p>All properties are in the <a href="/docs/3.x/configuration/reference/">Configuration Reference</a>.</p>
+<h2 id="directschedulerfactory">DirectSchedulerFactory<a class="heading-anchor" href="#directschedulerfactory"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>DirectSchedulerFactory</code> is another <code>ISchedulerFactory</code> implementation, for creating the Scheduler in code. Its use is generally discouraged:</p>
+<ul>
+<li>it requires a deeper understanding of what you are doing, and</li>
+<li>it allows no declarative configuration, so all of the scheduler's settings end up hard-coded.</li>
+</ul>
+<h2 id="logging">Logging<a class="heading-anchor" href="#logging"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<aside aria-label="Tip" class="aside aside--tip"><p class="aside__title" aria-hidden="true">Tip</p>
+<div class="aside__content">
+<p>As of Quartz.NET 3.1, you can configure <a href="https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/">Microsoft.Extensions.Logging.Abstractions</a> to be used instead of LibLog.</p>
+</div>
+</aside>
+<h3 id="liblog">LibLog<a class="heading-anchor" href="#liblog"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>Quartz.NET logs through the <a href="https://github.com/damianh/LibLog">LibLog</a> library. It logs little: some information during initialization, then only serious problems while jobs execute. LibLog delegates to a logging framework such as log4net or SeriLog, so tune the output (amount, destination) in that framework. See the <a href="https://github.com/damianh/LibLog/wiki">LibLog Wiki</a>.</p>
+<h3 id="microsoft-extensions-logging-abstractions">Microsoft.Extensions.Logging.Abstractions<a class="heading-anchor" href="#microsoft-extensions-logging-abstractions"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>Configure Microsoft.Extensions.Logging.Abstractions manually, or with the services in <a href="https://www.nuget.org/packages/Quartz.Extensions.DependencyInjection">Quartz.Extensions.DependencyInjection</a>.</p>
+<h4 id="manual-configuration">Manual configuration<a class="heading-anchor" href="#manual-configuration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h4>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// obtain your logger factory, for example from IServiceProvider</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">ILoggerFactory</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">loggerFactory</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">..</span><span style="--0:#24292E;--1:#E1E4E8">.;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Quartz 3.1</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Quartz.LogContext.</span><span style="--0:#6F42C1;--1:#B392F0">SetCurrentLogProvider</span><span style="--0:#24292E;--1:#E1E4E8">(loggerFactory);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Quartz 3.2 onwards</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">Quartz.Logging.LogContext.</span><span style="--0:#6F42C1;--1:#B392F0">SetCurrentLogProvider</span><span style="--0:#24292E;--1:#E1E4E8">(loggerFactory);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// obtain your logger factory, for example from IServiceProvider&#xA;ILoggerFactory loggerFactory = ...;&#xA;&#xA;// Quartz 3.1&#xA;Quartz.LogContext.SetCurrentLogProvider(loggerFactory);&#xA;&#xA;// Quartz 3.2 onwards&#xA;Quartz.Logging.LogContext.SetCurrentLogProvider(loggerFactory);">Copy</button></figure>
+<h4 id="configuration-using-microsoft-di-integration">Configuration using Microsoft DI integration<a class="heading-anchor" href="#configuration-using-microsoft-di-integration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h4>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// this automatically registers the Microsoft Logging</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="services.AddQuartz(q =&gt;&#xA;{&#xA;    // this automatically registers the Microsoft Logging&#xA;});">Copy</button></figure>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/3.x/tutorial/scheduler-builder/"><span>Previous</span> Tuning the Scheduler</a>
+  <a class="pager__next" rel="next" href="/docs/3.x/tutorial/advanced-enterprise-features/"><span>Next</span> Advanced (Enterprise) Features</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#stdschedulerfactory">StdSchedulerFactory</a></li><li><a href="#directschedulerfactory">DirectSchedulerFactory</a></li><li><a href="#logging">Logging</a><ul><li><a href="#liblog">LibLog</a></li><li><a href="#microsoft-extensions-logging-abstractions">Microsoft.Extensions.Logging.Abstractions</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/3.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

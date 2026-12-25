@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Quartz inside a library | Quartz.NET</title>
+  <meta name="description" content="Schedule work from a package without taking over the scheduler of the app that uses it.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/extend/libraries/">
+
+
+  <meta property="og:title" content="Use Quartz inside a library">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Schedule work from a package without taking over the scheduler of the app that uses it.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/extend/libraries/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/" aria-current="page">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Extend</li>
+    <li><span aria-current="page">Quartz in a library</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Use Quartz inside a library</h1>
+        
+<p class="lede">Schedule work from a package without taking over the scheduler of the app that uses it.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#choose">Share a scheduler or bring your own</a></li><li><a href="#share">Share the app's scheduler</a><ul><li><a href="#limit">Limit your share</a></li></ul></li><li><a href="#own-scheduler">Bring your own scheduler</a><ul><li><a href="#start">Start it at the right moment</a></li></ul></li><li><a href="#settings">Offer settings</a></li><li><a href="#keys">Name what you schedule</a><ul><li><a href="#input">Treat the input as a message</a></li></ul></li><li><a href="#middleware">Wrap jobs with middleware</a></li><li><a href="#retries">Leave retries and tracing to Quartz</a></li><li><a href="#transaction">Join the app's transaction</a><ul><li><a href="#enlistment-source">Enlist every call</a></li></ul></li><li><a href="#older-dotnet">Support older versions of .NET</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>Add your jobs to the scheduler that the app already has. <code>ConfigureAllQuartzSchedulers</code> does this from your own <code>Add…</code> method:</p>
+<!-- snippet: sample_extend_libraries_contribute -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OutboxServiceCollectionExtensions</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IServiceCollection</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">AddAcmeOutbox</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">this</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IServiceCollection</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">services</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// a second call must not add everything twice</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (services.</span><span style="--0:#6F42C1;--1:#B392F0">Any</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">service</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> service.ServiceType </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">typeof</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">OutboxMarker</span><span style="--0:#24292E;--1:#E1E4E8">)))</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> services;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#6F42C1;--1:#B392F0">AddSingleton</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">OutboxMarker</span><span style="--0:#24292E;--1:#E1E4E8">&gt;();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> services.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureAllQuartzSchedulers</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">DrainOutboxJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;drain&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;acme.outbox&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithSimpleSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromSeconds</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">30</span><span style="--0:#24292E;--1:#E1E4E8">)),</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#6F42C1;--1:#B392F0">job</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> job.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;drain&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;acme.outbox&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)));</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OutboxMarker</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static class OutboxServiceCollectionExtensions&#xA;{&#xA;    public static IServiceCollection AddAcmeOutbox(this IServiceCollection services)&#xA;    {&#xA;        // a second call must not add everything twice&#xA;        if (services.Any(service =&gt; service.ServiceType == typeof(OutboxMarker)))&#xA;        {&#xA;            return services;&#xA;        }&#xA;&#xA;        services.AddSingleton&lt;OutboxMarker&gt;();&#xA;&#xA;        return services.ConfigureAllQuartzSchedulers(q =&gt; q.ScheduleJob&lt;DrainOutboxJob&gt;(&#xA;            trigger =&gt; trigger&#xA;                .WithIdentity(&quot;drain&quot;, &quot;acme.outbox&quot;)&#xA;                .WithSimpleSchedule(TimeSpan.FromSeconds(30)),&#xA;            job =&gt; job.WithIdentity(&quot;drain&quot;, &quot;acme.outbox&quot;)));&#xA;    }&#xA;&#xA;    private sealed class OutboxMarker;&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p>The app then needs one line:</p>
+<!-- snippet: sample_extend_libraries_app -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddAcmeOutbox</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz();&#xA;builder.AddQuartzHostedService();&#xA;&#xA;builder.Services.AddAcmeOutbox();">Copy</button></figure>
+<!-- endSnippet -->
+<p>It does not matter which call comes first, how many schedulers there are, or what they are called. Your code runs once for each scheduler, as if it stood in that scheduler's <code>AddQuartz</code>. An app without a scheduler gets no error, and no jobs.</p>
+<h2 id="choose">Share a scheduler or bring your own<a class="heading-anchor" href="#choose"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Share the app's</th>
+<th>Bring your own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Good for</td>
+<td>A few jobs, such as cleaning up</td>
+<td>Heavy work, or work that must start and stop on its own</td>
+</tr>
+<tr>
+<td>Threads and store</td>
+<td>The app's</td>
+<td>Your own</td>
+</tr>
+<tr>
+<td>Costs the app</td>
+<td>Nothing</td>
+<td>A second pool, and one more scheduler to watch</td>
+</tr>
+<tr>
+<td>Register with</td>
+<td><code>ConfigureAllQuartzSchedulers</code></td>
+<td><code>AddQuartz(&quot;acme.outbox&quot;, …)</code></td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Never build a scheduler behind the app's back" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Never build a scheduler behind the app's back</p>
+<div class="aside__content">
+<p>Do not use <code>QuartzSchedulerBuilder</code> in a library. The dashboard, the health checks and the host's shutdown cannot see such a scheduler. If two of them use the same tables, each one treats the other's running jobs as crashed.</p>
+</div>
+</aside>
+<h2 id="share">Share the app's scheduler<a class="heading-anchor" href="#share"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><strong>The app's choices win.</strong> Your code runs after the app's own. If the app chose a job store or a thread pool, yours is ignored. Options are different: a value you set <em>replaces</em> the app's, so leave them alone.</p>
+<p><strong>Guard against a second call.</strong> Two calls of <code>AddAcmeOutbox()</code> would add everything twice. The marker class in the sample prevents that.</p>
+<p><strong>With several schedulers, each one gets your job.</strong> Let the app name one, and compare it with <code>SchedulerName</code>. It is the empty string for the scheduler without a name:</p>
+<!-- snippet: sample_extend_libraries_one_scheduler -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureAllQuartzSchedulers</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (q.SchedulerName </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> schedulerName)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">AddJobMiddleware</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">OutboxMiddleware</span><span style="--0:#24292E;--1:#E1E4E8">&gt;();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="services.ConfigureAllQuartzSchedulers(q =&gt;&#xA;{&#xA;    if (q.SchedulerName == schedulerName)&#xA;    {&#xA;        q.AddJobMiddleware&lt;OutboxMiddleware&gt;();&#xA;    }&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<p>Schedulers that the app reaches over HTTP, with <code>AddQuartzHttpClient</code>, are left out.</p>
+<h3 id="limit">Limit your share<a class="heading-anchor" href="#limit"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>Put your triggers in an <a href="/docs/4.x/jobs/execution-groups/">execution group</a>, with <code>WithExecutionGroup(&quot;acme.outbox&quot;)</code> or <code>OneOffJobOptions.ExecutionGroup</code>. Then set how many may run at once:</p>
+<!-- snippet: sample_extend_libraries_limit -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureAllQuartzSchedulers</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UseExecutionLimits</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">limits</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">limits.</span><span style="--0:#6F42C1;--1:#B392F0">ForGroup</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;acme.outbox&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">maxConcurrent</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8">)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="services.ConfigureAllQuartzSchedulers(q =&gt; q.UseExecutionLimits(limits =&gt;&#xA;    limits.ForGroup(&quot;acme.outbox&quot;, maxConcurrent: 4)));">Copy</button></figure>
+<!-- endSnippet -->
+<p>A scheduler takes its limits from one place. If the app sets any limit itself, yours are ignored. Document the name of your group, so that the app can include it.</p>
+<h2 id="own-scheduler">Bring your own scheduler<a class="heading-anchor" href="#own-scheduler"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<!-- snippet: sample_extend_libraries_own_scheduler -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IServiceCollection</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">AddAcmeOutboxScheduler</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">this</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IServiceCollection</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">services</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Action</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IQuartzBuilder</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">configureStore</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;acme.outbox&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">UseDefaultThreadPool</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">maxConcurrency</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHealthChecks</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">configureStore</span><span style="--0:#24292E;--1:#E1E4E8">(q); </span><span style="--0:#616972;--1:#99A0A6">// the app chooses the database</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;acme.outbox&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static IServiceCollection AddAcmeOutboxScheduler(&#xA;    this IServiceCollection services,&#xA;    Action&lt;IQuartzBuilder&gt; configureStore)&#xA;{&#xA;    services.AddQuartz(&quot;acme.outbox&quot;, q =&gt;&#xA;    {&#xA;        q.UseDefaultThreadPool(maxConcurrency: 4);&#xA;        q.AddQuartzHealthChecks();&#xA;        configureStore(q); // the app chooses the database&#xA;    });&#xA;&#xA;    return services.AddQuartzHostedService(&quot;acme.outbox&quot;);&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p>Choose a name that people recognize as yours: they see it in the dashboard, in logs and in the database. It must be unique in the app, and <code>Acme</code> and <code>acme</code> are the same name. Use the name to get the scheduler:</p>
+<!-- snippet: sample_extend_libraries_resolve -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OutboxControl</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">FromKeyedServices</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;acme.outbox&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)] </span><span style="--0:#6F42C1;--1:#B392F0">IScheduler</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">scheduler</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Pause</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">Standby</span><span style="--0:#24292E;--1:#E1E4E8">(cancellationToken);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed class OutboxControl(&#xA;    [FromKeyedServices(&quot;acme.outbox&quot;)] IScheduler scheduler)&#xA;{&#xA;    public ValueTask Pause(CancellationToken cancellationToken)&#xA;    {&#xA;        return scheduler.Standby(cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p>Tell your users what it brings:</p>
+<ul>
+<li><strong>Tables</strong>, if it uses a database. Every row carries the scheduler's name, so it can share the app's tables. Do not call <code>ProvisionSchema()</code> for them: in production, the account often may not create tables.</li>
+<li><strong>One more scheduler</strong> in the dashboard and the HTTP API.</li>
+<li><strong>A health check</strong>, only because the sample asks for it.</li>
+</ul>
+<h3 id="start">Start it at the right moment<a class="heading-anchor" href="#start"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>If your scheduler must wait for a connection or a migration, set <code>AutoStart = false</code> for it, and call <code>Start()</code> when you are ready. <a href="/docs/4.x/configuration/hosting/">Run under a host</a> shows how. Keep the hosted service: it also shuts the scheduler down. Until you start it, the health check reports <em>degraded</em>, not <em>unhealthy</em>.</p>
+<p>If only one server may run it, see <a href="/docs/4.x/operations/leader-election/">Run under an external leader</a>.</p>
+<h2 id="settings">Offer settings<a class="heading-anchor" href="#settings"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Put your settings in an options class, and hand them to the part that needs them:</p>
+<!-- snippet: sample_extend_libraries_options -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;acme.outbox&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">AddPlugin</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">AcmeOutboxPlugin</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">AcmeOutboxOptions</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.DrainInterval </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromSeconds</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">30</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">configure</span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Invoke</span><span style="--0:#24292E;--1:#E1E4E8">(options);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="services.AddQuartz(&quot;acme.outbox&quot;, q =&gt;&#xA;    q.AddPlugin&lt;AcmeOutboxPlugin, AcmeOutboxOptions&gt;(options =&gt;&#xA;    {&#xA;        options.DrainInterval = TimeSpan.FromSeconds(30);&#xA;        configure?.Invoke(options);&#xA;    }));">Copy</button></figure>
+<!-- endSnippet -->
+<p>The plugin asks for <code>IOptions&lt;AcmeOutboxOptions&gt;</code> and gets the values of <em>its</em> scheduler. For jobs, listeners and stores, <code>q.ConfigureOptions&lt;AcmeOutboxOptions&gt;(…)</code> does the same.</p>
+<p>The app can add values from a file: <code>services.Configure&lt;AcmeOutboxOptions&gt;(&quot;acme.outbox&quot;, section)</code>. The first argument is the scheduler's name.</p>
+<h2 id="keys">Name what you schedule<a class="heading-anchor" href="#keys"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Good names let you find, replace and cancel runs without keeping a list of your own:</p>
+<ul>
+<li><strong>The trigger's name is the one run</strong>, taken from an id you already have, such as the message id.</li>
+<li><strong>The trigger's group is what the run belongs to</strong>: a conversation, an order, a tenant.</li>
+<li><strong>The job says what runs.</strong> One stored job for each job class is enough. Do not create one for each order.</li>
+</ul>
+<!-- snippet: sample_extend_libraries_runs -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SendReminder</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ConversationId</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MessageId</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Text</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Reminders</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IScheduler</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">scheduler</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Schedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">SendReminder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">reminder</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">TimeSpan</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">delay</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">OneOffJobOptions</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">Name </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> reminder.MessageId,        </span><span style="--0:#616972;--1:#99A0A6">// this one run</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">Group </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> reminder.ConversationId,  </span><span style="--0:#616972;--1:#99A0A6">// what it belongs to</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">Replace </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendReminderJob</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">SendReminder</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">reminder, delay, options, cancellationToken);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">List</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">TriggerKey</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt; </span><span style="--0:#6F42C1;--1:#B392F0">CancelConversation</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">conversationId</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">UnscheduleJobs</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">GroupMatcher&lt;</span><span style="--0:#6F42C1;--1:#B392F0">TriggerKey</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">GroupEquals</span><span style="--0:#24292E;--1:#E1E4E8">(conversationId),</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed record SendReminder(string ConversationId, string MessageId, string Text);&#xA;&#xA;public sealed class Reminders(IScheduler scheduler)&#xA;{&#xA;    public async ValueTask Schedule(&#xA;        SendReminder reminder,&#xA;        TimeSpan delay,&#xA;        CancellationToken cancellationToken)&#xA;    {&#xA;        OneOffJobOptions options = new()&#xA;        {&#xA;            Name = reminder.MessageId,        // this one run&#xA;            Group = reminder.ConversationId,  // what it belongs to&#xA;            Replace = true&#xA;        };&#xA;&#xA;        await scheduler.ScheduleJob&lt;SendReminderJob, SendReminder&gt;(&#xA;            reminder, delay, options, cancellationToken);&#xA;    }&#xA;&#xA;    public ValueTask&lt;List&lt;TriggerKey&gt;&gt; CancelConversation(&#xA;        string conversationId,&#xA;        CancellationToken cancellationToken)&#xA;    {&#xA;        return scheduler.UnscheduleJobs(&#xA;            GroupMatcher&lt;TriggerKey&gt;.GroupEquals(conversationId),&#xA;            cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p>With <code>Replace</code>, scheduling the same name again moves the run instead of failing. Canceling the group is one operation in the store, so nothing slips through between listing and deleting. It returns the keys that it removed.</p>
+<p>Do not check, delete and then schedule: another server can act in between. For triggers you build yourself, <code>ScheduleJob</code> and <code>AddJob</code> take <code>ScheduleJobOptions.Replacing</code> and <code>AddJobOptions.Replacing</code>.</p>
+<p>To find the stored job of a class, ask for <code>SchedulerConstants.ScheduledJobKey&lt;SendReminderJob&gt;()</code>.</p>
+<h3 id="input">Treat the input as a message<a class="heading-anchor" href="#input"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>Your job may run weeks later, with a newer version of your package. So:</p>
+<ul>
+<li>Put ids into the <a href="/docs/4.x/jobs/data/">input</a>, not whole objects.</li>
+<li>Add new members as optional ones. If you rename or remove a member, runs that are already stored break.</li>
+</ul>
+<h2 id="middleware">Wrap jobs with middleware<a class="heading-anchor" href="#middleware"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>To give each job a log scope, a tenant or a unit of work, use <a href="/docs/4.x/jobs/middleware/">middleware</a>:</p>
+<!-- snippet: sample_extend_libraries_middleware -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OutboxMiddleware</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IOutboxContext</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">outbox</span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionMiddleware</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Invoke</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">context</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">JobExecutionDelegate</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">next</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">using</span><span style="--0:#24292E;--1:#E1E4E8"> (outbox.</span><span style="--0:#6F42C1;--1:#B392F0">Begin</span><span style="--0:#24292E;--1:#E1E4E8">(context.FireInstanceId))</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">next</span><span style="--0:#24292E;--1:#E1E4E8">(context, cancellationToken);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed class OutboxMiddleware(IOutboxContext outbox) : IJobExecutionMiddleware&#xA;{&#xA;    public async ValueTask Invoke(&#xA;        IJobExecutionContext context,&#xA;        JobExecutionDelegate next,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        using (outbox.Begin(context.FireInstanceId))&#xA;        {&#xA;            await next(context, cancellationToken);&#xA;        }&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p>Register it with <code>q.AddJobMiddleware&lt;OutboxMiddleware&gt;()</code>. It always runs inside the middleware of the app. Its constructor takes singletons only. For anything else, take an <code>IServiceScopeFactory</code>.</p>
+<p>Do not wrap jobs in a job of your own instead. Quartz then sees only the wrapper: its name is in the history, and <code>[DisallowConcurrentExecution]</code> and <code>[PersistJobDataAfterExecution]</code> on the real job have no effect.</p>
+<h2 id="retries">Leave retries and tracing to Quartz<a class="heading-anchor" href="#retries"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong>Retries:</strong> give the trigger a <a href="/docs/4.x/jobs/retries/">retry policy</a>. It survives a restart. <code>RefireImmediately</code> is not a retry: it runs the job again at once, without a limit.</li>
+<li><strong>Tracing:</strong> Quartz stores the trace that scheduled a run, and links the run to it. Do not add ids of your own for this. <code>PropagateTraceContext = false</code> turns it off for a scheduler. See <a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a>.</li>
+</ul>
+<h2 id="transaction">Join the app's transaction<a class="heading-anchor" href="#transaction"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>To commit your rows and the schedule together, take the app's <code>DbTransaction</code> as a parameter and enlist it. <a href="/docs/4.x/stores/transactions/">Schedule in your own transaction</a> has the code and the rules.</p>
+<p>The app must set <code>AcceptEnlistedTransactions</code>, and enlisting fails without it. Do not set it for the app, because it changes how the store locks. Say in your readme that you need it.</p>
+<h3 id="enlistment-source">Enlist every call<a class="heading-anchor" href="#enlistment-source"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>If your library manages the transactions, the scheduler can ask you for the current one (4.8 and later). Then nobody has to enlist, and calls from jobs take part too:</p>
+<!-- snippet: sample_extend_libraries_enlistment_source -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">UsePersistentStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">store</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UseSqlServer</span><span style="--0:#24292E;--1:#E1E4E8">(connectionString);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.AcceptEnlistedTransactions </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.EnlistmentSource </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">context</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (UnitOfWork.Current </span><span style="--0:#BF3441;--1:#F97583">is</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">not</span><span style="--0:#24292E;--1:#E1E4E8"> { } </span><span style="--0:#6F42C1;--1:#B392F0">unit</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#616972;--1:#99A0A6">// no transaction: the store uses its own</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">            </span><span style="--0:#6F42C1;--1:#B392F0">IDisposable</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">enlistment</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">context.Scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">EnlistTransaction</span><span style="--0:#24292E;--1:#E1E4E8">(unit.Transaction);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">            </span><span style="--0:#616972;--1:#99A0A6">// ends the enlistment after the commit, not after this call</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> unit.</span><span style="--0:#6F42C1;--1:#B392F0">EndAfterCompletion</span><span style="--0:#24292E;--1:#E1E4E8">(enlistment);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="q.UsePersistentStore(store =&gt;&#xA;{&#xA;    store.UseSqlServer(connectionString);&#xA;    store.ConfigureStore(options =&gt;&#xA;    {&#xA;        options.AcceptEnlistedTransactions = true;&#xA;        options.EnlistmentSource = context =&gt;&#xA;        {&#xA;            if (UnitOfWork.Current is not { } unit)&#xA;            {&#xA;                return null; // no transaction: the store uses its own&#xA;            }&#xA;&#xA;            IDisposable enlistment =&#xA;                context.Scheduler.EnlistTransaction(unit.Transaction);&#xA;&#xA;            // ends the enlistment after the commit, not after this call&#xA;            return unit.EndAfterCompletion(enlistment);&#xA;        };&#xA;    });&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>UnitOfWork</code> stands for the class in which you keep the current transaction.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When is it called?</td>
+<td>At each <code>IScheduler</code> call that reads or writes the store, also from jobs, listeners, the HTTP API and the dashboard</td>
+</tr>
+<tr>
+<td>When not?</td>
+<td>For <code>Start</code>, <code>Standby</code>, <code>Shutdown</code>, interrupts, limits and status. Never for the scheduler's own work</td>
+</tr>
+<tr>
+<td>What if a transaction is enlisted already?</td>
+<td>That one is used, and yours is not asked for</td>
+</tr>
+<tr>
+<td>On which thread?</td>
+<td>The caller's, before the first <code>await</code>. A <code>[ThreadStatic]</code> value can be read</td>
+</tr>
+<tr>
+<td>What if it throws?</td>
+<td>The caller gets the exception, and the store is not touched</td>
+</tr>
+<tr>
+<td>Without <code>AcceptEnlistedTransactions</code>?</td>
+<td>The scheduler cannot be built</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>End the enlistment after the commit.</strong> Quartz disposes what you return at the end of <em>each call</em>, before you commit. Disposing the enlistment wakes the scheduler, and it would not see the new trigger yet. The trigger could then run late, by up to <code>IdleWaitTime</code> (30 seconds). The sample avoids this. With a <code>TransactionScope</code> and <code>EnlistConnection</code>, it works by itself.</li>
+<li><strong>Start the scheduler outside a unit of work.</strong> Otherwise the start can wait for a lock that your own transaction holds.</li>
+<li><strong>Build the scheduler before the first call</strong> if you read a <code>[ThreadStatic]</code> value. The hosted service does that.</li>
+<li><strong>Await one call at a time</strong> in a transaction.</li>
+</ul>
+<h2 id="older-dotnet">Support older versions of .NET<a class="heading-anchor" href="#older-dotnet"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Quartz 4 needs .NET 10. For older targets, reference Quartz 3 under a condition:</p>
+<figure class="code code-code has-title" data-language="xml"><figcaption class="code-title">Acme.Outbox.csproj</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">ItemGroup</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Condition</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;'$(TargetFramework)' == 'net10.0'&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PackageReference</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Include</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Version</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;4.0.0&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">ItemGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">ItemGroup</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Condition</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;'$(TargetFramework)' != 'net10.0'&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PackageReference</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Include</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Version</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;3.20.0&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PackageReference</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Include</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Quartz.Extensions.DependencyInjection&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Version</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;3.20.0&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">PackageReference</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Include</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Quartz.Extensions.Hosting&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Version</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;3.20.0&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">ItemGroup</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;ItemGroup Condition=&quot;&#x27;$(TargetFramework)&#x27; == &#x27;net10.0&#x27;&quot;&gt;&#xA;  &lt;PackageReference Include=&quot;Quartz&quot; Version=&quot;4.0.0&quot; /&gt;&#xA;&lt;/ItemGroup&gt;&#xA;&#xA;&lt;ItemGroup Condition=&quot;&#x27;$(TargetFramework)&#x27; != &#x27;net10.0&#x27;&quot;&gt;&#xA;  &lt;PackageReference Include=&quot;Quartz&quot; Version=&quot;3.20.0&quot; /&gt;&#xA;  &lt;PackageReference Include=&quot;Quartz.Extensions.DependencyInjection&quot; Version=&quot;3.20.0&quot; /&gt;&#xA;  &lt;PackageReference Include=&quot;Quartz.Extensions.Hosting&quot; Version=&quot;3.20.0&quot; /&gt;&#xA;&lt;/ItemGroup&gt;">Copy</button></figure>
+<p>This works only while your public API is the same for all targets. If it shows types that changed, such as <code>IJobFactory</code>, publish a separate package for Quartz 4.</p>
+<p><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a> lists what changed. Two things are easy to miss:</p>
+<ul>
+<li><strong>A listener written for 3.x still compiles</strong>, but its methods are not called. Quartz refuses it when you register it. See <a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a>.</li>
+<li><strong>The namespace <code>Quartz</code> has many new types</strong>, such as <code>RetryPolicy</code> and <code>DataSourceOptions</code>. If one has the same name as yours, add an alias: <code>using RetryPolicy = Acme.Outbox.RetryPolicy;</code>.</li>
+</ul>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers in one process</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a>: this advice, applied to a message bus</li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/extend/"><span>Previous</span> Extension points</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/extend/plugins/"><span>Next</span> Write a plugin</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#choose">Share a scheduler or bring your own</a></li><li><a href="#share">Share the app's scheduler</a><ul><li><a href="#limit">Limit your share</a></li></ul></li><li><a href="#own-scheduler">Bring your own scheduler</a><ul><li><a href="#start">Start it at the right moment</a></li></ul></li><li><a href="#settings">Offer settings</a></li><li><a href="#keys">Name what you schedule</a><ul><li><a href="#input">Treat the input as a message</a></li></ul></li><li><a href="#middleware">Wrap jobs with middleware</a></li><li><a href="#retries">Leave retries and tracing to Quartz</a></li><li><a href="#transaction">Join the app's transaction</a><ul><li><a href="#enlistment-source">Enlist every call</a></li></ul></li><li><a href="#older-dotnet">Support older versions of .NET</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

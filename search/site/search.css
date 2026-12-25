@@ -1,0 +1,157 @@
+/* Default stylesheet for Douze's MiniSearch UI (uses: minisearch). Override --douze-search-* variables on any ancestor. */
+
+.douze-search {
+  font-family: var(--douze-search-font, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-size: calc(15px * var(--douze-search-scale, 1));
+  color: var(--douze-search-text, #18181b);
+  line-height: 1.5;
+}
+
+.douze-search *,
+.douze-search *::before,
+.douze-search *::after {
+  box-sizing: border-box;
+}
+
+.douze-search__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.douze-search__icon {
+  position: absolute;
+  inset-inline-start: 12px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--douze-search-muted, #52525b);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.douze-search__input {
+  width: 100%;
+  height: 44px;
+  padding-block: 0;
+  padding-inline: 40px 72px;
+  border: 1px solid var(--douze-search-border, #d4d4d8);
+  border-radius: var(--douze-search-radius, 8px);
+  background: var(--douze-search-background, #ffffff);
+  color: var(--douze-search-text, #18181b);
+  font: inherit;
+  outline: none;
+}
+
+.douze-search__input:focus {
+  border-color: var(--douze-search-primary, #2563eb);
+}
+
+.douze-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.douze-search__clear {
+  position: absolute;
+  inset-inline-end: 8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: calc(var(--douze-search-radius, 8px) - 2px);
+  background: var(--douze-search-surface, #f4f4f5);
+  color: var(--douze-search-muted, #52525b);
+  font: inherit;
+  font-size: 0.82em;
+  cursor: pointer;
+}
+
+.douze-search__clear:hover {
+  color: var(--douze-search-text, #18181b);
+}
+
+.douze-search__status {
+  margin: 10px 2px 6px;
+  font-size: 0.85em;
+  color: var(--douze-search-muted, #52525b);
+}
+
+.douze-search__results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: min(56vh, 460px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.douze-search__result {
+  padding: 10px 0;
+  border-top: 1px solid var(--douze-search-border, #d4d4d8);
+}
+
+.douze-search__result:first-child {
+  border-top: 0;
+}
+
+.douze-search__title,
+.douze-search__sublink {
+  display: block;
+  padding: 4px 8px;
+  margin: 0;
+  border-radius: calc(var(--douze-search-radius, 8px) - 2px);
+  text-decoration: none;
+  color: var(--douze-search-text, #18181b);
+  overflow-wrap: anywhere;
+}
+
+.douze-search__title {
+  font-weight: 600;
+  font-size: 1.02em;
+}
+
+.douze-search__title:hover,
+.douze-search__title.is-active,
+.douze-search__sublink:hover,
+.douze-search__sublink.is-active {
+  background: var(--douze-search-surface, #f4f4f5);
+  color: var(--douze-search-primary, #2563eb);
+}
+
+.douze-search__heading-inline {
+  font-weight: 400;
+  color: var(--douze-search-muted, #52525b);
+}
+
+.douze-search__excerpt {
+  margin: 4px 8px 0;
+  font-size: 0.9em;
+  color: var(--douze-search-muted, #52525b);
+  overflow-wrap: anywhere;
+}
+
+.douze-search__subresults {
+  list-style: none;
+  margin: 6px 0 0;
+  margin-inline-start: 8px;
+  padding: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--douze-search-border, #d4d4d8);
+}
+
+.douze-search__subresult {
+  margin-top: 6px;
+}
+
+.douze-search__sublink {
+  font-weight: 500;
+  font-size: 0.93em;
+}
+
+.douze-search mark {
+  background: var(--douze-search-highlight, #fef08a);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 2px;
+}

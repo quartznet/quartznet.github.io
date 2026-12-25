@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ready-made jobs | Quartz.NET</title>
+  <meta name="description" content="Run a command, watch a folder or a file, or send mail on a schedule with the jobs of the Quartz.Jobs package.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/integrations/quartz-jobs/">
+
+
+  <meta property="og:title" content="Ready-made jobs">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Run a command, watch a folder or a file, or send mail on a schedule with the jobs of the Quartz.Jobs package.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/integrations/quartz-jobs/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/packages/quartz-jobs/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/" aria-current="page">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Integrations</li>
+    <li><span aria-current="page">Ready-made jobs</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Ready-made jobs</h1>
+        
+<p class="lede">Run a command, watch a folder or a file, or send mail on a schedule with the jobs of the Quartz.Jobs package.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#security">Who may schedule these jobs</a></li><li><a href="#run-a-command">Run a command</a></li><li><a href="#watch-a-folder">Watch a folder</a></li><li><a href="#watch-one-file">Watch one file</a></li><li><a href="#send-mail">Send mail</a></li><li><a href="#retries">Retries</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p><code>Quartz.Jobs</code> has jobs for a few common tasks, so that you only write the schedule.</p>
+<figure class="code code-terminal" data-language="shell"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">add</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">package</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Quartz.Jobs</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet add package Quartz.Jobs">Copy</button></figure>
+<table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run a program or a shell command</td>
+<td><a href="/docs/4.x/api/quartz.jobs.nativejob/"><code>NativeJob</code></a></td>
+</tr>
+<tr>
+<td>React to new, changed and deleted files in a folder</td>
+<td><a href="/docs/4.x/api/quartz.jobs.directoryscanjob/"><code>DirectoryScanJob</code></a></td>
+</tr>
+<tr>
+<td>React when one file changes</td>
+<td><a href="/docs/4.x/api/quartz.jobs.filescanjob/"><code>FileScanJob</code></a></td>
+</tr>
+<tr>
+<td>Send an e-mail</td>
+<td><a href="/docs/4.x/api/quartz.jobs.sendmailjob/"><code>SendMailJob</code></a></td>
+</tr>
+<tr>
+<td>Run nothing, for a test or a <a href="/docs/4.x/triggers/continuations/">continuation</a> to hang on</td>
+<td><a href="/docs/4.x/api/quartz.jobs.noopjob/"><code>NoOpJob</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Each has an options type and a <code>Using…Options</code> method, which store the options in the <a href="/docs/4.x/jobs/data/">job data</a>. The keys in the tables below are for schedules made elsewhere, such as in a <a href="/docs/4.x/configuration/schedule-files/">JSON file</a> or the dashboard.</p>
+<h2 id="security">Who may schedule these jobs<a class="heading-anchor" href="#security"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<aside aria-label="NativeJob runs any command" class="aside aside--caution"><p class="aside__title" aria-hidden="true">NativeJob runs any command</p>
+<div class="aside__content">
+<p>It runs with the rights of your app. Anyone who can schedule a job through the HTTP API or the dashboard can name <code>NativeJob</code> as its type, also if you never use it. <code>Quartz.Plugins</code> brings the package too.</p>
+</div>
+</aside>
+<ul>
+<li>Require authorization on the <a href="/docs/4.x/http-api/">HTTP API</a> and the <a href="/docs/4.x/dashboard/">dashboard</a>, and make them read-only for people who only look.</li>
+<li>Set <code>IsJobTypeAllowed</code> on both, to accept only your own job types. The HTTP API and the dashboard each have their own setting.</li>
+<li>Protect the database and the schedule files. Whoever can write there can schedule a command too.</li>
+<li><code>SendMailJob</code> sends any text, from and to any address, over any mail server that the job data names.</li>
+<li>Never build <code>Command</code> or <code>Parameters</code> from user input.</li>
+</ul>
+<p><a href="/docs/4.x/operations/security/">Security</a> has the full list.</p>
+<h2 id="run-a-command">Run a command<a class="heading-anchor" href="#run-a-command"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<!-- snippet: sample_integrations_quartz_jobs_native -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">NativeJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly-backup&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 2 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">job</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> job.</span><span style="--0:#6F42C1;--1:#B392F0">UsingNativeJobOptions</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">NativeJobOptions</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Command </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;/opt/backup/run.sh&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Parameters </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;--full&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">ConsumeStreams </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">})));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.ScheduleJob&lt;NativeJob&gt;(&#xA;    trigger =&gt; trigger&#xA;        .WithIdentity(&quot;nightly-backup&quot;)&#xA;        .WithCronSchedule(&quot;0 0 2 * * ?&quot;),&#xA;    job =&gt; job.UsingNativeJobOptions(new NativeJobOptions&#xA;    {&#xA;        Command = &quot;/opt/backup/run.sh&quot;,&#xA;        Parameters = &quot;--full&quot;,&#xA;        ConsumeStreams = true,&#xA;    })));">Copy</button></figure>
+<!-- endSnippet -->
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Key</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Command</code></td>
+<td><code>command</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>Parameters</code></td>
+<td><code>parameters</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>WorkingDirectory</code></td>
+<td><code>workingDirectory</code></td>
+<td>That of your app</td>
+</tr>
+<tr>
+<td><code>WaitForProcess</code></td>
+<td><code>waitForProcess</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>ConsumeStreams</code></td>
+<td><code>consumeStreams</code></td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Shell:</strong> the command runs through <code>cmd.exe /C</code> on Windows and <code>/bin/sh -c</code> on Linux. On other systems it is started directly.</li>
+<li><strong>Exit code:</strong> it becomes the result of the run. A code other than zero does not fail the job. If you need a failure, and with it a retry, write a small job that starts the process and throws.</li>
+<li><strong>Output:</strong> with <code>ConsumeStreams</code>, standard output is logged as information and standard error as a warning.</li>
+<li><strong>Stopping:</strong> canceling the run ends the process and its children.</li>
+<li><strong>Not waiting:</strong> with <code>WaitForProcess = false</code> the run ends at once and its result is <code>-1</code>.</li>
+</ul>
+<h2 id="watch-a-folder">Watch a folder<a class="heading-anchor" href="#watch-a-folder"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<!-- snippet: sample_integrations_quartz_jobs_directory_scan -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddSingleton</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IDirectoryScanListener</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">InboxListener</span><span style="--0:#24292E;--1:#E1E4E8">&gt;();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">DirectoryScanJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;scan-inbox&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithSimpleSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">)),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">job</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> job.</span><span style="--0:#6F42C1;--1:#B392F0">UsingDirectoryScanOptions</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DirectoryScanOptions</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Directories </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> [</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/var/spool/inbox&quot;</span><span style="--0:#24292E;--1:#E1E4E8">],</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">SearchPattern </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;*.csv&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">ScanListenerName </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">nameof</span><span style="--0:#24292E;--1:#E1E4E8">(InboxListener),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">})));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.Services.AddSingleton&lt;IDirectoryScanListener, InboxListener&gt;();&#xA;&#xA;builder.AddQuartz(q =&gt; q.ScheduleJob&lt;DirectoryScanJob&gt;(&#xA;    trigger =&gt; trigger&#xA;        .WithIdentity(&quot;scan-inbox&quot;)&#xA;        .WithSimpleSchedule(TimeSpan.FromMinutes(1)),&#xA;    job =&gt; job.UsingDirectoryScanOptions(new DirectoryScanOptions&#xA;    {&#xA;        Directories = [&quot;/var/spool/inbox&quot;],&#xA;        SearchPattern = &quot;*.csv&quot;,&#xA;        ScanListenerName = nameof(InboxListener),&#xA;    })));">Copy</button></figure>
+<!-- endSnippet -->
+<p>The listener gets the files:</p>
+<!-- snippet: sample_integrations_quartz_jobs_listener -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">InboxListener.cs</figcaption><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">InboxListener</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IImporter</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">importer</span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span style="--0:#6F42C1;--1:#B392F0">IDirectoryScanListener</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">FilesUpdatedOrAdded</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">IReadOnlyCollection</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">FileInfo</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">updatedFiles</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">foreach</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#6F42C1;--1:#B392F0">FileInfo</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">file</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">in</span><span style="--0:#24292E;--1:#E1E4E8"> updatedFiles)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> importer.</span><span style="--0:#6F42C1;--1:#B392F0">Import</span><span style="--0:#24292E;--1:#E1E4E8">(file.FullName, cancellationToken);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">FilesDeleted</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">IReadOnlyCollection</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">FileInfo</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">deletedFiles</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> ValueTask.CompletedTask;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed class InboxListener(IImporter importer) : IDirectoryScanListener&#xA;{&#xA;    public async ValueTask FilesUpdatedOrAdded(&#xA;        IReadOnlyCollection&lt;FileInfo&gt; updatedFiles,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        foreach (FileInfo file in updatedFiles)&#xA;        {&#xA;            await importer.Import(file.FullName, cancellationToken);&#xA;        }&#xA;    }&#xA;&#xA;    public ValueTask FilesDeleted(&#xA;        IReadOnlyCollection&lt;FileInfo&gt; deletedFiles,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        return ValueTask.CompletedTask;&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>ScanListenerName</code> is the name of the listener's class, or the key of a keyed service. Register the listener as <code>IDirectoryScanListener</code>, not as its own class, or the job does not find it.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Key</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Directories</code></td>
+<td><code>DIRECTORY_NAMES</code>, separated by <code>;</code></td>
+<td>Required, or a provider</td>
+</tr>
+<tr>
+<td><code>DirectoryProviderName</code></td>
+<td><code>DIRECTORY_PROVIDER_NAME</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>ScanListenerName</code></td>
+<td><code>DIRECTORY_SCAN_LISTENER_NAME</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>SearchPattern</code></td>
+<td><code>SEARCH_PATTERN</code></td>
+<td><code>*</code></td>
+</tr>
+<tr>
+<td><code>IncludeSubDirectories</code></td>
+<td><code>INCLUDE_SUB_DIRECTORIES</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>MinimumUpdateAge</code></td>
+<td><code>MINIMUM_UPDATE_AGE</code>, in milliseconds</td>
+<td>5 seconds</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The first scan reports every file that is already there.</li>
+<li>A file is reported once it has not changed for <code>MinimumUpdateAge</code>. Raise it if files are written slowly.</li>
+<li>The job keeps the list of files it has seen in its job data. Give a folder with many thousands of files a job of your own.</li>
+<li>To choose the folders at run time, put an <a href="/docs/4.x/api/quartz.jobs.idirectoryprovider/"><code>IDirectoryProvider</code></a> in <code>scheduler.Context</code> and name its key in <code>DirectoryProviderName</code>.</li>
+</ul>
+<h2 id="watch-one-file">Watch one file<a class="heading-anchor" href="#watch-one-file"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>FileScanJob</code> calls an <a href="/docs/4.x/api/quartz.jobs.ifilescanlistener/"><code>IFileScanListener</code></a> when the file's time of change moves. It finds the listener only in the scheduler's context, so add it before the scheduler starts:</p>
+<!-- snippet: sample_integrations_quartz_jobs_file_scan_listener -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">scheduler.Context[</span><span style="--0:#032F62;--1:#9ECBFF">&quot;price-list&quot;</span><span style="--0:#24292E;--1:#E1E4E8">] </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> listener;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="scheduler.Context[&quot;price-list&quot;] = listener;">Copy</button></figure>
+<!-- endSnippet -->
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Key</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FileName</code></td>
+<td><code>FILE_NAME</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>ScanListenerName</code></td>
+<td><code>FILE_SCAN_LISTENER_NAME</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>MinimumUpdateAge</code></td>
+<td><code>MINIMUM_UPDATE_AGE</code>, in milliseconds</td>
+<td>5 seconds</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The first check only notes the time and does not call the listener.</li>
+<li>A missing file is logged and skipped.</li>
+<li>A change is reported once the file has not changed for <code>MinimumUpdateAge</code> (4.11 and later). Before 4.11 the listener can be called while the file is still being written.</li>
+</ul>
+<h2 id="send-mail">Send mail<a class="heading-anchor" href="#send-mail"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<!-- snippet: sample_integrations_quartz_jobs_send_mail -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">CredentialCache</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">credentials</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">credentials.</span><span style="--0:#6F42C1;--1:#B392F0">Add</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;smtp.example.com&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">587</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Basic&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">NetworkCredential</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;mailer&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, smtpPassword));</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddSingleton</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ICredentialsByHost</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(credentials);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendMailJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;weekly-reminder&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 9 ? * MON&quot;</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">job</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> job.</span><span style="--0:#6F42C1;--1:#B392F0">UsingSendMailOptions</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SendMailOptions</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">SmtpHost </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;smtp.example.com&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">SmtpPort </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">587</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">EnableSsl </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Sender </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;scheduler@example.com&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Recipient </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;team@example.com&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Subject </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Time sheets&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">Message </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Please fill in your time sheet today.&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">})));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="CredentialCache credentials = new();&#xA;credentials.Add(&#xA;    &quot;smtp.example.com&quot;,&#xA;    587,&#xA;    &quot;Basic&quot;,&#xA;    new NetworkCredential(&quot;mailer&quot;, smtpPassword));&#xA;&#xA;builder.Services.AddSingleton&lt;ICredentialsByHost&gt;(credentials);&#xA;&#xA;builder.AddQuartz(q =&gt; q.ScheduleJob&lt;SendMailJob&gt;(&#xA;    trigger =&gt; trigger&#xA;        .WithIdentity(&quot;weekly-reminder&quot;)&#xA;        .WithCronSchedule(&quot;0 0 9 ? * MON&quot;),&#xA;    job =&gt; job.UsingSendMailOptions(new SendMailOptions&#xA;    {&#xA;        SmtpHost = &quot;smtp.example.com&quot;,&#xA;        SmtpPort = 587,&#xA;        EnableSsl = true,&#xA;        Sender = &quot;scheduler@example.com&quot;,&#xA;        Recipient = &quot;team@example.com&quot;,&#xA;        Subject = &quot;Time sheets&quot;,&#xA;        Message = &quot;Please fill in your time sheet today.&quot;,&#xA;    })));">Copy</button></figure>
+<!-- endSnippet -->
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Key</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SmtpHost</code></td>
+<td><code>smtp_host</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>SmtpPort</code></td>
+<td><code>smtp_port</code></td>
+<td>25</td>
+</tr>
+<tr>
+<td><code>EnableSsl</code></td>
+<td><code>smtp_enable_ssl</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>Sender</code>, <code>Recipient</code></td>
+<td><code>sender</code>, <code>recipient</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>CcRecipient</code>, <code>ReplyTo</code></td>
+<td><code>cc_recipient</code>, <code>reply_to</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>Subject</code>, <code>Message</code></td>
+<td><code>subject</code>, <code>message</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>Encoding</code></td>
+<td><code>encoding</code></td>
+<td>That of the mail client</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Passwords" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Passwords</p>
+<div class="aside__content">
+<p>Register the credentials in the container, as above, and never in job data, which is stored as readable text. Use a <code>CredentialCache</code>: it ties the password to one host, so a job that names another host does not get it. A plain <code>NetworkCredential</code> is refused, and the job fails. For a host without an entry the mail is sent without signing in.</p>
+</div>
+</aside>
+<p>For attachments or HTML, derive from <code>SendMailJob</code> and override <code>BuildMessage</code>. Override <code>Send</code> to use another mail library.</p>
+<h2 id="retries">Retries<a class="heading-anchor" href="#retries"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>NativeJob</code> and <code>SendMailJob</code> do not take the scheduler's default retry policy, because a second run could repeat a command or a mail that already worked. If that is safe for yours, set a <a href="/docs/4.x/jobs/retries/">retry policy</a> on the trigger.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a> of your own</li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/integrations/wolverine/"><span>Previous</span> Wolverine</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/integrations/plugins/"><span>Next</span> Plugins</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#security">Who may schedule these jobs</a></li><li><a href="#run-a-command">Run a command</a></li><li><a href="#watch-a-folder">Watch a folder</a></li><li><a href="#watch-one-file">Watch one file</a></li><li><a href="#send-mail">Send mail</a></li><li><a href="#retries">Retries</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

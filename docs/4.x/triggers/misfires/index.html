@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misfires | Quartz.NET</title>
+  <meta name="description" content="What happens to a run that was missed because the scheduler was down or busy, and how to change it.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/triggers/misfires/">
+
+
+  <meta property="og:title" content="Misfires">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="What happens to a run that was missed because the scheduler was down or busy, and how to change it.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/triggers/misfires/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/how-tos/multiple-triggers/">3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/more-about-triggers/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/more-about-triggers/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/" aria-current="page">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Triggers</li>
+    <li><span aria-current="page">Misfires</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Misfires</h1>
+        
+<p class="lede">What happens to a run that was missed because the scheduler was down or busy, and how to change it.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#choose-what-happens">Choose what happens</a><ul><li><a href="#cron-calendar-interval-daily-and-recurrence-triggers">Cron, calendar-interval, daily and recurrence triggers</a></li><li><a href="#simple-triggers">Simple triggers</a></li><li><a href="#a-start-time-in-the-past">A start time in the past</a></li></ul></li><li><a href="#set-a-default-for-all-triggers">Set a default for all triggers</a></li><li><a href="#allow-a-run-to-be-late">Allow a run to be late</a></li><li><a href="#find-misfires">Find misfires</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p><strong>By default, a missed run happens once, as soon as the scheduler can.</strong> If five runs were missed, you get one, not five. Then the schedule goes on. The exception is a simple trigger that repeats forever: it waits for its next time.</p>
+<p>A run is missed when it starts later than the misfire threshold:</p>
+<ul>
+<li>The scheduler was stopped, or no server was running.</li>
+<li>All workers were busy, or a <a href="/docs/4.x/jobs/execution-groups/">concurrency limit</a> held the job back.</li>
+<li>The trigger was <a href="/docs/4.x/triggers/pause/">paused</a> and is resumed.</li>
+<li><code>[DisallowConcurrentExecution]</code> made it wait for another run.</li>
+<li>A calendar-interval, daily or recurrence trigger has a <a href="#a-start-time-in-the-past">start time in the past</a>.</li>
+</ul>
+<p>The in-memory store forgets its triggers when the app stops. Only a <a href="/docs/4.x/stores/database/">database store</a> can catch up after a restart.</p>
+<h2 id="choose-what-happens">Choose what happens<a class="heading-anchor" href="#choose-what-happens"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A job that brings everything up to date needs one late run, or none. Set the instruction on the schedule:</p>
+<!-- snippet: sample_triggers_misfires_instruction -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncOrders</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncOrders</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncOrders</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">SyncOrders</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncOrders</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncOrders</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncOrders</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncOrders</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncOrders</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncOrders</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncOrders</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Use a TriggerKey with the given name and default group to identify the Trigger.</p>
+<p>If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;sync-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncOrders</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncOrders</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ITriggerConfigurator</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncOrders</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> cronExpression, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">CronScheduleBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> configure </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the trigger to fire on a cron schedule.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 * * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">schedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) CronScheduleBuilder schedule</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">schedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) CronScheduleBuilder schedule</span></span>
+</code></pre></figure><p>'schedule' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithMisfireInstruction</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">CronScheduleBuilder CronScheduleBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">WithMisfireInstruction</span><span style="--0:#24292E;--1:#E1E4E8">(CronTriggerMisfireInstruction instruction)</span></span>
+</code></pre></figure><p>Say what the trigger should do when it misses a firing.</p>
+<p>Returns:
+the updated CronScheduleBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">CronTriggerMisfireInstruction</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.CronTriggerMisfireInstruction</span></span>
+</code></pre></figure><p>What an ICronTrigger should do when it misses a firing.</p>
+<p>Each value is the number a trigger stores in ITrigger.MisfireInstructionCode, which is family-agnostic and therefore still an int. Casting between the two is deliberate and safe.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">DoNothing</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">CronTriggerMisfireInstruction.DoNothing </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span></span>
+</code></pre></figure><p>Skip the missed firings and resume at the next scheduled time.</p>
+<p>Spelled <code>DoNothing</code> in XML and JSON scheduling data.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">))));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.ScheduleJob&lt;SyncOrders&gt;(trigger =&gt; trigger&#xA;    .WithIdentity(&quot;sync-orders&quot;)&#xA;    .WithCronSchedule(&quot;0 0 * * * ?&quot;, schedule =&gt; schedule&#xA;        .WithMisfireInstruction(CronTriggerMisfireInstruction.DoNothing))));">Copy</button></figure>
+<!-- endSnippet -->
+<table>
+<thead>
+<tr>
+<th>The missed run</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is still useful late, such as a nightly report</td>
+<td><code>FireAndProceed</code>, the default</td>
+</tr>
+<tr>
+<td>Is pointless late, such as an hourly sync</td>
+<td><code>DoNothing</code></td>
+</tr>
+<tr>
+<td>Counts each time, such as one invoice per hour</td>
+<td><code>IgnoreMisfires</code>, or a <a href="/docs/4.x/triggers/backfill/">backfill</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>context.ScheduledFireTimeUtc</code> in the job is the time that was missed. <code>context.FireTimeUtc</code> is when it really started.</p>
+<aside aria-label="`IgnoreMisfires` can start a flood" class="aside aside--caution"><p class="aside__title" aria-hidden="true">`IgnoreMisfires` can start a flood</p>
+<div class="aside__content">
+<p>It runs every missed time, one after the other, as fast as workers allow. A trigger that runs every minute has 1,440 runs to make up after a day.</p>
+</div>
+</aside>
+<h3 id="cron-calendar-interval-daily-and-recurrence-triggers">Cron, calendar-interval, daily and recurrence triggers<a class="heading-anchor" href="#cron-calendar-interval-daily-and-recurrence-triggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SmartPolicy</code> (default)</td>
+<td>The same as <code>FireAndProceed</code></td>
+</tr>
+<tr>
+<td><code>FireAndProceed</code></td>
+<td>One run now, then the schedule</td>
+</tr>
+<tr>
+<td><code>DoNothing</code></td>
+<td>Skips to the next time</td>
+</tr>
+<tr>
+<td><code>IgnoreMisfires</code></td>
+<td>Every missed run</td>
+</tr>
+</tbody>
+</table>
+<h3 id="simple-triggers">Simple triggers<a class="heading-anchor" href="#simple-triggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>The default depends on how often the trigger repeats:</p>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th><code>SmartPolicy</code> does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs once</td>
+<td><code>FireNow</code>: runs now</td>
+</tr>
+<tr>
+<td>Repeats a number of times</td>
+<td><code>NowWithExistingCount</code>: starts again now and makes up all runs</td>
+</tr>
+<tr>
+<td>Repeats forever</td>
+<td><code>NextWithRemainingCount</code>: waits for the next time</td>
+</tr>
+</tbody>
+</table>
+<p>The names have two parts. &quot;Now&quot; runs at once, and &quot;Next&quot; waits. &quot;Existing&quot; does not count the missed runs, so all of them still happen, later. &quot;Remaining&quot; counts them as done.</p>
+<aside aria-label="Note" class="aside aside--note"><p class="aside__title" aria-hidden="true">Note</p>
+<div class="aside__content">
+<p>A one-time trigger with a &quot;Next&quot; instruction never runs if it is missed.</p>
+</div>
+</aside>
+<p>A trigger that <a href="/docs/4.x/triggers/simple/#wait-between-runs">measures from completion</a> has at most one missed run. The &quot;Next&quot; instructions wait one interval, and all others run it now.</p>
+<h3 id="a-start-time-in-the-past">A start time in the past<a class="heading-anchor" href="#a-start-time-in-the-past"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>A calendar-interval, daily or recurrence trigger counts from its start time, even when that is past. It then has a missed run as soon as you schedule it, and by default runs once at once. In memory, that happens at every start of the app. <code>DoNothing</code> prevents it.</p>
+<p>A cron trigger goes to its next time, and a simple trigger that repeats starts now.</p>
+<h2 id="set-a-default-for-all-triggers">Set a default for all triggers<a class="heading-anchor" href="#set-a-default-for-all-triggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>DefaultMisfireHandling</code> (4.6 and later) applies to each trigger that has no instruction of its own:</p>
+<!-- snippet: sample_triggers_misfires_default -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ConfigureScheduler</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureScheduler</span><span style="--0:#24292E;--1:#E1E4E8">(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">QuartzSchedulerOptions</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> configure)</span></span>
+</code></pre></figure><p>Configures the scheduler itself.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">options</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) QuartzSchedulerOptions options</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">options</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) QuartzSchedulerOptions options</span></span>
+</code></pre></figure><p>'options' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">DefaultMisfireHandling</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DefaultMisfireHandling QuartzSchedulerOptions.DefaultMisfireHandling { get; set; }</span></span>
+</code></pre></figure><p>The misfire instruction a trigger is given when nobody stated one for it. Defaults to DefaultMisfireHandling.SmartPolicy, which is what every trigger did before there was a default.</p>
+<p>Mapped to each trigger family's own instruction when the trigger is scheduled; the table is on DefaultMisfireHandling. An instruction a builder, an attribute, the JSON schedule or a stored or deserialized trigger stated — <code>SmartPolicy</code> included — is left alone.</p>
+<p>Resolved as the trigger is stored rather than as it misfires, so it changes no trigger already in a store, and the stored instruction is the one every node, an older one included, follows. Each node of a cluster applies its own default to what it schedules, so set the same one on every node. Replaces nothing: the <code>quartz.scheduler.defaultMisfireHandling</code> property key is new with it.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">DefaultMisfireHandling</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.DefaultMisfireHandling</span></span>
+</code></pre></figure><p>The misfire instruction a scheduler gives every trigger whose own instruction nobody stated, in a vocabulary every trigger family shares.</p>
+<p>Instruction codes are per family — <code>1</code> is <code>FireNow</code> to a simple trigger and <code>FireAndProceed</code> to a cron one — so the default is stated here and mapped to each family's own instruction when a trigger is scheduled:</p>
+<p><strong>Default</strong> –Simple; cron, calendar-interval, daily-time-interval and recurrence
+<strong>DefaultMisfireHandling</strong>**.<strong><strong>SmartPolicy</strong> –<code>SmartPolicy</code>; <code>SmartPolicy</code>
+<strong>DefaultMisfireHandling</strong></strong>.<strong><strong>IgnoreMisfires</strong> –<code>IgnoreMisfires</code>; <code>IgnoreMisfires</code>
+<strong>DefaultMisfireHandling</strong></strong>.<strong><strong>FireAndProceed</strong> –SimpleTriggerMisfireInstruction.FireNow; <code>FireAndProceed</code>
+<strong>DefaultMisfireHandling</strong></strong>.**<strong>DoNothing</strong> –SimpleTriggerMisfireInstruction.NextWithRemainingCount; <code>DoNothing</code></p>
+<p>A simple trigger has no exact match for the last two. <code>FireNow</code> fires once now, and on a repeating trigger re-anchors the remaining repeats at now, which is <code>NowWithRemainingCount</code>. <code>NextWithRemainingCount</code> waits for the next scheduled time and counts the missed firings as fired, so the series still ends where it would have; a one-shot trigger that misfires under it never fires. A trigger type of your own is in none of the families and keeps its own smart policy.</p>
+<p>Only an unstated instruction takes the default. Every <code>WithMisfireInstruction</code>, every assignment of <code>MisfireInstructionCode</code>, a trigger read from a job store or deserialized, the <code>MisfireInstruction</code> of a <code>[CronTrigger]</code> or <code>[SimpleTrigger]</code> and of the JSON schedule all state it — <code>SmartPolicy</code> included, which then stays the smart policy. The default is resolved when <code>ScheduleJob</code>, <code>ScheduleJobs</code>, <code>ScheduleTrigger</code> or <code>RescheduleJob</code> stores the trigger, so the stored instruction is always explicit and an older node reads the same number.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">DoNothing</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DefaultMisfireHandling.DoNothing </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span></span>
+</code></pre></figure><p>Skip the missed firings and wait for the next scheduled one.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.ConfigureScheduler(options =&gt;&#xA;    options.DefaultMisfireHandling = DefaultMisfireHandling.DoNothing));">Copy</button></figure>
+<!-- endSnippet -->
+<p>For simple triggers, <code>FireAndProceed</code> means <code>FireNow</code>, and <code>DoNothing</code> means <code>NextWithRemainingCount</code>. The default is written into a trigger when it is scheduled. Triggers that are already stored keep theirs, and so do triggers that arrive over the <a href="/docs/4.x/http-api/jobs-and-triggers/">HTTP API</a>. Set the same value on every node.</p>
+<h2 id="allow-a-run-to-be-late">Allow a run to be late<a class="heading-anchor" href="#allow-a-run-to-be-late"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Store</th>
+<th>Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database</td>
+<td>1 minute</td>
+</tr>
+<tr>
+<td>In memory</td>
+<td>5 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>Change it for one trigger with <code>WithMisfireThreshold</code> (4.6 and later). This run may start up to 15 minutes late and is still on time:</p>
+<!-- snippet: sample_triggers_misfires_threshold -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">RunPayroll</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RunPayroll</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RunPayroll</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">RunPayroll</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">RunPayroll</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RunPayroll</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RunPayroll</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RunPayroll</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RunPayroll</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RunPayroll</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">RunPayroll</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Use a TriggerKey with the given name and default group to identify the Trigger.</p>
+<p>If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;run-payroll&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RunPayroll</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">RunPayroll</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ITriggerConfigurator</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">RunPayroll</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> cronExpression, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">CronScheduleBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> configure </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the trigger to fire on a cron schedule.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 2 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithMisfireThreshold</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">RunPayroll</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">RunPayroll</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithMisfireThreshold</span><span style="--0:#24292E;--1:#E1E4E8">(TimeSpan misfireThreshold)</span></span>
+</code></pre></figure><p>Set how late the trigger may fire before it counts as misfired, in place of the job store's <code>MisfireThreshold</code>.</p>
+<p>A default interface member, for the reason ITriggerConfigurator&lt;TJob&gt;.StartAfter(TriggerKey, ContinuationCondition) is one. TriggerBuilder&lt;TJob&gt; overrides it.</p>
+<p>Returns:
+the updated TriggerBuilder</p>
+<p>Exceptions:
+NotSupportedException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.TimeSpan</span></span>
+</code></pre></figure><p>Represents a time interval.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">long</span><span style="--0:#24292E;--1:#E1E4E8"> minutes) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Initializes a new instance of the TimeSpan structure to a specified number of minutes.</p>
+<p>Returns:
+Returns a TimeSpan that represents a specified number of minutes.</p>
+<p>Exceptions:
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">15</span><span style="--0:#24292E;--1:#E1E4E8">))));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.ScheduleJob&lt;RunPayroll&gt;(trigger =&gt; trigger&#xA;    .WithIdentity(&quot;run-payroll&quot;)&#xA;    .WithCronSchedule(&quot;0 0 2 * * ?&quot;)&#xA;    .WithMisfireThreshold(TimeSpan.FromMinutes(15))));">Copy</button></figure>
+<!-- endSnippet -->
+<p>Do this for jobs that wait behind a concurrency limit. In a cluster, update every node to 4.6 first, because older ones ignore it. To change it for all triggers, set <code>MisfireThreshold</code> on <a href="/docs/4.x/reference/configuration/database/">the store</a>.</p>
+<h2 id="find-misfires">Find misfires<a class="heading-anchor" href="#find-misfires"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><code>ITriggerListener.TriggerMisfired</code> is called for each one. See <a href="/docs/4.x/jobs/listeners/">Listeners</a>.</li>
+<li>With <code>UseExecutionHistory()</code>, the database keeps them. See <a href="/docs/4.x/operations/history/">Execution history</a>.</li>
+<li>Many misfires at busy times mean too few workers. See <a href="/docs/4.x/operations/sizing/">Size the pools</a>.</li>
+</ul>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill past fire times</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/triggers/time-zones/"><span>Previous</span> Time zones</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/triggers/overlap/"><span>Next</span> Overlap policies</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#choose-what-happens">Choose what happens</a><ul><li><a href="#cron-calendar-interval-daily-and-recurrence-triggers">Cron, calendar-interval, daily and recurrence triggers</a></li><li><a href="#simple-triggers">Simple triggers</a></li><li><a href="#a-start-time-in-the-past">A start time in the past</a></li></ul></li><li><a href="#set-a-default-for-all-triggers">Set a default for all triggers</a></li><li><a href="#allow-a-run-to-be-late">Allow a run to be late</a></li><li><a href="#find-misfires">Find misfires</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

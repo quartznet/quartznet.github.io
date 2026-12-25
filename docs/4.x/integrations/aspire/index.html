@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aspire | Quartz.NET</title>
+  <meta name="description" content="Give a scheduler its database, health check and telemetry from an Aspire AppHost.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/integrations/aspire/">
+
+
+  <meta property="og:title" content="Aspire">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Give a scheduler its database, health check and telemetry from an Aspire AppHost.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/integrations/aspire/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/" aria-current="page">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Integrations</li>
+    <li><span aria-current="page">Aspire</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Aspire</h1>
+        
+<p class="lede">Give a scheduler its database, health check and telemetry from an Aspire AppHost.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#the-apphost">The AppHost</a></li><li><a href="#tables">Create the tables in production</a></li><li><a href="#health">Show health in the dashboard</a></li><li><a href="#dashboard">See jobs and logs</a></li><li><a href="#replicas">Run several replicas</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>One call connects a scheduler to a database from your <a href="https://aspire.dev/">Aspire</a> AppHost, and to the Aspire dashboard. In the worker, add the packages:</p>
+<figure class="code code-terminal" data-language="shell"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">add</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">package</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Quartz.Aspire</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">add</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">package</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Aspire.Npgsql</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet add package Quartz.Aspire&#xA;dotnet add package Aspire.Npgsql">Copy</button></figure>
+<!-- Not a compiled sample: `AddServiceDefaults` comes from the generated ServiceDefaults project and
+     `AddNpgsqlDataSource` from `Aspire.Npgsql`, neither of which the samples project references. -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Orders.Worker/Program.cs</figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">HostApplicationBuilder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">builder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> Host.</span><span style="--0:#6F42C1;--1:#B392F0">CreateApplicationBuilder</span><span style="--0:#24292E;--1:#E1E4E8">(args);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddServiceDefaults</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddNpgsqlDataSource</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">); </span><span style="--0:#616972;--1:#99A0A6">// before AddQuartzPersistentStore</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzPersistentStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendInvoices</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-invoices&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 6 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> options.WaitForJobsToComplete </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">().</span><span style="--0:#6F42C1;--1:#B392F0">Run</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);&#xA;&#xA;builder.AddServiceDefaults();&#xA;builder.AddNpgsqlDataSource(&quot;quartz&quot;); // before AddQuartzPersistentStore&#xA;&#xA;builder.AddQuartzPersistentStore(&quot;quartz&quot;);&#xA;builder.AddQuartz(q =&gt; q.ScheduleJob&lt;SendInvoices&gt;(trigger =&gt; trigger&#xA;    .WithIdentity(&quot;send-invoices&quot;)&#xA;    .WithCronSchedule(&quot;0 0 6 * * ?&quot;)));&#xA;builder.AddQuartzHostedService(options =&gt; options.WaitForJobsToComplete = true);&#xA;&#xA;builder.Build().Run();">Copy</button></figure>
+<p><code>AddQuartzPersistentStore</code> does all of this:</p>
+<ul>
+<li>It stores jobs in the database called <code>quartz</code>, and finds out which kind of database it is.</li>
+<li>It takes connections from the data source, if you registered one <em>before</em> it.</li>
+<li>It creates the tables during development.</li>
+<li>It adds a <a href="#health">health check</a> for each scheduler.</li>
+<li>It adds the <a href="/docs/4.x/operations/telemetry/">metrics and traces</a> of Quartz to OpenTelemetry.</li>
+</ul>
+<p><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a> shows how to change each of these.</p>
+<h2 id="the-apphost">The AppHost<a class="heading-anchor" href="#the-apphost"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<!-- Not a compiled sample: `Aspire.Hosting.PostgreSQL` and `Aspire.Hosting.Dotnet` are AppHost packages,
+     which the samples project does not reference. src/Quartz.Examples.Aspire.AppHost compiles the same calls. -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">AppHost/Program.cs</figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">IDistributedApplicationBuilder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">builder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> DistributedApplication.</span><span style="--0:#6F42C1;--1:#B392F0">CreateBuilder</span><span style="--0:#24292E;--1:#E1E4E8">(args);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">IResourceBuilder</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">PostgresDatabaseResource</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">quartzDb</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddPostgres</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;postgres&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithDataVolume</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithLifetime</span><span style="--0:#24292E;--1:#E1E4E8">(ContainerLifetime.Persistent)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">AddDatabase</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddDotnetProject</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;../Orders.Worker/Orders.Worker.csproj&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithReference</span><span style="--0:#24292E;--1:#E1E4E8">(quartzDb)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WaitFor</span><span style="--0:#24292E;--1:#E1E4E8">(quartzDb);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">().</span><span style="--0:#6F42C1;--1:#B392F0">Run</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(args);&#xA;&#xA;IResourceBuilder&lt;PostgresDatabaseResource&gt; quartzDb = builder.AddPostgres(&quot;postgres&quot;)&#xA;    .WithDataVolume()&#xA;    .WithLifetime(ContainerLifetime.Persistent)&#xA;    .AddDatabase(&quot;quartz&quot;);&#xA;&#xA;builder.AddDotnetProject(&quot;orders&quot;, &quot;../Orders.Worker/Orders.Worker.csproj&quot;)&#xA;    .WithReference(quartzDb)&#xA;    .WaitFor(quartzDb);&#xA;&#xA;builder.Build().Run();">Copy</button></figure>
+<ul>
+<li><strong>The name must match.</strong> <code>quartz</code> in <code>AddDatabase</code> is the name that the worker asks for.</li>
+<li><strong>Keep the data.</strong> Without <code>WithDataVolume</code> and <code>WithLifetime</code>, you start with an empty database each time. If the worker never starts on the second run, the password of the kept database has changed: pass a fixed one, <code>AddPostgres(&quot;postgres&quot;, password: …)</code>.</li>
+<li><strong>On Aspire 13</strong>, write <code>AddProject&lt;Projects.Orders_Worker&gt;(&quot;orders&quot;)</code> instead of <code>AddDotnetProject</code>, which needs Aspire 17.</li>
+</ul>
+<p><code>Quartz.Aspire</code> works with any version of Aspire, and also without an AppHost: it only reads <code>ConnectionStrings:quartz</code> from your configuration. Reference the driver yourself then, such as <code>Npgsql</code>.</p>
+<p>The repository has a <a href="https://github.com/quartznet/quartznet/tree/main/src/Quartz.Examples.Aspire.AppHost">working example</a>.</p>
+<h2 id="tables">Create the tables in production<a class="heading-anchor" href="#tables"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>When the environment is <code>Development</code>, the store creates its tables. Anywhere else, it only checks them. Create them with the <a href="/docs/4.x/stores/database/">script for your database</a> before the worker starts.</p>
+<p>A small project that runs the script and ends fits Aspire best. Let the worker wait for it:</p>
+<!-- Not a compiled sample: AppHost calls, from `Aspire.Hosting` and `Aspire.Hosting.Dotnet`, which the
+     samples project does not reference. -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">AppHost/Program.cs</figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">IResourceBuilder</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">Aspire</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Hosting</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Dotnet</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">DotnetProjectResource</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">migrations</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddDotnetProject</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;migrations&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;../Orders.Migrations/Orders.Migrations.csproj&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithReference</span><span style="--0:#24292E;--1:#E1E4E8">(quartzDb)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WaitFor</span><span style="--0:#24292E;--1:#E1E4E8">(quartzDb);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddDotnetProject</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;../Orders.Worker/Orders.Worker.csproj&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithReference</span><span style="--0:#24292E;--1:#E1E4E8">(quartzDb)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WaitForCompletion</span><span style="--0:#24292E;--1:#E1E4E8">(migrations);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="IResourceBuilder&lt;Aspire.Hosting.Dotnet.DotnetProjectResource&gt; migrations =&#xA;    builder.AddDotnetProject(&quot;migrations&quot;, &quot;../Orders.Migrations/Orders.Migrations.csproj&quot;)&#xA;        .WithReference(quartzDb)&#xA;        .WaitFor(quartzDb);&#xA;&#xA;builder.AddDotnetProject(&quot;orders&quot;, &quot;../Orders.Worker/Orders.Worker.csproj&quot;)&#xA;    .WithReference(quartzDb)&#xA;    .WaitForCompletion(migrations);">Copy</button></figure>
+<p><code>WaitFor(quartzDb)</code> alone is not enough: it waits for the server, not for the tables. Do not create them with <code>WithCreationScript</code>, which runs against another database and only logs its errors. <code>WithInitFiles</code> runs only once, when the data volume is new.</p>
+<h2 id="health">Show health in the dashboard<a class="heading-anchor" href="#health"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The check needs an HTTP endpoint, which a worker project does not have. Change its SDK to <code>Microsoft.NET.Sdk.Web</code> and map one:</p>
+<!-- snippet: sample_integrations_aspire_web_worker -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">WebApplicationBuilder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">builder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplication.</span><span style="--0:#6F42C1;--1:#B392F0">CreateBuilder</span><span style="--0:#24292E;--1:#E1E4E8">(args);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzPersistentStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> options.WaitForJobsToComplete </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">WebApplication</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">app</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#6F42C1;--1:#B392F0">MapHealthChecks</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/health&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#6F42C1;--1:#B392F0">Run</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="WebApplicationBuilder builder = WebApplication.CreateBuilder(args);&#xA;&#xA;builder.AddQuartzPersistentStore(&quot;quartz&quot;);&#xA;builder.AddQuartz();&#xA;builder.AddQuartzHostedService(options =&gt; options.WaitForJobsToComplete = true);&#xA;&#xA;WebApplication app = builder.Build();&#xA;app.MapHealthChecks(&quot;/health&quot;);&#xA;app.Run();">Copy</button></figure>
+<!-- endSnippet -->
+<p>Then tell the AppHost where it is:</p>
+<!-- Not a compiled sample: `WithHttpHealthCheck` is an `Aspire.Hosting` method. -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">AppHost/Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddDotnetProject</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;../Orders.Worker/Orders.Worker.csproj&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithReference</span><span style="--0:#24292E;--1:#E1E4E8">(quartzDb)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WaitFor</span><span style="--0:#24292E;--1:#E1E4E8">(quartzDb)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithHttpHealthCheck</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/health&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddDotnetProject(&quot;orders&quot;, &quot;../Orders.Worker/Orders.Worker.csproj&quot;)&#xA;    .WithReference(quartzDb)&#xA;    .WaitFor(quartzDb)&#xA;    .WithHttpHealthCheck(&quot;/health&quot;);">Copy</button></figure>
+<p><code>WithHttpHealthCheck</code> fails if the project has no HTTP endpoint. Give it a launch profile with a URL, or call <code>WithHttpEndpoint()</code>.</p>
+<p>In a project that calls <code>MapDefaultEndpoints()</code>, <code>/health</code> is there already, but only during development. When deployed, map it yourself.</p>
+<table>
+<thead>
+<tr>
+<th>Scheduler</th>
+<th><code>/health</code> answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs, and its database answers</td>
+<td>200</td>
+</tr>
+<tr>
+<td>In standby, or waiting for your <code>Start()</code></td>
+<td>200, with the text <code>Degraded</code></td>
+</tr>
+<tr>
+<td>Its database fails, it never started, or it has shut down</td>
+<td>503</td>
+</tr>
+</tbody>
+</table>
+<p>The dashboard therefore shows a scheduler in standby as running. To see the difference, answer 503 for <code>Degraded</code> too:</p>
+<!-- snippet: sample_integrations_aspire_standby -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#6F42C1;--1:#B392F0">MapHealthChecks</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;/health&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">HealthCheckOptions</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">ResultStatusCodes </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">[HealthStatus.Healthy] </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> StatusCodes.Status200OK,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">[HealthStatus.Degraded] </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> StatusCodes.Status503ServiceUnavailable,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">[HealthStatus.Unhealthy] </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> StatusCodes.Status503ServiceUnavailable</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="app.MapHealthChecks(&quot;/health&quot;, new HealthCheckOptions&#xA;{&#xA;    ResultStatusCodes =&#xA;    {&#xA;        [HealthStatus.Healthy] = StatusCodes.Status200OK,&#xA;        [HealthStatus.Degraded] = StatusCodes.Status503ServiceUnavailable,&#xA;        [HealthStatus.Unhealthy] = StatusCodes.Status503ServiceUnavailable&#xA;    }&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>/alive</code> does not include the check, because a scheduler in standby should not be restarted. <a href="/docs/4.x/operations/health/">Health checks and probes</a> has the other options.</p>
+<h2 id="dashboard">See jobs and logs<a class="heading-anchor" href="#dashboard"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Each run appears as a trace, <code>Quartz.Job.Execute</code>, and the meter <code>Quartz</code> counts runs, failures and misfires. Job logs carry the name of the scheduler. Nothing has to be set up.</p>
+<p>The Aspire dashboard keeps all of this only while it runs. To pause, start and inspect the schedule itself, <a href="/docs/4.x/integrations/aspire/dashboard/">add the Quartz dashboard</a>.</p>
+<aside aria-label="Do not add an exporter" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Do not add an exporter</p>
+<div class="aside__content">
+<p>The service defaults call <code>UseOtlpExporter()</code>. A second call, or <code>AddOtlpExporter()</code> next to it, throws a <code>NotSupportedException</code>.</p>
+</div>
+</aside>
+<h2 id="replicas">Run several replicas<a class="heading-anchor" href="#replicas"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>WithReplicas(2)</code> starts two workers, but they are not a cluster yet. Turn clustering on, or they disturb each other's jobs:</p>
+<!-- snippet: sample_integrations_aspire_settings -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzPersistentStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">settings</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">settings.Provider </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> DataSourceOptions.Providers.Npgsql;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">settings.Clustered </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartzPersistentStore(&quot;quartz&quot;, settings =&gt;&#xA;{&#xA;    settings.Provider = DataSourceOptions.Providers.Npgsql;&#xA;    settings.Clustered = true;&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<p>Each worker then gets an instance id of its own. See <a href="/docs/4.x/operations/clustering/">Clustering</a>.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire hosting for the dashboard</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database store</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/mcp/"><span>Previous</span> MCP endpoint</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/integrations/aspire/settings/"><span>Next</span> Aspire client settings</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#the-apphost">The AppHost</a></li><li><a href="#tables">Create the tables in production</a></li><li><a href="#health">Show health in the dashboard</a></li><li><a href="#dashboard">See jobs and logs</a></li><li><a href="#replicas">Run several replicas</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

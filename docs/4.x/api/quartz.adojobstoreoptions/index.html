@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdoJobStoreOptions class | Quartz.NET</title>
+  <meta name="description" content="Strongly typed configuration for the ADO.NET (persistent) job store.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.adojobstoreoptions/">
+
+
+  <meta property="og:title" content="AdoJobStoreOptions class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Strongly typed configuration for the ADO.NET (persistent) job store.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.adojobstoreoptions/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a>
+          <ul><li><a href="/docs/4.x/api/quartz.addcalendaroptions/">AddCalendarOptions</a></li><li><a href="/docs/4.x/api/quartz.addjoboptions/">AddJobOptions</a></li><li><a href="/docs/4.x/api/quartz.addtriggeroptions/">AddTriggerOptions</a></li><li><a href="/docs/4.x/api/quartz.adojobstoreoptions/" aria-current="page">AdoJobStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.agenttokens/">AgentTokens</a></li><li><a href="/docs/4.x/api/quartz.andmatcher-1/">AndMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.attachstoreoptions/">AttachStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.backfilloptions/">BackfillOptions</a></li><li><a href="/docs/4.x/api/quartz.backfillresult/">BackfillResult</a></li><li><a href="/docs/4.x/api/quartz.calendarintervalschedulebuilder/">CalendarIntervalScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.calendarintervaltriggermisfireinstruction/">CalendarIntervalTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.calendarquery/">CalendarQuery</a></li><li><a href="/docs/4.x/api/quartz.clusternode/">ClusterNode</a></li><li><a href="/docs/4.x/api/quartz.clusternodestate/">ClusterNodeState</a></li><li><a href="/docs/4.x/api/quartz.clusterobserverextensions/">ClusterObserverExtensions</a></li><li><a href="/docs/4.x/api/quartz.clusteringoptions/">ClusteringOptions</a></li><li><a href="/docs/4.x/api/quartz.continuation/">Continuation</a></li><li><a href="/docs/4.x/api/quartz.continuationcondition/">ContinuationCondition</a></li><li><a href="/docs/4.x/api/quartz.cronexpression/">CronExpression</a></li><li><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></li><li><a href="/docs/4.x/api/quartz.cronformat/">CronFormat</a></li><li><a href="/docs/4.x/api/quartz.cronschedulebuilder/">CronScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.crontriggerattribute/">CronTriggerAttribute</a></li><li><a href="/docs/4.x/api/quartz.crontriggermisfireinstruction/">CronTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.dailytimeintervalschedulebuilder/">DailyTimeIntervalScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.dailytimeintervaltriggermisfireinstruction/">DailyTimeIntervalTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.dashboardagentconfigurationextensions/">DashboardAgentConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.dashboardagenthuboptions/">DashboardAgentHubOptions</a></li><li><a href="/docs/4.x/api/quartz.dashboardagentoptions/">DashboardAgentOptions</a></li><li><a href="/docs/4.x/api/quartz.datamapextensions/">DataMapExtensions</a></li><li><a href="/docs/4.x/api/quartz.datasourceoptions/">DataSourceOptions</a></li><li><a href="/docs/4.x/api/quartz.datasourceoptions.providers/">DataSourceOptions.Providers</a></li><li><a href="/docs/4.x/api/quartz.datebuilder/">DateBuilder</a></li><li><a href="/docs/4.x/api/quartz.defaultmisfirehandling/">DefaultMisfireHandling</a></li><li><a href="/docs/4.x/api/quartz.disallowconcurrentexecutionattribute/">DisallowConcurrentExecutionAttribute</a></li><li><a href="/docs/4.x/api/quartz.enlistmentsourcecontext/">EnlistmentSourceContext</a></li><li><a href="/docs/4.x/api/quartz.everythingmatcher-1/">EverythingMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.executiongroupattribute/">ExecutionGroupAttribute</a></li><li><a href="/docs/4.x/api/quartz.executiongroupinflight/">ExecutionGroupInFlight</a></li><li><a href="/docs/4.x/api/quartz.executiongrouplimit/">ExecutionGroupLimit</a></li><li><a href="/docs/4.x/api/quartz.executiongroupscope/">ExecutionGroupScope</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryentry/">ExecutionHistoryEntry</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryoptions/">ExecutionHistoryOptions</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryquery/">ExecutionHistoryQuery</a></li><li><a href="/docs/4.x/api/quartz.executionlimitscope/">ExecutionLimitScope</a></li><li><a href="/docs/4.x/api/quartz.executionlimits/">ExecutionLimits</a></li><li><a href="/docs/4.x/api/quartz.executionlimitsbuilder/">ExecutionLimitsBuilder</a></li><li><a href="/docs/4.x/api/quartz.executionlogcaptureoptions/">ExecutionLogCaptureOptions</a></li><li><a href="/docs/4.x/api/quartz.executionoutcome/">ExecutionOutcome</a></li><li><a href="/docs/4.x/api/quartz.executionslots/">ExecutionSlots</a></li><li><a href="/docs/4.x/api/quartz.executionstatistics/">ExecutionStatistics</a></li><li><a href="/docs/4.x/api/quartz.executionstatisticsbucket/">ExecutionStatisticsBucket</a></li><li><a href="/docs/4.x/api/quartz.executionstatisticsquery/">ExecutionStatisticsQuery</a></li><li><a href="/docs/4.x/api/quartz.existingtriggerhandling/">ExistingTriggerHandling</a></li><li><a href="/docs/4.x/api/quartz.fileschedulingoptions/">FileSchedulingOptions</a></li><li><a href="/docs/4.x/api/quartz.fireinstance/">FireInstance</a></li><li><a href="/docs/4.x/api/quartz.fireinstancequery/">FireInstanceQuery</a></li><li><a href="/docs/4.x/api/quartz.fireinstancestate/">FireInstanceState</a></li><li><a href="/docs/4.x/api/quartz.firebirdweaseloptions/">FirebirdWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.firebirdweaselstorebuilderextensions/">FirebirdWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.firingcancellationcause/">FiringCancellationCause</a></li><li><a href="/docs/4.x/api/quartz.firingoccurrence/">FiringOccurrence</a></li><li><a href="/docs/4.x/api/quartz.firingorigin/">FiringOrigin</a></li><li><a href="/docs/4.x/api/quartz.firingresult/">FiringResult</a></li><li><a href="/docs/4.x/api/quartz.firingwaitstatus/">FiringWaitStatus</a></li><li><a href="/docs/4.x/api/quartz.groupmatcher-1/">GroupMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.httpclientexception/">HttpClientException</a></li><li><a href="/docs/4.x/api/quartz.httpclientoptions/">HttpClientOptions</a></li><li><a href="/docs/4.x/api/quartz.httpscheduler/">HttpScheduler</a></li><li><a href="/docs/4.x/api/quartz.icalendar/">ICalendar</a></li><li><a href="/docs/4.x/api/quartz.icalendarintervaltrigger/">ICalendarIntervalTrigger</a></li><li><a href="/docs/4.x/api/quartz.icrontrigger/">ICronTrigger</a></li><li><a href="/docs/4.x/api/quartz.idailytimeintervaltrigger/">IDailyTimeIntervalTrigger</a></li><li><a href="/docs/4.x/api/quartz.ijob/">IJob</a></li><li><a href="/docs/4.x/api/quartz.ijob-1/">IJob&lt;TInput&gt;</a></li><li><a href="/docs/4.x/api/quartz.ijobconfigurator-1/">IJobConfigurator&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.ijobdetail/">IJobDetail</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutioncontextaccessor/">IJobExecutionContextAccessor</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutionmiddleware/">IJobExecutionMiddleware</a></li><li><a href="/docs/4.x/api/quartz.ijoblistener/">IJobListener</a></li><li><a href="/docs/4.x/api/quartz.ijobrunreport/">IJobRunReport</a></li><li><a href="/docs/4.x/api/quartz.ilistenermanager/">IListenerManager</a></li><li><a href="/docs/4.x/api/quartz.imatcher-1/">IMatcher&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.ioperatoractionauditor/">IOperatorActionAuditor</a></li><li><a href="/docs/4.x/api/quartz.ipersistentstorebuilder/">IPersistentStoreBuilder</a></li><li><a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a></li><li><a href="/docs/4.x/api/quartz.irecurrencetrigger/">IRecurrenceTrigger</a></li><li><a href="/docs/4.x/api/quartz.ischedulebuilder/">IScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.ischeduler/">IScheduler</a></li><li><a href="/docs/4.x/api/quartz.ischedulerfactory/">ISchedulerFactory</a></li><li><a href="/docs/4.x/api/quartz.ischedulerlistener/">ISchedulerListener</a></li><li><a href="/docs/4.x/api/quartz.ischedulerregistry/">ISchedulerRegistry</a></li><li><a href="/docs/4.x/api/quartz.ischedulerruntime/">ISchedulerRuntime</a></li><li><a href="/docs/4.x/api/quartz.isimpletrigger/">ISimpleTrigger</a></li><li><a href="/docs/4.x/api/quartz.itrigger/">ITrigger</a></li><li><a href="/docs/4.x/api/quartz.itriggerconfigurator/">ITriggerConfigurator</a></li><li><a href="/docs/4.x/api/quartz.itriggerconfigurator-1/">ITriggerConfigurator&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.itriggerlistener/">ITriggerListener</a></li><li><a href="/docs/4.x/api/quartz.inmemoryjobstoreoptions/">InMemoryJobStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.intervalunit/">IntervalUnit</a></li><li><a href="/docs/4.x/api/quartz.jobbuilder/">JobBuilder</a></li><li><a href="/docs/4.x/api/quartz.jobbuilder-1/">JobBuilder&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.jobdatamap/">JobDataMap</a></li><li><a href="/docs/4.x/api/quartz.jobdetailextensions/">JobDetailExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextbackfillextensions/">JobExecutionContextBackfillExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextcancellationextensions/">JobExecutionContextCancellationExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextinputextensions/">JobExecutionContextInputExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextoccurrenceextensions/">JobExecutionContextOccurrenceExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutiondelegate/">JobExecutionDelegate</a></li><li><a href="/docs/4.x/api/quartz.jobexecutionexception/">JobExecutionException</a></li><li><a href="/docs/4.x/api/quartz.jobexecutionprocessexception/">JobExecutionProcessException</a></li><li><a href="/docs/4.x/api/quartz.jobfactoryoptions/">JobFactoryOptions</a></li><li><a href="/docs/4.x/api/quartz.jobgroup/">JobGroup</a></li><li><a href="/docs/4.x/api/quartz.jobgroupquery/">JobGroupQuery</a></li><li><a href="/docs/4.x/api/quartz.jobheader/">JobHeader</a></li><li><a href="/docs/4.x/api/quartz.jobhealth/">JobHealth</a></li><li><a href="/docs/4.x/api/quartz.jobhealthquery/">JobHealthQuery</a></li><li><a href="/docs/4.x/api/quartz.jobhealthreason/">JobHealthReason</a></li><li><a href="/docs/4.x/api/quartz.jobhealthreasonkind/">JobHealthReasonKind</a></li><li><a href="/docs/4.x/api/quartz.jobhistoryloggingoptions/">JobHistoryLoggingOptions</a></li><li><a href="/docs/4.x/api/quartz.jobinputbuilderextensions/">JobInputBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobinstantiationexception/">JobInstantiationException</a></li><li><a href="/docs/4.x/api/quartz.jobkey/">JobKey</a></li><li><a href="/docs/4.x/api/quartz.jobpersistenceexception/">JobPersistenceException</a></li><li><a href="/docs/4.x/api/quartz.jobquery/">JobQuery</a></li><li><a href="/docs/4.x/api/quartz.jobreportedfailureexception/">JobReportedFailureException</a></li><li><a href="/docs/4.x/api/quartz.jobrunitem/">JobRunItem</a></li><li><a href="/docs/4.x/api/quartz.jobrunreport/">JobRunReport</a></li><li><a href="/docs/4.x/api/quartz.jobrunresult/">JobRunResult</a></li><li><a href="/docs/4.x/api/quartz.jobrunstatus/">JobRunStatus</a></li><li><a href="/docs/4.x/api/quartz.jobrunstatusquery/">JobRunStatusQuery</a></li><li><a href="/docs/4.x/api/quartz.jobsuccessrequirement/">JobSuccessRequirement</a></li><li><a href="/docs/4.x/api/quartz.jobsuccessrequirementextensions/">JobSuccessRequirementExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutattribute/">JobTimeoutAttribute</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutexception/">JobTimeoutException</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutextensions/">JobTimeoutExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobtype/">JobType</a></li><li><a href="/docs/4.x/api/quartz.jsonserializationexception/">JsonSerializationException</a></li><li><a href="/docs/4.x/api/quartz.key-1/">Key&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.keymatcher-1/">KeyMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.matchers/">Matchers</a></li><li><a href="/docs/4.x/api/quartz.misfirehistoryentry/">MisfireHistoryEntry</a></li><li><a href="/docs/4.x/api/quartz.misfirehistoryquery/">MisfireHistoryQuery</a></li><li><a href="/docs/4.x/api/quartz.misfirereason/">MisfireReason</a></li><li><a href="/docs/4.x/api/quartz.monthday/">MonthDay</a></li><li><a href="/docs/4.x/api/quartz.mysqlweaseloptions/">MySqlWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.mysqlweaselstorebuilderextensions/">MySqlWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.namematcher/">NameMatcher</a></li><li><a href="/docs/4.x/api/quartz.namematcher-1/">NameMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.newtonsoftjsonconfigurationextensions/">NewtonsoftJsonConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.notmatcher-1/">NotMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.objectalreadyexistsexception/">ObjectAlreadyExistsException</a></li><li><a href="/docs/4.x/api/quartz.objectdoesnotexistexception/">ObjectDoesNotExistException</a></li><li><a href="/docs/4.x/api/quartz.oneoffjoboptions/">OneOffJobOptions</a></li><li><a href="/docs/4.x/api/quartz.operatoraction/">OperatorAction</a></li><li><a href="/docs/4.x/api/quartz.operatoractiondecision/">OperatorActionDecision</a></li><li><a href="/docs/4.x/api/quartz.operatoractionoutcome/">OperatorActionOutcome</a></li><li><a href="/docs/4.x/api/quartz.operatoractionresult/">OperatorActionResult</a></li><li><a href="/docs/4.x/api/quartz.operatorchannel/">OperatorChannel</a></li><li><a href="/docs/4.x/api/quartz.ormatcher-1/">OrMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.oracleweaseloptions/">OracleWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.oracleweaselstorebuilderextensions/">OracleWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.overlappolicy/">OverlapPolicy</a></li><li><a href="/docs/4.x/api/quartz.pagedquery/">PagedQuery</a></li><li><a href="/docs/4.x/api/quartz.pagedresult-1/">PagedResult&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.pausedetails/">PauseDetails</a></li><li><a href="/docs/4.x/api/quartz.pauseinfo/">PauseInfo</a></li><li><a href="/docs/4.x/api/quartz.persistjobdataafterexecutionattribute/">PersistJobDataAfterExecutionAttribute</a></li><li><a href="/docs/4.x/api/quartz.persistentstorebuilderextensions/">PersistentStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.pluginconfigurationextensions/">PluginConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.postgresweaseloptions/">PostgresWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.postgresweaselstorebuilderextensions/">PostgresWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.preferrednode/">PreferredNode</a></li><li><a href="/docs/4.x/api/quartz.quartzaspnetcoreconfigurationextensions/">QuartzAspNetCoreConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzaspirehostapplicationbuilderextensions/">QuartzAspireHostApplicationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzaspiresettings/">QuartzAspireSettings</a></li><li><a href="/docs/4.x/api/quartz.quartzbuilderextensions/">QuartzBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardendpointroutebuilderextensions/">QuartzDashboardEndpointRouteBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardoptions/">QuartzDashboardOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardservicecollectionextensions/">QuartzDashboardServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhealthcheckextensions/">QuartzHealthCheckExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhealthcheckoptions/">QuartzHealthCheckOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhostapplicationbuilderextensions/">QuartzHostApplicationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhostedservice/">QuartzHostedService</a></li><li><a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhttpapioptions/">QuartzHttpApiOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhttpclientservicecollectionextensions/">QuartzHttpClientServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzjobattribute/">QuartzJobAttribute</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpendpointroutebuilderextensions/">QuartzMcpEndpointRouteBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpoptions/">QuartzMcpOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpservicecollectionextensions/">QuartzMcpServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmigrationbuilderextensions/">QuartzMigrationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmodelbuilderextensions/">QuartzModelBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzoptions/">QuartzOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzpostgresfeatureschema/">QuartzPostgresFeatureSchema</a></li><li><a href="/docs/4.x/api/quartz.quartzschedulerbuilder/">QuartzSchedulerBuilder</a></li><li><a href="/docs/4.x/api/quartz.quartzscheduleroptions/">QuartzSchedulerOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/">QuartzServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartztablesoptions/">QuartzTablesOptions</a></li><li><a href="/docs/4.x/api/quartz.recurrenceschedulebuilder/">RecurrenceScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.recurrencetriggermisfireinstruction/">RecurrenceTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.redislockhandlerconfigurationextensions/">RedisLockHandlerConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.redislockhandleroptions/">RedisLockHandlerOptions</a></li><li><a href="/docs/4.x/api/quartz.requiredjoboptions/">RequiredJobOptions</a></li><li><a href="/docs/4.x/api/quartz.reschedulejoboptions/">RescheduleJobOptions</a></li><li><a href="/docs/4.x/api/quartz.retrypolicy/">RetryPolicy</a></li><li><a href="/docs/4.x/api/quartz.retrypolicyattribute/">RetryPolicyAttribute</a></li><li><a href="/docs/4.x/api/quartz.schedulejoboptions/">ScheduleJobOptions</a></li><li><a href="/docs/4.x/api/quartz.scheduleoutcome/">ScheduleOutcome</a></li><li><a href="/docs/4.x/api/quartz.scheduletriggerresult/">ScheduleTriggerResult</a></li><li><a href="/docs/4.x/api/quartz.scheduledoneoffjob/">ScheduledOneOffJob</a></li><li><a href="/docs/4.x/api/quartz.scheduleraccess/">SchedulerAccess</a></li><li><a href="/docs/4.x/api/quartz.scheduleraddoptions/">SchedulerAddOptions</a></li><li><a href="/docs/4.x/api/quartz.schedulerbackfillextensions/">SchedulerBackfillExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerconfigexception/">SchedulerConfigException</a></li><li><a href="/docs/4.x/api/quartz.schedulerconstants/">SchedulerConstants</a></li><li><a href="/docs/4.x/api/quartz.schedulercontext/">SchedulerContext</a></li><li><a href="/docs/4.x/api/quartz.schedulerenlistmentextensions/">SchedulerEnlistmentExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulererrorcontext/">SchedulerErrorContext</a></li><li><a href="/docs/4.x/api/quartz.schedulerexception/">SchedulerException</a></li><li><a href="/docs/4.x/api/quartz.schedulerexecutionhistoryextensions/">SchedulerExecutionHistoryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerfactoryextensions/">SchedulerFactoryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerfiretimesextensions/">SchedulerFireTimesExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerinstruction/">SchedulerInstruction</a></li><li><a href="/docs/4.x/api/quartz.schedulerjobextensions/">SchedulerJobExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerjobhealthextensions/">SchedulerJobHealthExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulermetadata/">SchedulerMetadata</a></li><li><a href="/docs/4.x/api/quartz.schedulernotfoundexception/">SchedulerNotFoundException</a></li><li><a href="/docs/4.x/api/quartz.schedulerorigin/">SchedulerOrigin</a></li><li><a href="/docs/4.x/api/quartz.schedulerqueryextensions/">SchedulerQueryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerref/">SchedulerRef</a></li><li><a href="/docs/4.x/api/quartz.schedulerregistration/">SchedulerRegistration</a></li><li><a href="/docs/4.x/api/quartz.schedulerresource/">SchedulerResource</a></li><li><a href="/docs/4.x/api/quartz.schedulerrestartexception/">SchedulerRestartException</a></li><li><a href="/docs/4.x/api/quartz.schedulerrestartoptions/">SchedulerRestartOptions</a></li><li><a href="/docs/4.x/api/quartz.schedulerroles/">SchedulerRoles</a></li><li><a href="/docs/4.x/api/quartz.schedulerrolesauthorizationextensions/">SchedulerRolesAuthorizationExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerstartfailurebehavior/">SchedulerStartFailureBehavior</a></li><li><a href="/docs/4.x/api/quartz.schedulerstatus/">SchedulerStatus</a></li><li><a href="/docs/4.x/api/quartz.schedulerwaitextensions/">SchedulerWaitExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulingdatavalidationexception/">SchedulingDataValidationException</a></li><li><a href="/docs/4.x/api/quartz.schedulingoptions/">SchedulingOptions</a></li><li><a href="/docs/4.x/api/quartz.schemaprovisioning/">SchemaProvisioning</a></li><li><a href="/docs/4.x/api/quartz.shutdownjobinterruption/">ShutdownJobInterruption</a></li><li><a href="/docs/4.x/api/quartz.simpleschedulebuilder/">SimpleScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.simpletriggerattribute/">SimpleTriggerAttribute</a></li><li><a href="/docs/4.x/api/quartz.simpletriggermisfireinstruction/">SimpleTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.sqlserverweaseloptions/">SqlServerWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.sqlserverweaselstorebuilderextensions/">SqlServerWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.sqliteweaseloptions/">SqliteWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.sqliteweaselstorebuilderextensions/">SqliteWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.standaloneschedulerfactory/">StandaloneSchedulerFactory</a></li><li><a href="/docs/4.x/api/quartz.stringmatcher-1/">StringMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.stringoperator/">StringOperator</a></li><li><a href="/docs/4.x/api/quartz.systemtextjsonconfigurationextensions/">SystemTextJsonConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.threadpooloptions/">ThreadPoolOptions</a></li><li><a href="/docs/4.x/api/quartz.timerange/">TimeRange</a></li><li><a href="/docs/4.x/api/quartz.timespanparserule/">TimeSpanParseRule</a></li><li><a href="/docs/4.x/api/quartz.timespanparseruleattribute/">TimeSpanParseRuleAttribute</a></li><li><a href="/docs/4.x/api/quartz.timezonepluginconfigurationextensions/">TimeZonePluginConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.timezones/">TimeZones</a></li><li><a href="/docs/4.x/api/quartz.triggerbuilder/">TriggerBuilder</a></li><li><a href="/docs/4.x/api/quartz.triggerbuilder-1/">TriggerBuilder&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.triggerconfiguratorextensions/">TriggerConfiguratorExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggerconflict/">TriggerConflict</a></li><li><a href="/docs/4.x/api/quartz.triggerconstants/">TriggerConstants</a></li><li><a href="/docs/4.x/api/quartz.triggerdetailsupdate/">TriggerDetailsUpdate</a></li><li><a href="/docs/4.x/api/quartz.triggerfiringoriginextensions/">TriggerFiringOriginExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggergroup/">TriggerGroup</a></li><li><a href="/docs/4.x/api/quartz.triggergroupquery/">TriggerGroupQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerheader/">TriggerHeader</a></li><li><a href="/docs/4.x/api/quartz.triggerhistoryloggingoptions/">TriggerHistoryLoggingOptions</a></li><li><a href="/docs/4.x/api/quartz.triggerjoboptions/">TriggerJobOptions</a></li><li><a href="/docs/4.x/api/quartz.triggerkey/">TriggerKey</a></li><li><a href="/docs/4.x/api/quartz.triggerquery/">TriggerQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerrunstatus/">TriggerRunStatus</a></li><li><a href="/docs/4.x/api/quartz.triggerrunstatusquery/">TriggerRunStatusQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerscheduledescriptionextensions/">TriggerScheduleDescriptionExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggerstate/">TriggerState</a></li><li><a href="/docs/4.x/api/quartz.typeloaderoptions/">TypeLoaderOptions</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz/">Quartz</a>
+</nav>
+<h1 id="adojobstoreoptions-class">AdoJobStoreOptions class<a class="heading-anchor" href="#adojobstoreoptions-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">Strongly typed configuration for the ADO.NET (persistent) job store.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">sealed</span> <span class="api-keyword">class</span> <span class="api-name">AdoJobStoreOptions</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/4.x/api/quartz/">Quartz</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>AdoJobStoreOptions</code></dd>
+  <dt>Source</dt><dd><a href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs">View source</a></dd>
+</dl>
+
+
+
+<h2 id="api-remarks">Remarks<a class="heading-anchor" href="#api-remarks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+Binds from the <code>JobStore</code> section of the Quartz configuration, and is the typed replacement for the <code>quartz.jobStore.*</code> property keys. Scheduler identity is not repeated here — components that need it inject <a href="/docs/4.x/api/quartz.quartzscheduleroptions/"><code>QuartzSchedulerOptions</code></a> as well, and neither are the clustering settings, which live once on <a href="/docs/4.x/api/quartz.clusteringoptions/"><code>ClusteringOptions</code></a>.<h2 id="api-constructors">Constructors<a class="heading-anchor" href="#api-constructors"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#ctor"><code>AdoJobStoreOptions()</code></a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="ctor">AdoJobStoreOptions()<a class="heading-anchor" href="#ctor"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L428" data-search-ignore>Source</a>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-name">AdoJobStoreOptions</span>()</code></pre>
+
+
+
+</section>
+
+<h2 id="api-properties">Properties<a class="heading-anchor" href="#api-properties"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#acceptenlistedtransactions"><code>AcceptEnlistedTransactions</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether the job store may take part in a transaction the application owns, rather than always managing an ADO.NET transaction of its own.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#acquiretriggerswithinlock"><code>AcquireTriggersWithinLock</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether trigger acquisition happens inside the database lock.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#clusterobserver"><code>ClusterObserver</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether this scheduler watches a cluster it is not a member of: it reads and writes the cluster&#39;s schedule, but never starts, never checks in, and never lists itself among the nodes.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#commandtimeout"><code>CommandTimeout</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</code></td>
+      <td>How long a statement the job store issues may run before the provider cancels it. Left unset, each statement keeps whatever default the ADO.NET provider gives a new command — 30 seconds for most of them.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#datasource"><code>DataSource</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>The name of the data source this job store reads and writes through.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#dbretryinterval"><code>DbRetryInterval</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></code></td>
+      <td>How long to wait before retrying after a database failure.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#doublechecklockmisfirehandler"><code>DoubleCheckLockMisfireHandler</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether the misfire handler double-checks the lock before doing work.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#enlistmentsource"><code>EnlistmentSource</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a href="/docs/4.x/api/quartz.enlistmentsourcecontext/">EnlistmentSourceContext</a>, <a href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>?&gt;?</code></td>
+      <td>Decides, as each scheduler call that reads or writes the job store begins, whether that call runs inside a transaction the application owns, so that no caller has to enlist it. Code only; left unset, every call keeps using the store&#39;s own transaction.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#executionhistory"><code>ExecutionHistory</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether this scheduler keeps its execution history in the database rather than in the process that ran each job.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#istransient"><code>IsTransient</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a>, <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;?</code></td>
+      <td>An extra answer to &quot;is this failure worth retrying&quot;, for a driver that reports a retryable condition Quartz does not recognise.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#lockfreefiringrounds"><code>LockFreeFiringRounds</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether a firing round whose every trigger may run beside itself takes no <code>TRIGGER_ACCESS</code> lock. Defaults to <code>true</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#lockoninsert"><code>LockOnInsert</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether a lock is taken when inserting new job or trigger rows.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#lockwaitwarningthreshold"><code>LockWaitWarningThreshold</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</code></td>
+      <td>How long one attempt to take a job store lock may go on before it is reported as slow, or <code>null</code> to report nothing however long a lock takes. Defaults to 30 seconds.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#maxconsecutivefirefailures"><code>MaxConsecutiveFireFailures</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td>
+      <td>How many fires of one trigger in a row may fail before the trigger is stored <code>ERROR</code>, or <code>0</code> to never store it <code>ERROR</code> for this. Defaults to 5.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#maxmisfirestohandleatatime"><code>MaxMisfiresToHandleAtATime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td>
+      <td>The maximum number of misfired triggers handled in a single pass.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#maxtransientretries"><code>MaxTransientRetries</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td>
+      <td>The number of times a transient database failure is retried.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#misfirehandlerfrequency"><code>MisfireHandlerFrequency</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</code></td>
+      <td>How often the misfire handler runs. Defaults to <a href="/docs/4.x/api/quartz.adojobstoreoptions/#misfirethreshold"><code>AdoJobStoreOptions.MisfireThreshold</code></a> when unset.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#misfirethreshold"><code>MisfireThreshold</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></code></td>
+      <td>How far past its scheduled fire time a trigger may be before it is considered misfired.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#openconnection"><code>OpenConnection</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether the ambient-transaction store opens the connections it creates before handing them to an operation. Defaults to <code>false</code>, leaving the opening to the externally managed transaction.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#recoverfiringscancelledbyshutdown"><code>RecoverFiringsCancelledByShutdown</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether a firing that a shutdown interrupts is handed back for recovery, rather than completed as cancelled, when its job <a href="/docs/4.x/api/quartz.ijobdetail/#requestsrecovery"><code>IJobDetail.RequestsRecovery</code></a>. Defaults to <code>false</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#retryableactionerrorlogthreshold"><code>RetryableActionErrorLogThreshold</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td>
+      <td>How often an action the store repeats until it succeeds is reported as an error while it keeps failing: the first failure, and then every n-th, where n is this value. At least 1, which reports every failure.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#schemaprovisioning"><code>SchemaProvisioning</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.schemaprovisioning/">SchemaProvisioning</a></code></td>
+      <td>What the store does about its schema at startup: nothing, verify it, or create what is missing and then verify it.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#selectwithlocksql"><code>SelectWithLockSql</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>?</code></td>
+      <td>Overrides the SQL statement used to acquire the row lock. Defaulted for SQL Server to its <code>WITH (UPDLOCK,ROWLOCK)</code> form.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#storejobdataasstrings"><code>StoreJobDataAsStrings</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>When <code>true</code>, job data maps are persisted as name/value string pairs rather than serialized objects, which keeps stored data readable and version tolerant.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#tableprefix"><code>TablePrefix</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>The prefix applied to every Quartz table name. Defaults to <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#defaulttableprefix"><code>AdoConstants.DefaultTablePrefix</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#transactionisolationlevel"><code>TransactionIsolationLevel</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.data.isolationlevel">IsolationLevel</a>?</code></td>
+      <td>The isolation level the job store begins its own transactions at. Left unset, they are <a href="https://learn.microsoft.com/dotnet/api/system.data.isolationlevel.readcommitted"><code>IsolationLevel.ReadCommitted</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#transientretryinterval"><code>TransientRetryInterval</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></code></td>
+      <td>How long to wait between transient database failure retries.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#usebackgroundthreads"><code>UseBackgroundThreads</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether the misfire handler and cluster manager run on background threads, which do not keep the process alive on their own.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.adojobstoreoptions/#usedblocks"><code>UseDbLocks</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether database row locks are used for synchronization. Required for clustering.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="acceptenlistedtransactions">AcceptEnlistedTransactions<a class="heading-anchor" href="#acceptenlistedtransactions"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L322" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether the job store may take part in a transaction the application owns, rather than always managing an ADO.NET transaction of its own.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">AcceptEnlistedTransactions</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>When enabled, the job store uses the connection the application enlisted with <a href="/docs/4.x/api/quartz.schedulerenlistmentextensions/#enlisttransaction"><code>SchedulerEnlistmentExtensions.EnlistTransaction</code></a> or <a href="/docs/4.x/api/quartz.schedulerenlistmentextensions/#enlistconnection"><code>SchedulerEnlistmentExtensions.EnlistConnection</code></a> for operations on that asynchronous flow, so scheduling either commits with the rest of the application&#39;s work or not at all.</p><p>Taking part always means handing over a connection. Operations with nothing enlisted keep using a connection of the job store&#39;s own, and on the default store — <a href="/docs/4.x/api/quartz.iquartzbuilder/#usepersistentstore-system.action-quartz.ipersistentstorebuilder-"><code>IQuartzBuilder.UsePersistentStore</code></a> without more — that connection is deliberately kept out of any ambient <a href="https://learn.microsoft.com/dotnet/api/system.transactions.transaction"><code>Transaction</code></a>. The store <a href="/docs/4.x/api/quartz.ipersistentstorebuilder/#useambienttransactions"><code>IPersistentStoreBuilder.UseAmbientTransactions</code></a> selects is the exception, since running inside a container-managed transaction is that store&#39;s contract.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="acquiretriggerswithinlock">AcquireTriggersWithinLock<a class="heading-anchor" href="#acquiretriggerswithinlock"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L241" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether trigger acquisition happens inside the database lock.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">AcquireTriggersWithinLock</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="clusterobserver">ClusterObserver<a class="heading-anchor" href="#clusterobserver"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L509" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether this scheduler watches a cluster it is not a member of: it reads and writes the cluster&#39;s schedule, but never starts, never checks in, and never lists itself among the nodes.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">ClusterObserver</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>For an admin process: one that shares the cluster&#39;s store and scheduler name to read and edit the schedule, and never runs it. <code>UsePersistentStore(store =&gt; store.UseClusterObserver())</code> sets it, as do <code>quartz.jobStore.clusterObserver</code> and <code>Quartz:JobStore:ClusterObserver</code>. A dashboard&#39;s store-attached window is one.</p><p><strong>It refuses <a href="/docs/4.x/api/quartz.ischeduler/#start"><code>IScheduler.Start</code></a>.</strong> The call throws a <a href="/docs/4.x/api/quartz.schedulerexception/"><code>SchedulerException</code></a> before recovery, the check-in or the misfire handler has run, and the scheduler stays <a href="/docs/4.x/api/quartz.schedulerstatus/#created"><code>SchedulerStatus.Created</code></a>. Each of those is a node&#39;s start-up. A store that is not clustered puts the cluster&#39;s <code>ACQUIRED</code> and <code>BLOCKED</code> triggers back to <code>WAITING</code> and deletes this scheduler name&#39;s fired-trigger rows, a live node&#39;s in-flight firing among them; a clustered one checks in as a member and recovers at its first check-in, convicting any node it judges failed. A <a href="/docs/4.x/api/quartz.impl.zerosizethreadpool/"><code>ZeroSizeThreadPool</code></a> prevents none of it, because a start reaches the store before it asks the pool for anything. The refusal holds whether or not the store is clustered. A hosted service that starts the scheduler fails with it, so an admin process leaves <code>AutoStart</code> off.</p><p><strong>It changes the node listing.</strong> <a href="/docs/4.x/api/quartz.ischeduler/#queryclusternodes"><code>IScheduler.QueryClusterNodes</code></a> answers with the rows of <code>QRTZ_SCHEDULER_STATE</code> under this scheduler&#39;s name, judged by the row alone, and nothing else, clustered or not. The observer is never listed, whatever its instance id, and no node is <a href="/docs/4.x/api/quartz.clusternode/#iscurrentnode"><code>ClusterNode.IsCurrentNode</code></a>. Without it, the asking scheduler is listed first, checked in or not. A scheduler that is not clustered writes no row, so observing one lists nothing.</p><p>It changes no writes to the schedule: scheduling, pausing, triggering and deleting work as they do on any scheduler that has not started. An interrupt is recorded for a firing on another node whose check-in row is live and stamped 4.6 or later, clustered or not, and refused for any other, since no other node reads a request.</p><p><strong>It locks with the database</strong>, clustered or not, as <a href="/docs/4.x/api/quartz.adojobstoreoptions/#usedblocks"><code>AdoJobStoreOptions.UseDbLocks</code></a> does, unless a lock handler was supplied. Its writes are then serialized with those of clustered nodes, which take the same row lock; nodes that are not clustered lock in process, and nothing serializes with them. Before 4.11 an observer that was not clustered locked in process. Over SQL Server&#39;s memory-optimized tables it needs the nodes&#39; handler, <code>UseLockHandler&lt;SqlServerMemoryOptimizedUpdateRowLockHandler&gt;()</code>: the one the store builds fails its first lock there.</p><p><strong>With <code>UseExecutionHistory()</code>, its history only reads</strong> (4.11). It shows every row the nodes keep, bounded only by an age this process stated in <a href="/docs/4.x/api/quartz.executionhistoryoptions/"><code>ExecutionHistoryOptions</code></a>, and its store refuses <code>AddExecution</code> and <code>AddMisfire</code> with <a href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception"><code>NotSupportedException</code></a>: a write would start this process sweeping the nodes&#39; rows by its own bounds.</p><p>When nothing is stored under its scheduler name, no check-in row, trigger or job, while the database holds other names, it logs event 3531 naming them as it is built: it would read an empty schedule, and what it scheduled would run nowhere.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="commandtimeout">CommandTimeout<a class="heading-anchor" href="#commandtimeout"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L82" data-search-ignore>Source</a>
+
+
+<div class="api-summary">How long a statement the job store issues may run before the provider cancels it. Left unset, each statement keeps whatever default the ADO.NET provider gives a new command — 30 seconds for most of them.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>? <span class="api-name">CommandTimeout</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>This covers every statement the store issues, including the ones the lock handler takes its row lock with, which is where a timeout matters most: a node blocked on <code>QRTZ_LOCKS</code> behind a peer that has stopped without releasing it waits for the provider&#39;s default before it can fail and retry, and the scheduling loop is stalled for all of it.</p><p>There is deliberately no per-statement override. A timeout that varies by statement is a way of saying some of the store&#39;s work is more expendable than the rest, and none of it is: every statement runs inside a lock the rest of the cluster is waiting on.</p><p>ADO.NET&#39;s <a href="https://learn.microsoft.com/dotnet/api/system.data.common.dbcommand.commandtimeout"><code>DbCommand.CommandTimeout</code></a> counts whole seconds, so a value is rounded <em>up</em> to the next second — a configured 1500ms is applied as 2 seconds. Rounding up rather than down keeps a sub-second value from becoming zero, which every provider reads as &quot;wait forever&quot;.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="datasource">DataSource<a class="heading-anchor" href="#datasource"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L23" data-search-ignore>Source</a>
+
+
+<div class="api-summary">The name of the data source this job store reads and writes through.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">DataSource</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Resolves the matching named <a href="/docs/4.x/api/quartz.datasourceoptions/"><code>DataSourceOptions</code></a>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="dbretryinterval">DbRetryInterval<a class="heading-anchor" href="#dbretryinterval"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L122" data-search-ignore>Source</a>
+
+
+<div class="api-summary">How long to wait before retrying after a database failure.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a> <span class="api-name">DbRetryInterval</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>The back-off after a failure that was not transient — a database that is down rather than busy. The misfire handler sleeps for it between failing passes. The cluster check-in loop does so only once a failed check-in has spent the window its peers give it (<a href="/docs/4.x/api/quartz.clusteringoptions/#checkininterval"><code>ClusteringOptions.CheckinInterval</code></a> plus <a href="/docs/4.x/api/quartz.clusteringoptions/#checkinmisfirethreshold"><code>ClusteringOptions.CheckinMisfireThreshold</code></a>); inside that window it retries sooner, and this value caps how long it may wait between those retries.</div>
+</section>
+
+<section class="api-member">
+<h3 id="doublechecklockmisfirehandler">DoubleCheckLockMisfireHandler<a class="heading-anchor" href="#doublechecklockmisfirehandler"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L404" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether the misfire handler double-checks the lock before doing work.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">DoubleCheckLockMisfireHandler</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="enlistmentsource">EnlistmentSource<a class="heading-anchor" href="#enlistmentsource"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L399" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Decides, as each scheduler call that reads or writes the job store begins, whether that call runs inside a transaction the application owns, so that no caller has to enlist it. Code only; left unset, every call keeps using the store&#39;s own transaction.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a href="/docs/4.x/api/quartz.enlistmentsourcecontext/">EnlistmentSourceContext</a>, <a href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>?&gt;? <span class="api-name">EnlistmentSource</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>The delegate is handed an <a href="/docs/4.x/api/quartz.enlistmentsourcecontext/"><code>EnlistmentSourceContext</code></a>, which carries the scheduler. To take part it calls <a href="/docs/4.x/api/quartz.schedulerenlistmentextensions/#enlisttransaction"><code>SchedulerEnlistmentExtensions.EnlistTransaction</code></a> or <a href="/docs/4.x/api/quartz.schedulerenlistmentextensions/#enlistconnection"><code>SchedulerEnlistmentExtensions.EnlistConnection</code></a> on that scheduler, and returns the <a href="https://learn.microsoft.com/dotnet/api/system.idisposable"><code>IDisposable</code></a> that ends the enlistment. It returns <code>null</code> when there is nothing to enlist, and the call then uses the store&#39;s own transaction. The scheduler disposes what is returned when the call completes, including when it fails or is cancelled.</p><p>It runs synchronously, on the caller&#39;s thread, before the call&#39;s first <code>await</code>. That is the point of it: state an embedding framework keeps in a thread-static, such as the transaction it bound to the current thread, is still readable there, and is not after a <code>ConfigureAwait(false)</code> continuation. It is therefore synchronous by design, and quick: it must not block or call the scheduler.</p><p>Through the container&#39;s <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> that holds once the scheduler is built: until then each call first awaits the build, and the source runs on whichever thread that await resumes on, where a thread-static is not to be found. The hosted service builds every scheduler when the host starts; otherwise await <a href="/docs/4.x/api/quartz.ischedulerfactory/#getscheduler"><code>ISchedulerFactory.GetScheduler</code></a> at startup. A source that reads an <a href="https://learn.microsoft.com/dotnet/api/system.threading.asynclocal-1"><code>AsyncLocal&lt;T&gt;</code></a> or <a href="https://learn.microsoft.com/dotnet/api/system.transactions.transaction.current"><code>Transaction.Current</code></a> is not affected.</p><p>It is consulted by every <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> member that reads or writes the store - scheduling, unscheduling, rescheduling, adding, deleting and triggering jobs, pausing and resuming, every get, query and exists, the calendar members and <a href="/docs/4.x/api/quartz.ischeduler/#clear"><code>IScheduler.Clear</code></a> - and by none of <a href="/docs/4.x/api/quartz.ischeduler/#start"><code>IScheduler.Start</code></a>, <a href="/docs/4.x/api/quartz.ischeduler/#startdelayed"><code>IScheduler.StartDelayed</code></a>, <a href="/docs/4.x/api/quartz.ischeduler/#standby"><code>IScheduler.Standby</code></a>, <a href="/docs/4.x/api/quartz.ischeduler/#shutdown"><code>IScheduler.Shutdown</code></a>, the status and metadata members, <a href="/docs/4.x/api/quartz.ischeduler/#context"><code>IScheduler.Context</code></a>, <a href="/docs/4.x/api/quartz.ischeduler/#listenermanager"><code>IScheduler.ListenerManager</code></a>, the execution-limit members and the two interrupts. Every caller is consulted alike: the application, a job through <a href="/docs/4.x/api/quartz.ijobexecutioncontext/#scheduler"><code>IJobExecutionContext.Scheduler</code></a>, a listener, the HTTP API and the dashboard.</p><p><a href="/docs/4.x/api/quartz.ischeduler/#interrupt"><code>IScheduler.Interrupt</code></a> and <a href="/docs/4.x/api/quartz.ischeduler/#interruptfireinstance"><code>IScheduler.InterruptFireInstance</code></a> are exempt although on a clustered or observer store they do write: an interrupt request is recorded for a firing on another node. It is the scheduler&#39;s own signal to a running job, and it must not roll back with the application&#39;s transaction.</p><p>It is not consulted when the flow already holds an enlistment for this scheduler: an explicit <a href="/docs/4.x/api/quartz.schedulerenlistmentextensions/#enlisttransaction"><code>SchedulerEnlistmentExtensions.EnlistTransaction</code></a> wins. Nor is it ever offered the scheduler&#39;s own work - acquiring, firing and completing triggers, misfire handling, cluster check-in and recovery - which keeps using connections of the store&#39;s own.</p><p>An enlistment made here is the same enlistment, and meets the same refusals: a provider other than the store&#39;s, SQLite with an ambient transaction, and a store that is not a persistent ADO.NET store. They throw from inside the delegate, and the exception reaches the caller unchanged before any store work. An exception from disposing what it returned reaches the caller after a call that succeeded, and never replaces the exception of one that failed.</p><p>Disposing an enlistment of a <a href="https://learn.microsoft.com/dotnet/api/system.data.common.dbtransaction"><code>DbTransaction</code></a> raises the scheduling signal the call deferred, so a scope disposed as the call ends signals before the application has committed, and a trigger due soon may wait up to <a href="/docs/4.x/api/quartz.quartzscheduleroptions/#idlewaittime"><code>QuartzSchedulerOptions.IdleWaitTime</code></a> to be seen. To signal after the commit, return a disposable that disposes the enlistment when the transaction completes instead. Calls inside one transaction have to be awaited one at a time.</p><p>Start the scheduler outside the application&#39;s unit of work. The refusal of a start inside an enlistment cannot see an enlistment a source made, because that ends with each call, so a <a href="/docs/4.x/api/quartz.ischeduler/#start"><code>IScheduler.Start</code></a> inside a unit of work that has already written through the source waits on the <code>TRIGGER_ACCESS</code> lock the application holds, and the application cannot commit while it waits.</p><p>Requires <a href="/docs/4.x/api/quartz.adojobstoreoptions/#acceptenlistedtransactions"><code>AdoJobStoreOptions.AcceptEnlistedTransactions</code></a>: a store configured with this and without that fails when the scheduler is built. It is an object, so it has no <code>quartz.*</code> key.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="executionhistory">ExecutionHistory<a class="heading-anchor" href="#executionhistory"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L448" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether this scheduler keeps its execution history in the database rather than in the process that ran each job.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">ExecutionHistory</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>Set by <code>UsePersistentStore(store =&gt; store.UseExecutionHistory())</code>, which also registers the store that reads and writes it. Setting it here alone changes only what the schema check covers, which is why the builder method is the way to ask for this.</p><p>It is on this options type because it is a statement about the <em>schema</em>: the history&#39;s three tables and their columns — from <code>database/migrations/4.2/add_execution_history_&lt;dialect&gt;.sql</code>, <code>4.3/add_execution_log</code> and <code>add_misfire_reason</code>, and <code>4.4/add_execution_outcome</code> — are optional, so startup probes for them only when this says they are in use, and names the oldest script missing. A database without them goes on working untouched while the history is off.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="istransient">IsTransient<a class="heading-anchor" href="#istransient"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L166" data-search-ignore>Source</a>
+
+
+<div class="api-summary">An extra answer to &quot;is this failure worth retrying&quot;, for a driver that reports a retryable condition Quartz does not recognise.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a>, <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;? <span class="api-name">IsTransient</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>Consulted first, and only additive: returning <code>false</code> — which is also what leaving this unset means — falls through to the built-in classification, so a predicate cannot make Quartz stop retrying something it already retries. That is deliberate. The built-in list is <a href="https://learn.microsoft.com/dotnet/api/system.data.common.dbexception.istransient"><code>DbException.IsTransient</code></a>, a SQLSTATE in class <code>40</code>, SQL Server&#39;s transient error numbers, SQLite&#39;s busy, locked and disk I/O error codes and <a href="https://learn.microsoft.com/dotnet/api/system.timeoutexception"><code>TimeoutException</code></a>, over the whole chain of inner exceptions; a driver that misreports one of those is a bug to fix in <code>TransientErrorDetector</code> rather than to work around here.</p><p>The exception handed over is the store&#39;s own, so the driver&#39;s exception is usually its <a href="https://learn.microsoft.com/dotnet/api/system.exception.innerexception"><code>Exception.InnerException</code></a> — <a href="https://learn.microsoft.com/dotnet/api/system.exception.getbaseexception"><code>Exception.GetBaseException</code></a> is the short way to the one your driver threw.</p><p>It is called on the failure path of a store operation, while a lock may be held, so it must be quick and must not throw: a predicate that throws would replace the database failure the store was about to report with one from the classification of it.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="lockfreefiringrounds">LockFreeFiringRounds<a class="heading-anchor" href="#lockfreefiringrounds"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L273" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether a firing round whose every trigger may run beside itself takes no <code>TRIGGER_ACCESS</code> lock. Defaults to <code>true</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">LockFreeFiringRounds</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>A round decides from its first read. It takes the lock when a candidate&#39;s job disallows concurrent execution, when a candidate&#39;s overlap policy is <code>Skip</code>, <code>BufferOne</code> or <code>CancelPrevious</code>, when the request counts against a cluster-scoped execution limit, when the store&#39;s transactions run above read committed, when <a href="/docs/4.x/api/quartz.adojobstoreoptions/#acquiretriggerswithinlock"><code>AdoJobStoreOptions.AcquireTriggersWithinLock</code></a> is on, on SQLite, and — on a cluster — while any live node is older than 4.6 or no check-in has read the state table yet. Otherwise the claim is a compare-and-swap on each row&#39;s fire time, and the fire writes rows this transaction holds. A round of one trigger that takes the lock takes it as 4.5 did. Under contention, rounds take the lock until the backlog clears: a round that lost a claim to another node makes the rounds after it locked, reason <code>contention</code>, until a locked round comes back short or two seconds pass.</p><p>On SQL Server since 4.7, only in a cluster of two or more live 4.7 nodes, and only while the database has <code>READ_COMMITTED_SNAPSHOT</code> on, which the store reads once at startup. Otherwise firing rounds work as with this option off, reason <code>no_live_peer</code> or <code>read_committed_snapshot_off</code>: a single node has no contention for a round without the lock to save. A SQL Server round that takes no lock claims in one transaction and fires in a second (<a href="https://github.com/quartznet/quartznet/issues/4117">#4117</a>).</p><p><code>false</code> restores 4.5: a round of one acquires without the lock and the scheduler fires it under the lock in a second transaction, and every other round is locked throughout.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="lockoninsert">LockOnInsert<a class="heading-anchor" href="#lockoninsert"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L236" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether a lock is taken when inserting new job or trigger rows.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">LockOnInsert</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="lockwaitwarningthreshold">LockWaitWarningThreshold<a class="heading-anchor" href="#lockwaitwarningthreshold"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L109" data-search-ignore>Source</a>
+
+
+<div class="api-summary">How long one attempt to take a job store lock may go on before it is reported as slow, or <code>null</code> to report nothing however long a lock takes. Defaults to 30 seconds.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>? <span class="api-name">LockWaitWarningThreshold</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>A lock statement that is blocked throws nothing and returns nothing, so a node waiting behind a peer that stopped without releasing <code>QRTZ_LOCKS</code> — or behind a database session whose client is gone and which the server has not yet cleaned up — stops scheduling in complete silence: no retry runs, no failure is counted, and no listener is told. This is what breaks the silence. One warning is logged per acquisition, under event id 3716, and it names the lock, how long the wait has lasted and which requestor is waiting.</p><p>It reports and nothing more: the wait is still the database&#39;s to end, and <a href="/docs/4.x/api/quartz.adojobstoreoptions/#commandtimeout"><code>AdoJobStoreOptions.CommandTimeout</code></a> — or a wait timeout written into the lock statement itself, through <a href="/docs/4.x/api/quartz.adojobstoreoptions/#selectwithlocksql"><code>AdoJobStoreOptions.SelectWithLockSql</code></a> — is what bounds it. Both are worth setting; this one only makes sure the operator finds out.</p><p>Zero is refused rather than read as &quot;warn immediately&quot;. Every acquisition takes some time, so a zero threshold is a warning per lock taken, which is the same as no signal at all; &quot;report nothing&quot; is spelled <code>null</code>.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="maxconsecutivefirefailures">MaxConsecutiveFireFailures<a class="heading-anchor" href="#maxconsecutivefirefailures"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L199" data-search-ignore>Source</a>
+
+
+<div class="api-summary">How many fires of one trigger in a row may fail before the trigger is stored <code>ERROR</code>, or <code>0</code> to never store it <code>ERROR</code> for this. Defaults to 5.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <span class="api-name">MaxConsecutiveFireFailures</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>A fire that fails for a reason a retry will not cure — a constraint violation, a column the database no longer has — is rolled back alone, and the trigger is released and acquired again. One that fails every time was acquired again forever: each round cost a rolled-back transaction, and a <a href="/docs/4.x/api/quartz.disallowconcurrentexecutionattribute/"><code>DisallowConcurrentExecutionAttribute</code></a> job&#39;s other triggers never fired behind it. After this many failures in a row the trigger is stored <code>ERROR</code>, the scheduler listeners hear <a href="/docs/4.x/api/quartz.ischedulerlistener/#triggerinerror"><code>ISchedulerListener.TriggerInError</code></a>, and event 3050 is logged. <a href="/docs/4.x/api/quartz.ischeduler/#resettriggerfromerrorstate"><code>IScheduler.ResetTriggerFromErrorState</code></a> brings it back once the cause is fixed.</p><p>A misfire whose <a href="/docs/4.x/api/quartz.icalendar/"><code>ICalendar</code></a>, or a trigger type of your own, throws counts as a failed fire too, at most once per <a href="/docs/4.x/api/quartz.adojobstoreoptions/#misfirethreshold"><code>AdoJobStoreOptions.MisfireThreshold</code></a>, and logs event 3603 each time. It is not counted inside a transaction the application owns. A misfire handled ends the run.</p><p>Only such failures count. A transient one is retried, a failure of the whole batch fails every trigger in it alike, and a database that is down fails acquisition before any fire — none of those is counted, so an outage parks nothing. A fire that commits, on this node or another, starts the count again. The count is each node&#39;s own, so in a cluster a trigger may fail this many times on every node before one of them stores it <code>ERROR</code>.</p><p>A failure your driver reports that is really transient belongs in <a href="/docs/4.x/api/quartz.adojobstoreoptions/#istransient"><code>AdoJobStoreOptions.IsTransient</code></a>, which retries it instead of counting it.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="maxmisfirestohandleatatime">MaxMisfiresToHandleAtATime<a class="heading-anchor" href="#maxmisfirestohandleatatime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L56" data-search-ignore>Source</a>
+
+
+<div class="api-summary">The maximum number of misfired triggers handled in a single pass.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <span class="api-name">MaxMisfiresToHandleAtATime</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="maxtransientretries">MaxTransientRetries<a class="heading-anchor" href="#maxtransientretries"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L127" data-search-ignore>Source</a>
+
+
+<div class="api-summary">The number of times a transient database failure is retried.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <span class="api-name">MaxTransientRetries</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="misfirehandlerfrequency">MisfireHandlerFrequency<a class="heading-anchor" href="#misfirehandlerfrequency"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L51" data-search-ignore>Source</a>
+
+
+<div class="api-summary">How often the misfire handler runs. Defaults to <a href="/docs/4.x/api/quartz.adojobstoreoptions/#misfirethreshold"><code>AdoJobStoreOptions.MisfireThreshold</code></a> when unset.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>? <span class="api-name">MisfireHandlerFrequency</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="misfirethreshold">MisfireThreshold<a class="heading-anchor" href="#misfirethreshold"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L46" data-search-ignore>Source</a>
+
+
+<div class="api-summary">How far past its scheduled fire time a trigger may be before it is considered misfired.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a> <span class="api-name">MisfireThreshold</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="openconnection">OpenConnection<a class="heading-anchor" href="#openconnection"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L542" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether the ambient-transaction store opens the connections it creates before handing them to an operation. Defaults to <code>false</code>, leaving the opening to the externally managed transaction.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">OpenConnection</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Read only by that store, which is the one <a href="/docs/4.x/api/quartz.ipersistentstorebuilder/#useambienttransactions"><code>IPersistentStoreBuilder.UseAmbientTransactions</code></a> selects — or <code>quartz.jobStore.type = Quartz.Impl.AdoJobStore.ExternalTransactionJobStore, Quartz</code>. It says nothing on the default local-transaction store.</div>
+</section>
+
+<section class="api-member">
+<h3 id="recoverfiringscancelledbyshutdown">RecoverFiringsCancelledByShutdown<a class="heading-anchor" href="#recoverfiringscancelledbyshutdown"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L222" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether a firing that a shutdown interrupts is handed back for recovery, rather than completed as cancelled, when its job <a href="/docs/4.x/api/quartz.ijobdetail/#requestsrecovery"><code>IJobDetail.RequestsRecovery</code></a>. Defaults to <code>false</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">RecoverFiringsCancelledByShutdown</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>A job interrupted by <a href="/docs/4.x/api/quartz.quartzscheduleroptions/#shutdownjobinterruption"><code>QuartzSchedulerOptions.ShutdownJobInterruption</code></a> that stops by throwing <a href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception"><code>OperationCanceledException</code></a> is completed by storing a recovery trigger, in the same transaction, as cluster recovery would after a crash. Another node fires it on its next acquisition, or this node does when it starts again; the job sees <a href="/docs/4.x/api/quartz.ijobexecutioncontext/#recovering"><code>IJobExecutionContext.Recovering</code></a>.</p><p>Nothing else changes. A job that is not asked to stop, or that returns when it is, has finished. An <a href="/docs/4.x/api/quartz.ischeduler/#interrupt"><code>IScheduler.Interrupt</code></a> is still a cancellation. The firing is not a retry attempt and writes no job data, the triggers awaiting it wait on the recovery trigger instead, and its execution history row is <a href="/docs/4.x/api/quartz.jobrunresult/#cancelled"><code>JobRunResult.Cancelled</code></a> with a summary saying it was handed back.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="retryableactionerrorlogthreshold">RetryableActionErrorLogThreshold<a class="heading-anchor" href="#retryableactionerrorlogthreshold"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L139" data-search-ignore>Source</a>
+
+
+<div class="api-summary">How often an action the store repeats until it succeeds is reported as an error while it keeps failing: the first failure, and then every n-th, where n is this value. At least 1, which reports every failure.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <span class="api-name">RetryableActionErrorLogThreshold</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="schemaprovisioning">SchemaProvisioning<a class="heading-anchor" href="#schemaprovisioning"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L428" data-search-ignore>Source</a>
+
+
+<div class="api-summary">What the store does about its schema at startup: nothing, verify it, or create what is missing and then verify it.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.schemaprovisioning/">SchemaProvisioning</a> <span class="api-name">SchemaProvisioning</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Defaults to <a href="/docs/4.x/api/quartz.schemaprovisioning/#validate"><code>SchemaProvisioning.Validate</code></a>, which is what <code>PerformSchemaValidation = true</code> meant. <a href="/docs/4.x/api/quartz.schemaprovisioning/#none"><code>SchemaProvisioning.None</code></a> is the old <code>false</code>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="selectwithlocksql">SelectWithLockSql<a class="heading-anchor" href="#selectwithlocksql"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L529" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Overrides the SQL statement used to acquire the row lock. Defaulted for SQL Server to its <code>WITH (UPDLOCK,ROWLOCK)</code> form.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>? <span class="api-name">SelectWithLockSql</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>Read only when the job store builds a database-locking handler for itself, which is what it does when <a href="/docs/4.x/api/quartz.adojobstoreoptions/#usedblocks"><code>AdoJobStoreOptions.UseDbLocks</code></a> is on — through clustering, enlisted transactions, a <a href="/docs/4.x/api/quartz.adojobstoreoptions/#clusterobserver"><code>AdoJobStoreOptions.ClusterObserver</code></a>, or the setting itself — and no lock handler was supplied. A handler chosen with <code>UseLockHandler</code> takes its statement through its own constructor, and the store logs a warning at startup if this is set as well, since the value would silently do nothing.</p><p>The statement must select the row in <code>{0}LOCKS</code> matching the <code>@schedulerName</code> and <code>@lockName</code> parameters, taking whatever lock the database needs to serialize the callers; <code>{0}</code> is the table prefix.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="storejobdataasstrings">StoreJobDataAsStrings<a class="heading-anchor" href="#storejobdataasstrings"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L41" data-search-ignore>Source</a>
+
+
+<div class="api-summary">When <code>true</code>, job data maps are persisted as name/value string pairs rather than serialized objects, which keeps stored data readable and version tolerant.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">StoreJobDataAsStrings</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>This was <code>UseProperties</code>, which read as a verb and collided with <code>QuartzSchedulerBuilder.UseProperties</code> and <code>AddQuartz(properties)</code> — an unrelated thing about flat <code>quartz.*</code> configuration keys. The flat key that sets it is still <code>quartz.jobStore.useProperties</code>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="tableprefix">TablePrefix<a class="heading-anchor" href="#tableprefix"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L29" data-search-ignore>Source</a>
+
+
+<div class="api-summary">The prefix applied to every Quartz table name. Defaults to <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#defaulttableprefix"><code>AdoConstants.DefaultTablePrefix</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TablePrefix</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="transactionisolationlevel">TransactionIsolationLevel<a class="heading-anchor" href="#transactionisolationlevel"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L298" data-search-ignore>Source</a>
+
+
+<div class="api-summary">The isolation level the job store begins its own transactions at. Left unset, they are <a href="https://learn.microsoft.com/dotnet/api/system.data.isolationlevel.readcommitted"><code>IsolationLevel.ReadCommitted</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.data.isolationlevel">IsolationLevel</a>? <span class="api-name">TransactionIsolationLevel</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>This replaced a <code>TxIsolationLevelSerializable</code> flag, which could say only &quot;serializable&quot; or &quot;the default&quot; and so could not express <a href="https://learn.microsoft.com/dotnet/api/system.data.isolationlevel.snapshot"><code>IsolationLevel.Snapshot</code></a>, <a href="https://learn.microsoft.com/dotnet/api/system.data.isolationlevel.repeatableread"><code>IsolationLevel.RepeatableRead</code></a> or a deliberate <a href="https://learn.microsoft.com/dotnet/api/system.data.isolationlevel.readuncommitted"><code>IsolationLevel.ReadUncommitted</code></a>. <code>null</code> means Quartz&#39;s default rather than the provider&#39;s, because those differ — MySQL&#39;s is repeatable read — and inheriting the provider&#39;s would silently change how the store behaves depending on which database it is talking to.</p><p>SQLite is the exception: the store forces serializable there whatever this says, because concurrent SQLite transactions at a lower level fail with &quot;database is locked&quot;.</p><p>This applies only to connections the job store opens itself. An operation running on a connection the application enlisted uses whatever isolation level that transaction was begun at.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="transientretryinterval">TransientRetryInterval<a class="heading-anchor" href="#transientretryinterval"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L132" data-search-ignore>Source</a>
+
+
+<div class="api-summary">How long to wait between transient database failure retries.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a> <span class="api-name">TransientRetryInterval</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="usebackgroundthreads">UseBackgroundThreads<a class="heading-anchor" href="#usebackgroundthreads"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L417" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether the misfire handler and cluster manager run on background threads, which do not keep the process alive on their own.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">UseBackgroundThreads</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>These two are the only real threads Quartz creates — the scheduling loop is a <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task"><code>Task</code></a> — so this is the whole of the &quot;do Quartz&#39;s threads hold my console application open&quot; question. <code>UseBackgroundThreads</code> rather than <code>MakeThreadsDaemons</code>: &quot;daemon&quot; is the Java word for what .NET calls <a href="https://learn.microsoft.com/dotnet/api/system.threading.thread.isbackground"><code>Thread.IsBackground</code></a>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="usedblocks">UseDbLocks<a class="heading-anchor" href="#usedblocks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/AdoJobStoreOptions.cs#L231" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Whether database row locks are used for synchronization. Required for clustering.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">UseDbLocks</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Turned on whatever it says, unless a lock handler was supplied, for a clustered store, for one that accepts enlisted transactions, and for a <a href="/docs/4.x/api/quartz.adojobstoreoptions/#clusterobserver"><code>AdoJobStoreOptions.ClusterObserver</code></a>.</div>
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-remarks">Remarks</a></li><li><a href="#api-constructors">Constructors</a><ul><li><a href="#ctor">AdoJobStoreOptions()</a></li></ul></li><li><a href="#api-properties">Properties</a><ul><li><a href="#acceptenlistedtransactions">AcceptEnlistedTransactions</a></li><li><a href="#acquiretriggerswithinlock">AcquireTriggersWithinLock</a></li><li><a href="#clusterobserver">ClusterObserver</a></li><li><a href="#commandtimeout">CommandTimeout</a></li><li><a href="#datasource">DataSource</a></li><li><a href="#dbretryinterval">DbRetryInterval</a></li><li><a href="#doublechecklockmisfirehandler">DoubleCheckLockMisfireHandler</a></li><li><a href="#enlistmentsource">EnlistmentSource</a></li><li><a href="#executionhistory">ExecutionHistory</a></li><li><a href="#istransient">IsTransient</a></li><li><a href="#lockfreefiringrounds">LockFreeFiringRounds</a></li><li><a href="#lockoninsert">LockOnInsert</a></li><li><a href="#lockwaitwarningthreshold">LockWaitWarningThreshold</a></li><li><a href="#maxconsecutivefirefailures">MaxConsecutiveFireFailures</a></li><li><a href="#maxmisfirestohandleatatime">MaxMisfiresToHandleAtATime</a></li><li><a href="#maxtransientretries">MaxTransientRetries</a></li><li><a href="#misfirehandlerfrequency">MisfireHandlerFrequency</a></li><li><a href="#misfirethreshold">MisfireThreshold</a></li><li><a href="#openconnection">OpenConnection</a></li><li><a href="#recoverfiringscancelledbyshutdown">RecoverFiringsCancelledByShutdown</a></li><li><a href="#retryableactionerrorlogthreshold">RetryableActionErrorLogThreshold</a></li><li><a href="#schemaprovisioning">SchemaProvisioning</a></li><li><a href="#selectwithlocksql">SelectWithLockSql</a></li><li><a href="#storejobdataasstrings">StoreJobDataAsStrings</a></li><li><a href="#tableprefix">TablePrefix</a></li><li><a href="#transactionisolationlevel">TransactionIsolationLevel</a></li><li><a href="#transientretryinterval">TransientRetryInterval</a></li><li><a href="#usebackgroundthreads">UseBackgroundThreads</a></li><li><a href="#usedblocks">UseDbLocks</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

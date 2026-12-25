@@ -1,0 +1,3787 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a 3.x name | Quartz.NET</title>
+  <meta name="description" content="Every public 3.x name that is gone, renamed or moved in 4.x, in alphabetical order, with what to write instead.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/upgrade/names/">
+
+
+  <meta property="og:title" content="Find a 3.x name">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Every public 3.x name that is gone, renamed or moved in 4.x, in alphabetical order, with what to write instead.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/upgrade/names/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/migration-guide/">3.x</a></li>
+    <li><a href="/docs/2.x/migration-guide/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/" aria-current="page">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Upgrade</li>
+    <li>From 3.x</li>
+    <li><span aria-current="page">Find a 3.x name</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Find a 3.x name</h1>
+        
+<p class="lede">Every public 3.x name that is gone, renamed or moved in 4.x, in alphabetical order, with what to write instead.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#sealed">Sealed classes</a></li><li><a href="#collisions">Names that collide</a></li><li><a href="#parameters">Parameter names</a></li><li><a href="#old-names">Old names in settings and data</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>Search this page for the name in the compile error. A name with a dot is a member of the type before the dot.
+&quot;None&quot; means that nothing replaces it.</p>
+<p>No missing name in the error? See <a href="#sealed">sealed classes</a>, <a href="#collisions">names that collide</a> and <a href="#parameters">parameter names</a>.</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AbstractTrigger</code></td>
+<td><code>TriggerBase</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>AbstractTrigger.CompareTo</code></td>
+<td><code>Key.CompareTo</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>AbstractTrigger.FullJobName</code></td>
+<td><code>JobKey.ToString()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>AbstractTrigger.FullName</code></td>
+<td><code>Key.ToString()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>AbstractTrigger.Group</code></td>
+<td><code>Key.Group</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>AbstractTrigger.JobGroup</code></td>
+<td><code>JobKey.Group</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>AbstractTrigger.JobName</code></td>
+<td><code>JobKey.Name</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>AbstractTrigger.Name</code></td>
+<td><code>Key.Name</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>AdoConstants.AliasColumnNextFireTime</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>AdoConstants.ColumnMifireInstruction</code></td>
+<td><code>ColumnMisfireInstruction</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>AdoJobStoreUtil</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>AdoProviderExtensions</code></td>
+<td><code>PersistentStoreBuilderExtensions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>AdoProviderExtensions.UseMicrosoftSQLite</code></td>
+<td><code>UseSqlite</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>AdoProviderExtensions.UseSQLite</code></td>
+<td><code>UseSystemDataSqlite</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>AdoProviderOptionsExtensions</code></td>
+<td><code>DataSourceOptions.UseRegisteredDataSource</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>AdoUtil</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>AndMatcher&lt;T&gt;</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>AndMatcher&lt;T&gt;.And</code></td>
+<td><code>left.And(right)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>AnnualCalendar.SetDayExcluded</code></td>
+<td><code>AddExcludedDay</code> or <code>RemoveExcludedDay</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>BinaryObjectSerializer</code></td>
+<td><code>SystemTextJsonObjectSerializer</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>BroadcastJobListener</code></td>
+<td>Register each listener</td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>BroadcastSchedulerListener</code></td>
+<td>Register each listener</td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>BroadcastTriggerListener</code></td>
+<td>Register each listener</td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>CalendarDetailDto</code></td>
+<td><code>ICalendar</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithIntervalInDays</code></td>
+<td><code>WithInterval(n, IntervalUnit.Day)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithIntervalInHours</code></td>
+<td><code>WithInterval(n, IntervalUnit.Hour)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithIntervalInMinutes</code></td>
+<td><code>WithInterval(n, IntervalUnit.Minute)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithIntervalInMonths</code></td>
+<td><code>WithInterval(n, IntervalUnit.Month)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithIntervalInSeconds</code></td>
+<td><code>WithInterval(n, IntervalUnit.Second)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithIntervalInWeeks</code></td>
+<td><code>WithInterval(n, IntervalUnit.Week)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithIntervalInYears</code></td>
+<td><code>WithInterval(n, IntervalUnit.Year)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithMisfireHandlingInstructionDoNothing</code></td>
+<td><code>WithMisfireInstruction(CalendarIntervalTriggerMisfireInstruction.DoNothing)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithMisfireHandlingInstructionFireAndProceed</code></td>
+<td><code>WithMisfireInstruction(CalendarIntervalTriggerMisfireInstruction.FireAndProceed)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalScheduleBuilder.WithMisfireHandlingInstructionIgnoreMisfires</code></td>
+<td><code>WithMisfireInstruction(CalendarIntervalTriggerMisfireInstruction.IgnoreMisfires)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalTriggerBuilderExtensions</code></td>
+<td><code>TriggerConfiguratorExtensions</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CalendarIntervalTriggerSerializer</code></td>
+<td>In <code>Quartz.Serialization.Newtonsoft.Triggers</code> or <code>Quartz.Serialization.SystemTextJson.Triggers</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>CalendarSerializer&lt;T&gt;</code></td>
+<td>In <code>Quartz.Serialization.Newtonsoft.Calendars</code> or <code>Quartz.Serialization.SystemTextJson.Calendars</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>ConfigurationBasedDbMetadataFactory</code></td>
+<td>The metadata argument of <code>UseGenericDatabase</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>ConnectionAndTransactionHolder.Commit</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>ConnectionAndTransactionHolder.Rollback</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>CronCalendar.SetCronExpressionString</code></td>
+<td><code>CronExpression</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.Clone</code></td>
+<td>Reuse the instance: it is immutable</td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.GetExpressionSummary</code></td>
+<td><code>CronExpressionString</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.GetFinalFireTime</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.GetTimeAfter</code></td>
+<td><code>GetNextValidTimeAfter</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.GetTimeBefore</code></td>
+<td><code>GetPreviousValidTimeBefore</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.IsValidExpression</code></td>
+<td><code>CronExpression.TryParse</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.MaxYear</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.OnDeserialization</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.TimeZone setter</code></td>
+<td><code>WithTimeZone</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpression.ValidateExpression</code></td>
+<td><code>CronExpression.Parse</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpressionBuilder.OnDayOfWeekIncrements</code></td>
+<td><code>WithDayOfWeekIncrements</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpressionBuilder.OnDayOfWeekRange</code></td>
+<td><code>WithDayOfWeekRange</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronExpressionBuilder.OnDaysOfWeek</code></td>
+<td><code>WithDaysOfWeek</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleBuilder.AtHourAndMinuteOnGivenDaysOfWeek</code></td>
+<td><code>CronExpressionBuilder.Create().AtTime(…).WithDaysOfWeek(…)</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleBuilder.CronSchedule</code></td>
+<td><code>CronScheduleBuilder.Create</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleBuilder.CronScheduleWithHash</code></td>
+<td><code>CronScheduleBuilder.Create(CronExpression.ParseWithHash(…))</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleBuilder.DailyAtHourAndMinute</code></td>
+<td><code>CronExpressionBuilder.Create().AtTime(…)</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleBuilder.MonthlyOnDayAndHourAndMinute</code></td>
+<td><code>CronExpressionBuilder.Create().AtTime(…).WithDayOfMonth(…)</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleBuilder.WeeklyOnDayAndHourAndMinute</code></td>
+<td><code>CronExpressionBuilder.Create().AtTime(…).WithDaysOfWeek(…)</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleBuilder.WithMisfireHandlingInstructionDoNothing</code></td>
+<td><code>WithMisfireInstruction(CronTriggerMisfireInstruction.DoNothing)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleBuilder.WithMisfireHandlingInstructionFireAndProceed</code></td>
+<td><code>WithMisfireInstruction(CronTriggerMisfireInstruction.FireAndProceed)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleBuilder.WithMisfireHandlingInstructionIgnoreMisfires</code></td>
+<td><code>WithMisfireInstruction(CronTriggerMisfireInstruction.IgnoreMisfires)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CronScheduleTriggerBuilderExtensions</code></td>
+<td><code>TriggerConfiguratorExtensions</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>CronTriggerImpl.GetTimeAfter</code></td>
+<td><code>GetFireTimeAfter</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronTriggerImpl.GetTimeBefore</code></td>
+<td><code>GetPreviousValidTimeBefore</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronTriggerImpl.YearToGiveupSchedulingAt</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>CronTriggerSerializer</code></td>
+<td>In <code>Quartz.Serialization.Newtonsoft.Triggers</code> or <code>Quartz.Serialization.SystemTextJson.Triggers</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>CurrentlyExecutingJobDto</code></td>
+<td><code>FireInstanceDto</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>DailyCalendar.RangeEndingTime</code></td>
+<td><code>TimeRange.End</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyCalendar.RangeStartingTime</code></td>
+<td><code>TimeRange.Start</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyCalendar.SetTimeRange</code></td>
+<td><code>TimeRange</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalScheduleBuilder.AllDaysOfTheWeek</code></td>
+<td><code>OnEveryDay()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalScheduleBuilder.MondayThroughFriday</code></td>
+<td><code>OnMondayThroughFriday()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalScheduleBuilder.SaturdayAndSunday</code></td>
+<td><code>OnSaturdayAndSunday()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalScheduleBuilder.WithIntervalInHours</code></td>
+<td><code>WithInterval(n, IntervalUnit.Hour)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalScheduleBuilder.WithIntervalInMinutes</code></td>
+<td><code>WithInterval(n, IntervalUnit.Minute)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalScheduleBuilder.WithIntervalInSeconds</code></td>
+<td><code>WithInterval(n, IntervalUnit.Second)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalScheduleBuilder.WithMisfireHandlingInstructionDoNothing</code></td>
+<td><code>WithMisfireInstruction(DailyTimeIntervalTriggerMisfireInstruction.DoNothing)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalScheduleBuilder.WithMisfireHandlingInstructionFireAndProceed</code></td>
+<td><code>WithMisfireInstruction(DailyTimeIntervalTriggerMisfireInstruction.FireAndProceed)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalScheduleBuilder.WithMisfireHandlingInstructionIgnoreMisfires</code></td>
+<td><code>WithMisfireInstruction(DailyTimeIntervalTriggerMisfireInstruction.IgnoreMisfires)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalTriggerBuilderExtensions</code></td>
+<td><code>TriggerConfiguratorExtensions</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DailyTimeIntervalTriggerSerializer</code></td>
+<td>In <code>Quartz.Serialization.Newtonsoft.Triggers</code> or <code>Quartz.Serialization.SystemTextJson.Triggers</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>DashboardHistoryEntry.DurationMs</code></td>
+<td><code>Duration</code>, a <code>TimeSpan</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>DashboardHistoryPage</code></td>
+<td><code>PagedResult&lt;DashboardHistoryEntry&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>DataReaderExtensions</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.DateOf</code></td>
+<td><code>DateBuilder.Create()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.EvenHourDate</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.EvenHourDateAfterNow</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.EvenHourDateBefore</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.EvenMinuteDate</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.EvenMinuteDateAfterNow</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.EvenMinuteDateBefore</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.EvenSecondDate</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.EvenSecondDateAfterNow</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.EvenSecondDateBefore</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.FutureDate</code></td>
+<td><code>DateTimeOffset.UtcNow.Add…</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.NewDate</code></td>
+<td><code>DateBuilder.Create()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.NewDateInTimeZone</code></td>
+<td><code>DateBuilder.CreateInTimeZone</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.NextGivenMinuteDate</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.NextGivenSecondDate</code></td>
+<td>Round the <code>DateTimeOffset</code> yourself</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.TodayAt</code></td>
+<td><code>DateBuilder.Create().AtHourMinuteAndSecond(h, m, s).Build()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.TomorrowAt</code></td>
+<td>As <code>DateBuilder.TodayAt</code>, then <code>.AddDays(1)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.ValidateDayOfMonth</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.ValidateHour</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.ValidateMinute</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.ValidateMonth</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.ValidateSecond</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DateBuilder.ValidateYear</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>DBConnectionManager</code></td>
+<td><code>UseConnectionProvider</code>, then resolve <code>IDbProvider</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DbMetadata.DbBinaryType</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DbMetadata.Init</code></td>
+<td>None: use an object initializer</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DbMetadata.ParameterDbTypeProperty</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DbMetadata.ParameterIsNullableProperty</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DbMetadataFactory</code></td>
+<td>The metadata argument of <code>UseGenericDatabase</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DbProvider.CreateParameter</code></td>
+<td><code>CreateCommand().CreateParameter()</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DbProvider.Initialize</code></td>
+<td>None: use the constructor</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DbProvider.RegisterDbMetadata</code></td>
+<td>The metadata argument of <code>UseGenericDatabase</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DBSemaphore</code></td>
+<td><code>DbLockHandler</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DBSemaphore.ExecuteSQL</code></td>
+<td><code>ExecuteSql</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DBSemaphore.InsertSQL</code></td>
+<td><code>InsertSql</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DBSemaphore.ObtainLock</code></td>
+<td><code>AcquireLock</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DBSemaphore.SchedName</code></td>
+<td><code>SchedulerName</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DBSemaphore.SQL</code></td>
+<td><code>LockSql</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DedicatedThreadPool</code></td>
+<td><code>UseDefaultThreadPool</code>, or your own <code>IThreadPool</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DefaultThreadPool</code></td>
+<td>In <code>Quartz.Impl</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DelegateInitializationArgs</code></td>
+<td><code>DriverDelegateContext</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>DiagnosticHeaders</code></td>
+<td><code>ActivityTags</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>DictionaryExtensions</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirectoryScanJob</code></td>
+<td>In <code>Quartz.Jobs</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirectoryScanJob.GetUpdatedOrNewFiles</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirectSchedulerFactory</code></td>
+<td><code>QuartzSchedulerBuilder</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>DirtyFlagMap.ClearDirtyFlag</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirtyFlagMap.Clone</code></td>
+<td><code>new JobDataMap(map)</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirtyFlagMap.Dirty</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirtyFlagMap.EntrySet</code></td>
+<td><code>foreach</code> over the map</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirtyFlagMap.KeySet</code></td>
+<td><code>Keys</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirtyFlagMap.Put</code></td>
+<td><code>map[key] = value</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirtyFlagMap.PutAll</code></td>
+<td><code>map[key] = value</code> in a loop</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirtyFlagMap.WrappedMap</code></td>
+<td>The map itself</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>DirtyFlagMap&lt;T&gt;</code></td>
+<td><code>JobDataMap</code> or <code>SchedulerContext</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>EmbeddedAssemblyResourceDbMetadataFactory</code></td>
+<td>The metadata argument of <code>UseGenericDatabase</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>EverythingMatcher&lt;T&gt;</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>EverythingMatcher&lt;T&gt;.AllJobs</code></td>
+<td><code>Matchers.AllJobs()</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>EverythingMatcher&lt;T&gt;.AllTriggers</code></td>
+<td><code>Matchers.AllTriggers()</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>FileScanJob</code></td>
+<td>In <code>Quartz.Jobs</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>FileScanJob.GetLastModifiedDate</code></td>
+<td><code>GetLastModifiedTime</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>FileUtil</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>GroupMatcher&lt;T&gt;</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>HolidayCalendar.AddExcludedDate</code></td>
+<td><code>AddExcludedDay(DateOnly)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>HolidayCalendar.ExcludedDates</code></td>
+<td><code>DaysExcluded</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>HolidayCalendar.RemoveExcludedDate</code></td>
+<td><code>RemoveExcludedDay(DateOnly)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>HostNameBasedIdGenerator</code></td>
+<td>In <code>Quartz.Impl</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>HostnameInstanceIdGenerator</code></td>
+<td>Your own <code>IInstanceIdGenerator</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>ICalendarSerializer</code></td>
+<td>In <code>Quartz.Serialization.Newtonsoft.Calendars</code> or <code>Quartz.Serialization.SystemTextJson.Calendars</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>ICancellableJobExecutionContext</code></td>
+<td><code>IScheduler.Interrupt</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>ICronTrigger.GetExpressionSummary</code></td>
+<td><code>CronExpressionString</code></td>
+<td><a href="/docs/4.x/upgrade/cron/">Cron</a></td>
+</tr>
+<tr>
+<td><code>IDashboardAuthorizationFilter</code></td>
+<td><code>QuartzDashboardOptions.AuthorizationPolicy</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>IDbConnectionManager</code></td>
+<td><code>UseConnectionProvider</code>, then resolve <code>IDbProvider</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDbProvider.Initialize</code></td>
+<td>None: use the constructor</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDirectoryProvider</code></td>
+<td>In <code>Quartz.Jobs</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IDirectoryScanListener</code></td>
+<td>In <code>Quartz.Jobs</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.DeleteAllPausedTriggerGroups</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.DeleteFiredTriggers(conn, instanceId)</code></td>
+<td><code>DeleteFiredTriggers(conn, FiredTriggerQuery)</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.DeletePausedTriggerGroup(conn, groupName)</code></td>
+<td>The same, with a <code>GroupMatcher&lt;TriggerKey&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.HasMisfiredTriggersInState</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.IsExistingTriggerGroup</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectCalendars</code></td>
+<td><code>SelectCalendarNames</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectFiredTriggerRecordsByJob</code></td>
+<td><code>SelectFiredTriggerRecords(conn, FiredTriggerQuery)</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectInstancesFiredTriggerRecords</code></td>
+<td><code>SelectFiredTriggerRecords(conn, FiredTriggerQuery)</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectJobExecutionCount</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectJobsInGroup</code></td>
+<td><code>SelectJobKeysInGroup</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectMisfiredTriggers</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectMisfiredTriggersInGroupInState</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectNumCalendars</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectNumJobs</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectNumTriggers</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectNumTriggersForJob</code></td>
+<td><code>CountTriggersForJob</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectPausedTriggerGroups</code></td>
+<td><code>SelectTriggerGroups(conn, TriggerGroupQuery)</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectTriggerForFireTime</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectTriggerGroups(conn, matcher)</code></td>
+<td><code>SelectTriggerGroupNames</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectTriggerNamesForJob</code></td>
+<td><code>SelectTriggerKeysForJob</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectTriggersInGroup</code></td>
+<td><code>SelectTriggerKeysInGroup</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectTriggerStatus</code></td>
+<td><code>SelectTriggerHeader</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.SelectTriggerToAcquire</code></td>
+<td><code>SelectTriggersToAcquire</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.UpdateFiredTrigger</code></td>
+<td><code>ApplyTriggerFired</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate.UpdateTriggerPreferredNode</code></td>
+<td><code>UpdateTriggerPreferredNodeConditional</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IFileScanListener</code></td>
+<td>In <code>Quartz.Jobs</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IInstanceIdGenerator</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IJobConfigurator</code></td>
+<td><code>IJobConfigurator&lt;TJob&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IJobDiagnosticData</code></td>
+<td><code>IJobExecutionContext</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>IJobExecutionContext.Get</code></td>
+<td><code>Result</code>, or <code>JobDataMap</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IJobExecutionContext.Put</code></td>
+<td><code>Result</code>, or <code>JobDataMap</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IJobFactory</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IJobFactory.NewJob</code></td>
+<td><code>CreateJob</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IJobRunShellFactory</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IJobStore</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.CalendarExists</code></td>
+<td><code>Exists</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.CheckExists</code></td>
+<td><code>Exists</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.ClearAllSchedulingData</code></td>
+<td><code>Clear</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.GetCalendarNames</code></td>
+<td><code>QueryCalendarNames</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.GetJobGroupNames</code></td>
+<td><code>QueryJobGroups</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.GetJobKeys</code></td>
+<td><code>QueryJobs</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.GetNumberOfCalendars</code></td>
+<td><code>QueryCalendarNames</code> with <code>IncludeTotalCount</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.GetNumberOfJobs</code></td>
+<td><code>QueryJobs</code> with <code>IncludeTotalCount</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.GetNumberOfTriggers</code></td>
+<td><code>QueryTriggers</code> with <code>IncludeTotalCount</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.GetPausedTriggerGroups</code></td>
+<td><code>QueryTriggerGroups</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.GetTriggerGroupNames</code></td>
+<td><code>QueryTriggerGroups</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.GetTriggerKeys</code></td>
+<td><code>QueryTriggers</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.InstanceId</code></td>
+<td>The <code>SchedulerIdentity</code> that <code>Initialize</code> gets</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.InstanceName</code></td>
+<td>The <code>SchedulerIdentity</code> that <code>Initialize</code> gets</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.IsJobGroupPaused</code></td>
+<td><code>QueryJobGroups</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.IsTriggerGroupPaused</code></td>
+<td><code>QueryTriggerGroups</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.RemoveCalendar</code></td>
+<td><code>DeleteCalendar</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.RemoveJob</code></td>
+<td><code>DeleteJob</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.RemoveJobs</code></td>
+<td><code>DeleteJobs</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.RemoveTrigger</code></td>
+<td><code>DeleteTrigger</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.RemoveTriggers</code></td>
+<td><code>DeleteTriggers</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.RetrieveCalendar</code></td>
+<td><code>GetCalendar</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.RetrieveJob</code></td>
+<td><code>GetJob</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.RetrieveTrigger</code></td>
+<td><code>GetTrigger</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.StoreCalendar</code></td>
+<td><code>AddCalendar</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.StoreJob</code></td>
+<td><code>AddJob</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.StoreJobAndTrigger</code></td>
+<td><code>ScheduleJob</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.StoreJobsAndTriggers</code></td>
+<td><code>ScheduleJobs</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.StoreTrigger</code></td>
+<td><code>AddTrigger</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobStore.ThreadPoolSize</code></td>
+<td>The <code>SchedulerIdentity</code> that <code>Initialize</code> gets</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IJobWrapper</code></td>
+<td><code>JobScope.State</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>IListenerManager.AddJobListenerMatcher</code></td>
+<td><code>AddJobListener(listener, matchers)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>IListenerManager.AddTriggerListenerMatcher</code></td>
+<td><code>AddTriggerListener(listener, matchers)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>IListenerManager.GetJobListenerMatchers</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>IListenerManager.GetTriggerListenerMatchers</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>IListenerManager.RemoveJobListenerMatcher</code></td>
+<td><code>AddJobListener(listener, matchers)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>IListenerManager.RemoveTriggerListenerMatcher</code></td>
+<td><code>AddTriggerListener(listener, matchers)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>IListenerManager.SetJobListenerMatchers</code></td>
+<td><code>AddJobListener(listener, matchers)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>IListenerManager.SetTriggerListenerMatchers</code></td>
+<td><code>AddTriggerListener(listener, matchers)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>ILogProvider</code></td>
+<td><code>ILoggerFactory</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>IMutableTrigger</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>IMutableTrigger.MisfireInstruction</code></td>
+<td><code>MisfireInstructionCode</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>InProcessQuartzApiClient</code></td>
+<td>Resolve <code>IQuartzApiClient</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>InternalTriggerState</code></td>
+<td><code>StoredTriggerState</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IObjectSerializer</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IObjectSerializer.DeSerialize</code></td>
+<td><code>Deserialize</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IObjectSerializer.Initialize</code></td>
+<td>None: use the constructor</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IOperableTrigger</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>IOperableTrigger.SetNextFireTimeUtc</code></td>
+<td><code>NextFireTimeUtc</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>IOperableTrigger.SetPreviousFireTimeUtc</code></td>
+<td><code>PreviousFireTimeUtc</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>IPropertyConfigurationRoot</code></td>
+<td>Typed options</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IPropertyConfigurer</code></td>
+<td>Typed options</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IPropertySetter</code></td>
+<td>Typed options</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IQuartzApiClientExecutionLimits</code></td>
+<td><code>IQuartzApiClient</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>IRemotableQuartzScheduler</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IRemotableSchedulerProxyFactory</code></td>
+<td>The <code>Quartz.HttpClient</code> package</td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.CheckExists</code></td>
+<td><code>Exists</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.GetCurrentlyExecutingJobs</code></td>
+<td><code>QueryFireInstances</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.GetMetaData</code></td>
+<td><code>GetMetadata</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.InStandbyMode</code></td>
+<td><code>Status</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.IsShutdown</code></td>
+<td><code>Status is SchedulerStatus.Shutdown</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.IsStarted</code></td>
+<td><code>Status is not SchedulerStatus.Created</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.JobFactory</code></td>
+<td><code>IQuartzBuilder.UseJobFactory</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.PauseJobs(GroupMatcher)</code></td>
+<td><code>PauseJobGroups</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.PauseTriggers(GroupMatcher)</code></td>
+<td><code>PauseTriggerGroups</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.ResumeJobs(GroupMatcher)</code></td>
+<td><code>ResumeJobGroups</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>IScheduler.ResumeTriggers(GroupMatcher)</code></td>
+<td><code>ResumeTriggerGroups</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>ISchedulerExporter</code></td>
+<td><code>AddQuartzHttpApi</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>ISchedulerListener.SchedulerShuttingdown</code></td>
+<td><code>SchedulerShuttingDown</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>ISchedulerPlugin</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>ISchedulerRepository</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>ISchedulerSignaler</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>ISchedulerSignaler.NotifySchedulerListenersError</code></td>
+<td>The same, with a <code>SchedulerErrorContext</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>ISemaphore</code></td>
+<td><code>ILockHandler</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>ISemaphore.ObtainLock</code></td>
+<td><code>AcquireLock</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator</code></td>
+<td><code>IQuartzBuilder</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.CheckConfiguration</code></td>
+<td>The key <code>quartz.checkConfiguration</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.InterruptJobsOnShutdown</code></td>
+<td><code>QuartzSchedulerOptions.ShutdownJobInterruption</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.InterruptJobsOnShutdownWithWait</code></td>
+<td><code>QuartzSchedulerOptions.ShutdownJobInterruption</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.MaxBatchSize</code></td>
+<td><code>QuartzSchedulerOptions.MaxBatchSize</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.MisfireThreshold</code></td>
+<td><code>MisfireThreshold</code> of the store options</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.SchedulerId</code></td>
+<td><code>QuartzSchedulerOptions.InstanceId</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.SchedulerName</code></td>
+<td><code>QuartzSchedulerOptions.InstanceName</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.UseDedicatedThreadPool</code></td>
+<td><code>UseDefaultThreadPool</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.UseMicrosoftDependencyInjectionJobFactory</code></td>
+<td>None: it is the default</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>IServiceCollectionQuartzConfigurator.UseZeroSizeThreadPool</code></td>
+<td><code>UseThreadPool&lt;ZeroSizeThreadPool&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>ITablePrefixAware</code></td>
+<td><code>ILockHandler.Initialize(LockHandlerContext)</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IThreadPool</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IThreadPool.BlockForAvailableThreads</code></td>
+<td><code>WaitForAvailableThreads</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IThreadPool.InstanceId</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IThreadPool.InstanceName</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>IThreadPool.RunInThread</code></td>
+<td><code>TryRun</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>ITrigger.GetMayFireAgain</code></td>
+<td><code>MayFireAgain</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>ITrigger.GetNextFireTimeUtc</code></td>
+<td><code>NextFireTimeUtc</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>ITrigger.GetPreviousFireTimeUtc</code></td>
+<td><code>PreviousFireTimeUtc</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>ITrigger.HasMillisecondPrecision</code></td>
+<td>None: <code>protected</code> on <code>TriggerBase</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>ITrigger.MisfireInstruction</code></td>
+<td><code>MisfireInstructionCode</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>ITriggerSerializer</code></td>
+<td>In <code>Quartz.Serialization.Newtonsoft.Triggers</code> or <code>Quartz.Serialization.SystemTextJson.Triggers</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>ITypeLoadHelper</code></td>
+<td><code>ITypeLoader</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>JobAutoInterruptOptions</code></td>
+<td><code>AddJobTimeout(TimeSpan)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>JobBuilder.CreateForAsync</code></td>
+<td><code>JobBuilder.Create&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobChainingJobListener</code></td>
+<td>In <code>Quartz.Listeners</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetBooleanValue</code></td>
+<td><code>GetBoolean</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetBooleanValueFromString</code></td>
+<td><code>GetBoolean</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetCharFromString</code></td>
+<td><code>Get&lt;char&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetDateTimeOffsetValue</code></td>
+<td><code>GetDateTimeOffset</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetDateTimeOffsetValueFromString</code></td>
+<td><code>GetDateTimeOffset</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetDateTimeValue</code></td>
+<td><code>Get&lt;DateTime&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetDateTimeValueFromString</code></td>
+<td><code>Get&lt;DateTime&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetDoubleValue</code></td>
+<td><code>GetDouble</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetDoubleValueFromString</code></td>
+<td><code>GetDouble</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetFloatValue</code></td>
+<td><code>GetFloat</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetFloatValueFromString</code></td>
+<td><code>GetFloat</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetGuidValue</code></td>
+<td><code>Get&lt;Guid&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetGuidValueFromString</code></td>
+<td><code>Get&lt;Guid&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetIntValue</code></td>
+<td><code>GetInt</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetIntValueFromString</code></td>
+<td><code>GetInt</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetLongValue</code></td>
+<td><code>GetLong</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetLongValueFromString</code></td>
+<td><code>GetLong</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetNullableGuidValue</code></td>
+<td><code>TryGet&lt;Guid&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetTimeSpanValue</code></td>
+<td><code>Get&lt;TimeSpan&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.GetTimeSpanValueFromString</code></td>
+<td><code>Get&lt;TimeSpan&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetBooleanValue</code></td>
+<td><code>TryGetBoolean</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetBooleanValueFromString</code></td>
+<td><code>TryGetBoolean</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetCharFromString</code></td>
+<td><code>TryGet&lt;char&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetDateTimeOffsetValue</code></td>
+<td><code>TryGetDateTimeOffset</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetDateTimeOffsetValueFromString</code></td>
+<td><code>TryGetDateTimeOffset</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetDateTimeValue</code></td>
+<td><code>TryGet&lt;DateTime&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetDateTimeValueFromString</code></td>
+<td><code>TryGet&lt;DateTime&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetDoubleValue</code></td>
+<td><code>TryGetDouble</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetDoubleValueFromString</code></td>
+<td><code>TryGetDouble</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetFloatValue</code></td>
+<td><code>TryGetFloat</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetFloatValueFromString</code></td>
+<td><code>TryGetFloat</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetGuidValue</code></td>
+<td><code>TryGet&lt;Guid&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetGuidValueFromString</code></td>
+<td><code>TryGet&lt;Guid&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetIntValue</code></td>
+<td><code>TryGetInt</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetIntValueFromString</code></td>
+<td><code>TryGetInt</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetLongValue</code></td>
+<td><code>TryGetLong</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetLongValueFromString</code></td>
+<td><code>TryGetLong</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetTimeSpanValue</code></td>
+<td><code>TryGet&lt;TimeSpan&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDataMap.TryGetTimeSpanValueFromString</code></td>
+<td><code>TryGet&lt;TimeSpan&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobDetailImpl</code></td>
+<td><code>JobBuilder.Create&lt;TJob&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobExecutionProcessException</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobFactoryOptions.AllowDefaultConstructor</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobFactoryOptions.CreateScope</code></td>
+<td>None: each run has a scope</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobHistoryPageDto</code></td>
+<td><code>PagedResult&lt;DashboardHistoryEntry&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>JobHistoryQueryDto</code></td>
+<td><code>DashboardHistoryQuery</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>JobInstantiationException</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobInterruptMonitorPlugin</code></td>
+<td><code>AddJobTimeout</code>, or <code>[JobTimeout]</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>JobListenerSupport</code></td>
+<td><code>IJobListener</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>JobRunShell</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>JobStoreCMT</code></td>
+<td><code>UsePersistentStore(store =&gt; store.UseAmbientTransactions())</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>JobStoreSupport</code></td>
+<td><code>DelegatingJobStore</code>, or your own <code>IJobStore</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>JobStoreTX</code></td>
+<td><code>UsePersistentStore</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>JsonConfigurationExtensions.UseJsonSerializer</code></td>
+<td><code>UseNewtonsoftJsonSerializer</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>JsonObjectSerializer</code></td>
+<td><code>NewtonsoftJsonObjectSerializer</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>JsonSchedulingDataProcessorPlugin</code></td>
+<td>In <code>Quartz.Plugins.Json</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>JsonSchedulingOptions</code></td>
+<td><code>FileSchedulingOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>JsonSerializerOptions</code></td>
+<td><code>NewtonsoftJsonSerializerRegistry</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>KeyMatcher&lt;T&gt;</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>KeyMatcher&lt;T&gt;.KeyEquals</code></td>
+<td><code>Matchers.Key(key)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>Key&lt;T&gt;</code></td>
+<td>In <code>Quartz</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LibLogException</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>ListenerManagerImpl</code></td>
+<td><code>IScheduler.ListenerManager</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>LogContext</code></td>
+<td><code>LogProvider.SetLogProvider</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>Logger</code></td>
+<td><code>ILogger</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>LoggingJobHistoryPlugin</code></td>
+<td>In <code>Quartz.Plugins.History</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>LoggingTriggerHistoryPlugin</code></td>
+<td>In <code>Quartz.Plugins.History</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>LogLevel</code></td>
+<td><code>Microsoft.Extensions.Logging.LogLevel</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>LogProvider</code></td>
+<td>In <code>Quartz.Diagnostics</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>LogProvider.IsDisabled</code></td>
+<td>A filter in your <code>ILoggerFactory</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>LogProvider.SetCurrentLogProvider</code></td>
+<td><code>LogProvider.SetLogProvider</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>MicrosoftDependencyInjectionJobFactory</code></td>
+<td>In <code>Quartz.Impl</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>MisfireInstruction</code></td>
+<td><code>MisfireInstructionCode</code>, or the enum of the trigger type</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>MisfireInstruction.CalendarIntervalTrigger</code></td>
+<td><code>CalendarIntervalTriggerMisfireInstruction</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>MisfireInstruction.CronTrigger</code></td>
+<td><code>CronTriggerMisfireInstruction</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>MisfireInstruction.DailyTimeIntervalTrigger</code></td>
+<td><code>DailyTimeIntervalTriggerMisfireInstruction</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>MisfireInstruction.RecurrenceTrigger</code></td>
+<td><code>RecurrenceTriggerMisfireInstruction</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>MisfireInstruction.SimpleTrigger</code></td>
+<td><code>SimpleTriggerMisfireInstruction</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>MonthlyCalendar.SetDayExcluded</code></td>
+<td><code>AddExcludedDay</code> or <code>RemoveExcludedDay</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>NameMatcher&lt;T&gt;</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>NameValueCollectionConverter</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>NativeJob</code></td>
+<td>In <code>Quartz.Jobs</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>NewtonsoftJsonSerializerOptions</code></td>
+<td><code>NewtonsoftJsonSerializerRegistry</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>NoOpJob</code></td>
+<td>In <code>Quartz.Jobs</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>NotMatcher&lt;T&gt;</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>NotMatcher&lt;T&gt;.Not</code></td>
+<td><code>matcher.Not()</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>ObjectExtensions</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>ObjectUtils</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>OperationName</code></td>
+<td>In <code>Quartz.Diagnostics</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>OrMatcher&lt;T&gt;</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>OrMatcher&lt;T&gt;.Or</code></td>
+<td><code>left.Or(right)</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>PluginConfigurationExtensions.UseJobAutoInterrupt</code></td>
+<td><code>AddJobTimeout</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>PostgreSQLRowLockSemaphore</code></td>
+<td><code>PostgreSqlSelectForUpdateLockHandler</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>PropertiesHolder</code></td>
+<td>Typed options</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>PropertiesParser</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>PropertiesSetter</code></td>
+<td>Typed options</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>PropertySettingJobFactory</code></td>
+<td>In <code>Quartz.Impl</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>PropertySettingJobFactory.InstantiateJob</code></td>
+<td><code>CreateJobInstance</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>PropertySettingJobFactory.ThrowIfPropertyNotFound</code></td>
+<td><code>PropertyMismatchBehavior.Throw</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>PropertySettingJobFactory.WarnIfPropertyNotFound</code></td>
+<td><code>PropertyMismatchBehavior.Warn</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>Quartz.AspNetCore</code></td>
+<td>Namespace <code>Quartz</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quartz.Core</code></td>
+<td>None: internal. <code>JobExecutionProcessException</code> is in <code>Quartz</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quartz.Impl.Matchers</code></td>
+<td>Namespace <code>Quartz</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quartz.Impl.Redis</code></td>
+<td>Namespace <code>Quartz.Extensions.Redis</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>Quartz.Job</code></td>
+<td>Namespace <code>Quartz.Jobs</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quartz.Listener</code></td>
+<td>Namespace <code>Quartz.Listeners</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quartz.Logging</code></td>
+<td>Namespace <code>Quartz.Diagnostics</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>Quartz.Plugin</code></td>
+<td>Namespace <code>Quartz.Plugins</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quartz.Serialization.Json.Triggers</code></td>
+<td>Namespace <code>Quartz.Serialization.Newtonsoft.Triggers</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>Quartz.Simpl</code></td>
+<td>Namespace <code>Quartz.Impl</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quartz.Spi</code></td>
+<td>Namespace <code>Quartz.Extensibility</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quartz.Triggers</code></td>
+<td>Namespace <code>Quartz.Serialization.SystemTextJson.Triggers</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>Quartz.Util</code></td>
+<td>None. <code>Key&lt;T&gt;</code> is in <code>Quartz</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quartz.Xml</code></td>
+<td>None. No public type is left in it</td>
+<td></td>
+</tr>
+<tr>
+<td><code>QuartzConfigurationHelper</code></td>
+<td><code>AddQuartz(configuration)</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzConfiguratorExecutionLimitsExtensions</code></td>
+<td><code>IQuartzBuilder.UseExecutionLimits</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzDashboardOptions.ApiPath</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>QuartzDashboardOptions.AuthorizationFilter</code></td>
+<td><code>AuthorizationPolicy</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>QuartzDiagnosticOptions</code></td>
+<td><code>AddSource(QuartzInstrumentation.ActivitySourceName)</code></td>
+<td><a href="/docs/4.x/upgrade/telemetry/">Telemetry</a></td>
+</tr>
+<tr>
+<td><code>QuartzEnvironment</code></td>
+<td><code>System.Environment</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>QuartzOptions.AddJob</code></td>
+<td><code>AddQuartz(q =&gt; q.AddJob(…))</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzOptions.AddTrigger</code></td>
+<td><code>AddQuartz(q =&gt; q.AddTrigger(…))</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzOptions.JobDetails</code></td>
+<td><code>AddQuartz(q =&gt; q.AddJob(…))</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzOptions.JobFactory</code></td>
+<td><code>UseJobFactory&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzOptions.MisfireThreshold</code></td>
+<td><code>MisfireThreshold</code> of the store options</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzOptions.SchedulerId</code></td>
+<td><code>QuartzSchedulerOptions.InstanceId</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzOptions.SchedulerName</code></td>
+<td><code>QuartzSchedulerOptions.InstanceName</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzOptions.ToNameValueCollection</code></td>
+<td><code>ToProperties</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzOptions.Triggers</code></td>
+<td><code>AddQuartz(q =&gt; q.AddTrigger(…))</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzRandom</code></td>
+<td><code>System.Random</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>QuartzScheduler</code></td>
+<td>Resolve <code>IScheduler</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>QuartzSchedulerResources</code></td>
+<td><code>QuartzSchedulerOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>QuartzSchedulerThread</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>QuartzServiceCollectionExtensions.AddQuartzServer</code></td>
+<td><code>AddQuartzHostedService</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>RAMJobStore</code></td>
+<td>In <code>Quartz.Impl</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>RecoverMisfiredJobsResult</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>RecurrenceScheduleBuilder.WithMisfireHandlingInstructionDoNothing</code></td>
+<td><code>WithMisfireInstruction(RecurrenceTriggerMisfireInstruction.DoNothing)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>RecurrenceScheduleBuilder.WithMisfireHandlingInstructionFireAndProceed</code></td>
+<td><code>WithMisfireInstruction(RecurrenceTriggerMisfireInstruction.FireAndProceed)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>RecurrenceScheduleBuilder.WithMisfireHandlingInstructionIgnoreMisfires</code></td>
+<td><code>WithMisfireInstruction(RecurrenceTriggerMisfireInstruction.IgnoreMisfires)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>RecurrenceTriggerBuilderExtensions</code></td>
+<td><code>TriggerConfiguratorExtensions</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>RecurrenceTriggerSerializer</code></td>
+<td>In <code>Quartz.Serialization.Newtonsoft.Triggers</code> or <code>Quartz.Serialization.SystemTextJson.Triggers</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>RedisSemaphore</code></td>
+<td><code>RedisLockHandler</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>RedisSemaphore.LockRetryIntervalMilliseconds</code></td>
+<td><code>LockRetryInterval</code>, a <code>TimeSpan</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>RedisSemaphore.LockTtlMilliseconds</code></td>
+<td><code>LockTimeToLive</code>, a <code>TimeSpan</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>RemoteScheduler</code></td>
+<td>The <code>Quartz.HttpClient</code> package</td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>RemotingSchedulerProxyFactory</code></td>
+<td>The <code>Quartz.HttpClient</code> package</td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>ScheduleBuilder&lt;T&gt;</code></td>
+<td><code>IScheduleBuilder</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder</code></td>
+<td><code>QuartzSchedulerBuilder</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.AdoProviderOptions</code></td>
+<td><code>DataSourceOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.BuildScheduler</code></td>
+<td><code>QuartzSchedulerBuilder.BuildScheduler</code>, a <code>ValueTask</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.ClusterOptions</code></td>
+<td><code>ClusteringOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.InMemoryStoreOptions</code></td>
+<td><code>InMemoryJobStoreOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.PersistentStoreOptions</code></td>
+<td><code>IPersistentStoreBuilder</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.PersistentStoreOptions.AcceptEnlistedTransactions</code></td>
+<td><code>AdoJobStoreOptions.AcceptEnlistedTransactions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.PersistentStoreOptions.CommandTimeout</code></td>
+<td><code>AdoJobStoreOptions.CommandTimeout</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.PersistentStoreOptions.MaxTransientRetries</code></td>
+<td><code>AdoJobStoreOptions.MaxTransientRetries</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.PersistentStoreOptions.PerformSchemaValidation</code></td>
+<td><code>AdoJobStoreOptions.SchemaProvisioning</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.PersistentStoreOptions.RetryInterval</code></td>
+<td><code>AdoJobStoreOptions.DbRetryInterval</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.PersistentStoreOptions.UseProperties</code></td>
+<td><code>AdoJobStoreOptions.StoreJobDataAsStrings</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.ProxyToRemoteScheduler</code></td>
+<td>The <code>Quartz.HttpClient</code> package</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.StoreOptions</code></td>
+<td><code>InMemoryJobStoreOptions</code> or <code>IPersistentStoreBuilder</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.ThreadPoolOptions</code></td>
+<td><code>Quartz.ThreadPoolOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.WithBatchTriggerAcquisitionFireAheadTimeWindow</code></td>
+<td><code>QuartzSchedulerOptions.BatchTriggerAcquisitionFireAheadTimeWindow</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.WithId</code></td>
+<td><code>QuartzSchedulerOptions.InstanceId</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.WithInterruptJobsOnShutdown</code></td>
+<td><code>QuartzSchedulerOptions.ShutdownJobInterruption</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.WithInterruptJobsOnShutdownWithWait</code></td>
+<td><code>QuartzSchedulerOptions.ShutdownJobInterruption</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.WithMaxBatchSize</code></td>
+<td><code>QuartzSchedulerOptions.MaxBatchSize</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.WithMisfireThreshold</code></td>
+<td><code>MisfireThreshold</code> of the store options</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.WithName</code></td>
+<td><code>QuartzSchedulerOptions.InstanceName</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerConstants.DefaultGroup</code></td>
+<td><code>JobKey.DefaultGroup</code> or <code>TriggerKey.DefaultGroup</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerConstants.FailedJobOriginalTriggerFiretime</code></td>
+<td><code>FailedJobOriginalTriggerFireTime</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerConstants.FailedJobOriginalTriggerScheduledFiretime</code></td>
+<td><code>FailedJobOriginalTriggerScheduledFireTime</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerExtensions</code></td>
+<td>The same methods on <code>IScheduler</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerListenerSupport</code></td>
+<td><code>ISchedulerListener</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData</code></td>
+<td><code>SchedulerMetadata</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData.InStandbyMode</code></td>
+<td><code>Status</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData.JobStoreSupportsPersistence</code></td>
+<td><code>JobStorePersistent</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData.JobStoreType</code></td>
+<td><code>JobStoreTypeName</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData.NumberOfJobsExecuted</code></td>
+<td><code>JobsExecuted</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData.SchedulerRemote</code></td>
+<td><code>IsProxy</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData.SchedulerType</code></td>
+<td><code>SchedulerTypeName</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData.Shutdown</code></td>
+<td><code>Status</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData.Started</code></td>
+<td><code>Status</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerMetaData.ThreadPoolType</code></td>
+<td><code>ThreadPoolTypeName</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>SchedulerPluginConfigurationExtensions</code></td>
+<td><code>IQuartzBuilder.AddPlugin&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>SchedulerPluginConfigurationExtensions.UsePlugin</code></td>
+<td><code>IQuartzBuilder.AddPlugin&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>SchedulerRepository</code></td>
+<td>Resolve <code>ISchedulerRepository</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SchedulerSignalerImpl</code></td>
+<td>Take <code>ISchedulerSignaler</code> in your constructor</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>SchedulingOptions.OverWriteExistingData</code></td>
+<td><code>OverwriteExistingData</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SendMailJob</code></td>
+<td>In <code>Quartz.Jobs</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>SendMailJob.BuildMessageFromParameters</code></td>
+<td><code>BuildMessage(SendMailOptions)</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>SendMailJob.GetOptionalParameter</code></td>
+<td><code>SendMailOptions.FromJobData</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>SendMailJob.GetRequiredParameter</code></td>
+<td><code>SendMailOptions.FromJobData</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>SendMailJob.MailInfo</code></td>
+<td><code>Quartz.Jobs.MailInfo</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>SendMailJob.MailInfo.SmtpPassword</code></td>
+<td><code>MailInfo.Credentials</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>SendMailJob.MailInfo.SmtpUserName</code></td>
+<td><code>MailInfo.Credentials</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>ServiceCollectionExtensions</code></td>
+<td><code>QuartzServiceCollectionExtensions</code> and <code>QuartzBuilderExtensions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>ServiceCollectionExtensions.AddDataSourceProvider</code></td>
+<td><code>DataSourceOptions.UseRegisteredDataSource</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>ShutdownHookPlugin</code></td>
+<td><code>AddQuartzHostedService</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>SimpleInstanceIdGenerator</code></td>
+<td>None: it is the default</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SimpleJobFactory</code></td>
+<td>In <code>Quartz.Impl</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>SimplePropertiesTriggerPersistenceDelegateSupport</code></td>
+<td><code>SimplePropertiesTriggerPersistenceDelegateBase</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.RepeatHourlyForever</code></td>
+<td><code>WithInterval(TimeSpan.FromHours(n)).RepeatForever()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.RepeatHourlyForTotalCount</code></td>
+<td><code>WithInterval(TimeSpan.FromHours(n)).WithRepeatCount(count - 1)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.RepeatMinutelyForever</code></td>
+<td><code>WithInterval(TimeSpan.FromMinutes(n)).RepeatForever()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.RepeatMinutelyForTotalCount</code></td>
+<td><code>WithInterval(TimeSpan.FromMinutes(n)).WithRepeatCount(count - 1)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.RepeatSecondlyForever</code></td>
+<td><code>WithInterval(TimeSpan.FromSeconds(n)).RepeatForever()</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.RepeatSecondlyForTotalCount</code></td>
+<td><code>WithInterval(TimeSpan.FromSeconds(n)).WithRepeatCount(count - 1)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.WithIntervalInHours</code></td>
+<td><code>WithInterval(TimeSpan.FromHours(n))</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.WithIntervalInMinutes</code></td>
+<td><code>WithInterval(TimeSpan.FromMinutes(n))</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.WithIntervalInSeconds</code></td>
+<td><code>WithInterval(TimeSpan.FromSeconds(n))</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.WithMisfireHandlingInstructionFireNow</code></td>
+<td><code>WithMisfireInstruction(SimpleTriggerMisfireInstruction.FireNow)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.WithMisfireHandlingInstructionIgnoreMisfires</code></td>
+<td><code>WithMisfireInstruction(SimpleTriggerMisfireInstruction.IgnoreMisfires)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.WithMisfireHandlingInstructionNextWithExistingCount</code></td>
+<td><code>WithMisfireInstruction(SimpleTriggerMisfireInstruction.NextWithExistingCount)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.WithMisfireHandlingInstructionNextWithRemainingCount</code></td>
+<td><code>WithMisfireInstruction(SimpleTriggerMisfireInstruction.NextWithRemainingCount)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.WithMisfireHandlingInstructionNowWithExistingCount</code></td>
+<td><code>WithMisfireInstruction(SimpleTriggerMisfireInstruction.NowWithExistingCount)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleBuilder.WithMisfireHandlingInstructionNowWithRemainingCount</code></td>
+<td><code>WithMisfireInstruction(SimpleTriggerMisfireInstruction.NowWithRemainingCount)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleScheduleTriggerBuilderExtensions</code></td>
+<td><code>TriggerConfiguratorExtensions</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleSemaphore</code></td>
+<td>None: internal. It is the default without clustering</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>SimpleTriggerImpl.ComputeNumTimesFiredBetween</code></td>
+<td><code>ComputeNumberOfTimesFiredBetween</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>SimpleTriggerSerializer</code></td>
+<td>In <code>Quartz.Serialization.Newtonsoft.Triggers</code> or <code>Quartz.Serialization.SystemTextJson.Triggers</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>SimpleTypeLoadHelper</code></td>
+<td><code>UseSimpleTypeLoader</code>, or your own <code>ITypeLoader</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoConstants</code></td>
+<td><code>AdoConstants</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.GetSelectNextMisfiredTriggersInStateToAcquireSql</code></td>
+<td><code>GetSelectMisfiredTriggersToRecoverSql</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.GetSelectNextTriggerToAcquireWithExecutionGroupSql</code></td>
+<td><code>GetSelectNextTriggerToAcquireSql</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.GetSelectNextTriggerToAcquireWithPreferredNodeOnlySql</code></td>
+<td><code>GetSelectNextTriggerToAcquireSql</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.GetSelectNextTriggerToAcquireWithPreferredNodeSql</code></td>
+<td><code>GetSelectNextTriggerToAcquireSql</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.GetStorableJobTypeName</code></td>
+<td><code>new JobType(type).FullName</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.IsTriggerCurrentlyExecuting(conn, name, group)</code></td>
+<td>The same, with a <code>TriggerKey</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.SchedulerNameLiteral</code></td>
+<td>None: the name is a SQL parameter</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.SupportsExecutionGroupColumn</code></td>
+<td>None: the column is required</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.SupportsMisfireOriginalFireTimeColumn</code></td>
+<td>None: the column is required</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdAdoDelegate.SupportsPreferredNodeColumn</code></td>
+<td>None: the column is required</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdJobRunShellFactory</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdRowLockSemaphore</code></td>
+<td><code>SelectForUpdateLockHandler</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>StdScheduler</code></td>
+<td>Resolve <code>IScheduler</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory</code></td>
+<td><code>QuartzSchedulerBuilder.Create().UseProperties(properties)</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.AutoGenerateInstanceId</code></td>
+<td><code>QuartzSchedulerOptions.GenerateInstanceId</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.ConfigurationSectionName</code></td>
+<td>None: use <code>IConfiguration</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.DefaultInstanceId</code></td>
+<td><code>QuartzSchedulerOptions.DefaultInstanceId</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.GetDBConnectionManager</code></td>
+<td>Resolve <code>IDbProvider</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.GetDefaultScheduler</code></td>
+<td>Inject <code>IScheduler</code>, or keep the one you built</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.GetNamedConnectionString</code></td>
+<td><code>DataSourceOptions.ConnectionStringName</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.GetSchedulerRepository</code></td>
+<td>Resolve <code>ISchedulerRepository</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.Initialize</code></td>
+<td><code>QuartzSchedulerBuilder.UseProperties</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.Instantiate</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.InstantiateType</code></td>
+<td>Register the type in the container</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.IsSupportedConfigurationKey</code></td>
+<td>The key <code>quartz.checkConfiguration</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.LoadType</code></td>
+<td><code>ITypeLoader</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertiesFile</code></td>
+<td>None: the file is not read</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyCheckConfiguration</code></td>
+<td>Key <code>quartz.checkConfiguration</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyDataSourceConnectionString</code></td>
+<td><code>DataSourceOptions.ConnectionString</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyDataSourceConnectionStringName</code></td>
+<td><code>DataSourceOptions.ConnectionStringName</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyDataSourcePrefix</code></td>
+<td><code>DataSourceOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyDataSourceProvider</code></td>
+<td><code>DataSourceOptions.Provider</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyDbProvider</code></td>
+<td>The metadata argument of <code>UseGenericDatabase</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyDbProviderType</code></td>
+<td><code>UseConnectionProvider&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyExecutionLimitPrefix</code></td>
+<td><code>UseExecutionLimits</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyJobListenerPrefix</code></td>
+<td><code>AddJobListener&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyJobStoreDbRetryInterval</code></td>
+<td><code>AdoJobStoreOptions.DbRetryInterval</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyJobStoreLockHandlerPrefix</code></td>
+<td><code>UseLockHandler&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyJobStoreLockHandlerType</code></td>
+<td><code>UseLockHandler&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyJobStorePrefix</code></td>
+<td><code>AdoJobStoreOptions</code> or <code>InMemoryJobStoreOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyJobStoreType</code></td>
+<td><code>UseInMemoryStore</code>, <code>UsePersistentStore</code> or <code>UseJobStore</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyListenerType</code></td>
+<td><code>AddJobListener&lt;T&gt;()</code> or <code>AddTriggerListener&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyObjectSerializer</code></td>
+<td><code>UseSerializer&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyPluginPrefix</code></td>
+<td><code>AddPlugin&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyPluginType</code></td>
+<td><code>AddPlugin&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerBatchTimeWindow</code></td>
+<td><code>QuartzSchedulerOptions.BatchTriggerAcquisitionFireAheadTimeWindow</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerContextPrefix</code></td>
+<td><code>QuartzSchedulerOptions.Context</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerExporterPrefix</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerExporterType</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerIdleWaitTime</code></td>
+<td><code>QuartzSchedulerOptions.IdleWaitTime</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerInstanceId</code></td>
+<td><code>QuartzSchedulerOptions.InstanceId</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerInstanceIdGeneratorPrefix</code></td>
+<td><code>UseInstanceIdGenerator&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerInstanceIdGeneratorType</code></td>
+<td><code>UseInstanceIdGenerator&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerInstanceName</code></td>
+<td><code>QuartzSchedulerOptions.InstanceName</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerInterruptJobsOnShutdown</code></td>
+<td><code>QuartzSchedulerOptions.ShutdownJobInterruption</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerInterruptJobsOnShutdownWithWait</code></td>
+<td><code>QuartzSchedulerOptions.ShutdownJobInterruption</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerJobFactoryPrefix</code></td>
+<td><code>UseJobFactory&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerJobFactoryType</code></td>
+<td><code>UseJobFactory&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerMakeSchedulerThreadDaemon</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerMaxBatchSize</code></td>
+<td><code>QuartzSchedulerOptions.MaxBatchSize</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerName</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerProxy</code></td>
+<td>The <code>Quartz.HttpClient</code> package</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerProxyType</code></td>
+<td>The <code>Quartz.HttpClient</code> package</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerThreadName</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertySchedulerTypeLoadHelperType</code></td>
+<td><code>UseTypeLoader&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyTablePrefix</code></td>
+<td><code>AdoJobStoreOptions.TablePrefix</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyThreadExecutor</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyThreadExecutorType</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyThreadPoolPrefix</code></td>
+<td><code>ThreadPoolOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyThreadPoolType</code></td>
+<td><code>UseThreadPool&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.PropertyTriggerListenerPrefix</code></td>
+<td><code>AddTriggerListener&lt;T&gt;()</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.SystemPropertyAsInstanceId</code></td>
+<td>The value <code>SYS_PROP</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.ValidateConfiguration</code></td>
+<td>The key <code>quartz.checkConfiguration</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>StringExtensions</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap</code></td>
+<td><code>JobDataMap</code> or <code>SchedulerContext</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.GetChar</code></td>
+<td><code>Get&lt;char&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.GetDateTime</code></td>
+<td><code>Get&lt;DateTime&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.GetGuid</code></td>
+<td><code>Get&lt;Guid&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.GetKeys</code></td>
+<td><code>Keys</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.GetNullableGuid</code></td>
+<td><code>TryGet&lt;Guid&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.GetTimeSpan</code></td>
+<td><code>Get&lt;TimeSpan&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.TryGetChar</code></td>
+<td><code>TryGet&lt;char&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.TryGetDateTime</code></td>
+<td><code>TryGet&lt;DateTime&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.TryGetGuid</code></td>
+<td><code>TryGet&lt;Guid&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.TryGetNullableGuid</code></td>
+<td><code>TryGet&lt;Guid&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringKeyDirtyFlagMap.TryGetTimeSpan</code></td>
+<td><code>TryGet&lt;TimeSpan&gt;</code></td>
+<td><a href="/docs/4.x/upgrade/jobs/">Jobs</a></td>
+</tr>
+<tr>
+<td><code>StringMatcher&lt;T&gt;</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>StringOperator</code></td>
+<td>In <code>Quartz</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>StructuredLoggingJobHistoryPlugin</code></td>
+<td>In <code>Quartz.Plugins.History</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>StructuredLoggingTriggerHistoryPlugin</code></td>
+<td>In <code>Quartz.Plugins.History</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>SystemPropertyInstanceIdGenerator</code></td>
+<td>The value <code>SYS_PROP</code> of <code>quartz.scheduler.instanceId</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>SystemTextJsonObjectSerializer</code></td>
+<td>In <code>Quartz.Impl</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>SystemTextJsonObjectSerializer.AddCalendarSerializer</code></td>
+<td><code>SystemTextJsonSerializerRegistry</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>SystemTextJsonObjectSerializer.AddTriggerSerializer</code></td>
+<td><code>SystemTextJsonSerializerRegistry</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>SystemTextJsonSerializerOptions</code></td>
+<td><code>SystemTextJsonSerializerRegistry</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>SystemTime</code></td>
+<td><code>TimeProvider</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TaskSchedulingThreadPool</code></td>
+<td>In <code>Quartz.Impl</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TaskSchedulingThreadPool.DefaultMaxConcurrency</code></td>
+<td><code>ThreadPoolOptions.DefaultMaxConcurrency</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TaskSchedulingThreadPool.ThreadCount</code></td>
+<td><code>MaxConcurrency</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TaskSchedulingThreadPool.ThreadPriority</code></td>
+<td>None</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TimeOfDay</code></td>
+<td><code>TimeOnly</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TimeOfDay.Before</code></td>
+<td>The <code>&lt;</code> operator</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TimeOfDay.HourAndMinuteOfDay</code></td>
+<td><code>new TimeOnly(h, m)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TimeOfDay.HourMinuteAndSecondOfDay</code></td>
+<td><code>new TimeOnly(h, m, s)</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TimeZoneConverterPlugin</code></td>
+<td><code>UseTimeZoneConverter()</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>TimeZoneUtil</code></td>
+<td><code>TimeZones</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TimeZoneUtil.ConvertTime</code></td>
+<td><code>TimeZoneInfo.ConvertTime</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TimeZoneUtil.CustomResolver</code></td>
+<td><code>TimeZones.AddResolver</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TimeZoneUtil.FindTimeZoneById</code></td>
+<td><code>TimeZones.FindById</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TimeZoneUtil.GetUtcOffset</code></td>
+<td><code>TimeZones.GetUtcOffset</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TriggerAcquireResult.JobType</code></td>
+<td><code>JobTypeName</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TriggerAcquireResult.TriggerGroup</code></td>
+<td><code>TriggerKey.Group</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TriggerAcquireResult.TriggerName</code></td>
+<td><code>TriggerKey.Name</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TriggerDetailDto</code></td>
+<td><code>ITrigger</code></td>
+<td><a href="/docs/4.x/upgrade/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>TriggerExtensions</code></td>
+<td><code>TriggerConfiguratorExtensions</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TriggerFiredBundle</code></td>
+<td>In <code>Quartz.Extensibility</code>. An object initializer replaces the constructor</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TriggerFiredBundle.PrevFireTimeUtc</code></td>
+<td><code>PreviousFireTimeUtc</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TriggerFiredResult</code></td>
+<td>In <code>Quartz.Extensibility</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TriggerListenerSupport</code></td>
+<td><code>ITriggerListener</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>TriggerSerializer&lt;T&gt;</code></td>
+<td>In <code>Quartz.Serialization.Newtonsoft.Triggers</code> or <code>Quartz.Serialization.SystemTextJson.Triggers</code></td>
+<td><a href="/docs/4.x/upgrade/serialization/">Serialization</a></td>
+</tr>
+<tr>
+<td><code>TriggerStatus</code></td>
+<td><code>StoredTriggerHeader</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>TriggerTimeComparator</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TriggerUtils</code></td>
+<td><code>TriggerFireTimes</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TriggerUtils.ComputeEndTimeToAllowParticularNumberOfFirings</code></td>
+<td><code>TriggerFireTimes.ComputeEndTimeForCount</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TriggerUtils.ComputeFireTimes</code></td>
+<td><code>TriggerFireTimes.Compute</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TriggerUtils.ComputeFireTimesBetween</code></td>
+<td><code>TriggerFireTimes.ComputeBetween</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>TriggerWrapper</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>UnableToInterruptJobException</code></td>
+<td>None: nothing throws it</td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>UpdateLockRowSemaphore</code></td>
+<td><code>UpdateRowLockHandler</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>UpdateLockRowSemaphoreMOT</code></td>
+<td><code>SqlServerMemoryOptimizedUpdateRowLockHandler</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>ValidationException</code></td>
+<td><code>SchedulingDataValidationException</code></td>
+<td><a href="/docs/4.x/upgrade/scheduler/">Scheduler</a></td>
+</tr>
+<tr>
+<td><code>WeeklyCalendar.SetDayExcluded</code></td>
+<td><code>AddExcludedDay</code> or <code>RemoveExcludedDay</code></td>
+<td><a href="/docs/4.x/upgrade/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td><code>XMLSchedulingDataProcessor</code></td>
+<td><code>UseXmlSchedulingConfiguration</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>XMLSchedulingDataProcessorPlugin</code></td>
+<td><code>XmlSchedulingDataProcessorPlugin</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>XMLSchedulingDataProcessorPlugin.JobFile</code></td>
+<td>None: internal</td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>XMLSchedulingDataProcessorPlugin.ProcessFile</code></td>
+<td><code>FileUpdated</code></td>
+<td><a href="/docs/4.x/upgrade/listeners/">Listeners</a></td>
+</tr>
+<tr>
+<td><code>XmlSchedulingOptions</code></td>
+<td><code>FileSchedulingOptions</code></td>
+<td><a href="/docs/4.x/upgrade/configuration/">Configuration</a></td>
+</tr>
+<tr>
+<td><code>ZeroSizeThreadPool</code></td>
+<td>In <code>Quartz.Impl</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+<tr>
+<td><code>ZeroSizeThreadPool.AvailableThreadCount</code></td>
+<td><code>PoolSize</code></td>
+<td><a href="/docs/4.x/upgrade/job-stores/">Stores</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sealed">Sealed classes<a class="heading-anchor" href="#sealed"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>You could derive from these on 3.x. Now the compiler reports <code>CS0509</code>, or <code>CS0506</code> for a member that is not virtual any more:</p>
+<table>
+<thead>
+<tr>
+<th>Sealed in 4.x</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The calendars, such as <code>HolidayCalendar</code></td>
+<td>Derive from <code>BaseCalendar</code>, or implement <code>ICalendar</code></td>
+</tr>
+<tr>
+<td><code>DefaultThreadPool</code>, <code>ZeroSizeThreadPool</code></td>
+<td>Derive from <code>TaskSchedulingThreadPool</code>, or implement <code>IThreadPool</code></td>
+</tr>
+<tr>
+<td><code>RAMJobStore</code></td>
+<td>Derive from <a href="/docs/4.x/upgrade/job-stores/#subclasses-of-a-shipped-store"><code>DelegatingJobStore</code></a></td>
+</tr>
+<tr>
+<td><code>LoggingJobHistoryPlugin</code>, <code>LoggingTriggerHistoryPlugin</code>, the XML plugin</td>
+<td>Implement <code>ISchedulerPlugin</code>. To change where the history goes, pass an <code>ILogger</code></td>
+</tr>
+<tr>
+<td><code>JobChainingJobListener</code></td>
+<td>Implement <code>IJobListener</code> and forward to one</td>
+</tr>
+<tr>
+<td><code>JobExecutionContextImpl</code></td>
+<td>Implement <code>IJobExecutionContext</code></td>
+</tr>
+<tr>
+<td>The trigger persistence delegates</td>
+<td>Derive from <code>SimplePropertiesTriggerPersistenceDelegateBase</code></td>
+</tr>
+<tr>
+<td><code>JobExecutionException</code>, <code>ObjectAlreadyExistsException</code>, <code>LockException</code> and other exceptions</td>
+<td>Throw your own exception around it</td>
+</tr>
+<tr>
+<td>Builders, matchers, <code>JobDataMap</code>, <code>CronExpression</code></td>
+<td>Write an extension method</td>
+</tr>
+</tbody>
+</table>
+<p>The trigger classes, such as <code>CronTriggerImpl</code>, are still open.</p>
+<h2 id="collisions">Names that collide<a class="heading-anchor" href="#collisions"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>These types are new in the namespace <code>Quartz</code>. If another library or your own code has the same name, the compiler reports <code>CS0104</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Also in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RetryPolicy</code></td>
+<td>Polly and other resilience libraries</td>
+</tr>
+<tr>
+<td><code>JsonSerializationException</code></td>
+<td>Newtonsoft.Json</td>
+</tr>
+<tr>
+<td><code>QuartzSchedulerOptions</code></td>
+<td>MassTransit</td>
+</tr>
+<tr>
+<td><code>TimeRange</code>, <code>MonthDay</code>, <code>PagedResult&lt;T&gt;</code>, <code>PagedQuery</code>, <code>ThreadPoolOptions</code>, <code>DataSourceOptions</code>, <code>JobType</code>, <code>SchedulerStatus</code></td>
+<td>Often your own code</td>
+</tr>
+</tbody>
+</table>
+<p>Say which one you mean at the top of the file: <code>using RetryPolicy = Polly.Retry.RetryPolicy;</code>.</p>
+<h2 id="parameters">Parameter names<a class="heading-anchor" href="#parameters"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Short parameter names were spelled out. This matters only for named arguments (<code>CS1739</code>): <code>cal</code> is <code>calendar</code>, <code>calName</code> is <code>calendarName</code>, <code>schedName</code> is <code>schedulerName</code>, <code>tz</code> and <code>timezone</code> are <code>timeZone</code>.</p>
+<h2 id="old-names">Old names in settings and data<a class="heading-anchor" href="#old-names"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A 3.x type name in a <code>….type</code> key or in the column <code>JOB_CLASS_NAME</code> still works, such as <code>Quartz.Job.SendMailJob, Quartz.Jobs</code>. Quartz logs a warning until you write the new name there. This covers the renamed namespaces, stores, lock handlers and plugins of Quartz. For your own classes, declare <a href="/docs/4.x/jobs/rename/">an alias</a>.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade from 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Behavior that changes silently</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/upgrade/rolling-from-3x/"><span>Previous</span> Side by side with 3.x</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/upgrade/releases/"><span>Next</span> Upgrade between 4.x releases</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#sealed">Sealed classes</a></li><li><a href="#collisions">Names that collide</a></li><li><a href="#parameters">Parameter names</a></li><li><a href="#old-names">Old names in settings and data</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

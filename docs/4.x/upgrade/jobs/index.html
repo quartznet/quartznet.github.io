@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobs, job data and job factories | Quartz.NET</title>
+  <meta name="description" content="How job classes, job data, job builders and job factories change from 3.x to 4.x.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/upgrade/jobs/">
+
+
+  <meta property="og:title" content="Jobs, job data and job factories">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How job classes, job data, job builders and job factories change from 3.x to 4.x.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/upgrade/jobs/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/migration-guide/">3.x</a></li>
+    <li><a href="/docs/2.x/migration-guide/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/" aria-current="page">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Upgrade</li>
+    <li>From 3.x</li>
+    <li><span aria-current="page">Jobs, job data and job factories</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Jobs, job data and job factories</h1>
+        
+<p class="lede">How job classes, job data, job builders and job factories change from 3.x to 4.x.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#tasks-changed-to-valuetask">Tasks changed to ValueTask</a></li><li><a href="#read-job-data">Read job data</a></li><li><a href="#write-job-data">Write job data</a></li><li><a href="#job-builders">Job builders</a></li><li><a href="#job-factories">Job factories</a></li><li><a href="#the-job-context">The job context</a></li><li><a href="#exceptions-from-a-job">Exceptions from a job</a></li><li><a href="#the-shipped-jobs">The shipped jobs</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>Every job class changes, but the change is one line. Job data and job factories need more care, because some of it compiles and then behaves differently.</p>
+<table>
+<thead>
+<tr>
+<th>You have</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any job</td>
+<td><a href="#tasks-changed-to-valuetask">Tasks changed to ValueTask</a></td>
+</tr>
+<tr>
+<td>Calls such as <code>GetIntValue</code></td>
+<td><a href="#read-job-data">Read job data</a></td>
+</tr>
+<tr>
+<td><code>PutAsString</code>, <code>SetJobData</code> or a map you build yourself</td>
+<td><a href="#write-job-data">Write job data</a></td>
+</tr>
+<tr>
+<td>Helpers that take a <code>JobBuilder</code></td>
+<td><a href="#job-builders">Job builders</a></td>
+</tr>
+<tr>
+<td>A job factory of your own</td>
+<td><a href="#job-factories">Job factories</a></td>
+</tr>
+<tr>
+<td><code>new JobExecutionException(…, true)</code></td>
+<td><a href="#exceptions-from-a-job">Exceptions from a job</a></td>
+</tr>
+<tr>
+<td><code>SendMailJob</code>, <code>DirectoryScanJob</code>, <code>NativeJob</code></td>
+<td><a href="#the-shipped-jobs">The shipped jobs</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tasks-changed-to-valuetask">Tasks changed to ValueTask<a class="heading-anchor" href="#tasks-changed-to-valuetask"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>Execute</code> returns <code>ValueTask</code> and takes a <code>CancellationToken</code>:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#982934;--1:#FA96A1">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">Task</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#613AA9;--1:#C0A5F3">IJobExecutionContext</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">context</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">public async ValueTask Execute(</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#633BAC;--1:#C2A8F3">IJobExecutionContext</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">context</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#633BAC;--1:#C2A8F3">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#982934;--1:#FA96A1">await</span><span style="--0:#24292E;--1:#E1E4E8"> httpClient.</span><span style="--0:#613AA9;--1:#C0A5F3">GetAsync</span><span style="--0:#24292E;--1:#E1E4E8">(url);</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#9B2A35;--1:#FB99A3">await</span><span style="--0:#24292E;--1:#E1E4E8"> httpClient.</span><span style="--0:#633BAC;--1:#C2A8F3">GetAsync</span><span style="--0:#24292E;--1:#E1E4E8">(url, cancellationToken);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public async Task Execute(IJobExecutionContext context)&#xA;public async ValueTask Execute(&#xA;    IJobExecutionContext context,&#xA;    CancellationToken cancellationToken = default)&#xA;{&#xA;    await httpClient.GetAsync(url);&#xA;    await httpClient.GetAsync(url, cancellationToken);&#xA;}">Copy</button></figure>
+<ul>
+<li><strong>Pass the token on.</strong> It is the same one as <code>context.CancellationToken</code>. The analyzer <code>CA2016</code> finds each call that does not forward it. A job that ignores it cannot be interrupted and delays the shutdown.</li>
+<li><strong>Everything else changed too.</strong> The members of <code>IScheduler</code>, the listeners, the plugins and the job factory all return <code>ValueTask</code>. A listener with an old signature still compiles, so read <a href="/docs/4.x/upgrade/listeners/#listeners-are-told-which-scheduler-is-calling">Listeners</a>.</li>
+</ul>
+<aside aria-label="Await a ValueTask once" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Await a ValueTask once</p>
+<div class="aside__content">
+<p>Do not await it twice, and do not read <code>.Result</code> before it has completed. To keep it, to combine it with <code>Task.WhenAll</code> or to block on it, call <code>.AsTask()</code> once and use that task.</p>
+</div>
+</aside>
+<h2 id="read-job-data">Read job data<a class="heading-anchor" href="#read-job-data"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The typed methods have one short name each. A value stored as text is parsed for you, so the <code>…FromString</code> methods are gone too:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetIntValue</code>, <code>GetLongValue</code>, <code>GetFloatValue</code>, <code>GetDoubleValue</code>, <code>GetBooleanValue</code></td>
+<td><code>GetInt</code>, <code>GetLong</code>, <code>GetFloat</code>, <code>GetDouble</code>, <code>GetBoolean</code></td>
+</tr>
+<tr>
+<td><code>GetDateTimeOffsetValue</code></td>
+<td><code>GetDateTimeOffset</code></td>
+</tr>
+<tr>
+<td><code>GetDateTime</code>, <code>GetTimeSpan</code>, <code>GetGuid</code>, <code>GetChar</code>, and the same with <code>Value</code></td>
+<td><code>Get&lt;DateTime&gt;</code>, <code>Get&lt;TimeSpan&gt;</code>, <code>Get&lt;Guid&gt;</code>, <code>Get&lt;char&gt;</code></td>
+</tr>
+<tr>
+<td><code>TryGetIntValue</code> and the like</td>
+<td><code>TryGetInt</code>. Without a short name, <code>TryGet&lt;Guid&gt;</code></td>
+</tr>
+<tr>
+<td><code>GetNullableGuid</code>, <code>GetNullableGuidValue</code></td>
+<td><code>TryGet&lt;Guid&gt;</code></td>
+</tr>
+<tr>
+<td><code>map.Get(key)</code></td>
+<td><code>map[key]</code>, or <code>TryGetValue</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Some reads give another answer.</strong> Read <a href="/docs/4.x/upgrade/behavior/#reading-job-data">the table of differences</a> before you replace the names.</li>
+<li><strong>Keep your own <code>TryGetValue&lt;T&gt;</code> extension</strong> if you have one. <code>TryGet&lt;T&gt;</code> converts, and yours may not.</li>
+<li><strong>The base classes are gone</strong>: <code>DirtyFlagMap</code> and <code>StringKeyDirtyFlagMap</code>. Type such a variable as <code>JobDataMap</code> or <code>IDictionary&lt;string, object?&gt;</code>.</li>
+<li><strong><code>JobDataMap</code> and <code>SchedulerContext</code> are sealed</strong>, and are no longer an untyped <code>IDictionary</code> or <code>ICollection</code>.</li>
+<li><strong><code>JobKey</code> and <code>TriggerKey</code> refuse <code>null</code></strong> as name or group, with an <code>ArgumentNullException</code>.</li>
+</ul>
+<p>In new jobs, declare the data as a type with <a href="/docs/4.x/jobs/data/"><code>IJob&lt;TInput&gt;</code></a>. Do not convert a stored job in one step: triggers from 3.x have no typed input, and such a run fails. Until they are gone, read both forms:</p>
+<!-- snippet: sample_upgrade_jobs_drain_old_data -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">context</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">JobDataMap</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">data</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> context.MergedJobDataMap;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">Invoice</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">invoice</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> context.</span><span style="--0:#6F42C1;--1:#B392F0">TryGetInput</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">out</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Invoice</span><span style="--0:#24292E;--1:#E1E4E8">? </span><span style="--0:#6F42C1;--1:#B392F0">input</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">&amp;&amp;</span><span style="--0:#24292E;--1:#E1E4E8"> input </span><span style="--0:#BF3441;--1:#F97583">is</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">not</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> input</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Invoice</span><span style="--0:#24292E;--1:#E1E4E8">(data.</span><span style="--0:#6F42C1;--1:#B392F0">GetString</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;customer&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span><span style="--0:#BF3441;--1:#F97583">!</span><span style="--0:#24292E;--1:#E1E4E8">, data.</span><span style="--0:#6F42C1;--1:#B392F0">GetString</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;subject&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span><span style="--0:#BF3441;--1:#F97583">!</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Send</span><span style="--0:#24292E;--1:#E1E4E8">(invoice, cancellationToken);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public ValueTask Execute(&#xA;    IJobExecutionContext context,&#xA;    CancellationToken cancellationToken = default)&#xA;{&#xA;    JobDataMap data = context.MergedJobDataMap;&#xA;&#xA;    Invoice invoice = context.TryGetInput(out Invoice? input) &amp;&amp; input is not null&#xA;        ? input&#xA;        : new Invoice(data.GetString(&quot;customer&quot;)!, data.GetString(&quot;subject&quot;)!);&#xA;&#xA;    return Send(invoice, cancellationToken);&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<h2 id="write-job-data">Write job data<a class="heading-anchor" href="#write-job-data"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong><code>UsingJobData(key, value)</code></strong> is one method for all types. Your calls compile. It also takes the property: <code>UsingJobData(x =&gt; x.Retries, 3)</code>.</li>
+<li><strong><code>SetJobData(map)</code></strong> is gone. <code>UsingJobData(map)</code> merges into what the builder has, so start with a new builder to replace it.</li>
+<li><strong><code>PutAsString</code></strong> writes a <code>DateTime</code> and a <code>DateTimeOffset</code> in the round-trip format, such as <code>2026-01-02T15:04:05.0000000</code>. Check other programs that read this column.</li>
+<li><strong><code>PutAsString(key, text)</code></strong> does not compile. Write <code>map[key] = text</code>.</li>
+<li><strong><code>PutAsString(key, guid)</code></strong> with a <code>Guid?</code> does not compile. Pass the value, or call <code>map.Remove(key)</code>.</li>
+<li><strong><code>new JobDataMap(IDictionary)</code></strong> takes only a dictionary of <code>string</code> to <code>object?</code>.</li>
+<li><strong><code>Dirty</code> and <code>ClearDirtyFlag()</code></strong> are gone. To force a rewrite, add the entry <code>SchedulerConstants.ForceJobDataMapDirty</code> to the dictionary that you build the map from.</li>
+<li><strong>Two maps are equal</strong> if their values are equal. 3.x compared only the keys. A changed nested map is now saved.</li>
+</ul>
+<h2 id="job-builders">Job builders<a class="heading-anchor" href="#job-builders"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The builder types carry the job type: <code>JobBuilder&lt;TJob&gt;</code>, <code>TriggerBuilder&lt;TJob&gt;</code>, <code>IJobConfigurator&lt;TJob&gt;</code> and <code>ITriggerConfigurator&lt;TJob&gt;</code>. Chained calls stay as they are. A variable or a helper needs the new type:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#613AA9;--1:#C0A5F3">Action</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#613AA9;--1:#C0A5F3">ITriggerConfigurator</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#613AA9;--1:#C0A5F3">hourly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">t</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> t.</span><span style="--0:#613AA9;--1:#C0A5F3">StartNow</span><span style="--0:#24292E;--1:#E1E4E8">().</span><span style="--0:#613AA9;--1:#C0A5F3">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 * * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line del"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#613AA9;--1:#C0A5F3">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#613AA9;--1:#C0A5F3">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(hourly);</span></span>
+<span class="line ins"><span style="--0:#9B2A35;--1:#FB99A3">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">void</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">Hourly</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#633BAC;--1:#C2A8F3">TJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#633BAC;--1:#C2A8F3">ITriggerConfigurator</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#633BAC;--1:#C2A8F3">TJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#633BAC;--1:#C2A8F3">t</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#9B2A35;--1:#FB99A3">where</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">TJob</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#633BAC;--1:#C2A8F3">IJob</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#9B2A35;--1:#FB99A3">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> t.</span><span style="--0:#633BAC;--1:#C2A8F3">StartNow</span><span style="--0:#24292E;--1:#E1E4E8">().</span><span style="--0:#633BAC;--1:#C2A8F3">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 * * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#633BAC;--1:#C2A8F3">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#633BAC;--1:#C2A8F3">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Hourly);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Action&lt;ITriggerConfigurator&gt; hourly = t =&gt; t.StartNow().WithCronSchedule(&quot;0 0 * * * ?&quot;);&#xA;q.ScheduleJob&lt;SendDigest&gt;(hourly);&#xA;static void Hourly&lt;TJob&gt;(ITriggerConfigurator&lt;TJob&gt; t) where TJob : IJob&#xA;    =&gt; t.StartNow().WithCronSchedule(&quot;0 0 * * * ?&quot;);&#xA;q.ScheduleJob&lt;SendDigest&gt;(Hourly);">Copy</button></figure>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JobBuilder.Create(type)</code></td>
+<td><code>JobBuilder.Create().OfType(type)</code></td>
+</tr>
+<tr>
+<td><code>JobBuilder</code> as a type</td>
+<td><code>JobBuilder&lt;IJob&gt;</code>, from <code>JobBuilder.Create()</code></td>
+</tr>
+<tr>
+<td><code>jobDetail.JobType</code> as a <code>Type</code></td>
+<td><code>jobDetail.JobType.Type</code>. It can throw if the class cannot be loaded</td>
+</tr>
+<tr>
+<td>A job type from a name</td>
+<td><code>.OfType((JobType) typeName)</code></td>
+</tr>
+<tr>
+<td><code>JobKey.Create(name, group)</code></td>
+<td><code>new JobKey(name, group)</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>JobBuilder.Create&lt;TJob&gt;().OfType(type)</code> throws if the type is not a <code>TJob</code>. So does <code>ForJob(job)</code> on a <code>TriggerBuilder&lt;TJob&gt;</code>.</li>
+<li>An <code>IJobDetail</code> of your own implements <code>WithJobData(map)</code> in place of <code>GetJobBuilder()</code>. It returns a copy with that data.</li>
+<li>A class name in the database that is not an <code>IJob</code> fails with a <code>JobInstantiationException</code>, before any of its code runs. It was an <code>InvalidCastException</code>.</li>
+<li>If you renamed or moved a job class, declare <a href="/docs/4.x/jobs/rename/">an alias</a>. You no longer need your own <code>ITypeLoadHelper</code> for that.</li>
+<li><code>[DisallowConcurrentExecution]</code> on an interface now also counts when a database store fetches triggers.</li>
+<li>A trimmed build reports <code>IL2xxx</code> for a <code>Type</code> variable that you pass as a job type. See <a href="/docs/4.x/configuration/native-aot/">Native AOT</a>.</li>
+</ul>
+<h2 id="job-factories">Job factories<a class="heading-anchor" href="#job-factories"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The factory is part of the configuration, so <code>scheduler.JobFactory = …</code> is gone:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#24292E;--1:#E1E4E8">scheduler.JobFactory </span><span style="--0:#982934;--1:#FA96A1">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">TenantJobFactory</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#633BAC;--1:#C2A8F3">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#633BAC;--1:#C2A8F3">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#633BAC;--1:#C2A8F3">UseJobFactory</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#9B2A35;--1:#FB99A3">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">TenantJobFactory</span><span style="--0:#24292E;--1:#E1E4E8">()));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="scheduler.JobFactory = new TenantJobFactory();&#xA;services.AddQuartz(q =&gt; q.UseJobFactory(new TenantJobFactory()));">Copy</button></figure>
+<p><strong>You may not need one.</strong> Jobs come from the container, in a scope of their own. To prepare that scope, for example to set the tenant, use a callback:</p>
+<!-- snippet: sample_upgrade_jobs_scope -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureJobScope</span><span style="--0:#24292E;--1:#E1E4E8">((</span><span style="--0:#6F42C1;--1:#B392F0">scope</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">bundle</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">scheduler</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">CurrentTenant.Name.Value </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> bundle.Trigger.Key.Group));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.ConfigureJobScope((scope, bundle, scheduler) =&gt;&#xA;    CurrentTenant.Name.Value = bundle.Trigger.Key.Group));">Copy</button></figure>
+<!-- endSnippet -->
+<p>It runs before the job is created. An <code>AsyncLocal</code> that it sets is visible in <code>Execute</code>.</p>
+<p>If you keep your factory:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IJob NewJob(bundle, scheduler)</code></td>
+<td><code>ValueTask&lt;JobScope&gt; CreateJob(bundle, scheduler, cancellationToken)</code></td>
+</tr>
+<tr>
+<td><code>void ReturnJob(job)</code></td>
+<td><code>ValueTask ReturnJob(scope, cancellationToken)</code></td>
+</tr>
+<tr>
+<td><code>InstantiateJob</code> in a subclass</td>
+<td><code>CreateJobInstance</code>, which returns a <code>ValueTask&lt;JobScope&gt;</code></td>
+</tr>
+<tr>
+<td><code>IJobWrapper</code></td>
+<td>Gone. <code>context.JobInstance</code> is your job</td>
+</tr>
+<tr>
+<td><code>WarnIfPropertyNotFound</code>, <code>ThrowIfPropertyNotFound</code></td>
+<td><code>PropertyMismatchBehavior</code>: <code>Ignore</code> (the default), <code>Warn</code> or <code>Throw</code></td>
+</tr>
+<tr>
+<td><code>JobFactoryOptions.CreateScope</code>, <code>AllowDefaultConstructor</code></td>
+<td>Gone. Each run has a scope, and a job that is not registered is created too</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>JobScope</code> holds the job and whatever you need to clean up, such as a service scope. You get it back in <code>ReturnJob</code>.</p>
+<aside aria-label="Two traps in a factory" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Two traps in a factory</p>
+<div class="aside__content">
+<ul>
+<li><strong>A job that is disposed twice.</strong> <code>SimpleJobFactory.ReturnJob</code> disposes the job and then the state. If the job came from the scope, both dispose it. Create it with <code>ActivatorUtilities.CreateInstance</code>, or override <code>ReturnJob</code>.</li>
+<li><strong>A lost <code>AsyncLocal</code>.</strong> Do not make <code>CreateJob</code> or <code>CreateJobInstance</code> an <code>async</code> method if it sets one. The value is gone when the method returns.</li>
+</ul>
+</div>
+</aside>
+<p><strong>Entries of <code>scheduler.Context</code> no longer fill job properties.</strong> The property keeps its default, without an error. Read <code>context.Scheduler.Context</code> in the job, or override <code>BuildJobDataMap</code> in the factory.</p>
+<p><strong>A dependency that exists only after startup</strong>, such as a connected message bus, was a reason to set the factory late. Now give the factory an <code>IServiceProvider</code> and ask for the service in <code>CreateJob</code>, which runs for each job.</p>
+<h2 id="the-job-context">The job context<a class="heading-anchor" href="#the-job-context"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><code>context.Put</code> and <code>context.Get</code> are gone. For a listener, set <code>context.Result</code>. In one run, use a scoped service.</li>
+<li><code>context.RecoveringTriggerKey</code> is <code>null</code> when the run is not a recovery. 3.x threw.</li>
+<li><code>IncrementRefireCount()</code> and the setter of <code>JobRunTime</code> are internal.</li>
+<li><code>ICancellableJobExecutionContext</code> is gone. Call <code>scheduler.InterruptFireInstance(context.FireInstanceId)</code>.</li>
+</ul>
+<h2 id="exceptions-from-a-job">Exceptions from a job<a class="heading-anchor" href="#exceptions-from-a-job"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The flags are properties, set where you throw:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#982934;--1:#FA96A1">throw</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">JobExecutionException</span><span style="--0:#24292E;--1:#E1E4E8">(message, exception, </span><span style="--0:#004FA9;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line ins"><span style="--0:#9B2A35;--1:#FB99A3">throw</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">JobExecutionException</span><span style="--0:#24292E;--1:#E1E4E8">(message, exception) { RefireImmediately </span><span style="--0:#9B2A35;--1:#FB99A3">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#0051AC;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8"> };</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="throw new JobExecutionException(message, exception, true);&#xA;throw new JobExecutionException(message, exception) { RefireImmediately = true };">Copy</button></figure>
+<p><code>JobExecutionException</code> is sealed. To give a listener more, throw it around an exception of your own, or fill <code>Exception.Data</code>. To run a failed job again after a delay, use a <a href="/docs/4.x/jobs/retries/">retry policy</a>.</p>
+<h2 id="the-shipped-jobs">The shipped jobs<a class="heading-anchor" href="#the-shipped-jobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Each job in <code>Quartz.Jobs</code> has an options class, such as <code>UsingDirectoryScanOptions(new DirectoryScanOptions { … })</code>. The old job data keys still work, and jobs stored by 3.x run as before. See <a href="/docs/4.x/integrations/quartz-jobs/">Quartz.Jobs</a>.</p>
+<aside aria-label="Move the SMTP password out of job data" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Move the SMTP password out of job data</p>
+<div class="aside__content">
+<p>A database store saves it as readable data, and the dashboard shows it. Register a <code>CredentialCache</code> for your mail server instead. <code>SendMailJob</code> refuses to send with a bare <code>NetworkCredential</code>, because that would answer any host that a job names. The old keys still work, with a warning.</p>
+</div>
+</aside>
+<!-- snippet: sample_upgrade_jobs_smtp_credentials -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">CredentialCache</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">credentials</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">credentials.</span><span style="--0:#6F42C1;--1:#B392F0">Add</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;smtp.example.com&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">587</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Basic&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">NetworkCredential</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Configuration[</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Smtp:User&quot;</span><span style="--0:#24292E;--1:#E1E4E8">],</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">builder.Configuration[</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Smtp:Password&quot;</span><span style="--0:#24292E;--1:#E1E4E8">]));</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddSingleton</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ICredentialsByHost</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(credentials);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="CredentialCache credentials = new();&#xA;credentials.Add(&quot;smtp.example.com&quot;, 587, &quot;Basic&quot;, new NetworkCredential(&#xA;    builder.Configuration[&quot;Smtp:User&quot;],&#xA;    builder.Configuration[&quot;Smtp:Password&quot;]));&#xA;&#xA;builder.Services.AddSingleton&lt;ICredentialsByHost&gt;(credentials);">Copy</button></figure>
+<!-- endSnippet -->
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DirectoryScanJob</code></td>
+<td>Finds its listener only under <code>IDirectoryScanListener</code>, by key, or in <code>scheduler.Context</code>. <code>AddSingleton&lt;InboxListener&gt;()</code> alone is not enough</td>
+</tr>
+<tr>
+<td><code>IDirectoryScanListener</code></td>
+<td>Both methods return <code>ValueTask</code> and take a token</td>
+</tr>
+<tr>
+<td><code>IDirectoryProvider</code></td>
+<td><code>GetDirectoriesToScan</code> returns a <code>List&lt;string&gt;</code></td>
+</tr>
+<tr>
+<td><code>DirectoryScanJob.GetUpdatedOrNewFiles</code></td>
+<td>Private. The listener gets the files</td>
+</tr>
+<tr>
+<td><code>FileScanJob.GetLastModifiedDate</code></td>
+<td><code>GetLastModifiedTime</code>, a <code>DateTimeOffset?</code>. <code>null</code> means there is no file</td>
+</tr>
+<tr>
+<td><code>SendMailJob.Send</code></td>
+<td>Returns <code>ValueTask</code> and takes a token</td>
+</tr>
+<tr>
+<td><code>SendMailJob.BuildMessageFromParameters</code></td>
+<td><code>BuildMessage(SendMailOptions)</code>. <code>GetRequiredParameter</code> and <code>GetOptionalParameter</code> are gone</td>
+</tr>
+<tr>
+<td><code>MailInfo</code></td>
+<td>A top-level class, set once. <code>SmtpUserName</code> and <code>SmtpPassword</code> are <code>Credentials</code></td>
+</tr>
+<tr>
+<td><code>NativeJob</code></td>
+<td>Redirects the output only if <code>ConsumeStreams</code> is on. Before, a process with much output could hang</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/upgrade/configuration/"><span>Previous</span> Configuration and hosting</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/upgrade/schedules/"><span>Next</span> Triggers, schedules and time</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#tasks-changed-to-valuetask">Tasks changed to ValueTask</a></li><li><a href="#read-job-data">Read job data</a></li><li><a href="#write-job-data">Write job data</a></li><li><a href="#job-builders">Job builders</a></li><li><a href="#job-factories">Job factories</a></li><li><a href="#the-job-context">The job context</a></li><li><a href="#exceptions-from-a-job">Exceptions from a job</a></li><li><a href="#the-shipped-jobs">The shipped jobs</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

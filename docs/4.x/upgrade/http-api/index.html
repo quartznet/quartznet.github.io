@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP API and dashboard | Quartz.NET</title>
+  <meta name="description" content="What changes for the 3.x dashboard, Quartz.AspNetCore and remoting when you upgrade to 4.x.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/upgrade/http-api/">
+
+
+  <meta property="og:title" content="HTTP API and dashboard">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="What changes for the 3.x dashboard, Quartz.AspNetCore and remoting when you upgrade to 4.x.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/upgrade/http-api/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/migration-guide/">3.x</a></li>
+    <li><a href="/docs/2.x/migration-guide/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/" aria-current="page">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Upgrade</li>
+    <li>From 3.x</li>
+    <li><span aria-current="page">HTTP API and dashboard</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>HTTP API and dashboard</h1>
+        
+<p class="lede">What changes for the 3.x dashboard, Quartz.AspNetCore and remoting when you upgrade to 4.x.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#say-who-may-open-the-dashboard">Say who may open the dashboard</a></li><li><a href="#what-mapquartzdashboard-returns">What MapQuartzDashboard returns</a></li><li><a href="#hosting-and-health-checks">Hosting and health checks</a></li><li><a href="#replace-remoting">Replace remoting</a></li><li><a href="#your-own-dashboard-data-source">Your own dashboard data source</a><ul><li><a href="#iquartzapiclient">IQuartzApiClient</a></li><li><a href="#idashboardhistorystore">IDashboardHistoryStore</a></li><li><a href="#hub-messages">Hub messages</a></li></ul></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>The dashboard keeps its package, its setup and its address, <code>/quartz</code>. You have to say who may open it. The <a href="/docs/4.x/http-api/">HTTP API</a> is new in 4.x, and replaces remoting.</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard without authorization</td>
+<td>The application does not start. <a href="#say-who-may-open-the-dashboard">Choose who may open it</a></td>
+</tr>
+<tr>
+<td><code>AuthorizationFilter</code>, <code>IDashboardAuthorizationFilter</code></td>
+<td><code>AuthorizationPolicy</code></td>
+</tr>
+<tr>
+<td><code>QuartzDashboardOptions.ApiPath</code></td>
+<td>Gone. Nothing used it</td>
+</tr>
+<tr>
+<td><code>AddQuartzServer(…)</code></td>
+<td><code>AddQuartzHostedService(…)</code>, and <code>AddHealthChecks().AddQuartz()</code></td>
+</tr>
+<tr>
+<td><code>quartz.scheduler.exporter.*</code>, <code>quartz.scheduler.proxy.*</code></td>
+<td><a href="#replace-remoting">HTTP API and client</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="say-who-may-open-the-dashboard">Say who may open the dashboard<a class="heading-anchor" href="#say-who-may-open-the-dashboard"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Whoever can use the dashboard can start jobs. In 3.x it was open to everyone unless you added authorization. 4.x checks this before the server listens, and the error names the ways to fix it. One of them is enough:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#613AA9;--1:#C0A5F3">MapQuartzDashboard</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#633BAC;--1:#C2A8F3">MapQuartzDashboard</span><span style="--0:#24292E;--1:#E1E4E8">().</span><span style="--0:#633BAC;--1:#C2A8F3">RequireAuthorization</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Operators&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="app.MapQuartzDashboard();&#xA;app.MapQuartzDashboard().RequireAuthorization(&quot;Operators&quot;);">Copy</button></figure>
+<ul>
+<li>Or set <code>AuthorizationPolicy</code> in <code>AddQuartzDashboard(options =&gt; …)</code>.</li>
+<li>Or give the application a fallback policy, or map the dashboard in a group with authorization.</li>
+<li>To leave it open on purpose, for example on your own computer, call <code>.AllowAnonymous()</code>.</li>
+</ul>
+<aside aria-label="An authorization filter did nothing" class="aside aside--caution"><p class="aside__title" aria-hidden="true">An authorization filter did nothing</p>
+<div class="aside__content">
+<p>3.x accepted an <code>IDashboardAuthorizationFilter</code> but never called it. If you relied on one, your dashboard was open. Move the rule to an ASP.NET Core policy, and name it in <code>AuthorizationPolicy</code>.</p>
+</div>
+</aside>
+<p>More options exist now: a policy for each scheduler, a policy for changes (4.8 and later), and a read-only mode. See <a href="/docs/4.x/operations/security/">Secure the dashboard, HTTP API and MCP</a>.</p>
+<h2 id="what-mapquartzdashboard-returns">What MapQuartzDashboard returns<a class="heading-anchor" href="#what-mapquartzdashboard-returns"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>It returns an <code>IEndpointConventionBuilder</code> for the pages and the live events of the dashboard, and for nothing else. In 3.x, <code>RequireAuthorization()</code> left the live events open.</p>
+<p>If you called a Blazor method on the result, such as one for render modes, call it on your own <code>MapRazorComponents</code>. Then pass that to <code>MapQuartzDashboard</code>. See <a href="/docs/4.x/dashboard/embed/">Put it in your application</a>.</p>
+<h2 id="hosting-and-health-checks">Hosting and health checks<a class="heading-anchor" href="#hosting-and-health-checks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>AddQuartzServer</code> did two things: it ran the scheduler and added a health check. Now these are two calls, and both are in the <code>Quartz</code> package. Remove <code>using Quartz.AspNetCore;</code>. If you do not use the HTTP API, remove the package too.</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#613AA9;--1:#C0A5F3">AddQuartzServer</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#613AA9;--1:#C0A5F3">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">=&gt;</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#633BAC;--1:#C2A8F3">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#633BAC;--1:#C2A8F3">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.WaitForJobsToComplete </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#633BAC;--1:#C2A8F3">AddHealthChecks</span><span style="--0:#24292E;--1:#E1E4E8">().</span><span style="--0:#633BAC;--1:#C2A8F3">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.Services.AddQuartzServer(options =&gt;&#xA;builder.Services.AddQuartzHostedService(options =&gt;&#xA;    options.WaitForJobsToComplete = true);&#xA;builder.Services.AddHealthChecks().AddQuartz();">Copy</button></figure>
+<ul>
+<li>The check is still called <code>quartz-scheduler</code>. For a scheduler with a name of its own it is <code>quartz-scheduler-&lt;name&gt;</code>.</li>
+<li>Give the tags of the check in its options: <code>AddQuartz(options =&gt; options.Tags.Add(&quot;ready&quot;))</code>.</li>
+<li>A scheduler in standby is <code>Degraded</code>, not <code>Healthy</code>.</li>
+</ul>
+<p>See <a href="/docs/4.x/operations/health/">Health checks and probes</a>.</p>
+<h2 id="replace-remoting">Replace remoting<a class="heading-anchor" href="#replace-remoting"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>3.x could control a scheduler in another process through .NET remoting, on .NET Framework only. 4.x refuses the <code>quartz.scheduler.exporter.*</code> and <code>quartz.scheduler.proxy.*</code> keys. Instead, serve the HTTP API in the process with the scheduler:</p>
+<!-- snippet: sample_upgrade_http_api_server -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Program.cs of the application with the scheduler</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">WebApplicationBuilder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">builder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> WebApplication.</span><span style="--0:#6F42C1;--1:#B392F0">CreateBuilder</span><span style="--0:#24292E;--1:#E1E4E8">(args);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureScheduler</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.InstanceName </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHttpApi</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">WebApplication</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">app</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#6F42C1;--1:#B392F0">MapQuartzHttpApi</span><span style="--0:#24292E;--1:#E1E4E8">().</span><span style="--0:#6F42C1;--1:#B392F0">RequireAuthorization</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">app.</span><span style="--0:#6F42C1;--1:#B392F0">Run</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Program.cs of the application with the scheduler&#xA;WebApplicationBuilder builder = WebApplication.CreateBuilder(args);&#xA;builder.AddQuartz(q =&gt; q.ConfigureScheduler(options =&gt;&#xA;    options.InstanceName = &quot;orders&quot;));&#xA;builder.Services.AddQuartzHostedService();&#xA;builder.Services.AddQuartzHttpApi();&#xA;&#xA;WebApplication app = builder.Build();&#xA;app.MapQuartzHttpApi().RequireAuthorization();&#xA;app.Run();">Copy</button></figure>
+<!-- endSnippet -->
+<p>And use the client in the other one:</p>
+<!-- snippet: sample_upgrade_http_api_client -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Program.cs of the application that controls it</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddHttpClient</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders-scheduler&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">client</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">client.BaseAddress </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Uri</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;https://orders.example.com/quartz-api/&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHttpClient</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">schedulerName</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">httpClientName</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders-scheduler&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Program.cs of the application that controls it&#xA;builder.Services.AddHttpClient(&quot;orders-scheduler&quot;, client =&gt;&#xA;    client.BaseAddress = new Uri(&quot;https://orders.example.com/quartz-api/&quot;));&#xA;builder.Services.AddQuartzHttpClient(&#xA;    schedulerName: &quot;orders&quot;,&#xA;    httpClientName: &quot;orders-scheduler&quot;);">Copy</button></figure>
+<!-- endSnippet -->
+<p>You get an <code>IScheduler</code>, as with remoting. Some members do not work from another process, for example <code>Context</code> and <code>ListenerManager</code>: they throw <code>NotSupportedException</code>. See <a href="/docs/4.x/http-api/client/">.NET client</a>.</p>
+<h2 id="your-own-dashboard-data-source">Your own dashboard data source<a class="heading-anchor" href="#your-own-dashboard-data-source"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>You need this only if you implemented one of these interfaces, or listen to the hub of the dashboard yourself. All methods return <code>ValueTask</code> and take a <code>CancellationToken</code>. Pairs of <code>group</code> and <code>name</code> are one <code>JobKeyDto</code> or <code>TriggerKeyDto</code>.</p>
+<h3 id="iquartzapiclient">IQuartzApiClient<a class="heading-anchor" href="#iquartzapiclient"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StartScheduler</code>, <code>StandbyScheduler</code>, <code>ShutdownScheduler</code></td>
+<td><code>Start</code>, <code>Standby</code>, <code>Shutdown</code></td>
+</tr>
+<tr>
+<td><code>GetJobKeys</code></td>
+<td><code>QueryJobs</code></td>
+</tr>
+<tr>
+<td><code>GetTriggerKeys</code></td>
+<td><code>QueryTriggers</code></td>
+</tr>
+<tr>
+<td><code>GetJob</code></td>
+<td><code>GetJobDetail</code></td>
+</tr>
+<tr>
+<td><code>GetJobTriggers</code></td>
+<td><code>GetTriggersOfJob</code></td>
+</tr>
+<tr>
+<td><code>GetCurrentlyExecutingJobs</code></td>
+<td><code>QueryFireInstances</code></td>
+</tr>
+<tr>
+<td><code>GetHistory</code></td>
+<td><code>QueryExecutions</code></td>
+</tr>
+<tr>
+<td><code>IsJobGroupPaused</code></td>
+<td><code>QueryJobGroups</code></td>
+</tr>
+<tr>
+<td><code>InterruptJob</code></td>
+<td><code>Interrupt</code></td>
+</tr>
+<tr>
+<td><code>TriggerJobWithData</code></td>
+<td><code>TriggerJob</code>, with a <code>JobDataMap</code></td>
+</tr>
+<tr>
+<td><code>PauseJobGroup</code>, <code>PauseTriggerGroup</code></td>
+<td><code>PauseJobGroupWith</code>, <code>PauseTriggerGroupWith</code></td>
+</tr>
+<tr>
+<td><code>IQuartzApiClientExecutionLimits</code></td>
+<td>Part of <code>IQuartzApiClient</code></td>
+</tr>
+<tr>
+<td><code>JsonElement</code> values</td>
+<td><code>ITrigger</code>, <code>ICalendar</code> and <code>JobDataMap</code></td>
+</tr>
+<tr>
+<td><code>InProcessQuartzApiClient</code></td>
+<td>Internal. Resolve <code>IQuartzApiClient</code></td>
+</tr>
+</tbody>
+</table>
+<p>New and required are <code>QueryTriggerGroups</code>, <code>QueryClusterNodes</code>, <code>QueryMisfires</code>, <code>CountMisfires</code> and <code>InterruptFireInstance</code>.</p>
+<h3 id="idashboardhistorystore">IDashboardHistoryStore<a class="heading-anchor" href="#idashboardhistorystore"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Add</code></td>
+<td><code>AddExecution</code></td>
+</tr>
+<tr>
+<td><code>GetPage</code></td>
+<td><code>QueryExecutions</code></td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td><code>AddMisfire</code>, <code>QueryMisfires</code>, <code>CountMisfires</code></td>
+</tr>
+<tr>
+<td><code>DashboardHistoryEntry.DurationMs</code></td>
+<td><code>Duration</code>, a <code>TimeSpan</code></td>
+</tr>
+</tbody>
+</table>
+<p>To keep the history in your database, you no longer need a store of your own: call <a href="/docs/4.x/operations/history/"><code>UseExecutionHistory()</code></a>. The history in memory keeps 24 hours and 2,000 rows for each scheduler. Change that with <code>HistoryRetention</code> and <code>HistoryMaxEntriesPerScheduler</code>.</p>
+<h3 id="hub-messages">Hub messages<a class="heading-anchor" href="#hub-messages"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<ul>
+<li>Every message has a <code>SchedulerInstanceId</code>: the server it came from.</li>
+<li><code>JobPaused</code> and <code>JobResumed</code> carry a <code>JobLifecycleDto</code>, <code>TriggerPaused</code> and <code>TriggerResumed</code> a <code>TriggerLifecycleDto</code>.</li>
+<li><code>SchedulerStateDto.State</code>, a string, is <code>Status</code>, a <code>SchedulerStatus</code>.</li>
+<li><code>JobExecutionResultDto.RunTimeMs</code> is <code>RunTime</code>, a <code>TimeSpan</code>.</li>
+</ul>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/dashboard/">Dashboard</a></li>
+<li><a href="/docs/4.x/http-api/">HTTP API</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/upgrade/job-stores/"><span>Previous</span> Custom stores, delegates and lock handlers</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/upgrade/serialization/"><span>Next</span> Serialization and trimming</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#say-who-may-open-the-dashboard">Say who may open the dashboard</a></li><li><a href="#what-mapquartzdashboard-returns">What MapQuartzDashboard returns</a></li><li><a href="#hosting-and-health-checks">Hosting and health checks</a></li><li><a href="#replace-remoting">Replace remoting</a></li><li><a href="#your-own-dashboard-data-source">Your own dashboard data source</a><ul><li><a href="#iquartzapiclient">IQuartzApiClient</a></li><li><a href="#idashboardhistorystore">IDashboardHistoryStore</a></li><li><a href="#hub-messages">Hub messages</a></li></ul></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

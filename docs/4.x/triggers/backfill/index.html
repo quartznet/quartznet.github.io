@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backfill past fire times | Quartz.NET</title>
+  <meta name="description" content="Run a job again for each time its trigger had in a past period.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/triggers/backfill/">
+
+
+  <meta property="og:title" content="Backfill past fire times">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Run a job again for each time its trigger had in a past period.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/triggers/backfill/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/how-tos/multiple-triggers/">3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/more-about-triggers/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/more-about-triggers/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/" aria-current="page">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Triggers</li>
+    <li><span aria-current="page">Backfill</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Backfill past fire times</h1>
+        
+<p class="lede">Run a job again for each time its trigger had in a past period.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#make-the-job-ready-for-it">Make the job ready for it</a></li><li><a href="#options">Options</a></li><li><a href="#which-times-are-found">Which times are found</a></li><li><a href="#run-it-again">Run it again</a></li><li><a href="#what-is-stored">What is stored</a></li><li><a href="#errors">Errors</a></li><li><a href="#avoid-sending-the-same-thing-twice">Avoid sending the same thing twice</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p><code>Backfill</code> finds the fire times a trigger had in a period and runs its job once for each (4.3 and later):</p>
+<!-- snippet: sample_triggers_backfill_range -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// The export did not run on September 1, 2 and 3</span></span>
+<span class="line"><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">BackfillResult</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.BackfillResult</span></span>
+</code></pre></figure><p>What one backfill found in its range and what it scheduled.</p>
+<p>Every slot found is either scheduled by this call or was already scheduled, so BackfillResult.SlotsFound is BackfillResult.Scheduled plus BackfillResult.AlreadyScheduled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">result</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) BackfillResult result</span></span>
+</code></pre></figure><p>The export did not run on September 1, 2 and 3</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">Backfill</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">TriggerKey</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerKey.</span><span style="--0:#6F42C1;--1:#B392F0">TriggerKey</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Names a trigger in the default group.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;export-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">from</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DateTimeOffset.</span><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> year, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> month, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> day, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> hour, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> minute, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> second, TimeSpan offset) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">9</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Initializes a new instance of the DateTimeOffset structure using the specified year, month, day, hour, minute, second, and offset.</p>
+<p>Exceptions:
+ArgumentException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">2026</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">9</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.TimeSpan</span></span>
+</code></pre></figure><p>Represents a time interval.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Zero</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">field</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan TimeSpan.Zero</span></span>
+</code></pre></figure><p>Represents the zero TimeSpan value. This field is read-only.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">to</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DateTimeOffset.</span><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> year, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> month, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> day, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> hour, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> minute, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> second, TimeSpan offset) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">9</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Initializes a new instance of the DateTimeOffset structure using the specified year, month, day, hour, minute, second, and offset.</p>
+<p>Exceptions:
+ArgumentException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">2026</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">9</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.TimeSpan</span></span>
+</code></pre></figure><p>Represents a time interval.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Zero</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">field</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan TimeSpan.Zero</span></span>
+</code></pre></figure><p>Represents the zero TimeSpan value. This field is read-only.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">BackfillOptions</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">BackfillOptions.</span><span style="--0:#6F42C1;--1:#B392F0">BackfillOptions</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Spacing</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan BackfillOptions.Spacing { get; init; }</span></span>
+</code></pre></figure><p>How far apart the firings start: the range's slot <code>i</code>, counted from 0, starts at now plus <code>i × Spacing</code>. Defaults to zero, which starts every slot now. A negative spacing is refused.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.TimeSpan</span></span>
+</code></pre></figure><p>Represents a time interval.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">long</span><span style="--0:#24292E;--1:#E1E4E8"> minutes) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Initializes a new instance of the TimeSpan structure to a specified number of minutes.</p>
+<p>Returns:
+Returns a TimeSpan that represents a specified number of minutes.</p>
+<p>Exceptions:
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">5</span><span style="--0:#24292E;--1:#E1E4E8">), </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">RequestedBy</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> BackfillOptions.RequestedBy { get; init; }</span></span>
+</code></pre></figure><p>Who asked for the backfill, recorded on each of its firings as FiringOccurrence.RequestedBy and ExecutionHistoryEntry.RequestedBy, cut to TriggerJobOptions.MaxRequestedByLength. A requester the original trigger's data carried is replaced, or removed when this is blank, so a backfill never records somebody else's.
+'RequestedBy' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;alice&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+<span class="line"></span>
+<span class="line"><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Console</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Console</span></span>
+</code></pre></figure><p>Represents the standard input, output, and error streams for console applications. This class cannot be inherited.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WriteLine</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> Console.</span><span style="--0:#6F42C1;--1:#B392F0">WriteLine</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> value) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">19</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Writes the specified string value, followed by the current line terminator, to the standard output stream.</p>
+<p>Exceptions:
+IOException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">$&quot;{</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">result</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) BackfillResult result</span></span>
+</code></pre></figure><p>The export did not run on September 1, 2 and 3
+'result' is not null here.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Scheduled</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> BackfillResult.Scheduled { get; }</span></span>
+</code></pre></figure><p>How many slots this call scheduled, one trigger each: the count of BackfillResult.ScheduledTriggers.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">} runs scheduled&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// The export did not run on September 1, 2 and 3&#xA;BackfillResult result = await scheduler.Backfill(&#xA;    new TriggerKey(&quot;export-orders&quot;),&#xA;    from: new DateTimeOffset(2026, 9, 1, 0, 0, 0, TimeSpan.Zero),&#xA;    to: new DateTimeOffset(2026, 9, 4, 0, 0, 0, TimeSpan.Zero),&#xA;    new BackfillOptions { Spacing = TimeSpan.FromMinutes(5), RequestedBy = &quot;alice&quot; },&#xA;    cancellationToken);&#xA;&#xA;Console.WriteLine($&quot;{result.Scheduled} runs scheduled&quot;);">Copy</button></figure>
+<!-- endSnippet -->
+<p>Use it after an outage, or when a job ran with wrong results. For runs that are missed from now on, set a <a href="/docs/4.x/triggers/misfires/">misfire instruction</a> instead.</p>
+<h2 id="make-the-job-ready-for-it">Make the job ready for it<a class="heading-anchor" href="#make-the-job-ready-for-it"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A backfilled run starts now, but it is for a time in the past. The job must ask which time that is (4.8 and later):</p>
+<!-- snippet: sample_triggers_backfill_job -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ExportOrders</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ExportOrders</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IOrderExport</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">export</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IOrderExport export</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask ExportOrders.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.DateTimeOffset</span></span>
+</code></pre></figure><p>Represents a point in time, typically expressed as a date and time of day, relative to Coordinated Universal Time (UTC).</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">night</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) DateTimeOffset night</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.
+'context' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">GetOccurrence</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) FiringOccurrence IJobExecutionContext.</span><span style="--0:#6F42C1;--1:#B392F0">GetOccurrence</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>The occurrence this firing serves, why it runs, and which attempt at it this is.</p>
+<p>The first that applies decides the origin:</p>
+<p>• FiringOrigin.Backfill when JobExecutionContextBackfillExtensions.GetBackfillSlot(IJobExecutionContext) answers a slot. The occurrence is the slot. A backfill of a firing that was itself asked for by hand is a backfill.
+• FiringOrigin.Manual when the trigger carries SchedulerConstants.ManualTrigger, as the one IScheduler.TriggerJob(JobKey, JobDataMap, CancellationToken) stores does. The occurrence is IJobExecutionContext.ScheduledFireTimeUtc, which for such a trigger is when the run was asked for.
+• FiringOrigin.Schedule otherwise. The occurrence is IJobExecutionContext.ScheduledFireTimeUtc: the same on every retry, and the missed time on a misfire catch-up.</p>
+<p>A recovery keeps the origin, occurrence and attempt of the firing it runs again: the recovery trigger carries that firing's job data, is scheduled for the time that firing was, and restores the attempt the fired-trigger row records (#4272). For firings a 4.9 node recorded, the row carries the occurrence and the attempt, so a recovery of a retry or a misfire catch-up serves the occurrence too; a row an older node wrote recovers at the time the attempt was due with attempt <code>0</code>.</p>
+<p>A firing with no scheduled fire time is taken to be due when it fired.</p>
+<p>FiringOccurrence.RequestedBy is read for a backfill or a manual firing only, from <code>QRTZ_REQUESTED_BY</code> on the trigger's own map, where TriggerJobOptions.RequestedBy and BackfillOptions.RequestedBy put it.</p>
+<p>The markers are read from IJobExecutionContext.Trigger's own JobDataMap, never the merged one, so a job whose own data happened to carry one does not make every firing of it look manual or backfilled.</p>
+<p>Two backfills of one slot answer the same, and their triggers share a key, because a backfill names its trigger after the slot. What tells them apart is IJobExecutionContext.ScheduledFireTimeUtc: the time each backfill started its firing, the same on every retry of it.</p>
+<p>Exceptions:
+ArgumentNullException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">().</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">OccurrenceUtc</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DateTimeOffset FiringOccurrence.OccurrenceUtc { get; init; }</span></span>
+</code></pre></figure><p>The occurrence, in UTC: the fire time the schedule named for FiringOrigin.Schedule, when the run was requested for FiringOrigin.Manual, and the slot for FiringOrigin.Backfill.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">export</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IOrderExport export</span></span>
+</code></pre></figure><p>'export' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Run</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">night</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) DateTimeOffset night</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed class ExportOrders(IOrderExport export) : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        DateTimeOffset night = context.GetOccurrence().OccurrenceUtc;&#xA;        return export.Run(night, cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>OccurrenceUtc</code> is right for ordinary runs too, also when they are late, retried or recovered.</p>
+<aside aria-label="A job that reads the clock" class="aside aside--caution"><p class="aside__title" aria-hidden="true">A job that reads the clock</p>
+<div class="aside__content">
+<p>A job that uses <code>DateTimeOffset.UtcNow</code> to choose its data exports tonight's orders three times.</p>
+</div>
+</aside>
+<p><code>GetOccurrence()</code> also says why the job runs:</p>
+<table>
+<thead>
+<tr>
+<th><code>Origin</code></th>
+<th>The run comes from</th>
+<th><code>OccurrenceUtc</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Schedule</code></td>
+<td>The trigger's schedule</td>
+<td>The planned time</td>
+</tr>
+<tr>
+<td><code>Manual</code></td>
+<td><code>TriggerJob</code></td>
+<td>When it was asked for</td>
+</tr>
+<tr>
+<td><code>Backfill</code></td>
+<td>A backfill</td>
+<td>The past fire time</td>
+</tr>
+</tbody>
+</table>
+<p>On 4.3 to 4.7, use <code>context.GetBackfillSlot()</code>. It is <code>null</code> in an ordinary run.</p>
+<h2 id="options">Options<a class="heading-anchor" href="#options"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Spacing</code></td>
+<td>None</td>
+<td>Time between the starts. Without it, all start as soon as workers are free</td>
+</tr>
+<tr>
+<td><code>MaxSlots</code></td>
+<td>1000</td>
+<td>Refuses a period with more fire times than this</td>
+</tr>
+<tr>
+<td><code>ExecutionGroup</code></td>
+<td>The trigger's</td>
+<td>Counts the runs against another <a href="/docs/4.x/jobs/execution-groups/">concurrency limit</a></td>
+</tr>
+<tr>
+<td><code>RequestedBy</code></td>
+<td>None</td>
+<td>Who asked, for the <a href="/docs/4.x/operations/history/">history</a> (4.10)</td>
+</tr>
+</tbody>
+</table>
+<p>The runs share the workers with everything else. For a long period, set <code>Spacing</code> or an execution group with a low limit.</p>
+<h2 id="which-times-are-found">Which times are found<a class="heading-anchor" href="#which-times-are-found"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><code>from</code> is included, and <code>to</code> is not. <code>to</code> must not be in the future.</li>
+<li>Times that the trigger's <a href="/docs/4.x/triggers/calendars/">calendar</a> excludes are left out.</li>
+<li><strong>There are none before the trigger's start time.</strong> A trigger without <code>StartAt</code> starts when it is created.</li>
+</ul>
+<p>If the result finds nothing, check <code>StartTimeUtc</code>. For a cron trigger, you can <a href="/docs/4.x/triggers/reschedule/">reschedule it</a> with an earlier <code>StartAt</code>. It does not run for the past because of that.</p>
+<h2 id="run-it-again">Run it again<a class="heading-anchor" href="#run-it-again"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>It is safe to repeat a call that failed halfway. Runs that are still waiting or in progress are not added twice, and <code>AlreadyScheduled</code> counts them. Times whose run is complete are run again.</p>
+<h2 id="what-is-stored">What is stored<a class="heading-anchor" href="#what-is-stored"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Each run is a one-time trigger named after the original and the time, such as <code>export-orders@2026-09-01T02:00:00Z</code>, in a group that starts with <code>backfill:</code>. It takes over the trigger's data, priority, retry policy and preferred node. You can pause it or delete it like any other trigger.</p>
+<p>The history of the job shows these runs. To see them in the history of the trigger, set <code>IncludeBackfills</code> on the query (4.9 and later).</p>
+<h2 id="errors">Errors<a class="heading-anchor" href="#errors"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>All are thrown before anything is scheduled.</p>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Exception</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The trigger does not exist</td>
+<td><code>ObjectDoesNotExistException</code></td>
+</tr>
+<tr>
+<td><code>to</code> is in the future, or not after <code>from</code></td>
+<td><code>ArgumentException</code></td>
+</tr>
+<tr>
+<td>More fire times than <code>MaxSlots</code></td>
+<td><code>ArgumentException</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="avoid-sending-the-same-thing-twice">Avoid sending the same thing twice<a class="heading-anchor" href="#avoid-sending-the-same-thing-twice"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>If the job publishes messages or payments, build a key from the occurrence. It is the same for each retry and recovery of a run:</p>
+<!-- snippet: sample_triggers_backfill_key -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">FiringOccurrence</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.FiringOccurrence</span></span>
+</code></pre></figure><p>Which occurrence a firing serves, and why it runs: what JobExecutionContextOccurrenceExtensions.GetOccurrence(IJobExecutionContext) answers.</p>
+<p>FiringOccurrence.OccurrenceUtc and FiringOccurrence.Origin together name the occurrence, and stay the same on every retry of it, on a misfire catch-up of it and on a recovery of it, for firings a 4.9 node recorded (see JobExecutionContextOccurrenceExtensions.GetOccurrence(IJobExecutionContext)). That is what a consumer that deduplicates per occurrence derives its key from. Quartz formats no key: the format is the consumer's.</p>
+<p>Two backfills of one slot have the same FiringOccurrence.OccurrenceUtc, and so does the scheduled firing the slot stands in for, which FiringOccurrence.Origin tells apart from them. The two backfills also share ITrigger.Key; IJobExecutionContext.ScheduledFireTimeUtc, when each backfill started its firing, tells them apart.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">occurrence</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) FiringOccurrence occurrence</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> context.</span><span style="--0:#6F42C1;--1:#B392F0">GetOccurrence</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">TriggerKey</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.TriggerKey</span></span>
+</code></pre></figure><p>Uniquely identifies a ITrigger.</p>
+<p>Keys are composed of both a name and group, and the name must be unique within the group. If only a name is specified then the default group name will be used.</p>
+<p>Quartz provides a builder-style API for constructing scheduling-related entities via a Domain-Specific Language (DSL). The DSL can best be utilized through the usage of static imports of the methods on the classes TriggerBuilder, JobBuilder, DateBuilder, JobKey, TriggerKey and the various IScheduleBuilder implementations.</p>
+<p>Client code can then use the DSL to write code such as this:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">IJobDetail job = JobBuilder.Create&lt;MyJob&gt;()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.WithIdentity(&quot;myJob&quot;)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.Build();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITrigger trigger = TriggerBuilder.Create()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.WithIdentity(&quot;myTrigger&quot;, &quot;myTriggerGroup&quot;)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.WithSimpleSchedule(x =&gt; x</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.WithInterval(TimeSpan.FromHours(1))</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.RepeatForever())</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.StartAt(DateTimeOffset.UtcNow.AddMinutes(10))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.Build();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">scheduler.scheduleJob(job, trigger);</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) TriggerKey trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> context.RecoveringTriggerKey </span><span style="--0:#BF3441;--1:#F97583">??</span><span style="--0:#24292E;--1:#E1E4E8"> context.Trigger.Key;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">key</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> key</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">occurrence</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) FiringOccurrence occurrence</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Origin</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">FiringOrigin FiringOccurrence.Origin { get; init; }</span></span>
+</code></pre></figure><p>Why the firing runs.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">switch</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">FiringOrigin</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.FiringOrigin</span></span>
+</code></pre></figure><p>Why a firing runs: on its trigger's schedule, because somebody asked for it, or as a backfill of a slot the schedule had.</p>
+<p>Every firing has one, so there is no &quot;none&quot;: FiringOrigin.Schedule is the default. A retry, a misfire catch-up and a recovery keep the origin of the firing they continue.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Schedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">FiringOrigin.Schedule </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span></span>
+</code></pre></figure><p>The trigger's schedule called for it. FiringOccurrence.OccurrenceUtc is the fire time the schedule named.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;{</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) TriggerKey trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">}:{</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">occurrence</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) FiringOccurrence occurrence</span></span>
+</code></pre></figure></span></span><span style="--0:#032F62;--1:#9ECBFF">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">OccurrenceUtc</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DateTimeOffset FiringOccurrence.OccurrenceUtc { get; init; }</span></span>
+</code></pre></figure><p>The occurrence, in UTC: the fire time the schedule named for FiringOrigin.Schedule, when the run was requested for FiringOrigin.Manual, and the slot for FiringOrigin.Backfill.</p></span></span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">O</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">FiringOrigin</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.FiringOrigin</span></span>
+</code></pre></figure><p>Why a firing runs: on its trigger's schedule, because somebody asked for it, or as a backfill of a slot the schedule had.</p>
+<p>Every firing has one, so there is no &quot;none&quot;: FiringOrigin.Schedule is the default. A retry, a misfire catch-up and a recovery keep the origin of the firing they continue.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Manual</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">FiringOrigin.Manual </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span></span>
+</code></pre></figure><p>IScheduler.TriggerJob(JobKey, JobDataMap, CancellationToken) or SchedulerJobExtensions.TriggerJob&lt;TInput&gt;(IScheduler, JobKey, TInput, CancellationToken) asked for it. FiringOccurrence.OccurrenceUtc is when the run was asked for.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;{</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) TriggerKey trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">}:manual:{</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">occurrence</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) FiringOccurrence occurrence</span></span>
+</code></pre></figure></span></span><span style="--0:#032F62;--1:#9ECBFF">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">OccurrenceUtc</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DateTimeOffset FiringOccurrence.OccurrenceUtc { get; init; }</span></span>
+</code></pre></figure><p>The occurrence, in UTC: the fire time the schedule named for FiringOrigin.Schedule, when the run was requested for FiringOrigin.Manual, and the slot for FiringOrigin.Backfill.</p></span></span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">O</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">FiringOrigin</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.FiringOrigin</span></span>
+</code></pre></figure><p>Why a firing runs: on its trigger's schedule, because somebody asked for it, or as a backfill of a slot the schedule had.</p>
+<p>Every firing has one, so there is no &quot;none&quot;: FiringOrigin.Schedule is the default. A retry, a misfire catch-up and a recovery keep the origin of the firing they continue.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Backfill</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">FiringOrigin.Backfill </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span></span>
+</code></pre></figure><p>SchedulerBackfillExtensions.Backfill(IScheduler, TriggerKey, DateTimeOffset, DateTimeOffset, BackfillOptions, CancellationToken) scheduled it for a slot the trigger had. FiringOccurrence.OccurrenceUtc is the slot, not when the backfill ran it.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;{</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) TriggerKey trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">}:{</span><span style="--0:#24292E;--1:#E1E4E8">context</span><span style="--0:#032F62;--1:#9ECBFF">.</span><span style="--0:#24292E;--1:#E1E4E8">ScheduledFireTimeUtc</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">O</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">_</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">throw</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">UnreachableException</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="FiringOccurrence occurrence = context.GetOccurrence();&#xA;TriggerKey trigger = context.RecoveringTriggerKey ?? context.Trigger.Key;&#xA;&#xA;string key = occurrence.Origin switch&#xA;{&#xA;    FiringOrigin.Schedule =&gt; $&quot;{trigger}:{occurrence.OccurrenceUtc:O}&quot;,&#xA;    FiringOrigin.Manual =&gt; $&quot;{trigger}:manual:{occurrence.OccurrenceUtc:O}&quot;,&#xA;    FiringOrigin.Backfill =&gt; $&quot;{trigger}:{context.ScheduledFireTimeUtc:O}&quot;,&#xA;    _ =&gt; throw new UnreachableException()&#xA;};">Copy</button></figure>
+<!-- endSnippet -->
+<p>A second backfill of the same night gets a new key, because you asked for it to run again. <a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a> has more.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a>: backfill from the dashboard</li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a> over HTTP</li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a>: find the runs that are missing</li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/triggers/pause/"><span>Previous</span> Pause and resume</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/triggers/query/"><span>Next</span> Query</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#make-the-job-ready-for-it">Make the job ready for it</a></li><li><a href="#options">Options</a></li><li><a href="#which-times-are-found">Which times are found</a></li><li><a href="#run-it-again">Run it again</a></li><li><a href="#what-is-stored">What is stored</a></li><li><a href="#errors">Errors</a></li><li><a href="#avoid-sending-the-same-thing-twice">Avoid sending the same thing twice</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cron expressions | Quartz.NET</title>
+  <meta name="description" content="Every field, character and rule of a Quartz.NET cron expression.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/reference/cron/">
+
+
+  <meta property="og:title" content="Cron expressions">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Every field, character and rule of a Quartz.NET cron expression.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/reference/cron/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/" aria-current="page">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Reference</li>
+    <li><span aria-current="page">Cron expressions</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Cron expressions</h1>
+        
+<p class="lede">Every field, character and rule of a Quartz.NET cron expression.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#fields">Fields</a></li><li><a href="#special-characters">Special characters</a><ul><li><a href="#steps">Steps: /</a></li><li><a href="#last-day-l">Last day: L</a></li><li><a href="#nearest-weekday-w">Nearest weekday: W</a></li><li><a href="#nth-weekday">Nth weekday: #</a></li></ul></li><li><a href="#the-two-day-fields">The two day fields</a></li><li><a href="#macros">Macros</a></li><li><a href="#spread-the-load-with-h">Spread the load with H</a></li><li><a href="#check-an-expression">Check an expression</a></li><li><a href="#build-an-expression-in-code">Build an expression in code</a></li><li><a href="#what-is-refused">What is refused</a></li><li><a href="#when-the-clocks-change">When the clocks change</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>For the common schedules and how to use one in a trigger, start with <a href="/docs/4.x/triggers/cron/">Cron triggers</a>.</p>
+<h2 id="fields">Fields<a class="heading-anchor" href="#fields"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>An expression has six fields, and a seventh for the year if you want it. Spaces separate them:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Values</th>
+<th>Special characters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Second</td>
+<td>0–59</td>
+<td><code>,</code> <code>-</code> <code>*</code> <code>/</code> <code>H</code></td>
+</tr>
+<tr>
+<td>Minute</td>
+<td>0–59</td>
+<td><code>,</code> <code>-</code> <code>*</code> <code>/</code> <code>H</code></td>
+</tr>
+<tr>
+<td>Hour</td>
+<td>0–23</td>
+<td><code>,</code> <code>-</code> <code>*</code> <code>/</code> <code>H</code></td>
+</tr>
+<tr>
+<td>Day of month</td>
+<td>1–31</td>
+<td><code>,</code> <code>-</code> <code>*</code> <code>/</code> <code>?</code> <code>L</code> <code>W</code> <code>H</code></td>
+</tr>
+<tr>
+<td>Month</td>
+<td>1–12 or <code>JAN</code>–<code>DEC</code></td>
+<td><code>,</code> <code>-</code> <code>*</code> <code>/</code> <code>H</code></td>
+</tr>
+<tr>
+<td>Day of week</td>
+<td>1–7 or <code>SUN</code>–<code>SAT</code></td>
+<td><code>,</code> <code>-</code> <code>*</code> <code>/</code> <code>?</code> <code>L</code> <code>#</code> <code>H</code></td>
+</tr>
+<tr>
+<td>Year, optional</td>
+<td>1970 to 100 years from now</td>
+<td><code>,</code> <code>-</code> <code>*</code> <code>/</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>In the day of week, 1 is Sunday.</strong> Write names, and nobody has to remember it.</li>
+<li>Upper and lower case are the same.</li>
+<li>Names have three letters: <code>JAN</code>, not <code>JANUARY</code>.</li>
+</ul>
+<h2 id="special-characters">Special characters<a class="heading-anchor" href="#special-characters"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>Every value</td>
+<td><code>*</code> in the minute field: every minute</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Any day. Only in the two day fields</td>
+<td><code>0 0 9 10 * ?</code>: 9:00 on the 10th</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>A list</td>
+<td><code>MON,WED,FRI</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>A range. It can wrap</td>
+<td><code>22-2</code>: 22, 23, 0, 1, 2</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>From a value, in steps</td>
+<td><code>5/15</code>: 5, 20, 35, 50</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>The last one</td>
+<td>See <a href="#last-day-l">Last day</a></td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>The nearest weekday</td>
+<td>See <a href="#nearest-weekday-w">Nearest weekday</a></td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>The nth weekday of the month</td>
+<td>See <a href="#nth-weekday">Nth weekday</a></td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>A value chosen from the trigger's name</td>
+<td>See <a href="#spread-the-load-with-h">Spread the load</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="steps">Steps: <code>/</code><a class="heading-anchor" href="#steps"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<ul>
+<li><code>*/15</code> is the same as <code>0/15</code>.</li>
+<li>Steps start again in each larger unit. <code>0 0/45 * * * ?</code> runs at :00 and :45 of every hour, so the gaps are 45 and 15 minutes. For an even interval, use a <a href="/docs/4.x/triggers/simple/">simple trigger</a>.</li>
+<li><code>1/3</code> in the day of month is the 1st, 4th, 7th and so on, and starts again next month.</li>
+<li>A range can have steps: <code>8-18/2</code> is 8, 10, 12, 14, 16 and 18.</li>
+<li>A name can have steps: <code>JAN/2</code> is every other month from January. Before 4.10, the step after a month was ignored.</li>
+<li><code>MON/2</code> (4.1 and later) is Monday, Wednesday and Friday. <strong>It is not every second Monday.</strong> Use a <a href="/docs/4.x/triggers/recurrence/">recurrence rule</a> for that.</li>
+</ul>
+<h3 id="last-day-l">Last day: <code>L</code><a class="heading-anchor" href="#last-day-l"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Expression</th>
+<th>Runs on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day of month</td>
+<td><code>L</code></td>
+<td>The last day of the month</td>
+</tr>
+<tr>
+<td></td>
+<td><code>L-3</code></td>
+<td>Three days before the last day</td>
+</tr>
+<tr>
+<td></td>
+<td><code>LW</code></td>
+<td>The last weekday of the month</td>
+</tr>
+<tr>
+<td></td>
+<td><code>LW-2</code></td>
+<td>Two days before the last weekday</td>
+</tr>
+<tr>
+<td></td>
+<td><code>1,15,L</code></td>
+<td>The 1st, the 15th and the last day</td>
+</tr>
+<tr>
+<td>Day of week</td>
+<td><code>FRIL</code> or <code>6L</code></td>
+<td>The last Friday of the month</td>
+</tr>
+<tr>
+<td></td>
+<td><code>L</code></td>
+<td>Saturday</td>
+</tr>
+</tbody>
+</table>
+<p>The offset after <code>L-</code> or <code>LW-</code> can be up to 30.</p>
+<h3 id="nearest-weekday-w">Nearest weekday: <code>W</code><a class="heading-anchor" href="#nearest-weekday-w"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p><code>15W</code> is the weekday, Monday to Friday, closest to the 15th. If the 15th is a Saturday, it is Friday the 14th. If it is a Sunday, it is Monday the 16th.</p>
+<p>It stays in the month: <code>1W</code> is Monday the 3rd when the 1st is a Saturday. It takes one day, not a range.</p>
+<h3 id="nth-weekday">Nth weekday: <code>#</code><a class="heading-anchor" href="#nth-weekday"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p><code>FRI#3</code> or <code>6#3</code> is the third Friday. A month without a fifth Friday has no run for <code>FRI#5</code>. It takes one weekday, not a list.</p>
+<h2 id="the-two-day-fields">The two day fields<a class="heading-anchor" href="#the-two-day-fields"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Day of month</th>
+<th>Day of week</th>
+<th>Runs on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>15</code></td>
+<td><code>?</code></td>
+<td>The 15th</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td><code>MON</code></td>
+<td>Every Monday</td>
+</tr>
+<tr>
+<td><code>15</code></td>
+<td><code>MON</code></td>
+<td>The 15th, <strong>and</strong> every Monday</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td><code>?</code></td>
+<td>Every day</td>
+</tr>
+</tbody>
+</table>
+<p>A day field that is exactly <code>*</code> or <code>?</code> restricts nothing. When both name days, the job runs on either. To run only when the 13th is a Friday, combine the expression with a <a href="/docs/4.x/triggers/calendars/">calendar</a>.</p>
+<h2 id="macros">Macros<a class="heading-anchor" href="#macros"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Same as</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@hourly</code></td>
+<td><code>0 0 * * * ?</code></td>
+<td>Every hour</td>
+</tr>
+<tr>
+<td><code>@daily</code>, <code>@midnight</code></td>
+<td><code>0 0 0 * * ?</code></td>
+<td>At midnight</td>
+</tr>
+<tr>
+<td><code>@weekly</code></td>
+<td><code>0 0 0 ? * SUN</code></td>
+<td>At midnight on Sunday</td>
+</tr>
+<tr>
+<td><code>@monthly</code></td>
+<td><code>0 0 0 1 * ?</code></td>
+<td>At midnight on the 1st</td>
+</tr>
+<tr>
+<td><code>@yearly</code>, <code>@annually</code></td>
+<td><code>0 0 0 1 1 ?</code></td>
+<td>At midnight on January 1</td>
+</tr>
+</tbody>
+</table>
+<p>They work wherever you can write an expression, and the long form is stored. There is no <code>@reboot</code>. To run a job when the app starts, see <a href="/docs/4.x/jobs/run-once/">Run a job once</a>.</p>
+<h2 id="spread-the-load-with-h">Spread the load with <code>H</code><a class="heading-anchor" href="#spread-the-load-with-h"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>H</code> stands for one value that Quartz computes from the trigger's name and group. It is always the same for the same name:</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0 H H * * ?</code></td>
+<td>Once a day, at some hour and minute</td>
+</tr>
+<tr>
+<td><code>0 H H(0-7) * * ?</code></td>
+<td>Once a day between 0:00 and 7:59</td>
+</tr>
+<tr>
+<td><code>0 H/15 * * * ?</code></td>
+<td>Every 15 minutes, from some minute on</td>
+</tr>
+<tr>
+<td><code>0 H(0-29)/10 * * * ?</code></td>
+<td>Every 10 minutes, starting in the first half hour</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The trigger stores the computed expression, such as <code>0 23 3 * * ?</code>.</li>
+<li><code>H</code> can be in a list: <code>H,30,45</code>.</li>
+<li><code>H</code> does not work in the year, or together with <code>L</code>, <code>W</code> or <code>#</code>.</li>
+<li>Give the trigger a name with <code>WithIdentity</code>. Without one, the name is random and so is the time.</li>
+</ul>
+<p>Without a trigger there is no name, so pass a key:</p>
+<!-- snippet: sample_reference_cron_hash -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">CronExpression</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">nightly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> CronExpression.</span><span style="--0:#6F42C1;--1:#B392F0">ParseWithHash</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 H H(0-5) * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">hashKey</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;clean-up&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="CronExpression nightly = CronExpression.ParseWithHash(&#xA;    &quot;0 H H(0-5) * * ?&quot;,&#xA;    hashKey: &quot;clean-up&quot;);">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>TryParseWithHash</code> does the same for text a user typed, and returns <code>false</code> instead of throwing.</p>
+<h2 id="check-an-expression">Check an expression<a class="heading-anchor" href="#check-an-expression"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Ask the parser what an expression means, and print the next times. A wrong day is easy to see in a list of dates:</p>
+<!-- snippet: sample_reference_cron_preview -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">!</span><span style="--0:#24292E;--1:#E1E4E8">CronExpression.</span><span style="--0:#6F42C1;--1:#B392F0">TryParse</span><span style="--0:#24292E;--1:#E1E4E8">(text, </span><span style="--0:#BF3441;--1:#F97583">out</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">CronExpression</span><span style="--0:#24292E;--1:#E1E4E8">? </span><span style="--0:#6F42C1;--1:#B392F0">expression</span><span style="--0:#24292E;--1:#E1E4E8">))</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Console.</span><span style="--0:#6F42C1;--1:#B392F0">WriteLine</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Quartz.NET cannot read that expression&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span style="--0:#24292E;--1:#E1E4E8">? </span><span style="--0:#6F42C1;--1:#B392F0">next</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> expression.</span><span style="--0:#6F42C1;--1:#B392F0">GetNextValidTimeAfter</span><span style="--0:#24292E;--1:#E1E4E8">(DateTimeOffset.UtcNow);</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">for</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">i</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">; i </span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">5</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">&amp;&amp;</span><span style="--0:#24292E;--1:#E1E4E8"> next </span><span style="--0:#BF3441;--1:#F97583">is</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">not</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">; i</span><span style="--0:#BF3441;--1:#F97583">++</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Console.</span><span style="--0:#6F42C1;--1:#B392F0">WriteLine</span><span style="--0:#24292E;--1:#E1E4E8">(TimeZoneInfo.</span><span style="--0:#6F42C1;--1:#B392F0">ConvertTime</span><span style="--0:#24292E;--1:#E1E4E8">(next.Value, expression.TimeZone));</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">next </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> expression.</span><span style="--0:#6F42C1;--1:#B392F0">GetNextValidTimeAfter</span><span style="--0:#24292E;--1:#E1E4E8">(next.Value);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="if (!CronExpression.TryParse(text, out CronExpression? expression))&#xA;{&#xA;    Console.WriteLine(&quot;Quartz.NET cannot read that expression&quot;);&#xA;    return;&#xA;}&#xA;&#xA;DateTimeOffset? next = expression.GetNextValidTimeAfter(DateTimeOffset.UtcNow);&#xA;for (int i = 0; i &lt; 5 &amp;&amp; next is not null; i&#x2B;&#x2B;)&#xA;{&#xA;    Console.WriteLine(TimeZoneInfo.ConvertTime(next.Value, expression.TimeZone));&#xA;    next = expression.GetNextValidTimeAfter(next.Value);&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<ul>
+<li><a href="/docs/4.x/api/quartz.cronexpression/#parse-system.string"><code>CronExpression.Parse</code></a> throws a <code>FormatException</code> that says what is wrong.</li>
+<li><code>GetNextValidTimeAfter</code> returns <code>null</code> when there are no more times.</li>
+<li>The compiler checks expressions that are written as text in your code. See <a href="/docs/4.x/reference/diagnostics/#qz0001-invalidcronexpression">QZ0001</a>.</li>
+</ul>
+<p>Websites that explain cron are made for other dialects. They do not agree with Quartz.NET on everything.</p>
+<h2 id="build-an-expression-in-code">Build an expression in code<a class="heading-anchor" href="#build-an-expression-in-code"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<!-- snippet: sample_reference_cron_builder -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">CronExpression</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">weekdays</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> CronExpressionBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Every</span><span style="--0:#24292E;--1:#E1E4E8">(TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">15</span><span style="--0:#24292E;--1:#E1E4E8">))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithHourRange</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">8</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">17</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">OnWeekdays</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">(); </span><span style="--0:#616972;--1:#99A0A6">// 0 0/15 8-17 ? * MON-FRI</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">CronExpression</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">twiceAWeek</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> CronExpressionBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">AtTime</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">TimeOnly</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">9</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">30</span><span style="--0:#24292E;--1:#E1E4E8">))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithDaysOfWeek</span><span style="--0:#24292E;--1:#E1E4E8">(DayOfWeek.Monday, DayOfWeek.Thursday)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">(); </span><span style="--0:#616972;--1:#99A0A6">// 0 30 9 ? * MON,THU</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="CronExpression weekdays = CronExpressionBuilder.Create()&#xA;    .Every(TimeSpan.FromMinutes(15))&#xA;    .WithHourRange(8, 17)&#xA;    .OnWeekdays()&#xA;    .Build(); // 0 0/15 8-17 ? * MON-FRI&#xA;&#xA;CronExpression twiceAWeek = CronExpressionBuilder.Create()&#xA;    .AtTime(new TimeOnly(9, 30))&#xA;    .WithDaysOfWeek(DayOfWeek.Monday, DayOfWeek.Thursday)&#xA;    .Build(); // 0 30 9 ? * MON,THU">Copy</button></figure>
+<!-- endSnippet -->
+<p>Pass it to a trigger with <code>WithCronSchedule</code>, which also takes a lambda (4.3 and later).</p>
+<table>
+<thead>
+<tr>
+<th>To set</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A time of day</td>
+<td><code>AtTime</code></td>
+</tr>
+<tr>
+<td>An interval (4.3)</td>
+<td><code>Every</code></td>
+</tr>
+<tr>
+<td>Values in one field</td>
+<td><code>WithHour</code>, <code>WithHours</code>, <code>WithHourRange</code>, <code>WithHourIncrements</code>, and the same for the other fields</td>
+</tr>
+<tr>
+<td>Weekdays</td>
+<td><code>OnWeekdays</code>, <code>WithDaysOfWeek</code></td>
+</tr>
+<tr>
+<td>Special days</td>
+<td><code>OnLastDayOfMonth</code>, <code>OnNearestWeekdayOfMonth</code>, <code>OnNthDayOfWeekOfMonth</code>, <code>OnLastDayOfWeekOfMonth</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Say the minute and the hour.</strong> What you leave out is &quot;every&quot;, except the second, which is 0 (<code>*</code> before 4.7).</li>
+<li><code>Every</code> takes intervals that divide a minute, an hour or a day evenly, such as 15 minutes or 6 hours. Others throw.</li>
+<li><code>Every</code> and <code>AtTime</code> exclude each other.</li>
+<li>You can set a field once, and only one of the two day fields.</li>
+</ul>
+<h2 id="what-is-refused">What is refused<a class="heading-anchor" href="#what-is-refused"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>These look right but have no meaning in Quartz. The parser refuses them and says what to write:</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Write instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0 12 * * *</code> (five fields)</td>
+<td><code>0 0 12 * * ?</code>, or read it <a href="/docs/4.x/reference/cron-dialects/">as Unix cron</a></td>
+</tr>
+<tr>
+<td><code>1-5W</code></td>
+<td><code>1W,2W,3W,4W,5W</code></td>
+</tr>
+<tr>
+<td><code>L-3</code> or <code>LW</code> in the day of week</td>
+<td>The same in the day of month</td>
+</tr>
+<tr>
+<td><code>MON,FRI#3</code></td>
+<td>Two triggers</td>
+</tr>
+<tr>
+<td><code>*/0</code></td>
+<td><code>*</code></td>
+</tr>
+<tr>
+<td><code>0-10/120</code></td>
+<td>A step that fits in the field</td>
+</tr>
+<tr>
+<td><code>JANUARY</code>, <code>MON-FRIDAY</code></td>
+<td><code>JAN</code>, <code>MON-FRI</code></td>
+</tr>
+<tr>
+<td><code>MON-FRI#2</code></td>
+<td>One day: <code>MON#2</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="when-the-clocks-change">When the clocks change<a class="heading-anchor" href="#when-the-clocks-change"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A run is not lost when a clock change removes its time. <a href="/docs/4.x/triggers/time-zones/#when-the-clocks-change">Time zones and daylight saving</a> shows what happens.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a>: common schedules</li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Unix, Spring and other cron dialects</a></li>
+<li><a href="/docs/4.x/triggers/">Triggers</a>: when cron is not enough</li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/reference/property-keys/"><span>Previous</span> Property keys</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/reference/cron-dialects/"><span>Next</span> Cron dialects</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#fields">Fields</a></li><li><a href="#special-characters">Special characters</a><ul><li><a href="#steps">Steps: /</a></li><li><a href="#last-day-l">Last day: L</a></li><li><a href="#nearest-weekday-w">Nearest weekday: W</a></li><li><a href="#nth-weekday">Nth weekday: #</a></li></ul></li><li><a href="#the-two-day-fields">The two day fields</a></li><li><a href="#macros">Macros</a></li><li><a href="#spread-the-load-with-h">Spread the load with H</a></li><li><a href="#check-an-expression">Check an expression</a></li><li><a href="#build-an-expression-in-code">Build an expression in code</a></li><li><a href="#what-is-refused">What is refused</a></li><li><a href="#when-the-clocks-change">When the clocks change</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database store options | Quartz.NET</title>
+  <meta name="description" content="Options of the database store, its connection and its cluster, with defaults and allowed values.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/reference/configuration/database/">
+
+
+  <meta property="og:title" content="Database store options">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Options of the database store, its connection and its cluster, with defaults and allowed values.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/reference/configuration/database/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/configuration/reference/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/" aria-current="page">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Reference</li>
+    <li><span aria-current="page">Database store options</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Database store options</h1>
+        
+<p class="lede">Options of the database store, its connection and its cluster, with defaults and allowed values.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#store">Store</a><ul><li><a href="#misfires-and-failures">Misfires and failures</a></li><li><a href="#database-errors">Database errors</a></li><li><a href="#locks-and-transactions">Locks and transactions</a></li></ul></li><li><a href="#cluster">Cluster</a></li><li><a href="#connection">Connection</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>Most apps set a connection string and leave the rest. <a href="/docs/4.x/stores/database/">Set up a database store</a> shows that. This page is for looking up a single option.</p>
+<!-- snippet: sample_reference_configuration_database_store -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UsePersistentStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">store</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UseSqlServer</span><span style="--0:#24292E;--1:#E1E4E8">(connectionString);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.StoreJobDataAsStrings </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.CommandTimeout </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromSeconds</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">20</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UseClustering</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">cluster</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">cluster.CheckinMisfireThreshold </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromSeconds</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">20</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UsePersistentStore(store =&gt;&#xA;{&#xA;    store.UseSqlServer(connectionString);&#xA;&#xA;    store.ConfigureStore(options =&gt;&#xA;    {&#xA;        options.StoreJobDataAsStrings = true;&#xA;        options.CommandTimeout = TimeSpan.FromSeconds(20);&#xA;    });&#xA;&#xA;    store.UseClustering(cluster =&gt;&#xA;        cluster.CheckinMisfireThreshold = TimeSpan.FromSeconds(20));&#xA;}));">Copy</button></figure>
+<!-- endSnippet -->
+<p>In <code>appsettings.json</code>, the same options are:</p>
+<figure class="code code-code has-title" data-language="json"><figcaption class="code-title">appsettings.json</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;JobStore&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;StoreJobDataAsStrings&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;CommandTimeout&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:00:20&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Clustering&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Enabled&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#005CC5;--1:#79B8FF">&quot;CheckinMisfireThreshold&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:00:20&quot;</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;Quartz&quot;: {&#xA;    &quot;JobStore&quot;: {&#xA;      &quot;StoreJobDataAsStrings&quot;: true,&#xA;      &quot;CommandTimeout&quot;: &quot;00:00:20&quot;,&#xA;      &quot;Clustering&quot;: {&#xA;        &quot;Enabled&quot;: true,&#xA;        &quot;CheckinMisfireThreshold&quot;: &quot;00:00:20&quot;&#xA;      }&#xA;    }&#xA;  }&#xA;}">Copy</button></figure>
+<p>The file cannot choose the store: call <code>UsePersistentStore</code> in code as well.</p>
+<h2 id="store">Store<a class="heading-anchor" href="#store"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><a href="/docs/4.x/api/quartz.adojobstoreoptions/"><code>AdoJobStoreOptions</code></a>, section <code>Quartz:JobStore</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TablePrefix</code></td>
+<td><code>QRTZ_</code></td>
+<td>Start of each table name. May include a schema, such as <code>jobs.QRTZ_</code></td>
+</tr>
+<tr>
+<td><code>SchemaProvisioning</code></td>
+<td><code>Validate</code></td>
+<td>Check the <a href="/docs/4.x/stores/schema/">tables</a> at the start. <code>CreateIfMissing</code> creates them, <code>None</code> does nothing</td>
+</tr>
+<tr>
+<td><code>StoreJobDataAsStrings</code></td>
+<td><code>false</code></td>
+<td>Job data holds only strings, stored as names and values</td>
+</tr>
+<tr>
+<td><code>ExecutionHistory</code> (4.2 and later)</td>
+<td><code>false</code></td>
+<td>Keep the <a href="/docs/4.x/operations/history/">history</a> in this database. Set by <code>UseExecutionHistory()</code></td>
+</tr>
+<tr>
+<td><code>DataSource</code></td>
+<td>Set for you</td>
+<td>Name of the connection to use</td>
+</tr>
+</tbody>
+</table>
+<h3 id="misfires-and-failures">Misfires and failures<a class="heading-anchor" href="#misfires-and-failures"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MisfireThreshold</code></td>
+<td>1 min</td>
+<td>How late a run may start before it counts as <a href="/docs/4.x/triggers/misfires/">misfired</a>. At least 1 ms</td>
+</tr>
+<tr>
+<td><code>MisfireHandlerFrequency</code></td>
+<td>As above</td>
+<td>How often to look for misfired triggers</td>
+</tr>
+<tr>
+<td><code>MaxMisfiresToHandleAtATime</code></td>
+<td><code>20</code></td>
+<td>Triggers handled in one transaction. At least 1</td>
+</tr>
+<tr>
+<td><code>MaxConsecutiveFireFailures</code> (4.4 and later)</td>
+<td><code>5</code></td>
+<td>After so many failures in a row to fire a trigger, for example because its calendar throws, it goes to <code>ERROR</code>. Database outages and short errors do not count. <code>0</code> never gives up</td>
+</tr>
+<tr>
+<td><code>RecoverFiringsCancelledByShutdown</code> (4.4 and later)</td>
+<td><code>false</code></td>
+<td>Run a job again that a shutdown canceled, if it asks for recovery</td>
+</tr>
+</tbody>
+</table>
+<h3 id="database-errors">Database errors<a class="heading-anchor" href="#database-errors"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CommandTimeout</code></td>
+<td>The driver's</td>
+<td>Limit for one command, rounded up to whole seconds</td>
+</tr>
+<tr>
+<td><code>MaxTransientRetries</code></td>
+<td><code>3</code></td>
+<td>Retries after a deadlock or a similar short error</td>
+</tr>
+<tr>
+<td><code>TransientRetryInterval</code></td>
+<td>1 s</td>
+<td>Wait between those retries</td>
+</tr>
+<tr>
+<td><code>DbRetryInterval</code></td>
+<td>15 s</td>
+<td>Wait before trying again when the database is away</td>
+</tr>
+<tr>
+<td><code>RetryableActionErrorLogThreshold</code></td>
+<td><code>4</code></td>
+<td>Log an error at every so many failed tries. At least 1</td>
+</tr>
+<tr>
+<td><code>IsTransient</code></td>
+<td>Built in</td>
+<td>Your own test for a short error. Only in code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="locks-and-transactions">Locks and transactions<a class="heading-anchor" href="#locks-and-transactions"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>The defaults are right for nearly every app. Read <a href="/docs/4.x/operations/locking/">Locking</a> before you change one.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LockFreeFiringRounds</code> (4.6 and later)</td>
+<td><code>true</code></td>
+<td>Take triggers without the cluster lock</td>
+</tr>
+<tr>
+<td><code>UseDbLocks</code></td>
+<td><code>false</code></td>
+<td>Lock in the database rather than in the process. Clustering turns it on, and so does <code>UseClusterObserver()</code> (4.11 and later)</td>
+</tr>
+<tr>
+<td><code>LockOnInsert</code></td>
+<td><code>true</code></td>
+<td>Take the lock to add a job or trigger</td>
+</tr>
+<tr>
+<td><code>AcquireTriggersWithinLock</code></td>
+<td><code>false</code></td>
+<td>Take the lock to pick triggers</td>
+</tr>
+<tr>
+<td><code>DoubleCheckLockMisfireHandler</code></td>
+<td><code>true</code></td>
+<td>Look for misfires before taking the lock</td>
+</tr>
+<tr>
+<td><code>LockWaitWarningThreshold</code> (4.1 and later)</td>
+<td>30 s</td>
+<td>Log warning <code>3716</code> after waiting this long for a lock. <code>null</code> turns it off</td>
+</tr>
+<tr>
+<td><code>SelectWithLockSql</code></td>
+<td>The dialect's</td>
+<td>Your own SQL for the lock</td>
+</tr>
+<tr>
+<td><code>TransactionIsolationLevel</code></td>
+<td><code>ReadCommitted</code></td>
+<td><code>Serializable</code> on SQLite. Any other level brings the lock back to every round</td>
+</tr>
+<tr>
+<td><code>AcceptEnlistedTransactions</code></td>
+<td><code>false</code></td>
+<td><a href="/docs/4.x/stores/transactions/">Schedule in your own transaction</a></td>
+</tr>
+<tr>
+<td><code>EnlistmentSource</code> (4.8 and later)</td>
+<td>None</td>
+<td>Where that transaction comes from. Only in code</td>
+</tr>
+<tr>
+<td><code>OpenConnection</code></td>
+<td><code>false</code></td>
+<td>Open the connection for you. Only for the store with ambient transactions</td>
+</tr>
+<tr>
+<td><code>UseBackgroundThreads</code></td>
+<td><code>false</code></td>
+<td>The store's own threads do not keep the process alive</td>
+</tr>
+</tbody>
+</table>
+<p>On SQL Server, rounds go without the lock only in a cluster of two or more live nodes, all on 4.7 or later, and with the database setting <code>READ_COMMITTED_SNAPSHOT</code> on.</p>
+<h2 id="cluster">Cluster<a class="heading-anchor" href="#cluster"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><a href="/docs/4.x/api/quartz.clusteringoptions/"><code>ClusteringOptions</code></a>, section <code>Quartz:JobStore:Clustering</code>. See <a href="/docs/4.x/operations/clustering/">Clustering</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enabled</code></td>
+<td><code>false</code></td>
+<td>Set by <code>UseClustering()</code></td>
+</tr>
+<tr>
+<td><code>CheckinInterval</code></td>
+<td>7.5 s</td>
+<td>How often a node reports that it is alive</td>
+</tr>
+<tr>
+<td><code>CheckinMisfireThreshold</code></td>
+<td>7.5 s</td>
+<td>How much later than that a node may report before others take over its jobs</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Use the same values on every node.</li>
+<li><code>&quot;Enabled&quot;: false</code> in the file together with <code>UseClustering()</code> in code stops the start. Remove the call to turn clustering off.</li>
+</ul>
+<p><code>ClusterObserver</code> (4.9.2 and later, default <code>false</code>) belongs to the section <code>JobStore</code>: this process <a href="/docs/4.x/configuration/schedule-only/">only schedules</a> and never runs jobs. Call <code>UseClusterObserver()</code> to set it.</p>
+<h2 id="connection">Connection<a class="heading-anchor" href="#connection"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><a href="/docs/4.x/api/quartz.datasourceoptions/"><code>DataSourceOptions</code></a>, section <code>Quartz:DataSource:&lt;name&gt;</code>. The name is that of the scheduler, or <code>quartz</code> for a scheduler without a name. To choose another, call <code>store.UseDataSource(&quot;name&quot;)</code> before <code>UseSqlServer</code> and the like.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Provider</code></td>
+<td>Set by <code>UseSqlServer</code> and the like</td>
+<td>Name of the driver</td>
+</tr>
+<tr>
+<td><code>ConnectionString</code></td>
+<td>None</td>
+<td>Wins over the next one</td>
+</tr>
+<tr>
+<td><code>ConnectionStringName</code></td>
+<td>None</td>
+<td>An entry of <code>ConnectionStrings</code></td>
+</tr>
+<tr>
+<td><code>UseRegisteredDataSource</code></td>
+<td><code>false</code></td>
+<td>Take the <a href="/docs/4.x/stores/drivers/#use-a-registered-dbdatasource"><code>DbDataSource</code></a> from the service container. Wins over both connection strings</td>
+</tr>
+<tr>
+<td><code>DataSourceServiceKey</code></td>
+<td>None</td>
+<td>The key of that <code>DbDataSource</code>. Only in code</td>
+</tr>
+<tr>
+<td><code>DataSourceFactory</code></td>
+<td>None</td>
+<td>A function that returns it. Only in code</td>
+</tr>
+</tbody>
+</table>
+<p>Names for <code>Provider</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL Server</td>
+<td><code>SqlServer</code></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>Npgsql</code></td>
+</tr>
+<tr>
+<td>MySQL, MariaDB</td>
+<td><code>MySqlConnector</code>, <code>MySql</code></td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td><code>OracleODPManaged</code></td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td><code>SQLite-Microsoft</code>, <code>SQLite</code></td>
+</tr>
+<tr>
+<td>Firebird</td>
+<td><code>Firebird</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/docs/4.x/stores/drivers/">Database drivers and connections</a> says which package each needs, and how to use another one.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/stores/database/">Set up a database store</a></li>
+<li><a href="/docs/4.x/operations/clustering/">Clustering</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Database timeouts</a></li>
+<li><a href="/docs/4.x/reference/configuration/">All other options</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/reference/configuration/"><span>Previous</span> Configuration options</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/reference/property-keys/"><span>Next</span> Property keys</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#store">Store</a><ul><li><a href="#misfires-and-failures">Misfires and failures</a></li><li><a href="#database-errors">Database errors</a></li><li><a href="#locks-and-transactions">Locks and transactions</a></li></ul></li><li><a href="#cluster">Cluster</a></li><li><a href="#connection">Connection</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

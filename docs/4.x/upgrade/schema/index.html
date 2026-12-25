@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database schema changes | Quartz.NET</title>
+  <meta name="description" content="Which migration scripts to run on an existing Quartz database, in which order, and how.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/upgrade/schema/">
+
+
+  <meta property="og:title" content="Database schema changes">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Which migration scripts to run on an existing Quartz database, in which order, and how.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/upgrade/schema/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/db/schema-changes/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/migration-guide/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/" aria-current="page">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Upgrade</li>
+    <li>Database schema</li>
+    <li><span aria-current="page">Schema changes</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Database schema changes</h1>
+        
+<p class="lede">Which migration scripts to run on an existing Quartz database, in which order, and how.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#which-scripts-to-run">Which scripts to run</a></li><li><a href="#how-to-run-them">How to run them</a><ul><li><a href="#run-a-script-again">Run a script again</a></li></ul></li><li><a href="#what-the-check-at-startup-finds">What the check at startup finds</a></li><li><a href="#from-1x-or-2x">From 1.x or 2.x</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>Quartz never changes a schema that exists. When a new version needs a new column, you run a script, before or during the upgrade.</p>
+<p>A new database needs none of this: <a href="/docs/4.x/stores/database/">the table scripts</a> already create everything.</p>
+<h2 id="which-scripts-to-run">Which scripts to run<a class="heading-anchor" href="#which-scripts-to-run"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Find your version, and run every row from there down to the version you upgrade to.</p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Run the scripts in</th>
+<th>Mandatory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.x, 2.x</td>
+<td>3.x</td>
+<td><a href="#from-1x-or-2x">2.0, 2.2, 2.6 and 3.0</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3.x</td>
+<td>4.0, 4.1</td>
+<td><a href="/docs/4.x/upgrade/schema/from-3x/">4.0</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4.0, 4.1</td>
+<td>4.2</td>
+<td><a href="/docs/4.x/upgrade/schema/4x-releases/#version-42">4.2</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>4.3</td>
+<td><a href="/docs/4.x/upgrade/schema/4x-releases/#version-43">4.3</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>4.4, 4.5</td>
+<td><a href="/docs/4.x/upgrade/schema/4x-releases/#version-44">4.4</a></td>
+<td>With history</td>
+</tr>
+<tr>
+<td>4.4, 4.5</td>
+<td>4.6</td>
+<td><a href="/docs/4.x/upgrade/schema/4x-releases/#version-46">4.6</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4.6</td>
+<td>4.7, 4.8</td>
+<td><a href="/docs/4.x/upgrade/schema/4x-releases/#version-47">4.7</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4.7, 4.8</td>
+<td>4.9</td>
+<td><a href="/docs/4.x/upgrade/schema/4x-releases/#version-49">4.9</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4.9</td>
+<td>4.10</td>
+<td><a href="/docs/4.x/upgrade/schema/4x-releases/#version-410">4.10</a></td>
+<td>With history</td>
+</tr>
+</tbody>
+</table>
+<p>&quot;With history&quot; means that you need the scripts only when you call <a href="/docs/4.x/operations/history/"><code>UseExecutionHistory()</code></a>. Some folders hold optional scripts too. The linked sections say which.</p>
+<aside aria-label="Skip no version" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Skip no version</p>
+<div class="aside__content">
+<p>Each folder holds only what that version added. If you go from 4.2 to 4.9, run 4.3, 4.6, 4.7 and 4.9, in that order.</p>
+</div>
+</aside>
+<h2 id="how-to-run-them">How to run them<a class="heading-anchor" href="#how-to-run-them"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ol>
+<li><p>Get the scripts from <a href="https://github.com/quartznet/quartznet/tree/main/database/migrations"><code>database/migrations/</code></a>. There is one folder for each version.</p>
+</li>
+<li><p>In each folder, take the files for your database:</p>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th>File name ends with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL Server</td>
+<td><code>_sqlServer</code></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>_postgres</code></td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td><code>_mysql_innodb</code></td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td><code>_oracle</code></td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td><code>_sqlite</code></td>
+</tr>
+<tr>
+<td>Firebird</td>
+<td><code>_firebird</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p>Replace <code>QRTZ_</code> if you use another table prefix.</p>
+</li>
+<li><p>Run them on a copy of your production database first.</p>
+</li>
+<li><p>Back up, then run them on the real one.</p>
+</li>
+<li><p>Start the new version. It <a href="#what-the-check-at-startup-finds">checks the schema</a> before it runs a job.</p>
+</li>
+</ol>
+<p>The 4.x scripts only add things that older servers ignore, so you can run them while the old version works. The one exception is <a href="/docs/4.x/upgrade/schema/from-3x/#the-index-script">the 4.0 index script</a>. To replace the servers one by one, see <a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a>.</p>
+<aside aria-label="Do not run the table scripts" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Do not run the table scripts</p>
+<div class="aside__content">
+<p>The scripts in <code>database/tables/</code> are for a new database. They drop the existing tables first, with all jobs and triggers.</p>
+</div>
+</aside>
+<h3 id="run-a-script-again">Run a script again<a class="heading-anchor" href="#run-a-script-again"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>A script checks what exists before it acts. You can run it again, also after it stopped halfway. There are two exceptions:</p>
+<ul>
+<li><strong>SQLite</strong> cannot add a column only when it is missing, so the second run fails with <code>duplicate column name</code>. See which columns you have with <code>PRAGMA table_info(QRTZ_TRIGGERS)</code>, and run the statements that are left.</li>
+<li><strong>The 2.0 script</strong> drops and creates objects without a check.</li>
+</ul>
+<h2 id="what-the-check-at-startup-finds">What the check at startup finds<a class="heading-anchor" href="#what-the-check-at-startup-finds"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A 4.x scheduler looks for every table and column it needs. If one is missing, it does not start, and the error names the column and the script to run.</p>
+<p>The check does not see the type or the length of a column. Run whole scripts, not only the statement for the column in the error.</p>
+<p><a href="/docs/4.x/stores/database/"><code>ProvisionSchema()</code></a> does not help here. It creates the tables in an empty database, but it never adds a column to a table that exists.</p>
+<h2 id="from-1x-or-2x">From 1.x or 2.x<a class="heading-anchor" href="#from-1x-or-2x"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Run these before the scripts for 4.x:</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Needed from</th>
+<th>Databases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2.0/schema_10_to_20_upgrade_sqlServer.sql</code></td>
+<td>1.x</td>
+<td>SQL Server. For others it is a sample to adapt</td>
+</tr>
+<tr>
+<td><code>2.2/schema_20_to_22_upgrade_&lt;db&gt;.sql</code></td>
+<td>2.1 and older</td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>2.6/schema_25_to_26_upgrade_&lt;db&gt;.sql</code></td>
+<td>2.5 and older</td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>3.0/schema_26_to_30_upgrade_sqlServer.sql</code></td>
+<td>2.6 and older</td>
+<td>SQL Server only</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><strong>2.0:</strong> the script names the scheduler <code>TestScheduler</code>. Change that to your <code>quartz.scheduler.instanceName</code> before you run it. Run it once, on a database you can restore.</p>
+</li>
+<li><p><strong>2.2:</strong> stop the scheduler and empty the table of running jobs first, or the script fails:</p>
+<figure class="code code-code" data-language="sql"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">DELETE</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">FROM</span><span style="--0:#24292E;--1:#E1E4E8"> QRTZ_FIRED_TRIGGERS;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="DELETE FROM QRTZ_FIRED_TRIGGERS;">Copy</button></figure>
+</li>
+<li><p><strong>2.6:</strong> old copies of this script forgot a table. Check that both <code>QRTZ_CRON_TRIGGERS</code> and <code>QRTZ_SIMPROP_TRIGGERS</code> have a <code>TIME_ZONE_ID</code> column.</p>
+</li>
+<li><p><strong>3.0:</strong> changes the <code>IMAGE</code> columns to <code>VARBINARY(MAX)</code>.</p>
+</li>
+</ul>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">Upgrade a 3.x schema</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">Schema changes in 4.x releases</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/upgrade/4.1/"><span>Previous</span> Upgrade to 4.1</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/upgrade/schema/from-3x/"><span>Next</span> From 3.x</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#which-scripts-to-run">Which scripts to run</a></li><li><a href="#how-to-run-them">How to run them</a><ul><li><a href="#run-a-script-again">Run a script again</a></li></ul></li><li><a href="#what-the-check-at-startup-finds">What the check at startup finds</a></li><li><a href="#from-1x-or-2x">From 1.x or 2.x</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

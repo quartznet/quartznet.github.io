@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tables and indexes | Quartz.NET</title>
+  <meta name="description" content="What each Quartz table holds, how to read a trigger&#x27;s row, and the database settings that matter.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/stores/schema/">
+
+
+  <meta property="og:title" content="Tables and indexes">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="What each Quartz table holds, how to read a trigger&#x27;s row, and the database settings that matter.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/stores/schema/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/db/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/job-stores/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/job-stores/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/" aria-current="page">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Job stores</li>
+    <li><span aria-current="page">Tables and indexes</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Tables and indexes</h1>
+        
+<p class="lede">What each Quartz table holds, how to read a trigger&#x27;s row, and the database settings that matter.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#tables">Tables</a></li><li><a href="#the-triggers-table">The TRIGGERS table</a><ul><li><a href="#states">States</a></li></ul></li><li><a href="#indexes">Indexes</a></li><li><a href="#sql-server-read_committed_snapshot">SQL Server: READ_COMMITTED_SNAPSHOT</a></li><li><a href="#text-length-on-oracle-and-firebird">Text length on Oracle and Firebird</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>You need this page to look into the database, to review the scripts, or to tune them. To create the tables, see <a href="/docs/4.x/stores/database/">Set up a database store</a>. To upgrade them, see <a href="/docs/4.x/upgrade/schema/">Database schema changes</a>.</p>
+<aside aria-label="Read, do not write" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Read, do not write</p>
+<div class="aside__content">
+<p>Query the tables as you like, but change jobs and triggers through <code>IScheduler</code>. A row changed by hand can leave a trigger that never fires.</p>
+</div>
+</aside>
+<h2 id="tables">Tables<a class="heading-anchor" href="#tables"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Every name starts with the table prefix, <code>QRTZ_</code> by default. The first column of every key is <code>SCHED_NAME</code>, the <code>InstanceName</code> of the scheduler. That is how several schedulers share one set of tables.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JOB_DETAILS</code></td>
+<td>Jobs: name, class, settings and data</td>
+</tr>
+<tr>
+<td><code>TRIGGERS</code></td>
+<td>What all triggers have in common: times, state, priority</td>
+</tr>
+<tr>
+<td><code>CRON_TRIGGERS</code></td>
+<td>The cron expression and time zone</td>
+</tr>
+<tr>
+<td><code>SIMPLE_TRIGGERS</code></td>
+<td>Repeat count and interval</td>
+</tr>
+<tr>
+<td><code>SIMPROP_TRIGGERS</code></td>
+<td>Calendar-interval, daily and recurrence triggers</td>
+</tr>
+<tr>
+<td><code>BLOB_TRIGGERS</code></td>
+<td>Custom trigger types without a mapping of their own</td>
+</tr>
+<tr>
+<td><code>CALENDARS</code></td>
+<td><a href="/docs/4.x/triggers/calendars/">Calendars</a> that exclude dates</td>
+</tr>
+<tr>
+<td><code>FIRED_TRIGGERS</code></td>
+<td>Runs in progress, and triggers a server has picked up</td>
+</tr>
+<tr>
+<td><code>PAUSED_TRIGGER_GRPS</code>, <code>PAUSED_JOB_GRPS</code></td>
+<td>Paused groups, with who paused them and why</td>
+</tr>
+<tr>
+<td><code>SCHEDULER_STATE</code></td>
+<td>The servers of a cluster and their last check-in</td>
+</tr>
+<tr>
+<td><code>LOCKS</code></td>
+<td>The rows a cluster locks</td>
+</tr>
+</tbody>
+</table>
+<p>These are used only with <a href="/docs/4.x/operations/history/"><code>UseExecutionHistory()</code></a>. The scripts create them in any case:</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXECUTION_HISTORY</code></td>
+<td>One row for each finished run</td>
+</tr>
+<tr>
+<td><code>MISFIRE_HISTORY</code></td>
+<td>One row for each misfire</td>
+</tr>
+<tr>
+<td><code>JOB_STATUS</code></td>
+<td>Last result and failure count of each job</td>
+</tr>
+<tr>
+<td><code>TRIGGER_STATUS</code></td>
+<td>The same for each trigger (4.9 and later)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-triggers-table">The TRIGGERS table<a class="heading-anchor" href="#the-triggers-table"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TRIGGER_NAME</code>, <code>TRIGGER_GROUP</code></td>
+<td>The key of the trigger</td>
+</tr>
+<tr>
+<td><code>JOB_NAME</code>, <code>JOB_GROUP</code></td>
+<td>The job it runs</td>
+</tr>
+<tr>
+<td><code>NEXT_FIRE_TIME</code>, <code>PREV_FIRE_TIME</code></td>
+<td>Next and last planned time</td>
+</tr>
+<tr>
+<td><code>START_TIME</code>, <code>END_TIME</code></td>
+<td>When the schedule is in force</td>
+</tr>
+<tr>
+<td><code>TRIGGER_STATE</code></td>
+<td>See <a href="#states">States</a></td>
+</tr>
+<tr>
+<td><code>TRIGGER_TYPE</code></td>
+<td><code>CRON</code>, <code>SIMPLE</code>, <code>CAL_INT</code>, <code>DAILY_I</code>, <code>RECUR</code> or <code>BLOB</code>: which table has the rest</td>
+</tr>
+<tr>
+<td><code>PRIORITY</code></td>
+<td>Which of two triggers due at the same time goes first</td>
+</tr>
+<tr>
+<td><code>CALENDAR_NAME</code></td>
+<td>The calendar that excludes dates</td>
+</tr>
+<tr>
+<td><code>MISFIRE_INSTR</code>, <code>MISFIRE_THRESHOLD</code></td>
+<td>What to do about a <a href="/docs/4.x/triggers/misfires/">misfire</a>, and after how many milliseconds (4.6)</td>
+</tr>
+<tr>
+<td><code>MISFIRE_ORIG_FIRE_TIME</code></td>
+<td>The time that was missed</td>
+</tr>
+<tr>
+<td><code>EXECUTION_GROUP</code></td>
+<td>The <a href="/docs/4.x/jobs/execution-groups/">execution group</a></td>
+</tr>
+<tr>
+<td><code>PREFERRED_NODE</code>, <code>PREFERRED_NODE_AUTO</code></td>
+<td>The <a href="/docs/4.x/operations/node-affinity/">preferred server</a></td>
+</tr>
+<tr>
+<td><code>RETRY_POLICY</code>, <code>RETRY_ATTEMPT</code></td>
+<td>The <a href="/docs/4.x/jobs/retries/">retry policy</a>, and the retries so far</td>
+</tr>
+<tr>
+<td><code>CONTINUES_TRIGGER_NAME</code>, <code>CONTINUES_TRIGGER_GROUP</code>, <code>CONTINUATION_CONDITION</code></td>
+<td>What a <a href="/docs/4.x/triggers/continuations/">continuation</a> waits for (4.2)</td>
+</tr>
+<tr>
+<td><code>OVERLAP_POLICY</code></td>
+<td>The <a href="/docs/4.x/triggers/overlap/">overlap policy</a> (4.3)</td>
+</tr>
+<tr>
+<td><code>PAUSE_REASON</code>, <code>PAUSED_BY</code>, <code>PAUSED_AT</code></td>
+<td>Why, by whom and when it was <a href="/docs/4.x/triggers/pause/">paused</a> (4.3)</td>
+</tr>
+<tr>
+<td><code>FIXED_DELAY</code></td>
+<td>Whether the interval counts from the end of a run (4.7)</td>
+</tr>
+<tr>
+<td><code>JOB_DATA</code></td>
+<td>The trigger's own <a href="/docs/4.x/stores/serialization/">data</a></td>
+</tr>
+</tbody>
+</table>
+<p>Times are .NET ticks in UTC, not dates. Convert one with <code>new DateTimeOffset(ticks, TimeSpan.Zero)</code>.</p>
+<p>This lists the triggers that need a look:</p>
+<figure class="code code-code" data-language="sql"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">SELECT</span><span style="--0:#24292E;--1:#E1E4E8"> TRIGGER_GROUP, TRIGGER_NAME, TRIGGER_STATE</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">FROM</span><span style="--0:#24292E;--1:#E1E4E8"> QRTZ_TRIGGERS</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">WHERE</span><span style="--0:#24292E;--1:#E1E4E8"> SCHED_NAME </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">'orders'</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">AND</span><span style="--0:#24292E;--1:#E1E4E8"> TRIGGER_STATE </span><span style="--0:#BF3441;--1:#F97583">IN</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#032F62;--1:#9ECBFF">'ERROR'</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">'PAUSED'</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">'BLOCKED'</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="SELECT TRIGGER_GROUP, TRIGGER_NAME, TRIGGER_STATE&#xA;FROM QRTZ_TRIGGERS&#xA;WHERE SCHED_NAME = &#x27;orders&#x27; AND TRIGGER_STATE IN (&#x27;ERROR&#x27;, &#x27;PAUSED&#x27;, &#x27;BLOCKED&#x27;);">Copy</button></figure>
+<h3 id="states">States<a class="heading-anchor" href="#states"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p><a href="/docs/4.x/api/quartz.ischeduler/#gettriggerstate"><code>IScheduler.GetTriggerState</code></a> returns a simpler value than the column holds:</p>
+<table>
+<thead>
+<tr>
+<th><code>TRIGGER_STATE</code></th>
+<th>Meaning</th>
+<th>In code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WAITING</code></td>
+<td>Waits for its next time</td>
+<td><code>Normal</code></td>
+</tr>
+<tr>
+<td><code>ACQUIRED</code></td>
+<td>A server has picked it up and is about to run it</td>
+<td><code>Normal</code></td>
+</tr>
+<tr>
+<td><code>AWAITING</code></td>
+<td>A continuation that waits for another trigger</td>
+<td><code>Awaiting</code></td>
+</tr>
+<tr>
+<td><code>BLOCKED</code></td>
+<td>Its job may not overlap, and a run is in progress</td>
+<td><code>Blocked</code></td>
+</tr>
+<tr>
+<td><code>PAUSED</code></td>
+<td>Paused</td>
+<td><code>Paused</code></td>
+</tr>
+<tr>
+<td><code>PAUSED_BLOCKED</code></td>
+<td>Paused, and a run of its job is in progress</td>
+<td><code>Paused</code></td>
+</tr>
+<tr>
+<td><code>COMPLETE</code></td>
+<td>Will not run again</td>
+<td><code>Complete</code></td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>Could not run. Fix the cause, then call <code>ResetTriggerFromErrorState</code></td>
+<td><code>Error</code></td>
+</tr>
+</tbody>
+</table>
+<p>A trigger with a run in progress answers <code>Executing</code>, unless it is paused, in error or awaiting. One that does not exist answers <code>None</code>.</p>
+<p><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a> goes through the causes.</p>
+<h2 id="indexes">Indexes<a class="heading-anchor" href="#indexes"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The scripts create every index Quartz needs. If you compare your database with them, one index matters most. It finds the next trigger to run:</p>
+<figure class="code code-code" data-language="sql"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">-- SQL Server, PostgreSQL, MySQL, Oracle, SQLite</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">CREATE</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">INDEX</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IDX_QRTZ_T_NFT_ST</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">ON</span><span style="--0:#24292E;--1:#E1E4E8"> QRTZ_TRIGGERS</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">(SCHED_NAME, TRIGGER_STATE, NEXT_FIRE_TIME </span><span style="--0:#BF3441;--1:#F97583">ASC</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">PRIORITY DESC</span><span style="--0:#24292E;--1:#E1E4E8">, MISFIRE_INSTR);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">-- Firebird</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">CREATE</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">INDEX</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IDX_QRTZ_T_NFT_ST</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">ON</span><span style="--0:#24292E;--1:#E1E4E8"> QRTZ_TRIGGERS</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">(SCHED_NAME, TRIGGER_STATE, NEXT_FIRE_TIME);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="-- SQL Server, PostgreSQL, MySQL, Oracle, SQLite&#xA;CREATE INDEX IDX_QRTZ_T_NFT_ST ON QRTZ_TRIGGERS&#xA;  (SCHED_NAME, TRIGGER_STATE, NEXT_FIRE_TIME ASC, PRIORITY DESC, MISFIRE_INSTR);&#xA;&#xA;-- Firebird&#xA;CREATE INDEX IDX_QRTZ_T_NFT_ST ON QRTZ_TRIGGERS&#xA;  (SCHED_NAME, TRIGGER_STATE, NEXT_FIRE_TIME);">Copy</button></figure>
+<ul>
+<li><strong>Keep the order and the directions.</strong> With them the database reads the first entry instead of sorting all candidates.</li>
+<li><strong>MySQL before 8.0.1 and MariaDB before 10.8</strong> ignore <code>DESC</code>. That is harmless, but the index does not help as much.</li>
+<li><strong>Oracle</strong> shows the descending column as <code>SYS_NC…$</code>. That is normal.</li>
+<li><strong><code>IDX_QRTZ_T_NFT_ST_MISFIRE</code></strong> comes from 3.x and is no longer used. The <a href="/docs/4.x/upgrade/schema/from-3x/">upgrade from 3.x</a> removes it.</li>
+</ul>
+<p>You can add indexes and columns of your own. Quartz ignores them, but each index makes every run a little slower. An index on <code>PREFERRED_NODE</code> does not make picking up triggers faster.</p>
+<h2 id="sql-server-read_committed_snapshot">SQL Server: READ_COMMITTED_SNAPSHOT<a class="heading-anchor" href="#sql-server-read_committed_snapshot"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Turn this option on for a cluster on SQL Server. The servers can then pick up triggers <a href="/docs/4.x/operations/locking/">without a shared lock</a>. Azure SQL Database has it on already. SQL Server and Azure SQL Managed Instance have it off.</p>
+<p>Check it:</p>
+<figure class="code code-code" data-language="sql"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">SELECT</span><span style="--0:#24292E;--1:#E1E4E8"> is_read_committed_snapshot_on </span><span style="--0:#BF3441;--1:#F97583">FROM</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">sys</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#005CC5;--1:#79B8FF">databases</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">WHERE</span><span style="--0:#24292E;--1:#E1E4E8"> database_id </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">DB_ID</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="SELECT is_read_committed_snapshot_on FROM sys.databases WHERE database_id = DB_ID();">Copy</button></figure>
+<p>Stop the schedulers, turn it on, and start them again:</p>
+<figure class="code code-code" data-language="sql"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">ALTER</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">DATABASE</span><span style="--0:#24292E;--1:#E1E4E8"> CURRENT </span><span style="--0:#BF3441;--1:#F97583">SET</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">READ_COMMITTED_SNAPSHOT</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">ON</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">WITH</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">ROLLBACK</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">IMMEDIATE</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="ALTER DATABASE CURRENT SET READ_COMMITTED_SNAPSHOT ON WITH ROLLBACK IMMEDIATE;">Copy</button></figure>
+<aside aria-label="It affects the whole database" class="aside aside--caution"><p class="aside__title" aria-hidden="true">It affects the whole database</p>
+<div class="aside__content">
+<ul>
+<li>The statement disconnects every other session and rolls back its work. Use a maintenance window.</li>
+<li>Every application on the database then reads the last committed version of a row instead of waiting for a writer. Check that they can live with that.</li>
+<li>The row versions need space in <code>tempdb</code>.</li>
+</ul>
+</div>
+</aside>
+<p>Without the option everything still runs correctly, only with more waiting. Quartz logs event 3056 once at startup. It reads the option only then, so a change needs a restart.</p>
+<h2 id="text-length-on-oracle-and-firebird">Text length on Oracle and Firebird<a class="heading-anchor" href="#text-length-on-oracle-and-firebird"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>These two can count the length of a column in bytes. Letters outside ASCII take two to four bytes, so a <code>VARCHAR(250)</code> may hold far fewer than 250 of them.</p>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Counts bytes when</th>
+<th>Counts characters when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oracle</td>
+<td><code>NLS_LENGTH_SEMANTICS</code> is <code>BYTE</code>, the default</td>
+<td>The table was created under <code>CHAR</code></td>
+</tr>
+<tr>
+<td>Firebird</td>
+<td>The database has no character set</td>
+<td>It was created with <code>UTF8</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Names, groups and descriptions</strong> that do not fit are refused, with <code>ORA-12899</code> or <code>string right truncation</code>.</li>
+<li><strong>Messages</strong> are cut to fit: pause reasons, progress messages, summaries and error messages.</li>
+</ul>
+<p>Avoid the problem when you create the database.</p>
+<link rel="stylesheet" href="/assets/tabs/tabs.css">
+<script src="/assets/tabs/tabs.js"></script>
+<div class="douze-tabs" data-group="Database">
+<div class="douze-tabs__panel">
+<div class="douze-tabs__label">Oracle</div>
+<p>Use the character set <code>AL32UTF8</code>, and run this before the script, in the same session:</p>
+<figure class="code code-code" data-language="sql"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">ALTER</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">SESSION</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">SET</span><span style="--0:#24292E;--1:#E1E4E8"> NLS_LENGTH_SEMANTICS </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">CHAR</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="ALTER SESSION SET NLS_LENGTH_SEMANTICS = CHAR;">Copy</button></figure>
+<p>To check a table, look for <code>C</code> (characters) or <code>B</code> (bytes):</p>
+<figure class="code code-code" data-language="sql"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">SELECT</span><span style="--0:#24292E;--1:#E1E4E8"> COLUMN_NAME, CHAR_USED </span><span style="--0:#BF3441;--1:#F97583">FROM</span><span style="--0:#24292E;--1:#E1E4E8"> USER_TAB_COLUMNS </span><span style="--0:#BF3441;--1:#F97583">WHERE</span><span style="--0:#24292E;--1:#E1E4E8"> TABLE_NAME </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">'QRTZ_TRIGGERS'</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="SELECT COLUMN_NAME, CHAR_USED FROM USER_TAB_COLUMNS WHERE TABLE_NAME = &#x27;QRTZ_TRIGGERS&#x27;;">Copy</button></figure>
+</div>
+<div class="douze-tabs__panel">
+<div class="douze-tabs__label">Firebird</div>
+<p>Create the database with a character set. It cannot be changed later:</p>
+<figure class="code code-code" data-language="sql"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">CREATE</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">DATABASE</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">'localhost:/data/quartz.fdb'</span><span style="--0:#24292E;--1:#E1E4E8"> USER </span><span style="--0:#032F62;--1:#9ECBFF">'SYSDBA'</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">PASSWORD</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">'…'</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#BF3441;--1:#F97583">DEFAULT</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">CHARACTER</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">SET</span><span style="--0:#24292E;--1:#E1E4E8"> UTF8;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="CREATE DATABASE &#x27;localhost:/data/quartz.fdb&#x27; USER &#x27;SYSDBA&#x27; PASSWORD &#x27;…&#x27;&#xA;  DEFAULT CHARACTER SET UTF8;">Copy</button></figure>
+<p>Add <code>Charset=UTF8</code> to the connection string. To check a database:</p>
+<figure class="code code-code" data-language="sql"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">SELECT</span><span style="--0:#24292E;--1:#E1E4E8"> RDB$CHARACTER_SET_NAME </span><span style="--0:#BF3441;--1:#F97583">FROM</span><span style="--0:#24292E;--1:#E1E4E8"> RDB$</span><span style="--0:#BF3441;--1:#F97583">DATABASE</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="SELECT RDB$CHARACTER_SET_NAME FROM RDB$DATABASE;">Copy</button></figure>
+</div>
+</div>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/upgrade/schema/">Database schema changes</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/stores/serialization/"><span>Previous</span> Serialization</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/stores/ef-core/"><span>Next</span> EF Core migrations</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#tables">Tables</a></li><li><a href="#the-triggers-table">The TRIGGERS table</a><ul><li><a href="#states">States</a></li></ul></li><li><a href="#indexes">Indexes</a></li><li><a href="#sql-server-read_committed_snapshot">SQL Server: READ_COMMITTED_SNAPSHOT</a></li><li><a href="#text-length-on-oracle-and-firebird">Text length on Oracle and Firebird</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

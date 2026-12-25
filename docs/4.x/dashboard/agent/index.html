@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect workers with the agent | Quartz.NET</title>
+  <meta name="description" content="Show a scheduler on a dashboard elsewhere, over one connection that the worker opens itself.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/dashboard/agent/">
+
+
+  <meta property="og:title" content="Connect workers with the agent">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Show a scheduler on a dashboard elsewhere, over one connection that the worker opens itself.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/dashboard/agent/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/packages/dashboard/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/" aria-current="page">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Dashboard</li>
+    <li><span aria-current="page">Agent</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Connect workers with the agent</h1>
+        
+<p class="lede">Show a scheduler on a dashboard elsewhere, over one connection that the worker opens itself.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#1-accept-agents-in-the-dashboard">1. Accept agents in the dashboard</a></li><li><a href="#2-connect-the-worker">2. Connect the worker</a></li><li><a href="#3-limit-what-the-dashboard-may-do">3. Limit what the dashboard may do</a><ul><li><a href="#allow-new-job-types">Allow new job types</a></li></ul></li><li><a href="#options">Options</a></li><li><a href="#change-the-token">Change the token</a></li><li><a href="#use-your-own-sign-in-for-agents">Use your own sign-in for agents</a></li><li><a href="#when-an-agent-does-not-appear">When an agent does not appear</a></li><li><a href="#limits">Limits</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>The agent is for a worker the dashboard cannot call: behind a firewall, at a customer, or in another network. The worker opens no port, and the dashboard needs no access to its database.</p>
+<figure class="diagram"><div tabindex="0" style="overflow-x:auto"><svg id="diagram-51e7b922" aria-labelledby="diagram-51e7b922-title" width="559.33" height="256.8" viewBox="0 0 559.33 256.8" role="img" font-family="Helvetica, Arial, sans-serif"><style>:where(.diagram){margin:1.5rem 0}:where(.diagram figcaption){text-align:center}#diagram-51e7b922{fill:#000;stroke:none;stroke-width:1;display:block;width:100%;max-width:559.33px;height:auto;margin:0 auto;min-width:335px;--c0:#ffffde;--c1:#aaaa33;--c2:initial;--c3:#333333;--c4:#333333;--c5:#e8e8e8;--c6:0.8;--c7:#333333;--c8:#ececff;--c9:#9370db;}@media(max-width:640px){#diagram-51e7b922{min-width:419px}}@media(prefers-color-scheme:dark){:root:not([data-theme]) #diagram-51e7b922{--c0:#474949;--c1:#ffffff;--c2:0.251;--c3:#f9fffe;--c4:#d3d3d3;--c5:#474949;--c6:initial;--c7:#cccccc;--c8:#1f2020;--c9:#cccccc;}}:root[data-theme=dark] #diagram-51e7b922{--c0:#474949;--c1:#ffffff;--c2:0.251;--c3:#f9fffe;--c4:#d3d3d3;--c5:#474949;--c6:initial;--c7:#cccccc;--c8:#1f2020;--c9:#cccccc;}</style>
+<title id="diagram-51e7b922-title">The worker opens the connection to the dashboard</title>
+<g class="diagram" transform="translate(8 8)">
+<g class="clusters">
+<g class="cluster" data-id="subGraph0">
+<rect stroke-opacity="var(--c2)" x="0" y="89.2" width="224.98" height="151.6" fill="var(--c0)" stroke="var(--c1)"/>
+<text x="112.49" y="106.89" text-anchor="middle" font-size="16" fill="var(--c3)">Other network</text>
+</g>
+</g>
+<g class="edges">
+<g class="edge solid">
+<path d="M173.82,19.6 L182.34,19.6 C190.87,19.6 207.92,19.6 233.96,19.6 C259.99,19.6 295.01,19.6 331.31,28.99 C367.62,38.38 405.21,57.15 424,66.54 L442.8,75.93" fill="none" stroke="var(--c4)" class="edge-path"/>
+<path d="M449.96,79.5 L444.59,72.35 L441.01,79.5 Z" fill="var(--c4)" class="marker"/>
+</g>
+<g class="edge solid">
+<path d="M199.98,178.6 L204.14,178.6 C208.31,178.6 216.64,178.6 238.32,178.6 C259.99,178.6 295.01,178.6 331.31,169.21 C367.62,159.82 405.21,141.05 424,131.66 L442.8,122.27" fill="none" stroke="var(--c4)" class="edge-path"/>
+<path d="M449.96,118.7 L441.01,118.7 L444.59,125.85 Z" fill="var(--c4)" class="marker"/>
+</g>
+</g>
+<g class="edge-labels">
+<g class="edge-label">
+<rect x="249.98" y="165" width="160.1" height="27.2" fill="var(--c5)" fill-opacity="var(--c6)"/>
+<text x="330.02" y="182.69" text-anchor="middle" font-size="16" fill="var(--c7)">opens the connection</text>
+</g>
+</g>
+<g class="nodes">
+<g class="node" data-id="B">
+<g transform="translate(112.49 19.6)">
+<path d="M-61.33,-19.6 L61.33,-19.6 L61.33,19.6 L-61.33,19.6 Z" fill="var(--c8)" stroke="var(--c9)"/>
+</g>
+<text x="112.49" y="23.69" text-anchor="middle" font-size="16" fill="var(--c7)">Your browser</text>
+</g>
+<g class="node" data-id="D">
+<g transform="translate(489.2 99.1)">
+<path d="M-54.13,-19.6 L54.13,-19.6 L54.13,19.6 L-54.13,19.6 Z" fill="var(--c8)" stroke="var(--c9)"/>
+</g>
+<text x="489.2" y="103.19" text-anchor="middle" font-size="16" fill="var(--c7)">Dashboard</text>
+</g>
+<g class="node" data-id="W">
+<g transform="translate(112.49 178.6)">
+<path d="M-87.49,-29.2 L87.49,-29.2 L87.49,29.2 L-87.49,29.2 Z" fill="var(--c8)" stroke="var(--c9)"/>
+</g>
+<text x="112.49" y="173.09" text-anchor="middle" font-size="16" fill="var(--c7)">Worker</text>
+<text x="112.49" y="192.29" text-anchor="middle" font-size="16" fill="var(--c7)">scheduler and agent</text>
+</g>
+</g>
+</g>
+</svg>
+</div><pre class="mermaid" hidden>flowchart LR
+  accTitle: The worker opens the connection to the dashboard
+  B[Your browser] --&gt; D[Dashboard]
+  subgraph Other network
+    W[Worker&lt;br/&gt;scheduler and agent]
+  end
+  W -- opens the connection --&gt; D
+</pre></figure>
+<p>Every page and action works, history and Live Logs included. If the dashboard can call the app, the <a href="/docs/4.x/dashboard/remote/">HTTP API</a> is an alternative. For many nodes on one database, <a href="/docs/4.x/dashboard/database/">attach to the database</a>.</p>
+<h2 id="1-accept-agents-in-the-dashboard">1. Accept agents in the dashboard<a class="heading-anchor" href="#1-accept-agents-in-the-dashboard"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<!-- snippet: sample_dashboard_agent_accept -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// The dashboard's Program.cs</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzDashboard</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.AuthorizationPolicy </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;SchedulerAdmins&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.</span><span style="--0:#6F42C1;--1:#B392F0">AcceptAgents</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">agents</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">agents.Tokens.Primary </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.Configuration[</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Dashboard:AgentToken&quot;</span><span style="--0:#24292E;--1:#E1E4E8">]);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// The dashboard&#x27;s Program.cs&#xA;builder.Services.AddQuartzDashboard(options =&gt;&#xA;{&#xA;    options.AuthorizationPolicy = &quot;SchedulerAdmins&quot;;&#xA;    options.AcceptAgents(agents =&gt;&#xA;        agents.Tokens.Primary = builder.Configuration[&quot;Dashboard:AgentToken&quot;]);&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<p>The <a href="/docs/4.x/dashboard/host/">container</a> does the same with the setting <code>Agents:Tokens:Primary</code>.</p>
+<p>Agents connect to the dashboard's address followed by <code>/agents</code>. Whoever has the token can add a scheduler to your dashboard, so keep it in a secret store. Agents and people sign in separately: <code>AuthorizationPolicy</code> of the dashboard does not cover agents. Without a token or a policy for them, the app refuses to start.</p>
+<h2 id="2-connect-the-worker">2. Connect the worker<a class="heading-anchor" href="#2-connect-the-worker"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<figure class="code code-terminal" data-language="shell"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">add</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">package</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Quartz.Dashboard.Agent</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet add package Quartz.Dashboard.Agent">Copy</button></figure>
+<!-- snippet: sample_dashboard_agent_dial -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// The worker's Program.cs</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">UseDashboardAgent</span><span style="--0:#24292E;--1:#E1E4E8">(); </span><span style="--0:#616972;--1:#99A0A6">// reads Quartz:DashboardAgent</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> options.WaitForJobsToComplete </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// The worker&#x27;s Program.cs&#xA;builder.AddQuartz(q =&gt;&#xA;{&#xA;    q.AddDeclaredJobs();&#xA;    q.UseDashboardAgent(); // reads Quartz:DashboardAgent&#xA;});&#xA;builder.AddQuartzHostedService(options =&gt; options.WaitForJobsToComplete = true);">Copy</button></figure>
+<!-- endSnippet -->
+<figure class="code code-code has-title" data-language="json"><figcaption class="code-title">appsettings.json</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;DashboardAgent&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Endpoint&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;https://ops.example.com/quartz/agents&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Target&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;worker-1&quot;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;Quartz&quot;: {&#xA;    &quot;DashboardAgent&quot;: {&#xA;      &quot;Endpoint&quot;: &quot;https://ops.example.com/quartz/agents&quot;,&#xA;      &quot;Target&quot;: &quot;worker-1&quot;&#xA;    }&#xA;  }&#xA;}">Copy</button></figure>
+<p>Set the token outside the file, for example as the environment variable <code>Quartz__DashboardAgent__Token</code>.</p>
+<p>The dashboard now lists <code>worker-1/QuartzScheduler</code>. Give every process a <code>Target</code> of its own. Without one, it is the name of the machine.</p>
+<p>A dashboard that is down never delays or stops the worker. The agent logs it and tries again for as long as the scheduler runs.</p>
+<h2 id="3-limit-what-the-dashboard-may-do">3. Limit what the dashboard may do<a class="heading-anchor" href="#3-limit-what-the-dashboard-may-do"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<aside aria-label="The dashboard may do almost everything by default" class="aside aside--caution"><p class="aside__title" aria-hidden="true">The dashboard may do almost everything by default</p>
+<div class="aside__content">
+<p>Whoever controls the dashboard can change, delete and run the worker's jobs, and shut its scheduler down. Only limits set in the worker hold when the dashboard is taken over.</p>
+</div>
+</aside>
+<!-- snippet: sample_dashboard_agent_limits -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UseDashboardAgent</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">agent</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Pause, resume, run and interrupt, but no edits and no deletes</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">agent.MaxAccess </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> SchedulerAccess.Operate;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Refuse single operations by name</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">agent.IsOperationAllowed </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">operation</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> operation </span><span style="--0:#BF3441;--1:#F97583">is</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">not</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Standby&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UseDashboardAgent(agent =&gt;&#xA;{&#xA;    // Pause, resume, run and interrupt, but no edits and no deletes&#xA;    agent.MaxAccess = SchedulerAccess.Operate;&#xA;&#xA;    // Refuse single operations by name&#xA;    agent.IsOperationAllowed = operation =&gt; operation is not &quot;Standby&quot;;&#xA;}));">Copy</button></figure>
+<!-- endSnippet -->
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Refuses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MaxAccess</code></td>
+<td><code>Administer</code></td>
+<td>With <code>Operate</code>: add, edit, delete, shut down, and run with changed job data. With <code>View</code>: every change (4.8 and later)</td>
+</tr>
+<tr>
+<td><code>ReadOnly</code></td>
+<td><code>false</code></td>
+<td>Every change</td>
+</tr>
+<tr>
+<td><code>IsOperationAllowed</code></td>
+<td>all</td>
+<td>The operations you name, as in the <a href="/docs/4.x/http-api/routes/">HTTP API</a>. To hide logs, refuse both <code>GetExecution</code> and <code>GetFireInstanceLog</code></td>
+</tr>
+<tr>
+<td><code>IsJobTypeAllowed</code></td>
+<td><strong>none</strong></td>
+<td>New jobs of a type you do not allow</td>
+</tr>
+</tbody>
+</table>
+<p>The dashboard hides buttons that <code>MaxAccess</code> refuses. The others answer with an error when pressed.</p>
+<p>The agent does not pass on who is signed in. Set <a href="/docs/4.x/operations/security/">roles</a> in the dashboard to tell its visitors apart.</p>
+<h3 id="allow-new-job-types">Allow new job types<a class="heading-anchor" href="#allow-new-job-types"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>The dashboard's pages do not create jobs, but a program that uses its client can. It sends the job type as a name, and with <code>Quartz.Jobs</code> installed, that name could be <code>NativeJob</code>, which starts any program. So the agent refuses every type until you allow some:</p>
+<!-- snippet: sample_dashboard_agent_job_types -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UseDashboardAgent</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">agent</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">agent.IsJobTypeAllowed </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">name</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">name.</span><span style="--0:#6F42C1;--1:#B392F0">StartsWith</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Acme.Jobs.&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, StringComparison.Ordinal)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UseDashboardAgent(agent =&gt;&#xA;    agent.IsJobTypeAllowed = name =&gt;&#xA;        name.StartsWith(&quot;Acme.Jobs.&quot;, StringComparison.Ordinal)));">Copy</button></figure>
+<!-- endSnippet -->
+<p>Check the beginning of the name, not the whole. One type can be written in several ways.</p>
+<p>Existing jobs do not need this. You can run them, pause them and give them triggers.</p>
+<h2 id="options">Options<a class="heading-anchor" href="#options"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>All of these are in <code>UseDashboardAgent(agent =&gt; …)</code>. Code wins over configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Endpoint</code></td>
+<td>required</td>
+<td>The dashboard's address followed by <code>/agents</code></td>
+</tr>
+<tr>
+<td><code>Token</code></td>
+<td>required, or a provider</td>
+<td>The token the dashboard accepts</td>
+</tr>
+<tr>
+<td><code>AccessTokenProvider</code></td>
+<td>none</td>
+<td>Gets a credential before each connection. Code only</td>
+</tr>
+<tr>
+<td><code>Target</code></td>
+<td>machine name</td>
+<td>The name on the dashboard. No <code>/</code> or <code>+</code></td>
+</tr>
+<tr>
+<td><code>MaxConcurrentOperations</code></td>
+<td>4</td>
+<td>How many requests run at once</td>
+</tr>
+<tr>
+<td><code>MaxPageSize</code></td>
+<td>1000</td>
+<td>The most items in one list. <code>0</code> is no limit</td>
+</tr>
+<tr>
+<td><code>HeartbeatInterval</code></td>
+<td>15 seconds</td>
+<td>The dashboard's value replaces it on connection</td>
+</tr>
+<tr>
+<td><code>ConfigureConnection</code></td>
+<td>none</td>
+<td>Proxy, client certificate and other settings of the connection. Code only</td>
+</tr>
+</tbody>
+</table>
+<p>A named scheduler reads <code>Quartz:Schedulers:{name}:DashboardAgent</code> if it exists, and <code>Quartz:DashboardAgent</code> otherwise. Each scheduler in a worker needs its own agent and target.</p>
+<p>Behind a proxy:</p>
+<!-- snippet: sample_dashboard_agent_proxy -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UseDashboardAgent</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">agent</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">agent.ConfigureConnection </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">connection</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">connection.Proxy </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">WebProxy</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;http://proxy.internal:3128&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UseDashboardAgent(agent =&gt;&#xA;    agent.ConfigureConnection = connection =&gt;&#xA;        connection.Proxy = new WebProxy(&quot;http://proxy.internal:3128&quot;)));">Copy</button></figure>
+<!-- endSnippet -->
+<p>On the dashboard's side, in <code>AcceptAgents(agents =&gt; …)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tokens.Primary</code>, <code>Tokens.Secondary</code></td>
+<td>none</td>
+<td>The accepted tokens</td>
+</tr>
+<tr>
+<td><code>AuthorizationPolicy</code></td>
+<td>none</td>
+<td>A policy for agents. With tokens as well, both apply</td>
+</tr>
+<tr>
+<td><code>HeartbeatInterval</code></td>
+<td>15 seconds</td>
+<td>How often agents report</td>
+</tr>
+<tr>
+<td><code>OfflineAfterMissedHeartbeats</code></td>
+<td>3</td>
+<td>After how many missed reports the status is <code>Unknown</code></td>
+</tr>
+<tr>
+<td><code>OperationTimeout</code></td>
+<td>30 seconds</td>
+<td>How long one request may take</td>
+</tr>
+<tr>
+<td><code>MaxMessageBytes</code></td>
+<td>4 MiB</td>
+<td>The largest answer</td>
+</tr>
+<tr>
+<td><code>ForgetAfter</code></td>
+<td>1 hour</td>
+<td>How long a disconnected agent stays in the list</td>
+</tr>
+<tr>
+<td><code>IsJobTypeAllowed</code></td>
+<td>all</td>
+<td>Job types the dashboard sends on. The agent still decides</td>
+</tr>
+</tbody>
+</table>
+<h2 id="change-the-token">Change the token<a class="heading-anchor" href="#change-the-token"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ol>
+<li>Set <code>Tokens.Secondary</code> to the new token. The dashboard accepts both.</li>
+<li>Give the new token to all agents.</li>
+<li>Move it to <code>Tokens.Primary</code> and clear <code>Tokens.Secondary</code>.</li>
+</ol>
+<h2 id="use-your-own-sign-in-for-agents">Use your own sign-in for agents<a class="heading-anchor" href="#use-your-own-sign-in-for-agents"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>If your machines have identities, such as a managed identity, use those instead of a shared token:</p>
+<!-- snippet: sample_dashboard_agent_policy -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// The dashboard's Program.cs</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddAuthorizationBuilder</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">AddPolicy</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Agents&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">policy</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> policy.</span><span style="--0:#6F42C1;--1:#B392F0">RequireRole</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;quartz-agent&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzDashboard</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.AuthorizationPolicy </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;SchedulerAdmins&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.</span><span style="--0:#6F42C1;--1:#B392F0">AcceptAgents</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">agents</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> agents.AuthorizationPolicy </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Agents&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// The dashboard&#x27;s Program.cs&#xA;builder.Services.AddAuthorizationBuilder()&#xA;    .AddPolicy(&quot;Agents&quot;, policy =&gt; policy.RequireRole(&quot;quartz-agent&quot;));&#xA;&#xA;builder.Services.AddQuartzDashboard(options =&gt;&#xA;{&#xA;    options.AuthorizationPolicy = &quot;SchedulerAdmins&quot;;&#xA;    options.AcceptAgents(agents =&gt; agents.AuthorizationPolicy = &quot;Agents&quot;);&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<!-- snippet: sample_dashboard_agent_credential -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// The worker's Program.cs</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UseDashboardAgent</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">agent</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">agent.AccessTokenProvider </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">credential.</span><span style="--0:#6F42C1;--1:#B392F0">GetToken</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;api://quartz-dashboard/.default&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, cancellationToken)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// The worker&#x27;s Program.cs&#xA;builder.AddQuartz(q =&gt; q.UseDashboardAgent(agent =&gt;&#xA;    agent.AccessTokenProvider = cancellationToken =&gt;&#xA;        credential.GetToken(&quot;api://quartz-dashboard/.default&quot;, cancellationToken)));">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>credential</code> stands for your identity library.</p>
+<h2 id="when-an-agent-does-not-appear">When an agent does not appear<a class="heading-anchor" href="#when-an-agent-does-not-appear"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>9301</code> in the worker's log</td>
+<td>It cannot reach the dashboard. Check the address and that the proxy forwards WebSockets</td>
+</tr>
+<tr>
+<td><code>9302</code> in the worker's log</td>
+<td>The dashboard refused it. Another running process may use the same <code>Target</code>. It tries again every 30 seconds</td>
+</tr>
+<tr>
+<td><code>9111</code> in the dashboard's log</td>
+<td>The token is missing or wrong</td>
+</tr>
+<tr>
+<td>Status <code>Unknown</code></td>
+<td>The connection is lost. <em>Last seen</em> says since when</td>
+</tr>
+<tr>
+<td>Status <code>Shutdown</code></td>
+<td>The worker stopped normally</td>
+</tr>
+</tbody>
+</table>
+<p><code>9304</code> in the worker's log means that it refused an operation. <a href="/docs/4.x/reference/log-events/">Log events</a> lists the others.</p>
+<h2 id="limits">Limits<a class="heading-anchor" href="#limits"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong>Run one instance of the dashboard.</strong> An agent is known only to the instance it connected to.</li>
+<li><strong>The history is in memory</strong>, unless the worker <a href="/docs/4.x/operations/history/">keeps it in a database</a>.</li>
+<li><strong>Live Logs has a gap</strong> while the connection is down. The history does not.</li>
+<li><strong>Live Logs shows a paused or resumed group</strong> only when the agent and the dashboard are both 4.11 or later.</li>
+</ul>
+<p>The package works in <a href="/docs/4.x/configuration/native-aot/">trimmed and native AOT</a> apps.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/dashboard/host/">Dashboard as a container</a>: a dashboard for agents, without code</li>
+<li><a href="/docs/4.x/operations/security/">Secure the dashboard, HTTP API and MCP</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire hosting for the dashboard</a>: connects agents for you in development</li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/dashboard/database/"><span>Previous</span> Attach to a database</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/dashboard/host/"><span>Next</span> Container</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#1-accept-agents-in-the-dashboard">1. Accept agents in the dashboard</a></li><li><a href="#2-connect-the-worker">2. Connect the worker</a></li><li><a href="#3-limit-what-the-dashboard-may-do">3. Limit what the dashboard may do</a><ul><li><a href="#allow-new-job-types">Allow new job types</a></li></ul></li><li><a href="#options">Options</a></li><li><a href="#change-the-token">Change the token</a></li><li><a href="#use-your-own-sign-in-for-agents">Use your own sign-in for agents</a></li><li><a href="#when-an-agent-does-not-appear">When an agent does not appear</a></li><li><a href="#limits">Limits</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

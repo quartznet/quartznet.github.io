@@ -1,0 +1,1818 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StdScheduler class | Quartz.NET</title>
+  <meta name="description" content="An implementation of the IScheduler interface that directly proxies all method calls to the equivalent call on a given QuartzScheduler instance.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/3.x/api/quartz.impl.stdscheduler/">
+
+
+  <meta property="og:title" content="StdScheduler class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="An implementation of the IScheduler interface that directly proxies all method calls to the equivalent call on a given QuartzScheduler instance.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>3.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/">4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/quartz.impl.stdscheduler/" aria-current="true" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 3.x API">
+      <ul>
+        <li><a href="/docs/3.x/api/">Quartz.NET 3.x API</a></li>
+        <li><a href="/docs/3.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/3.x/api/quartz.aspnetcore/">Quartz.<wbr>AspNetCore</a></li>
+        <li><a href="/docs/3.x/api/quartz.converters/">Quartz.<wbr>Converters</a></li>
+        <li><a href="/docs/3.x/api/quartz.core/">Quartz.<wbr>Core</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components/">Quartz.<wbr>Dashboard.<wbr>Components</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.layout/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Layout</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.pages/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Pages</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.shared/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Shared</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl/">Quartz.<wbr>Impl</a>
+          <ul><li><a href="/docs/3.x/api/quartz.impl.directschedulerfactory/">DirectSchedulerFactory</a></li><li><a href="/docs/3.x/api/quartz.impl.jobdetailimpl/">JobDetailImpl</a></li><li><a href="/docs/3.x/api/quartz.impl.jobexecutioncontextimpl/">JobExecutionContextImpl</a></li><li><a href="/docs/3.x/api/quartz.impl.remotescheduler/">RemoteScheduler</a></li><li><a href="/docs/3.x/api/quartz.impl.schedulerrepository/">SchedulerRepository</a></li><li><a href="/docs/3.x/api/quartz.impl.stdjobrunshellfactory/">StdJobRunShellFactory</a></li><li><a href="/docs/3.x/api/quartz.impl.stdscheduler/" aria-current="page">StdScheduler</a></li><li><a href="/docs/3.x/api/quartz.impl.stdschedulerfactory/">StdSchedulerFactory</a></li></ul></li>
+        <li><a href="/docs/3.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.matchers/">Quartz.<wbr>Impl.<wbr>Matchers</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.redis/">Quartz.<wbr>Impl.<wbr>Redis</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.job/">Quartz.<wbr>Job</a></li>
+        <li><a href="/docs/3.x/api/quartz.listener/">Quartz.<wbr>Listener</a></li>
+        <li><a href="/docs/3.x/api/quartz.logging/">Quartz.<wbr>Logging</a></li>
+        <li><a href="/docs/3.x/api/quartz.logging.logproviders/">Quartz.<wbr>Logging.<wbr>LogProviders</a></li>
+        <li><a href="/docs/3.x/api/quartz.opentelemetry.instrumentation/">Quartz.<wbr>OpenTelemetry.<wbr>Instrumentation</a></li>
+        <li><a href="/docs/3.x/api/quartz.opentracing/">Quartz.<wbr>OpenTracing</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.history/">Quartz.<wbr>Plugin.<wbr>History</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.interrupt/">Quartz.<wbr>Plugin.<wbr>Interrupt</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.json/">Quartz.<wbr>Plugin.<wbr>Json</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.management/">Quartz.<wbr>Plugin.<wbr>Management</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.timezoneconverter/">Quartz.<wbr>Plugin.<wbr>TimeZoneConverter</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.xml/">Quartz.<wbr>Plugin.<wbr>Xml</a></li>
+        <li><a href="/docs/3.x/api/quartz.serialization.json.triggers/">Quartz.<wbr>Serialization.<wbr>Json.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/3.x/api/quartz.simpl/">Quartz.<wbr>Simpl</a></li>
+        <li><a href="/docs/3.x/api/quartz.spi/">Quartz.<wbr>Spi</a></li>
+        <li><a href="/docs/3.x/api/quartz.triggers/">Quartz.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.util/">Quartz.<wbr>Util</a></li>
+        <li><a href="/docs/3.x/api/quartz.xml/">Quartz.<wbr>Xml</a></li>
+        <li><a href="/docs/3.x/api/quartz.xml.jobschedulingdata20/">Quartz.<wbr>Xml.<wbr>JobSchedulingData20</a></li>
+        <li><a href="/docs/3.x/api/microsoft.extensions.dependencyinjection/">Microsoft.<wbr>Extensions.<wbr>DependencyInjection</a></li>
+        <li><a href="/docs/3.x/api/opentelemetry.trace/">OpenTelemetry.<wbr>Trace</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/3.x/api/">Quartz.NET 3.x API</a> <span aria-hidden="true">/</span> <a href="/docs/3.x/api/quartz.impl/">Quartz.Impl</a>
+</nav>
+<h1 id="stdscheduler-class">StdScheduler class<a class="heading-anchor" href="#stdscheduler-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">An implementation of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a> interface that directly proxies all method calls to the equivalent call on a given <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a> instance.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">class</span> <span class="api-name">StdScheduler</span> : <a href="/docs/3.x/api/quartz.ischeduler/">IScheduler</a></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/3.x/api/quartz.impl/">Quartz.Impl</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>StdScheduler</code></dd>
+  <dt>Implements</dt><dd><code><a href="/docs/3.x/api/quartz.ischeduler/">IScheduler</a></code></dd>
+</dl>
+
+
+<h2 id="api-constructors">Constructors<a class="heading-anchor" href="#api-constructors"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#ctor"><code>StdScheduler(QuartzScheduler)</code></a></td>
+      <td>Construct a <a href="/docs/3.x/api/quartz.impl.stdscheduler/"><code>StdScheduler</code></a> instance to proxy the given <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a> instance.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="ctor">StdScheduler(QuartzScheduler)<a class="heading-anchor" href="#ctor"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Construct a <a href="/docs/3.x/api/quartz.impl.stdscheduler/"><code>StdScheduler</code></a> instance to proxy the given <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a> instance.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-name">StdScheduler</span>(<a href="/docs/3.x/api/quartz.core.quartzscheduler/">QuartzScheduler</a> sched)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>sched</code></td><td><code><a href="/docs/3.x/api/quartz.core.quartzscheduler/">QuartzScheduler</a></code></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+</section>
+
+<h2 id="api-properties">Properties<a class="heading-anchor" href="#api-properties"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#context"><code>Context</code></a></td>
+      <td><code><a href="/docs/3.x/api/quartz.schedulercontext/">SchedulerContext</a></code></td>
+      <td>Returns the <a href="/docs/3.x/api/quartz.schedulercontext/"><code>SchedulerContext</code></a> of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#instandbymode"><code>InStandbyMode</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#isshutdown"><code>IsShutdown</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#isstarted"><code>IsStarted</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Whether the scheduler has been started.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#jobfactory"><code>JobFactory</code></a></td>
+      <td><code><a href="/docs/3.x/api/quartz.spi.ijobfactory/">IJobFactory</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#listenermanager"><code>ListenerManager</code></a></td>
+      <td><code><a href="/docs/3.x/api/quartz.ilistenermanager/">IListenerManager</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#schedulerinstanceid"><code>SchedulerInstanceId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Returns the instance Id of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#schedulername"><code>SchedulerName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Returns the name of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="context">Context<a class="heading-anchor" href="#context"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Returns the <a href="/docs/3.x/api/quartz.schedulercontext/"><code>SchedulerContext</code></a> of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="/docs/3.x/api/quartz.schedulercontext/">SchedulerContext</a> <span class="api-name">Context</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="instandbymode">InStandbyMode<a class="heading-anchor" href="#instandbymode"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">InStandbyMode</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="isshutdown">IsShutdown<a class="heading-anchor" href="#isshutdown"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">IsShutdown</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="isstarted">IsStarted<a class="heading-anchor" href="#isstarted"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Whether the scheduler has been started.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">IsStarted</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Note: This only reflects whether the scheduler has ever been started with <a href="/docs/3.x/api/quartz.impl.stdscheduler/#start"><code>StdScheduler.Start</code></a>, so it will return <code>true</code> even if the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a> is currently in standby mode or has been since shutdown. A first start that failed does not count.</div>
+<p class="api-label">See also</p>
+<ul><li><a href="/docs/3.x/api/quartz.impl.stdscheduler/#start">StdScheduler.Start</a></li><li><a href="/docs/3.x/api/quartz.impl.stdscheduler/#isshutdown">StdScheduler.IsShutdown</a></li><li><a href="/docs/3.x/api/quartz.impl.stdscheduler/#instandbymode">StdScheduler.InStandbyMode</a></li></ul>
+</section>
+
+<section class="api-member">
+<h3 id="jobfactory">JobFactory<a class="heading-anchor" href="#jobfactory"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="/docs/3.x/api/quartz.spi.ijobfactory/">IJobFactory</a> <span class="api-name">JobFactory</span> { <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">See also</p>
+<ul><li><a href="/docs/3.x/api/quartz.ischeduler/#jobfactory">IScheduler.JobFactory</a></li></ul>
+</section>
+
+<section class="api-member">
+<h3 id="listenermanager">ListenerManager<a class="heading-anchor" href="#listenermanager"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/3.x/api/quartz.ilistenermanager/">IListenerManager</a> <span class="api-name">ListenerManager</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulerinstanceid">SchedulerInstanceId<a class="heading-anchor" href="#schedulerinstanceid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Returns the instance Id of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SchedulerInstanceId</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulername">SchedulerName<a class="heading-anchor" href="#schedulername"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Returns the name of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SchedulerName</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<h2 id="api-methods">Methods<a class="heading-anchor" href="#api-methods"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#addcalendar"><code>AddCalendar(string, ICalendar, bool, bool, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#addjob-quartz.ijobdetail-system.boolean-system.threading.cancellationtoken"><code>AddJob(IJobDetail, bool, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#addjob-quartz.ijobdetail-system.boolean-system.boolean-system.threading.cancellationtoken"><code>AddJob(IJobDetail, bool, bool, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#checkexists-quartz.jobkey-system.threading.cancellationtoken"><code>CheckExists(JobKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#checkexists-quartz.triggerkey-system.threading.cancellationtoken"><code>CheckExists(TriggerKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#clear"><code>Clear(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#deletecalendar"><code>DeleteCalendar(string, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#deletejob"><code>DeleteJob(JobKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#deletejobs"><code>DeleteJobs(IReadOnlyCollection&lt;JobKey&gt;, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#getcalendar"><code>GetCalendar(string, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.icalendar/">ICalendar</a>?&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#getcalendarnames"><code>GetCalendarNames(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</code></td>
+      <td>Get the names of all registered <a href="/docs/3.x/api/quartz.icalendar/"><code>ICalendar</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#getcurrentlyexecutingjobs"><code>GetCurrentlyExecutingJobs(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a>&gt;&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#getjobdetail"><code>GetJobDetail(JobKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a>?&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#getjobgroupnames"><code>GetJobGroupNames(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#getjobkeys"><code>GetJobKeys(GroupMatcher&lt;JobKey&gt;, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt;&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#getmetadata"><code>GetMetaData(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.schedulermetadata/">SchedulerMetaData</a>&gt;</code></td>
+      <td>Get a <a href="/docs/3.x/api/quartz.schedulermetadata/"><code>SchedulerMetaData</code></a> object describing the settings and capabilities of the scheduler instance.<p>Note that the data returned is an &#39;instantaneous&#39; snap-shot, and that as soon as it&#39;s returned, the meta data values may be different.</p></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#getpausedtriggergroups"><code>GetPausedTriggerGroups(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#gettrigger"><code>GetTrigger(TriggerKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>?&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#gettriggergroupnames"><code>GetTriggerGroupNames(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#gettriggerkeys"><code>GetTriggerKeys(GroupMatcher&lt;TriggerKey&gt;, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt;&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#gettriggerstate"><code>GetTriggerState(TriggerKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.triggerstate/">TriggerState</a>&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#gettriggersofjob"><code>GetTriggersOfJob(JobKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>&gt;&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#interrupt-quartz.jobkey-system.threading.cancellationtoken"><code>Interrupt(JobKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td>Request the interruption, within this Scheduler instance, of all currently executing instances of the identified <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#interrupt-system.string-system.threading.cancellationtoken"><code>Interrupt(string, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#isjobgrouppaused"><code>IsJobGroupPaused(string, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td>returns true if the given JobGroup is paused</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#istriggergrouppaused"><code>IsTriggerGroupPaused(string, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td>returns true if the given TriggerGroup is paused</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#pauseall"><code>PauseAll(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#pausejob"><code>PauseJob(JobKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#pausejobs"><code>PauseJobs(GroupMatcher&lt;JobKey&gt;, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#pausetrigger"><code>PauseTrigger(TriggerKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#pausetriggers"><code>PauseTriggers(GroupMatcher&lt;TriggerKey&gt;, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#reschedulejob"><code>RescheduleJob(TriggerKey, ITrigger, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#resettriggerfromerrorstate"><code>ResetTriggerFromErrorState(TriggerKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#resumeall"><code>ResumeAll(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#resumejob"><code>ResumeJob(JobKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#resumejobs"><code>ResumeJobs(GroupMatcher&lt;JobKey&gt;, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#resumetrigger"><code>ResumeTrigger(TriggerKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#resumetriggers"><code>ResumeTriggers(GroupMatcher&lt;TriggerKey&gt;, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#schedulejob-quartz.itrigger-system.threading.cancellationtoken"><code>ScheduleJob(ITrigger, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#schedulejob-quartz.ijobdetail-quartz.itrigger-system.threading.cancellationtoken"><code>ScheduleJob(IJobDetail, ITrigger, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#schedulejob-quartz.ijobdetail-system.collections.generic.ireadonlycollection-quartz.itrigger--system.boolean-system.threading.cancellationtoken"><code>ScheduleJob(IJobDetail, IReadOnlyCollection&lt;ITrigger&gt;, bool, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#schedulejobs"><code>ScheduleJobs(IReadOnlyDictionary&lt;IJobDetail, IReadOnlyCollection&lt;ITrigger&gt;&gt;, bool, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#shutdown-system.threading.cancellationtoken"><code>Shutdown(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#shutdown-system.boolean-system.threading.cancellationtoken"><code>Shutdown(bool, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#standby"><code>Standby(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#start"><code>Start(CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#startdelayed"><code>StartDelayed(TimeSpan, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#triggerjob-quartz.jobkey-system.threading.cancellationtoken"><code>TriggerJob(JobKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#triggerjob-quartz.jobkey-quartz.jobdatamap-system.threading.cancellationtoken"><code>TriggerJob(JobKey, JobDataMap?, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#unschedulejob"><code>UnscheduleJob(TriggerKey, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#unschedulejobs"><code>UnscheduleJobs(IReadOnlyCollection&lt;TriggerKey&gt;, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.stdscheduler/#updatetriggerdetails"><code>UpdateTriggerDetails(TriggerKey, TriggerDetailsUpdate, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></td>
+      <td>Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="addcalendar">AddCalendar(string, ICalendar, bool, bool, CancellationToken)<a class="heading-anchor" href="#addcalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">AddCalendar</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> calName,
+    <a href="/docs/3.x/api/quartz.icalendar/">ICalendar</a> calendar,
+    <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> replace,
+    <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> updateTriggers,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>calName</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>calendar</code></td><td><code><a href="/docs/3.x/api/quartz.icalendar/">ICalendar</a></code></td><td></td><td></td></tr>
+    <tr><td><code>replace</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td><td></td><td></td></tr>
+    <tr><td><code>updateTriggers</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="addjob-quartz.ijobdetail-system.boolean-system.threading.cancellationtoken">AddJob(IJobDetail, bool, CancellationToken)<a class="heading-anchor" href="#addjob-quartz.ijobdetail-system.boolean-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">AddJob</span>(
+    <a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a> jobDetail,
+    <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> replace,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobDetail</code></td><td><code><a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a></code></td><td></td><td></td></tr>
+    <tr><td><code>replace</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="addjob-quartz.ijobdetail-system.boolean-system.boolean-system.threading.cancellationtoken">AddJob(IJobDetail, bool, bool, CancellationToken)<a class="heading-anchor" href="#addjob-quartz.ijobdetail-system.boolean-system.boolean-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">AddJob</span>(
+    <a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a> jobDetail,
+    <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> replace,
+    <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> storeNonDurableWhileAwaitingScheduling,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobDetail</code></td><td><code><a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a></code></td><td></td><td></td></tr>
+    <tr><td><code>replace</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td><td></td><td></td></tr>
+    <tr><td><code>storeNonDurableWhileAwaitingScheduling</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="checkexists-quartz.jobkey-system.threading.cancellationtoken">CheckExists(JobKey, CancellationToken)<a class="heading-anchor" href="#checkexists-quartz.jobkey-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">CheckExists</span>(
+    <a href="/docs/3.x/api/quartz.jobkey/">JobKey</a> jobKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKey</code></td><td><code><a href="/docs/3.x/api/quartz.jobkey/">JobKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="checkexists-quartz.triggerkey-system.threading.cancellationtoken">CheckExists(TriggerKey, CancellationToken)<a class="heading-anchor" href="#checkexists-quartz.triggerkey-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">CheckExists</span>(
+    <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a> triggerKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKey</code></td><td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="clear">Clear(CancellationToken)<a class="heading-anchor" href="#clear"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">Clear</span>(<a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="deletecalendar">DeleteCalendar(string, CancellationToken)<a class="heading-anchor" href="#deletecalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">DeleteCalendar</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> calName,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>calName</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="deletejob">DeleteJob(JobKey, CancellationToken)<a class="heading-anchor" href="#deletejob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">DeleteJob</span>(
+    <a href="/docs/3.x/api/quartz.jobkey/">JobKey</a> jobKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKey</code></td><td><code><a href="/docs/3.x/api/quartz.jobkey/">JobKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="deletejobs">DeleteJobs(IReadOnlyCollection&lt;JobKey&gt;, CancellationToken)<a class="heading-anchor" href="#deletejobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">DeleteJobs</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt; jobKeys,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKeys</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getcalendar">GetCalendar(string, CancellationToken)<a class="heading-anchor" href="#getcalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.icalendar/">ICalendar</a>?&gt; <span class="api-name">GetCalendar</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> calName,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>calName</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.icalendar/">ICalendar</a>?&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getcalendarnames">GetCalendarNames(CancellationToken)<a class="heading-anchor" href="#getcalendarnames"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Get the names of all registered <a href="/docs/3.x/api/quartz.icalendar/"><code>ICalendar</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt; <span class="api-name">GetCalendarNames</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getcurrentlyexecutingjobs">GetCurrentlyExecutingJobs(CancellationToken)<a class="heading-anchor" href="#getcurrentlyexecutingjobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a>&gt;&gt; <span class="api-name">GetCurrentlyExecutingJobs</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a>&gt;&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getjobdetail">GetJobDetail(JobKey, CancellationToken)<a class="heading-anchor" href="#getjobdetail"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a>?&gt; <span class="api-name">GetJobDetail</span>(
+    <a href="/docs/3.x/api/quartz.jobkey/">JobKey</a> jobKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKey</code></td><td><code><a href="/docs/3.x/api/quartz.jobkey/">JobKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a>?&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getjobgroupnames">GetJobGroupNames(CancellationToken)<a class="heading-anchor" href="#getjobgroupnames"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt; <span class="api-name">GetJobGroupNames</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getjobkeys">GetJobKeys(GroupMatcher&lt;JobKey&gt;, CancellationToken)<a class="heading-anchor" href="#getjobkeys"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt;&gt; <span class="api-name">GetJobKeys</span>(
+    <a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt; matcher,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>matcher</code></td><td><code><a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt;&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getmetadata">GetMetaData(CancellationToken)<a class="heading-anchor" href="#getmetadata"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Get a <a href="/docs/3.x/api/quartz.schedulermetadata/"><code>SchedulerMetaData</code></a> object describing the settings and capabilities of the scheduler instance.<p>Note that the data returned is an &#39;instantaneous&#39; snap-shot, and that as soon as it&#39;s returned, the meta data values may be different.</p></div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.schedulermetadata/">SchedulerMetaData</a>&gt; <span class="api-name">GetMetaData</span>(<a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.schedulermetadata/">SchedulerMetaData</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getpausedtriggergroups">GetPausedTriggerGroups(CancellationToken)<a class="heading-anchor" href="#getpausedtriggergroups"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt; <span class="api-name">GetPausedTriggerGroups</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="gettrigger">GetTrigger(TriggerKey, CancellationToken)<a class="heading-anchor" href="#gettrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>?&gt; <span class="api-name">GetTrigger</span>(
+    <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a> triggerKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKey</code></td><td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>?&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="gettriggergroupnames">GetTriggerGroupNames(CancellationToken)<a class="heading-anchor" href="#gettriggergroupnames"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt; <span class="api-name">GetTriggerGroupNames</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="gettriggerkeys">GetTriggerKeys(GroupMatcher&lt;TriggerKey&gt;, CancellationToken)<a class="heading-anchor" href="#gettriggerkeys"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt;&gt; <span class="api-name">GetTriggerKeys</span>(
+    <a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt; matcher,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>matcher</code></td><td><code><a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt;&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="gettriggerstate">GetTriggerState(TriggerKey, CancellationToken)<a class="heading-anchor" href="#gettriggerstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.triggerstate/">TriggerState</a>&gt; <span class="api-name">GetTriggerState</span>(
+    <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a> triggerKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKey</code></td><td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="/docs/3.x/api/quartz.triggerstate/">TriggerState</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="gettriggersofjob">GetTriggersOfJob(JobKey, CancellationToken)<a class="heading-anchor" href="#gettriggersofjob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>&gt;&gt; <span class="api-name">GetTriggersOfJob</span>(
+    <a href="/docs/3.x/api/quartz.jobkey/">JobKey</a> jobKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKey</code></td><td><code><a href="/docs/3.x/api/quartz.jobkey/">JobKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>&gt;&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="interrupt-quartz.jobkey-system.threading.cancellationtoken">Interrupt(JobKey, CancellationToken)<a class="heading-anchor" href="#interrupt-quartz.jobkey-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Request the interruption, within this Scheduler instance, of all currently executing instances of the identified <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">Interrupt</span>(
+    <a href="/docs/3.x/api/quartz.jobkey/">JobKey</a> jobKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKey</code></td><td><code><a href="/docs/3.x/api/quartz.jobkey/">JobKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code> <div>true is at least one instance of the identified job was found and interrupted.</div></div>
+
+<p class="api-label">Remarks</p>
+<div><p>If more than one instance of the identified job is currently executing, the cancellation token will be set on each instance. However, there is a limitation that in the case that <a href="/docs/3.x/api/quartz.impl.stdscheduler/#interrupt-quartz.jobkey-system.threading.cancellationtoken"><code>StdScheduler.Interrupt</code></a> on one instances throws an exception, all remaining instances (that have not yet been interrupted) will not have their <a href="/docs/3.x/api/quartz.impl.stdscheduler/#interrupt-quartz.jobkey-system.threading.cancellationtoken"><code>StdScheduler.Interrupt</code></a> method called.</p><p>If you wish to interrupt a specific instance of a job (when more than one is executing) you can do so by calling <a href="/docs/3.x/api/quartz.impl.stdscheduler/#getcurrentlyexecutingjobs"><code>StdScheduler.GetCurrentlyExecutingJobs</code></a> to obtain a handle to the job instance, and then invoke <a href="/docs/3.x/api/quartz.impl.stdscheduler/#interrupt-quartz.jobkey-system.threading.cancellationtoken"><code>StdScheduler.Interrupt</code></a> on it yourself.</p><p>This method is not cluster aware. That is, it will only interrupt instances of the identified InterruptableJob currently executing in this Scheduler instance, not across the entire cluster.</p></div>
+<p class="api-label">See also</p>
+<ul><li><a href="/docs/3.x/api/quartz.impl.stdscheduler/#getcurrentlyexecutingjobs">StdScheduler.GetCurrentlyExecutingJobs</a></li></ul>
+</section>
+
+<section class="api-member">
+<h3 id="interrupt-system.string-system.threading.cancellationtoken">Interrupt(string, CancellationToken)<a class="heading-anchor" href="#interrupt-system.string-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">Interrupt</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> fireInstanceId,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>fireInstanceId</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="isjobgrouppaused">IsJobGroupPaused(string, CancellationToken)<a class="heading-anchor" href="#isjobgrouppaused"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">returns true if the given JobGroup is paused</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">IsJobGroupPaused</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> groupName,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>groupName</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="istriggergrouppaused">IsTriggerGroupPaused(string, CancellationToken)<a class="heading-anchor" href="#istriggergrouppaused"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">returns true if the given TriggerGroup is paused</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">IsTriggerGroupPaused</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> groupName,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>groupName</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="pauseall">PauseAll(CancellationToken)<a class="heading-anchor" href="#pauseall"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">PauseAll</span>(<a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="pausejob">PauseJob(JobKey, CancellationToken)<a class="heading-anchor" href="#pausejob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">PauseJob</span>(<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a> jobKey, <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKey</code></td><td><code><a href="/docs/3.x/api/quartz.jobkey/">JobKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="pausejobs">PauseJobs(GroupMatcher&lt;JobKey&gt;, CancellationToken)<a class="heading-anchor" href="#pausejobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">PauseJobs</span>(
+    <a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt; matcher,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>matcher</code></td><td><code><a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="pausetrigger">PauseTrigger(TriggerKey, CancellationToken)<a class="heading-anchor" href="#pausetrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">PauseTrigger</span>(
+    <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a> triggerKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKey</code></td><td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="pausetriggers">PauseTriggers(GroupMatcher&lt;TriggerKey&gt;, CancellationToken)<a class="heading-anchor" href="#pausetriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">PauseTriggers</span>(
+    <a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt; matcher,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>matcher</code></td><td><code><a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="reschedulejob">RescheduleJob(TriggerKey, ITrigger, CancellationToken)<a class="heading-anchor" href="#reschedulejob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?&gt; <span class="api-name">RescheduleJob</span>(
+    <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a> triggerKey,
+    <a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a> newTrigger,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKey</code></td><td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>newTrigger</code></td><td><code><a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="resettriggerfromerrorstate">ResetTriggerFromErrorState(TriggerKey, CancellationToken)<a class="heading-anchor" href="#resettriggerfromerrorstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">ResetTriggerFromErrorState</span>(
+    <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a> triggerKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKey</code></td><td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="resumeall">ResumeAll(CancellationToken)<a class="heading-anchor" href="#resumeall"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">ResumeAll</span>(<a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="resumejob">ResumeJob(JobKey, CancellationToken)<a class="heading-anchor" href="#resumejob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">ResumeJob</span>(
+    <a href="/docs/3.x/api/quartz.jobkey/">JobKey</a> jobKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKey</code></td><td><code><a href="/docs/3.x/api/quartz.jobkey/">JobKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="resumejobs">ResumeJobs(GroupMatcher&lt;JobKey&gt;, CancellationToken)<a class="heading-anchor" href="#resumejobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">ResumeJobs</span>(
+    <a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt; matcher,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>matcher</code></td><td><code><a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.jobkey/">JobKey</a>&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="resumetrigger">ResumeTrigger(TriggerKey, CancellationToken)<a class="heading-anchor" href="#resumetrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">ResumeTrigger</span>(
+    <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a> triggerKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKey</code></td><td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="resumetriggers">ResumeTriggers(GroupMatcher&lt;TriggerKey&gt;, CancellationToken)<a class="heading-anchor" href="#resumetriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">ResumeTriggers</span>(
+    <a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt; matcher,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>matcher</code></td><td><code><a href="/docs/3.x/api/quartz.impl.matchers.groupmatcher-1/">GroupMatcher</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulejob-quartz.itrigger-system.threading.cancellationtoken">ScheduleJob(ITrigger, CancellationToken)<a class="heading-anchor" href="#schedulejob-quartz.itrigger-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>&gt; <span class="api-name">ScheduleJob</span>(
+    <a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a> trigger,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>trigger</code></td><td><code><a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulejob-quartz.ijobdetail-quartz.itrigger-system.threading.cancellationtoken">ScheduleJob(IJobDetail, ITrigger, CancellationToken)<a class="heading-anchor" href="#schedulejob-quartz.ijobdetail-quartz.itrigger-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>&gt; <span class="api-name">ScheduleJob</span>(
+    <a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a> jobDetail,
+    <a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a> trigger,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobDetail</code></td><td><code><a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a></code></td><td></td><td></td></tr>
+    <tr><td><code>trigger</code></td><td><code><a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulejob-quartz.ijobdetail-system.collections.generic.ireadonlycollection-quartz.itrigger--system.boolean-system.threading.cancellationtoken">ScheduleJob(IJobDetail, IReadOnlyCollection&lt;ITrigger&gt;, bool, CancellationToken)<a class="heading-anchor" href="#schedulejob-quartz.ijobdetail-system.collections.generic.ireadonlycollection-quartz.itrigger--system.boolean-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">ScheduleJob</span>(
+    <a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a> jobDetail,
+    <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>&gt; triggersForJob,
+    <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> replace,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobDetail</code></td><td><code><a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a></code></td><td></td><td></td></tr>
+    <tr><td><code>triggersForJob</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>replace</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulejobs">ScheduleJobs(IReadOnlyDictionary&lt;IJobDetail, IReadOnlyCollection&lt;ITrigger&gt;&gt;, bool, CancellationToken)<a class="heading-anchor" href="#schedulejobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">ScheduleJobs</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a>, <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>&gt;&gt; triggersAndJobs,
+    <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> replace,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggersAndJobs</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a>, <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a>&gt;&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>replace</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="shutdown-system.threading.cancellationtoken">Shutdown(CancellationToken)<a class="heading-anchor" href="#shutdown-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">Shutdown</span>(<a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="shutdown-system.boolean-system.threading.cancellationtoken">Shutdown(bool, CancellationToken)<a class="heading-anchor" href="#shutdown-system.boolean-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">Shutdown</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> waitForJobsToComplete,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>waitForJobsToComplete</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="standby">Standby(CancellationToken)<a class="heading-anchor" href="#standby"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">Standby</span>(<a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="start">Start(CancellationToken)<a class="heading-anchor" href="#start"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">Start</span>(<a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="startdelayed">StartDelayed(TimeSpan, CancellationToken)<a class="heading-anchor" href="#startdelayed"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">StartDelayed</span>(<a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a> delay, <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>delay</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="triggerjob-quartz.jobkey-system.threading.cancellationtoken">TriggerJob(JobKey, CancellationToken)<a class="heading-anchor" href="#triggerjob-quartz.jobkey-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">TriggerJob</span>(
+    <a href="/docs/3.x/api/quartz.jobkey/">JobKey</a> jobKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKey</code></td><td><code><a href="/docs/3.x/api/quartz.jobkey/">JobKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="triggerjob-quartz.jobkey-quartz.jobdatamap-system.threading.cancellationtoken">TriggerJob(JobKey, JobDataMap?, CancellationToken)<a class="heading-anchor" href="#triggerjob-quartz.jobkey-quartz.jobdatamap-system.threading.cancellationtoken"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a> <span class="api-name">TriggerJob</span>(
+    <a href="/docs/3.x/api/quartz.jobkey/">JobKey</a> jobKey,
+    <a href="/docs/3.x/api/quartz.jobdatamap/">JobDataMap</a>? data,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>jobKey</code></td><td><code><a href="/docs/3.x/api/quartz.jobkey/">JobKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>data</code></td><td><code><a href="/docs/3.x/api/quartz.jobdatamap/">JobDataMap</a>?</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="unschedulejob">UnscheduleJob(TriggerKey, CancellationToken)<a class="heading-anchor" href="#unschedulejob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">UnscheduleJob</span>(
+    <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a> triggerKey,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKey</code></td><td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="unschedulejobs">UnscheduleJobs(IReadOnlyCollection&lt;TriggerKey&gt;, CancellationToken)<a class="heading-anchor" href="#unschedulejobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">UnscheduleJobs</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt; triggerKeys,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKeys</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;<a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>&gt;</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="updatetriggerdetails">UpdateTriggerDetails(TriggerKey, TriggerDetailsUpdate, CancellationToken)<a class="heading-anchor" href="#updatetriggerdetails"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calls the equivalent method on the &#39;proxied&#39; <a href="/docs/3.x/api/quartz.core.quartzscheduler/"><code>QuartzScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">virtual</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt; <span class="api-name">UpdateTriggerDetails</span>(
+    <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a> triggerKey,
+    <a href="/docs/3.x/api/quartz.triggerdetailsupdate/">TriggerDetailsUpdate</a> update,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>triggerKey</code></td><td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a></code></td><td></td><td></td></tr>
+    <tr><td><code>update</code></td><td><code><a href="/docs/3.x/api/quartz.triggerdetailsupdate/">TriggerDetailsUpdate</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</code></div>
+
+</section>
+
+
+<h2 id="api-extension-methods">Extension methods<a class="heading-anchor" href="#api-extension-methods"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Declared by</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/docs/3.x/api/quartz.schedulerenlistmentextensions/#enlistconnection"><code>EnlistConnection(IScheduler, DbConnection, DbTransaction?)</code></a></td><td><code><a href="/docs/3.x/api/quartz.schedulerenlistmentextensions/">SchedulerEnlistmentExtensions</a></code></td><td>Makes the persistent job store use the given connection, and optionally the given transaction, for every operation performed on the current asynchronous flow until the returned scope is disposed.</td></tr>
+    <tr><td><a href="/docs/3.x/api/quartz.schedulerenlistmentextensions/#enlisttransaction"><code>EnlistTransaction(IScheduler, DbTransaction)</code></a></td><td><code><a href="/docs/3.x/api/quartz.schedulerenlistmentextensions/">SchedulerEnlistmentExtensions</a></code></td><td>Makes the persistent job store use the given transaction, and the connection it belongs to, for every operation performed on the current asynchronous flow until the returned scope is disposed.</td></tr>
+    <tr><td><a href="/docs/3.x/api/quartz.schedulerextensions/#getexecutionlimits"><code>GetExecutionLimits(IScheduler, CancellationToken)</code></a></td><td><code><a href="/docs/3.x/api/quartz.schedulerextensions/">SchedulerExtensions</a></code></td><td>Gets the currently configured execution group limits for this scheduler node, or <code>null</code> if none are configured.</td></tr>
+    <tr><td><a href="/docs/3.x/api/quartz.schedulerextensions/#setexecutionlimits"><code>SetExecutionLimits(IScheduler, ExecutionLimits?, CancellationToken)</code></a></td><td><code><a href="/docs/3.x/api/quartz.schedulerextensions/">SchedulerExtensions</a></code></td><td>Sets the execution group limits for this scheduler node. Execution groups allow per-node thread limits so that resource-intensive jobs do not saturate all available threads.</td></tr>
+    <tr><td><a href="/docs/3.x/api/quartz.schedulerextensions/#updatetriggerdetails"><code>UpdateTriggerDetails(IScheduler, TriggerKey, TriggerDetailsUpdate, CancellationToken)</code></a></td><td><code><a href="/docs/3.x/api/quartz.schedulerextensions/">SchedulerExtensions</a></code></td><td>Updates trigger metadata and selected settings without rescheduling. Fire times and trigger state are preserved. Supported properties include Description, Priority, JobDataMap, CalendarName, and MisfireInstruction.</td></tr>
+  </tbody>
+</table>
+<h2 id="api-see-also">See also<a class="heading-anchor" href="#api-see-also"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul><li><a href="/docs/3.x/api/quartz.ischeduler/">IScheduler</a></li><li><a href="/docs/3.x/api/quartz.core.quartzscheduler/">QuartzScheduler</a></li></ul>
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-constructors">Constructors</a><ul><li><a href="#ctor">StdScheduler(QuartzScheduler)</a></li></ul></li><li><a href="#api-properties">Properties</a><ul><li><a href="#context">Context</a></li><li><a href="#instandbymode">InStandbyMode</a></li><li><a href="#isshutdown">IsShutdown</a></li><li><a href="#isstarted">IsStarted</a></li><li><a href="#jobfactory">JobFactory</a></li><li><a href="#listenermanager">ListenerManager</a></li><li><a href="#schedulerinstanceid">SchedulerInstanceId</a></li><li><a href="#schedulername">SchedulerName</a></li></ul></li><li><a href="#api-methods">Methods</a><ul><li><a href="#addcalendar">AddCalendar(string, ICalendar, bool, bool, CancellationToken)</a></li><li><a href="#addjob-quartz.ijobdetail-system.boolean-system.threading.cancellationtoken">AddJob(IJobDetail, bool, CancellationToken)</a></li><li><a href="#addjob-quartz.ijobdetail-system.boolean-system.boolean-system.threading.cancellationtoken">AddJob(IJobDetail, bool, bool, CancellationToken)</a></li><li><a href="#checkexists-quartz.jobkey-system.threading.cancellationtoken">CheckExists(JobKey, CancellationToken)</a></li><li><a href="#checkexists-quartz.triggerkey-system.threading.cancellationtoken">CheckExists(TriggerKey, CancellationToken)</a></li><li><a href="#clear">Clear(CancellationToken)</a></li><li><a href="#deletecalendar">DeleteCalendar(string, CancellationToken)</a></li><li><a href="#deletejob">DeleteJob(JobKey, CancellationToken)</a></li><li><a href="#deletejobs">DeleteJobs(IReadOnlyCollection&lt;JobKey&gt;, CancellationToken)</a></li><li><a href="#getcalendar">GetCalendar(string, CancellationToken)</a></li><li><a href="#getcalendarnames">GetCalendarNames(CancellationToken)</a></li><li><a href="#getcurrentlyexecutingjobs">GetCurrentlyExecutingJobs(CancellationToken)</a></li><li><a href="#getjobdetail">GetJobDetail(JobKey, CancellationToken)</a></li><li><a href="#getjobgroupnames">GetJobGroupNames(CancellationToken)</a></li><li><a href="#getjobkeys">GetJobKeys(GroupMatcher&lt;JobKey&gt;, CancellationToken)</a></li><li><a href="#getmetadata">GetMetaData(CancellationToken)</a></li><li><a href="#getpausedtriggergroups">GetPausedTriggerGroups(CancellationToken)</a></li><li><a href="#gettrigger">GetTrigger(TriggerKey, CancellationToken)</a></li><li><a href="#gettriggergroupnames">GetTriggerGroupNames(CancellationToken)</a></li><li><a href="#gettriggerkeys">GetTriggerKeys(GroupMatcher&lt;TriggerKey&gt;, CancellationToken)</a></li><li><a href="#gettriggerstate">GetTriggerState(TriggerKey, CancellationToken)</a></li><li><a href="#gettriggersofjob">GetTriggersOfJob(JobKey, CancellationToken)</a></li><li><a href="#interrupt-quartz.jobkey-system.threading.cancellationtoken">Interrupt(JobKey, CancellationToken)</a></li><li><a href="#interrupt-system.string-system.threading.cancellationtoken">Interrupt(string, CancellationToken)</a></li><li><a href="#isjobgrouppaused">IsJobGroupPaused(string, CancellationToken)</a></li><li><a href="#istriggergrouppaused">IsTriggerGroupPaused(string, CancellationToken)</a></li><li><a href="#pauseall">PauseAll(CancellationToken)</a></li><li><a href="#pausejob">PauseJob(JobKey, CancellationToken)</a></li><li><a href="#pausejobs">PauseJobs(GroupMatcher&lt;JobKey&gt;, CancellationToken)</a></li><li><a href="#pausetrigger">PauseTrigger(TriggerKey, CancellationToken)</a></li><li><a href="#pausetriggers">PauseTriggers(GroupMatcher&lt;TriggerKey&gt;, CancellationToken)</a></li><li><a href="#reschedulejob">RescheduleJob(TriggerKey, ITrigger, CancellationToken)</a></li><li><a href="#resettriggerfromerrorstate">ResetTriggerFromErrorState(TriggerKey, CancellationToken)</a></li><li><a href="#resumeall">ResumeAll(CancellationToken)</a></li><li><a href="#resumejob">ResumeJob(JobKey, CancellationToken)</a></li><li><a href="#resumejobs">ResumeJobs(GroupMatcher&lt;JobKey&gt;, CancellationToken)</a></li><li><a href="#resumetrigger">ResumeTrigger(TriggerKey, CancellationToken)</a></li><li><a href="#resumetriggers">ResumeTriggers(GroupMatcher&lt;TriggerKey&gt;, CancellationToken)</a></li><li><a href="#schedulejob-quartz.itrigger-system.threading.cancellationtoken">ScheduleJob(ITrigger, CancellationToken)</a></li><li><a href="#schedulejob-quartz.ijobdetail-quartz.itrigger-system.threading.cancellationtoken">ScheduleJob(IJobDetail, ITrigger, CancellationToken)</a></li><li><a href="#schedulejob-quartz.ijobdetail-system.collections.generic.ireadonlycollection-quartz.itrigger--system.boolean-system.threading.cancellationtoken">ScheduleJob(IJobDetail, IReadOnlyCollection&lt;ITrigger&gt;, bool, CancellationToken)</a></li><li><a href="#schedulejobs">ScheduleJobs(IReadOnlyDictionary&lt;IJobDetail, IReadOnlyCollection&lt;ITrigger&gt;&gt;, bool, CancellationToken)</a></li><li><a href="#shutdown-system.threading.cancellationtoken">Shutdown(CancellationToken)</a></li><li><a href="#shutdown-system.boolean-system.threading.cancellationtoken">Shutdown(bool, CancellationToken)</a></li><li><a href="#standby">Standby(CancellationToken)</a></li><li><a href="#start">Start(CancellationToken)</a></li><li><a href="#startdelayed">StartDelayed(TimeSpan, CancellationToken)</a></li><li><a href="#triggerjob-quartz.jobkey-system.threading.cancellationtoken">TriggerJob(JobKey, CancellationToken)</a></li><li><a href="#triggerjob-quartz.jobkey-quartz.jobdatamap-system.threading.cancellationtoken">TriggerJob(JobKey, JobDataMap?, CancellationToken)</a></li><li><a href="#unschedulejob">UnscheduleJob(TriggerKey, CancellationToken)</a></li><li><a href="#unschedulejobs">UnscheduleJobs(IReadOnlyCollection&lt;TriggerKey&gt;, CancellationToken)</a></li><li><a href="#updatetriggerdetails">UpdateTriggerDetails(TriggerKey, TriggerDetailsUpdate, CancellationToken)</a></li></ul></li><li><a href="#api-extension-methods">Extension methods</a></li><li><a href="#api-see-also">See also</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-3.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

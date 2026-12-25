@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule from JSON and XML files | Quartz.NET</title>
+  <meta name="description" content="Declare jobs and triggers in appsettings.json or in a file of their own, and change them without a rebuild.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/configuration/schedule-files/">
+
+
+  <meta property="og:title" content="Schedule from JSON and XML files">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Declare jobs and triggers in appsettings.json or in a file of their own, and change them without a rebuild.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/configuration/schedule-files/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/tutorial/configuration-resource-usage-and-scheduler-factory/">3.x</a></li>
+    <li><a href="/docs/2.x/configuration/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/configuration-resource-usage-and-scheduler-factory/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/" aria-current="page">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Configuration</li>
+    <li><span aria-current="page">Schedule files</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Schedule from JSON and XML files</h1>
+        
+<p class="lede">Declare jobs and triggers in appsettings.json or in a file of their own, and change them without a rebuild.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#jobs">Jobs</a></li><li><a href="#triggers">Triggers</a><ul><li><a href="#switch-a-trigger-off">Switch a trigger off</a></li></ul></li><li><a href="#a-file-of-its-own">A file of its own</a><ul><li><a href="#what-happens-to-stored-jobs">What happens to stored jobs</a></li></ul></li><li><a href="#xml-files">XML files</a></li><li><a href="#trimmed-and-native-apps">Trimmed and native apps</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>Put a <code>Schedule</code> section in <code>appsettings.json</code>, and <code>builder.AddQuartz(…)</code> schedules what it declares when the app starts:</p>
+<figure class="code code-code has-title" data-language="json"><figcaption class="code-title">appsettings.json</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Schedule&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Jobs&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: [</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">          </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Name&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">          </span><span style="--0:#005CC5;--1:#79B8FF">&quot;JobType&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Digest.SendDigest, Digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">          </span><span style="--0:#005CC5;--1:#79B8FF">&quot;JobDataMap&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: { </span><span style="--0:#005CC5;--1:#79B8FF">&quot;language&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;en&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> }</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">],</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Triggers&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: [</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">          </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Name&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">          </span><span style="--0:#005CC5;--1:#79B8FF">&quot;JobName&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">          </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Cron&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Expression&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 7 ? * MON-FRI&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#005CC5;--1:#79B8FF">&quot;TimeZone&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Europe/Helsinki&quot;</span></span>
+<span class="line"><span class="indent">          </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;Quartz&quot;: {&#xA;    &quot;Schedule&quot;: {&#xA;      &quot;Jobs&quot;: [&#xA;        {&#xA;          &quot;Name&quot;: &quot;send-digest&quot;,&#xA;          &quot;JobType&quot;: &quot;Digest.SendDigest, Digest&quot;,&#xA;          &quot;JobDataMap&quot;: { &quot;language&quot;: &quot;en&quot; }&#xA;        }&#xA;      ],&#xA;      &quot;Triggers&quot;: [&#xA;        {&#xA;          &quot;Name&quot;: &quot;send-digest&quot;,&#xA;          &quot;JobName&quot;: &quot;send-digest&quot;,&#xA;          &quot;Cron&quot;: {&#xA;            &quot;Expression&quot;: &quot;0 0 7 ? * MON-FRI&quot;,&#xA;            &quot;TimeZone&quot;: &quot;Europe/Helsinki&quot;&#xA;          }&#xA;        }&#xA;      ]&#xA;    }&#xA;  }&#xA;}">Copy</button></figure>
+<p>The job itself is still code: <code>JobType</code> is the class name with its namespace, a comma and the assembly. If only the schedule should be configurable, keep the job in code and <a href="/docs/4.x/jobs/attributes/#configuration">read its cron expression from the configuration</a>. That is less to write, and a rename of the class cannot break it.</p>
+<h2 id="jobs">Jobs<a class="heading-anchor" href="#jobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td>Required</td>
+<td>Unique within the group</td>
+</tr>
+<tr>
+<td><code>Group</code></td>
+<td><code>DEFAULT</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>JobType</code></td>
+<td>Required</td>
+<td><code>Namespace.Class, Assembly</code></td>
+</tr>
+<tr>
+<td><code>Description</code></td>
+<td>None</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Durable</code></td>
+<td><code>false</code></td>
+<td>Keep the job without a trigger. A job that has none needs <code>true</code></td>
+</tr>
+<tr>
+<td><code>Recover</code></td>
+<td><code>false</code></td>
+<td><a href="/docs/4.x/jobs/idempotency/#recovery">Run again</a> if the process dies during a run</td>
+</tr>
+<tr>
+<td><code>JobDataMap</code></td>
+<td>Empty</td>
+<td><a href="/docs/4.x/jobs/data/">Job data</a>. Values are strings</td>
+</tr>
+</tbody>
+</table>
+<h2 id="triggers">Triggers<a class="heading-anchor" href="#triggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A trigger names its job and has <strong>exactly one</strong> schedule:</p>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cron</code></td>
+<td><code>Expression</code>, <code>TimeZone</code></td>
+</tr>
+<tr>
+<td><code>Simple</code></td>
+<td><code>Interval</code>, <code>RepeatCount</code> (<code>-1</code> repeats forever, <code>0</code> runs once), <code>MeasureIntervalFromCompletion</code> (4.7 and later)</td>
+</tr>
+<tr>
+<td><code>CalendarInterval</code></td>
+<td><code>RepeatInterval</code>, <code>RepeatIntervalUnit</code> (<code>Second</code> to <code>Year</code>)</td>
+</tr>
+<tr>
+<td><code>DailyTimeInterval</code></td>
+<td><code>RepeatInterval</code>, <code>RepeatIntervalUnit</code>, <code>RepeatCount</code>, <code>StartTimeOfDay</code>, <code>EndTimeOfDay</code>, <code>DaysOfWeek</code>, <code>TimeZone</code></td>
+</tr>
+<tr>
+<td><code>Recurrence</code></td>
+<td><code>Rule</code>, an <a href="/docs/4.x/triggers/recurrence/">RRULE</a> counted from the trigger's <code>StartTime</code>, and <code>TimeZone</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each also takes a <a href="/docs/4.x/triggers/misfires/"><code>MisfireInstruction</code></a>. Without a <code>TimeZone</code>, the scheduler's <code>DefaultTimeZone</code> applies, or else the zone of the machine.</p>
+<figure class="code code-code has-title" data-language="json"><figcaption class="code-title">Two triggers</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Name&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;poll-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;JobName&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;poll-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Simple&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: { </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Interval&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:00:30&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">&quot;RepeatCount&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">-1</span><span style="--0:#24292E;--1:#E1E4E8"> }</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">},</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Name&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;check-stock&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;JobName&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;check-stock&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;DailyTimeInterval&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;RepeatInterval&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">15</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;RepeatIntervalUnit&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Minute&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;StartTimeOfDay&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;08:00:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;EndTimeOfDay&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;17:00:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;DaysOfWeek&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: [</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Monday&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Wednesday&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Friday&quot;</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[&#xA;  {&#xA;    &quot;Name&quot;: &quot;poll-orders&quot;,&#xA;    &quot;JobName&quot;: &quot;poll-orders&quot;,&#xA;    &quot;Simple&quot;: { &quot;Interval&quot;: &quot;00:00:30&quot;, &quot;RepeatCount&quot;: -1 }&#xA;  },&#xA;  {&#xA;    &quot;Name&quot;: &quot;check-stock&quot;,&#xA;    &quot;JobName&quot;: &quot;check-stock&quot;,&#xA;    &quot;DailyTimeInterval&quot;: {&#xA;      &quot;RepeatInterval&quot;: 15,&#xA;      &quot;RepeatIntervalUnit&quot;: &quot;Minute&quot;,&#xA;      &quot;StartTimeOfDay&quot;: &quot;08:00:00&quot;,&#xA;      &quot;EndTimeOfDay&quot;: &quot;17:00:00&quot;,&#xA;      &quot;DaysOfWeek&quot;: [&quot;Monday&quot;, &quot;Wednesday&quot;, &quot;Friday&quot;]&#xA;    }&#xA;  }&#xA;]">Copy</button></figure>
+<p>These fields fit every trigger. Only <code>Name</code> and <code>JobName</code> are required:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code>, <code>Group</code></td>
+<td>The trigger's own key</td>
+</tr>
+<tr>
+<td><code>JobName</code>, <code>JobGroup</code></td>
+<td>The job to run</td>
+</tr>
+<tr>
+<td><code>Description</code>, <code>Priority</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>StartTime</code>, <code>EndTime</code></td>
+<td><code>&quot;2027-01-05T09:00:00Z&quot;</code></td>
+</tr>
+<tr>
+<td><code>StartTimeSecondsInFuture</code></td>
+<td>Instead of <code>StartTime</code></td>
+</tr>
+<tr>
+<td><code>JobDataMap</code></td>
+<td>Data for this trigger, as strings</td>
+</tr>
+<tr>
+<td><code>CalendarName</code></td>
+<td>A <a href="/docs/4.x/triggers/calendars/">calendar</a> with excluded days</td>
+</tr>
+<tr>
+<td><code>ExecutionGroup</code></td>
+<td>The group a <a href="/docs/4.x/jobs/execution-groups/">limit</a> counts</td>
+</tr>
+<tr>
+<td><code>RetryPolicy</code></td>
+<td>A <a href="/docs/4.x/jobs/retries/">retry policy</a>, such as <code>&quot;fixed;3;00:00:30&quot;</code></td>
+</tr>
+<tr>
+<td><code>OverlapPolicy</code> (4.3 and later)</td>
+<td><code>Skip</code>, <code>BufferOne</code>, <code>CancelPrevious</code> or <code>AllowAll</code>, see <a href="/docs/4.x/triggers/overlap/">overlap</a></td>
+</tr>
+<tr>
+<td><code>PreferredNode</code> (4.1 and later)</td>
+<td>An instance id or <code>&quot;*&quot;</code>, see <a href="/docs/4.x/operations/node-affinity/">preferred nodes</a></td>
+</tr>
+<tr>
+<td><code>ContinuesAfter</code> (4.2 and later)</td>
+<td><code>{ &quot;Name&quot;: …, &quot;Group&quot;: … }</code> of the trigger to <a href="/docs/4.x/triggers/continuations/">wait for</a></td>
+</tr>
+<tr>
+<td><code>ContinuationCondition</code></td>
+<td><code>OnSuccess</code> (default), <code>OnFailure</code>, <code>OnCancellation</code>, <code>OnVeto</code> or <code>OnAnyOutcome</code>, joined with <code>\|</code></td>
+</tr>
+<tr>
+<td><code>MisfireThreshold</code> (4.6 and later)</td>
+<td>How late a run may be, such as <code>&quot;00:15:00&quot;</code></td>
+</tr>
+<tr>
+<td><code>JobTimeout</code> (4.10 and later)</td>
+<td>A <a href="/docs/4.x/jobs/timeouts/">time limit</a>. It needs <code>AddJobTimeout()</code> in code</td>
+</tr>
+<tr>
+<td><code>ExistingTriggerHandling</code> (4.11 and later)</td>
+<td><code>Keep</code> or <code>Replace</code>, see <a href="/docs/4.x/configuration/restarts/#keep-what-was-changed-at-run-time">restarts</a>. Only in <code>appsettings.json</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="switch-a-trigger-off">Switch a trigger off<a class="heading-anchor" href="#switch-a-trigger-off"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>Set its <code>Expression</code>, <code>Interval</code> or <code>Rule</code> to <code>&quot;-&quot;</code> (4.7 and later). An environment variable can do that for one environment:</p>
+<figure class="code code-terminal" data-language="shell"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Quartz__Schedule__Triggers__0__Cron__Expression</span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#032F62;--1:#9ECBFF">-</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="Quartz__Schedule__Triggers__0__Cron__Expression=-">Copy</button></figure>
+<p>A copy already in the database is removed at the start. An empty string is an error. This works in <code>appsettings.json</code>, not in a file of its own.</p>
+<h2 id="a-file-of-its-own">A file of its own<a class="heading-anchor" href="#a-file-of-its-own"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A separate file can be read again while the app runs. Add the package <code>Quartz.Plugins</code> and name the file:</p>
+<!-- snippet: sample_configuration_schedule_files_json -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UseJsonSchedulingConfiguration</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.Files.</span><span style="--0:#6F42C1;--1:#B392F0">Add</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;~/quartz_jobs.json&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.ScanInterval </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.FailOnSchedulingError </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UseJsonSchedulingConfiguration(options =&gt;&#xA;{&#xA;    options.Files.Add(&quot;~/quartz_jobs.json&quot;);&#xA;    options.ScanInterval = TimeSpan.FromMinutes(1);&#xA;    options.FailOnSchedulingError = true;&#xA;}));">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>Jobs</code> and <code>Triggers</code> are the same as above:</p>
+<figure class="code code-code has-title" data-language="json"><figcaption class="code-title">quartz_jobs.json</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;ProcessingDirectives&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;OverwriteExistingData&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">true</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">},</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Schedule&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Jobs&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: [</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">{ </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Name&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">&quot;JobType&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Digest.SendDigest, Digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> }</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">],</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Triggers&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: [</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Name&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#005CC5;--1:#79B8FF">&quot;JobName&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Cron&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: { </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Expression&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 7 ? * MON-FRI&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> }</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;ProcessingDirectives&quot;: {&#xA;    &quot;OverwriteExistingData&quot;: true&#xA;  },&#xA;  &quot;Schedule&quot;: {&#xA;    &quot;Jobs&quot;: [&#xA;      { &quot;Name&quot;: &quot;send-digest&quot;, &quot;JobType&quot;: &quot;Digest.SendDigest, Digest&quot; }&#xA;    ],&#xA;    &quot;Triggers&quot;: [&#xA;      {&#xA;        &quot;Name&quot;: &quot;send-digest&quot;,&#xA;        &quot;JobName&quot;: &quot;send-digest&quot;,&#xA;        &quot;Cron&quot;: { &quot;Expression&quot;: &quot;0 0 7 ? * MON-FRI&quot; }&#xA;      }&#xA;    ]&#xA;  }&#xA;}">Copy</button></figure>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Files</code></td>
+<td>Empty</td>
+<td><code>~/</code> is the content root</td>
+</tr>
+<tr>
+<td><code>ScanInterval</code></td>
+<td>Zero</td>
+<td>How often to look for changes. Zero reads the file once</td>
+</tr>
+<tr>
+<td><code>FailOnFileNotFound</code></td>
+<td><code>true</code></td>
+<td>A missing file stops the app's start</td>
+</tr>
+<tr>
+<td><code>FailOnSchedulingError</code></td>
+<td><code>false</code></td>
+<td><code>true</code>: a file with errors stops the scheduler's start. <code>false</code>: they are logged</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Errors in the file are easy to miss" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Errors in the file are easy to miss</p>
+<div class="aside__content">
+<p>By default, the scheduler starts without the schedule of a faulty file. Set <code>FailOnSchedulingError = true</code>. Then also decide <a href="/docs/4.x/operations/startup/">what a failed start does to the app</a>.</p>
+</div>
+</aside>
+<aside aria-label="No scanning in a cluster" class="aside aside--caution"><p class="aside__title" aria-hidden="true">No scanning in a cluster</p>
+<div class="aside__content">
+<p><code>ScanInterval</code> is not supported with clustering. Restart the nodes to apply a change.</p>
+</div>
+</aside>
+<h3 id="what-happens-to-stored-jobs">What happens to stored jobs<a class="heading-anchor" href="#what-happens-to-stored-jobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p><code>ProcessingDirectives</code> in the file decide what happens to a job or trigger that already exists. The settings under <code>Quartz:Scheduling</code> do not apply to files.</p>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OverwriteExistingData</code></td>
+<td><code>true</code></td>
+<td>Replace it</td>
+</tr>
+<tr>
+<td><code>IgnoreDuplicates</code></td>
+<td><code>false</code></td>
+<td><code>true</code>: keep what is stored. This turns the first one off</td>
+</tr>
+<tr>
+<td><code>ScheduleTriggerRelativeToReplacedTrigger</code></td>
+<td><code>false</code></td>
+<td>Count the next run from the last one</td>
+</tr>
+</tbody>
+</table>
+<p>To delete stored jobs first, add <code>PreProcessingCommands</code> with <code>DeleteJobs</code>, <code>DeleteTriggers</code> (lists of <code>Name</code> and <code>Group</code>), <code>DeleteJobsInGroup</code> or <code>DeleteTriggersInGroup</code> (lists of groups, <code>&quot;*&quot;</code> for all). They run each time the file is read.</p>
+<p>The same key twice in one file is always an error. A file is not applied as one transaction: after an error, the part before it stays.</p>
+<h2 id="xml-files">XML files<a class="heading-anchor" href="#xml-files"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>XML files from 3.x keep working:</p>
+<!-- snippet: sample_configuration_schedule_files_xml -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UseXmlSchedulingConfiguration</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.Files.</span><span style="--0:#6F42C1;--1:#B392F0">Add</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;~/quartz_jobs.xml&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.FailOnSchedulingError </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UseXmlSchedulingConfiguration(options =&gt;&#xA;{&#xA;    options.Files.Add(&quot;~/quartz_jobs.xml&quot;);&#xA;    options.FailOnSchedulingError = true;&#xA;}));">Copy</button></figure>
+<!-- endSnippet -->
+<figure class="code code-code has-title" data-language="xml"><figcaption class="code-title">quartz_jobs.xml</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;?</span><span style="--0:#1E7734;--1:#85E89D">xml</span><span style="--0:#6F42C1;--1:#B392F0"> version</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;1.0&quot;</span><span style="--0:#6F42C1;--1:#B392F0"> encoding</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;UTF-8&quot;</span><span style="--0:#24292E;--1:#E1E4E8">?&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">job-scheduling-data</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">xmlns</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;http://quartznet.sourceforge.net/JobSchedulingData&quot;</span></span>
+<span class="line"><span class="indent">                     </span><span style="--0:#6F42C1;--1:#B392F0">version</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;2.0&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">schedule</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">job</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">name</span><span style="--0:#24292E;--1:#E1E4E8">&gt;send-digest&lt;/</span><span style="--0:#1E7734;--1:#85E89D">name</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">job-type</span><span style="--0:#24292E;--1:#E1E4E8">&gt;Digest.SendDigest, Digest&lt;/</span><span style="--0:#1E7734;--1:#85E89D">job-type</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">job</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">trigger</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">cron</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">name</span><span style="--0:#24292E;--1:#E1E4E8">&gt;send-digest&lt;/</span><span style="--0:#1E7734;--1:#85E89D">name</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">job-name</span><span style="--0:#24292E;--1:#E1E4E8">&gt;send-digest&lt;/</span><span style="--0:#1E7734;--1:#85E89D">job-name</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">retry-policy</span><span style="--0:#24292E;--1:#E1E4E8">&gt;fixed;3;00:00:30&lt;/</span><span style="--0:#1E7734;--1:#85E89D">retry-policy</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">cron-expression</span><span style="--0:#24292E;--1:#E1E4E8">&gt;0 0 7 ? * MON-FRI&lt;/</span><span style="--0:#1E7734;--1:#85E89D">cron-expression</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">cron</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">trigger</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">schedule</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;/</span><span style="--0:#1E7734;--1:#85E89D">job-scheduling-data</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#xA;&lt;job-scheduling-data xmlns=&quot;http://quartznet.sourceforge.net/JobSchedulingData&quot;&#xA;                     version=&quot;2.0&quot;&gt;&#xA;  &lt;schedule&gt;&#xA;    &lt;job&gt;&#xA;      &lt;name&gt;send-digest&lt;/name&gt;&#xA;      &lt;job-type&gt;Digest.SendDigest, Digest&lt;/job-type&gt;&#xA;    &lt;/job&gt;&#xA;    &lt;trigger&gt;&#xA;      &lt;cron&gt;&#xA;        &lt;name&gt;send-digest&lt;/name&gt;&#xA;        &lt;job-name&gt;send-digest&lt;/job-name&gt;&#xA;        &lt;retry-policy&gt;fixed;3;00:00:30&lt;/retry-policy&gt;&#xA;        &lt;cron-expression&gt;0 0 7 ? * MON-FRI&lt;/cron-expression&gt;&#xA;      &lt;/cron&gt;&#xA;    &lt;/trigger&gt;&#xA;  &lt;/schedule&gt;&#xA;&lt;/job-scheduling-data&gt;">Copy</button></figure>
+<ul>
+<li>The options and the rules for stored jobs are the same as for JSON.</li>
+<li>XML knows the triggers <code>simple</code>, <code>cron</code> and <code>calendar-interval</code>, and will not get more. Use JSON for the others.</li>
+<li>The settings of a trigger have the names of the JSON fields in lower case with hyphens, such as <code>&lt;preferred-node&gt;</code>.</li>
+<li>The order of the elements matters. <a href="https://github.com/quartznet/quartznet/blob/main/src/Quartz/Xml/job_scheduling_data_2_0.xsd">The schema</a> defines it.</li>
+</ul>
+<h2 id="trimmed-and-native-apps">Trimmed and native apps<a class="heading-anchor" href="#trimmed-and-native-apps"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Register each job class that a file names, with <code>AddJobType&lt;T&gt;()</code>. See <a href="/docs/4.x/configuration/native-aot/">Publish trimmed or native AOT</a>.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/configuration/json/"><span>Previous</span> appsettings.json</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/configuration/restarts/"><span>Next</span> What a restart changes</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#jobs">Jobs</a></li><li><a href="#triggers">Triggers</a><ul><li><a href="#switch-a-trigger-off">Switch a trigger off</a></li></ul></li><li><a href="#a-file-of-its-own">A file of its own</a><ul><li><a href="#what-happens-to-stored-jobs">What happens to stored jobs</a></li></ul></li><li><a href="#xml-files">XML files</a></li><li><a href="#trimmed-and-native-apps">Trimmed and native apps</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

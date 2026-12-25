@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ActivityTags class | Quartz.NET</title>
+  <meta name="description" content="The attribute names Quartz puts on its spans and its measurements.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.diagnostics.activitytags/">
+
+
+  <meta property="og:title" content="ActivityTags class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="The attribute names Quartz puts on its spans and its measurements.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.diagnostics.activitytags/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a>
+          <ul><li><a href="/docs/4.x/api/quartz.diagnostics.activitytags/" aria-current="page">ActivityTags</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.logprovider/">LogProvider</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.operationname/">OperationName</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.operationname.job/">OperationName.Job</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/">OperationName.JobStore</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation/">QuartzInstrumentation</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/">QuartzInstrumentation.Instruments</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz.diagnostics/">Quartz.Diagnostics</a>
+</nav>
+<h1 id="activitytags-class">ActivityTags class<a class="heading-anchor" href="#activitytags-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">The attribute names Quartz puts on its spans and its measurements.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">class</span> <span class="api-name">ActivityTags</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.Diagnostics</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>ActivityTags</code></dd>
+  <dt>Source</dt><dd><a href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Diagnostics/ActivityTags.cs">View source</a></dd>
+</dl>
+
+
+
+<h2 id="api-remarks">Remarks<a class="heading-anchor" href="#api-remarks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Every one of them is spelled under <code>quartz.</code>, which is what OpenTelemetry asks of an attribute a library defines for itself: <code>job.name</code> is a name any other instrumented library in the same process could reasonably claim, and once two of them do, a dashboard has one attribute meaning two things and no way to tell which. The one exception is <code>error.type</code>, which Quartz writes on a failed operation: it is the semantic convention&#39;s shared attribute for that, and a Quartz-specific spelling would only keep these series from lining up with the rest of an application&#39;s failures.</p><p>The values are a telemetry contract rather than a compile-time one, so code reading them by these constants needs no change while a dashboard, alert or recording rule matching the 3.x spellings does.</p><h2 id="api-fields">Fields<a class="heading-anchor" href="#api-fields"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#batchsize"><code>BatchSize</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.jobstore.batch.size&quot;</code></td>
+      <td>How many triggers the scheduler asked its store for in one acquisition attempt.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#executiongroup"><code>ExecutionGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.execution.group&quot;</code></td>
+      <td>The execution group a trigger belongs to, which is the bucket a thread limit is applied per.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#fireinstanceid"><code>FireInstanceId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.fire.instance.id&quot;</code></td>
+      <td>The identity of one firing, which is what an interrupt names.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#firingorigin"><code>FiringOrigin</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.firing.origin&quot;</code></td>
+      <td>Why a firing ran: <code>schedule</code>, <code>manual</code> or <code>backfill</code>, the <a href="/docs/4.x/api/quartz.firingorigin/"><code>FiringOrigin</code></a> that <a href="/docs/4.x/api/quartz.jobexecutioncontextoccurrenceextensions/#getoccurrence"><code>JobExecutionContextOccurrenceExtensions.GetOccurrence</code></a> answers, in lower case.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#jobgroup"><code>JobGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.job.group&quot;</code></td>
+      <td>The job&#39;s group.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#jobname"><code>JobName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.job.name&quot;</code></td>
+      <td>The job&#39;s name.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#jobresult"><code>JobResult</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.job.result&quot;</code></td>
+      <td>What a job run achieved: <code>succeeded</code>, <code>failed</code>, <code>cancelled</code> or <code>skipped</code>, the <a href="/docs/4.x/api/quartz.jobrunresult/"><code>JobRunResult</code></a> the execution history records, in lower case.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#jobstorelock"><code>JobStoreLock</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.jobstore.lock&quot;</code></td>
+      <td>Which job store lock a measurement is about, as the <code>LOCK_NAME</code> column spells it — <code>TRIGGER_ACCESS</code> or <code>STATE_ACCESS</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#jobstorelockreason"><code>JobStoreLockReason</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.jobstore.lock.reason&quot;</code></td>
+      <td>Why a firing round took <code>TRIGGER_ACCESS</code>, on an acquisition measurement whose <a href="/docs/4.x/api/quartz.diagnostics.activitytags/#jobstorelock"><code>ActivityTags.JobStoreLock</code></a> says it did: <code>serial_job</code>, <code>overlap_policy</code>, <code>cluster_limit</code>, <code>older_peer</code>, <code>definition_changed</code>, <code>hysteresis</code>, or the configuration — <code>option_off</code>, <code>acquire_within_lock</code>, <code>isolation_level</code>, <code>lock_all_operations</code>, <code>delegate</code>. Absent on a round that took no lock.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#jobstoreoperation"><code>JobStoreOperation</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.jobstore.operation&quot;</code></td>
+      <td>Which store operation a measurement is about — one of the <a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/"><code>OperationName.JobStore</code></a> names, which is also what the operation&#39;s span is called.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#jobtype"><code>JobType</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.job.type&quot;</code></td>
+      <td>The job&#39;s type, as the assembly-qualified name the store holds.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#recoveredinstanceid"><code>RecoveredInstanceId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.cluster.recovered.instance.id&quot;</code></td>
+      <td>The instance id of the cluster node whose work is being recovered, which is a node other than the one reporting the measurement.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#scheduledfiretime"><code>ScheduledFireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.scheduled_fire_time&quot;</code></td>
+      <td><a href="/docs/4.x/api/quartz.ijobexecutioncontext/#scheduledfiretimeutc"><code>IJobExecutionContext.ScheduledFireTimeUtc</code></a>, in UTC, in ISO 8601&#39;s round-trip form.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#schedulerid"><code>SchedulerId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.scheduler.id&quot;</code></td>
+      <td>The scheduler&#39;s instance id, which is what tells two nodes of a cluster apart.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#schedulername"><code>SchedulerName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.scheduler.name&quot;</code></td>
+      <td>The scheduler&#39;s name.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#triggercount"><code>TriggerCount</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.jobstore.trigger.count&quot;</code></td>
+      <td>How many triggers a store operation was asked for, or handed back.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#triggergroup"><code>TriggerGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.group&quot;</code></td>
+      <td>The trigger&#39;s group.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#triggername"><code>TriggerName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.name&quot;</code></td>
+      <td>The trigger&#39;s name.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.activitytags/#triggersfiredonacquire"><code>TriggersFiredOnAcquire</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.jobstore.trigger.fired_on_acquire&quot;</code></td>
+      <td>How many of the triggers an acquisition returned the store fired as it acquired them, because they were already due. Those have no <a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#triggersfired"><code>JobStore.TriggersFired</code></a> span of their own.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="batchsize">BatchSize<a class="heading-anchor" href="#batchsize"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">How many triggers the scheduler asked its store for in one acquisition attempt.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">BatchSize</span> = <span class="api-literal">&quot;quartz.jobstore.batch.size&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="executiongroup">ExecutionGroup<a class="heading-anchor" href="#executiongroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The execution group a trigger belongs to, which is the bucket a thread limit is applied per.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ExecutionGroup</span> = <span class="api-literal">&quot;quartz.execution.group&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>A trigger that names no execution group carries no such attribute at all rather than an empty one: the two are the same series to a reader that treats a missing attribute as empty, and different series to one that does not, and &quot;there is no group&quot; is not a group name.</div>
+</section>
+
+<section class="api-member">
+<h3 id="fireinstanceid">FireInstanceId<a class="heading-anchor" href="#fireinstanceid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The identity of one firing, which is what an interrupt names.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">FireInstanceId</span> = <span class="api-literal">&quot;quartz.fire.instance.id&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="firingorigin">FiringOrigin<a class="heading-anchor" href="#firingorigin"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Why a firing ran: <code>schedule</code>, <code>manual</code> or <code>backfill</code>, the <a href="/docs/4.x/api/quartz.firingorigin/"><code>FiringOrigin</code></a> that <a href="/docs/4.x/api/quartz.jobexecutioncontextoccurrenceextensions/#getoccurrence"><code>JobExecutionContextOccurrenceExtensions.GetOccurrence</code></a> answers, in lower case.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">FiringOrigin</span> = <span class="api-literal">&quot;quartz.firing.origin&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>On <code>quartz.job.execution.start_delay</code>, where a manual run&#39;s delay is near zero by construction and a filter on this leaves it out, and on the <code>Quartz.Job.Execute</code> span. A value outside the enum is <code>_OTHER</code>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="jobgroup">JobGroup<a class="heading-anchor" href="#jobgroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The job&#39;s group.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobGroup</span> = <span class="api-literal">&quot;quartz.job.group&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobname">JobName<a class="heading-anchor" href="#jobname"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The job&#39;s name.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobName</span> = <span class="api-literal">&quot;quartz.job.name&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobresult">JobResult<a class="heading-anchor" href="#jobresult"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">What a job run achieved: <code>succeeded</code>, <code>failed</code>, <code>cancelled</code> or <code>skipped</code>, the <a href="/docs/4.x/api/quartz.jobrunresult/"><code>JobRunResult</code></a> the execution history records, in lower case.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobResult</span> = <span class="api-literal">&quot;quartz.job.result&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>On <code>quartz.job.execution.duration</code>, so the histogram&#39;s count splits by result as the history does, and on the <code>Quartz.Job.Execute</code> span. Not on <code>quartz.job.execution.active</code>, whose increment is made before there is a result and whose decrement has to carry the increment&#39;s attributes, nor on any other span. A failed run ends its span in error and carries <code>error.type</code>: the name of what it threw, or <code>Quartz.JobReportedFailureException</code> for a run its own <a href="/docs/4.x/api/quartz.jobrunreport/"><code>JobRunReport</code></a> called failed. A cancelled run has none. A result outside the enum is <code>_OTHER</code>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="jobstorelock">JobStoreLock<a class="heading-anchor" href="#jobstorelock"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Which job store lock a measurement is about, as the <code>LOCK_NAME</code> column spells it — <code>TRIGGER_ACCESS</code> or <code>STATE_ACCESS</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobStoreLock</span> = <span class="api-literal">&quot;quartz.jobstore.lock&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>The two locks are contended for by different work and stall for different reasons, so folding them into one series would hide a check-in that cannot get <code>STATE_ACCESS</code> behind the trigger traffic that dominates the other.</div>
+</section>
+
+<section class="api-member">
+<h3 id="jobstorelockreason">JobStoreLockReason<a class="heading-anchor" href="#jobstorelockreason"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Why a firing round took <code>TRIGGER_ACCESS</code>, on an acquisition measurement whose <a href="/docs/4.x/api/quartz.diagnostics.activitytags/#jobstorelock"><code>ActivityTags.JobStoreLock</code></a> says it did: <code>serial_job</code>, <code>overlap_policy</code>, <code>cluster_limit</code>, <code>older_peer</code>, <code>definition_changed</code>, <code>hysteresis</code>, or the configuration — <code>option_off</code>, <code>acquire_within_lock</code>, <code>isolation_level</code>, <code>lock_all_operations</code>, <code>delegate</code>. Absent on a round that took no lock.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobStoreLockReason</span> = <span class="api-literal">&quot;quartz.jobstore.lock.reason&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>A round of work that allows concurrent execution takes no lock since 4.6 (#4067), so on a cluster the share of rounds tagged <code>TRIGGER_ACCESS</code>, and why, is what says whether a schedule is getting the saving.</div>
+</section>
+
+<section class="api-member">
+<h3 id="jobstoreoperation">JobStoreOperation<a class="heading-anchor" href="#jobstoreoperation"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Which store operation a measurement is about — one of the <a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/"><code>OperationName.JobStore</code></a> names, which is also what the operation&#39;s span is called.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobStoreOperation</span> = <span class="api-literal">&quot;quartz.jobstore.operation&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobtype">JobType<a class="heading-anchor" href="#jobtype"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The job&#39;s type, as the assembly-qualified name the store holds.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobType</span> = <span class="api-literal">&quot;quartz.job.type&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="recoveredinstanceid">RecoveredInstanceId<a class="heading-anchor" href="#recoveredinstanceid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The instance id of the cluster node whose work is being recovered, which is a node other than the one reporting the measurement.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">RecoveredInstanceId</span> = <span class="api-literal">&quot;quartz.cluster.recovered.instance.id&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Deliberately not <a href="/docs/4.x/api/quartz.diagnostics.activitytags/#schedulerid"><code>ActivityTags.SchedulerId</code></a>: every measurement carries that already, and it names the node that made the measurement. A recovery is one node saying something about another, so the two ids are two attributes.</div>
+</section>
+
+<section class="api-member">
+<h3 id="scheduledfiretime">ScheduledFireTime<a class="heading-anchor" href="#scheduledfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary"><a href="/docs/4.x/api/quartz.ijobexecutioncontext/#scheduledfiretimeutc"><code>IJobExecutionContext.ScheduledFireTimeUtc</code></a>, in UTC, in ISO 8601&#39;s round-trip form.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ScheduledFireTime</span> = <span class="api-literal">&quot;quartz.trigger.scheduled_fire_time&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>On the <code>Quartz.Job.Execute</code> span, and absent when the firing has no scheduled fire time. It is the occurrence&#39;s time, the same on each retry of it; a backfill&#39;s is the time the backfill scheduled it for, not its slot.</div>
+</section>
+
+<section class="api-member">
+<h3 id="schedulerid">SchedulerId<a class="heading-anchor" href="#schedulerid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The scheduler&#39;s instance id, which is what tells two nodes of a cluster apart.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SchedulerId</span> = <span class="api-literal">&quot;quartz.scheduler.id&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulername">SchedulerName<a class="heading-anchor" href="#schedulername"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The scheduler&#39;s name.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SchedulerName</span> = <span class="api-literal">&quot;quartz.scheduler.name&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggercount">TriggerCount<a class="heading-anchor" href="#triggercount"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">How many triggers a store operation was asked for, or handed back.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerCount</span> = <span class="api-literal">&quot;quartz.jobstore.trigger.count&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggergroup">TriggerGroup<a class="heading-anchor" href="#triggergroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The trigger&#39;s group.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerGroup</span> = <span class="api-literal">&quot;quartz.trigger.group&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggername">TriggerName<a class="heading-anchor" href="#triggername"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The trigger&#39;s name.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerName</span> = <span class="api-literal">&quot;quartz.trigger.name&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggersfiredonacquire">TriggersFiredOnAcquire<a class="heading-anchor" href="#triggersfiredonacquire"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">How many of the triggers an acquisition returned the store fired as it acquired them, because they were already due. Those have no <a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#triggersfired"><code>JobStore.TriggersFired</code></a> span of their own.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggersFiredOnAcquire</span> = <span class="api-literal">&quot;quartz.jobstore.trigger.fired_on_acquire&quot;</span></code></pre>
+
+
+
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-remarks">Remarks</a></li><li><a href="#api-fields">Fields</a><ul><li><a href="#batchsize">BatchSize</a></li><li><a href="#executiongroup">ExecutionGroup</a></li><li><a href="#fireinstanceid">FireInstanceId</a></li><li><a href="#firingorigin">FiringOrigin</a></li><li><a href="#jobgroup">JobGroup</a></li><li><a href="#jobname">JobName</a></li><li><a href="#jobresult">JobResult</a></li><li><a href="#jobstorelock">JobStoreLock</a></li><li><a href="#jobstorelockreason">JobStoreLockReason</a></li><li><a href="#jobstoreoperation">JobStoreOperation</a></li><li><a href="#jobtype">JobType</a></li><li><a href="#recoveredinstanceid">RecoveredInstanceId</a></li><li><a href="#scheduledfiretime">ScheduledFireTime</a></li><li><a href="#schedulerid">SchedulerId</a></li><li><a href="#schedulername">SchedulerName</a></li><li><a href="#triggercount">TriggerCount</a></li><li><a href="#triggergroup">TriggerGroup</a></li><li><a href="#triggername">TriggerName</a></li><li><a href="#triggersfiredonacquire">TriggersFiredOnAcquire</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

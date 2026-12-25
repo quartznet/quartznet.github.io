@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run a job on a schedule: three ways | Quartz.NET</title>
+  <meta name="description" content="Declare a recurring job with attributes, fluent code or a lambda, and choose between them.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/jobs/recurring/">
+
+
+  <meta property="og:title" content="Run a job on a schedule: three ways">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Declare a recurring job with attributes, fluent code or a lambda, and choose between them.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/jobs/recurring/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/tutorial/more-about-jobs/">3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/more-about-jobs/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/more-about-jobs/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/" aria-current="page">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Jobs</li>
+    <li><span aria-current="page">Run on a schedule</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Run a job on a schedule: three ways</h1>
+        
+<p class="lede">Declare a recurring job with attributes, fluent code or a lambda, and choose between them.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#choose-one">Choose one</a></li><li><a href="#mix-them">Mix them</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>All three ways run, persist and cluster alike. They differ in where the schedule lives and what it can say. This job sends a digest every weekday at seven:</p>
+<link rel="stylesheet" href="/assets/tabs/tabs.css">
+<script src="/assets/tabs/tabs.js"></script>
+<div class="douze-tabs" data-group="Declare a job">
+<div class="douze-tabs__panel">
+<div class="douze-tabs__label">Attributes</div>
+<!-- snippet: sample_recurring_attributes_job -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">SendDigest.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">QuartzJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.QuartzJobAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>Declares this class as a job to register, where the job is written. The analyzer that ships inside <code>Quartz.nupkg</code> generates the <code>AddJob&lt;T&gt;</code> call for it, which <code>builder.AddDeclaredJobs()</code> runs.</p>
+<p>Nothing reads this attribute at run time. It is read by the compiler, and what reaches the scheduler is ordinary generated C# calling the same <code>AddJob&lt;T&gt;</code> and <code>AddTrigger&lt;T&gt;</code> a hand-written registration calls — so a declared job is trimmable and native-AOT clean for the reason a hand-written one is, and everything a registration can do that an attribute cannot say is still available beside it.</p>
+<p>The class has to be a concrete, non-generic, accessible IJob — IJob&lt;TInput&gt; counts, since it is one — or the generator reports <code>QZ1001</code> rather than emitting a call that would not compile. Two declarations resolving to the same key are <code>QZ1002</code>.</p>
+<p>A declared job's schedules are CronTriggerAttribute and SimpleTriggerAttribute, one per schedule. A job declaring none is registered durably, because a job with no trigger is the shape a store discards otherwise.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Name</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzJobAttribute.Name { get; init; }</span></span>
+</code></pre></figure><p>The job key's name. Defaults to the class's own name.</p>
+<p>The default is the name alone, not the namespace-qualified one: a job key is what an operator reads in a dashboard and what a scheduling file names.
+'Name' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CronTrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.CronTriggerAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>A cron schedule for the job this class declares with QuartzJobAttribute. Write it as many times as the job has schedules; the generator emits one <code>AddTrigger&lt;T&gt;</code> call per attribute.</p>
+<p>The expression is read at build time with the parser that reads it at run time, so one that cannot parse is <code>QZ0001</code> rather than an exception while the host starts. <code>H</code> is resolved against the trigger's key, exactly as it is for <code>WithCronSchedule</code> — see <a href="https://www.quartz-scheduler.net/documentation/quartz-4.x/cron-expressions.html">cron expressions</a>.</p>
+<p>This attribute says nothing on a class that does not also carry QuartzJobAttribute, and the generator reports <code>QZ1003</code> rather than letting a schedule be declared and silently ignored.</p>
+<p>What it cannot say — a start or end time, a calendar, job data, a retry policy, a preferred node — is what <code>AddTrigger&lt;T&gt;</code> is for, and the two live together: a declared job can be given further triggers by hand.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 7 ? * MON-FRI&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IEmailSender</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">email</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IEmailSender email</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask SendDigest.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">email</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IEmailSender email</span></span>
+</code></pre></figure><p>'email' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[QuartzJob(Name = &quot;send-digest&quot;)]&#xA;[CronTrigger(&quot;0 0 7 ? * MON-FRI&quot;)]&#xA;public sealed class SendDigest(IEmailSender email) : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        return email.SendDigest(cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<!-- snippet: sample_recurring_attributes -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>Adds every job this assembly declares, and every schedule those jobs declare.</p>
+<p>Returns:
+The same builder, so that the call chains.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">());</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.AddDeclaredJobs());">Copy</button></figure>
+<!-- endSnippet -->
+</div>
+<div class="douze-tabs__panel">
+<div class="douze-tabs__label">Fluent</div>
+<!-- snippet: sample_recurring_fluent_job -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">SendDigest.cs</figcaption><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IEmailSender</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">email</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IEmailSender email</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask SendDigest.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">email</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IEmailSender email</span></span>
+</code></pre></figure><p>'email' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed class SendDigest(IEmailSender email) : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        return email.SendDigest(cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<!-- snippet: sample_recurring_fluent -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Use a TriggerKey with the given name and default group to identify the Trigger.</p>
+<p>If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ITriggerConfigurator</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> cronExpression, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">CronScheduleBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> configure </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the trigger to fire on a cron schedule.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 7 ? * MON-FRI&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.ScheduleJob&lt;SendDigest&gt;(trigger =&gt; trigger&#xA;    .WithIdentity(&quot;send-digest&quot;)&#xA;    .WithCronSchedule(&quot;0 0 7 ? * MON-FRI&quot;)));">Copy</button></figure>
+<!-- endSnippet -->
+</div>
+<div class="douze-tabs__panel">
+<div class="douze-tabs__label">Lambda</div>
+<!-- snippet: sample_recurring_lambda -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name, Delegate handler, Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJob</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Adds a job whose code is a delegate, together with the one trigger that fires it.</p>
+<p>The trigger is named name unless trigger gives it another identity, and the job takes the trigger's identity, as it does with QuartzBuilderExtensions.ScheduleJob&lt;T&gt;(IQuartzBuilder, Action&lt;ITriggerConfigurator&lt;T&gt;&gt;, Action&lt;IJobConfigurator&lt;T&gt;&gt;).</p>
+<p>Parameters bind as they do for QuartzBuilderExtensions.AddJob(IQuartzBuilder, string, Delegate, Action&lt;IJobConfigurator&lt;IJob&gt;&gt;): the firing, its token, its scope, and required services from that scope. The job is stored as <code>Quartz.Impl.DelegateJob</code>, and its key is what a firing finds the handler by, so the handler has to be registered on every node that runs the scheduler.</p>
+<p>Exceptions:
+ArgumentException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#6F42C1;--1:#B392F0">IEmailSender</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">email</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IEmailSender email</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) CancellationToken cancellationToken</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">email</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IEmailSender email</span></span>
+</code></pre></figure><p>'email' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) CancellationToken cancellationToken</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJob</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJob</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJob</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ITriggerConfigurator</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> cronExpression, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">CronScheduleBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> configure </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the trigger to fire on a cron schedule.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 7 ? * MON-FRI&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.ScheduleJob(&#xA;    &quot;send-digest&quot;,&#xA;    static (IEmailSender email, CancellationToken cancellationToken) =&gt;&#xA;        email.SendDigest(cancellationToken),&#xA;    trigger =&gt; trigger.WithCronSchedule(&quot;0 0 7 ? * MON-FRI&quot;)));">Copy</button></figure>
+<!-- endSnippet -->
+</div>
+</div>
+<p>Add <code>builder.AddQuartzHostedService(options =&gt; options.WaitForJobsToComplete = true)</code> once, whichever you choose. It starts and stops the scheduler with your app.</p>
+<h2 id="choose-one">Choose one<a class="heading-anchor" href="#choose-one"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Attributes</th>
+<th>Fluent</th>
+<th>Lambda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choose it when</td>
+<td>Each job has its own fixed schedule</td>
+<td>A trigger needs more, or is built from data</td>
+<td>The job is a few lines</td>
+</tr>
+<tr>
+<td>The schedule is</td>
+<td>On the job</td>
+<td>In one place, with all others</td>
+<td>In one place, with its job</td>
+</tr>
+<tr>
+<td>Good</td>
+<td>Names are stable. Configuration can replace or switch off a schedule</td>
+<td>Every trigger feature</td>
+<td>Least code. Services arrive as parameters</td>
+</tr>
+<tr>
+<td>Not so good</td>
+<td>No job data, calendar, start or end time</td>
+<td>You must name each trigger</td>
+<td>No typed input. Harder to find and to test</td>
+</tr>
+<tr>
+<td>In history and metrics</td>
+<td>The job's class</td>
+<td>The job's class</td>
+<td><code>DelegateJob</code></td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Name your fluent triggers" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Name your fluent triggers</p>
+<div class="aside__content">
+<p>Without <code>WithIdentity</code>, a trigger gets a new random name each time the app starts. A database store then keeps the old one as well, and the job runs once more for every restart.</p>
+</div>
+</aside>
+<aside aria-label="Lambdas on several servers" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Lambdas on several servers</p>
+<div class="aside__content">
+<p>The database stores the name of a lambda job, not its code. Every server that runs the scheduler must register it, or the run fails there.</p>
+</div>
+</aside>
+<p>The compiler checks the cron expression in all three. <a href="/docs/4.x/reference/diagnostics/">Compiler diagnostics</a> lists what else it finds.</p>
+<h2 id="mix-them">Mix them<a class="heading-anchor" href="#mix-them"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Use one style for most jobs and another where it fits better. A trigger added in code works for a job declared with attributes:</p>
+<!-- snippet: sample_recurring_mixed -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>Adds every job this assembly declares, and every schedule those jobs declare.</p>
+<p>Returns:
+The same builder, so that the call chains.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// SendDigest runs on its own schedule, and once more when the application starts</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">AddTrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddTrigger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> configure) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a trigger for a job of a known type.</p>
+<p>Naming the job type is what lets the trigger's job data name the job's properties. The trigger still has to be pointed at a job with <code>ForJob</code>, and since that is done by key here, nothing checks that the key resolves to a SendDigest - the type names the properties, it does not pick the job. Use <code>AddTrigger&lt;IJob&gt;</code> for a trigger whose job data names nothing.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddTrigger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> configure) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a trigger for a job of a known type.</p>
+<p>Naming the job type is what lets the trigger's job data name the job's properties. The trigger still has to be pointed at a job with <code>ForJob</code>, and since that is done by key here, nothing checks that the key resolves to a SendDigest - the type names the properties, it does not pick the job. Use <code>AddTrigger&lt;IJob&gt;</code> for a trigger whose job data names nothing.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">ForJob</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> jobName) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the identity of the Job which should be fired by the produced Trigger - a JobKey will be produced with the given name and default group.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Use a TriggerKey with the given name and default group to identify the Trigger.</p>
+<p>If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest-at-start&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">StartNow</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SendDigest</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">StartNow</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>Set the time the Trigger should start at to the current moment - the trigger may or may not fire at this time - depending upon the schedule configured for the Trigger.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">());</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt;&#xA;{&#xA;    q.AddDeclaredJobs();&#xA;&#xA;    // SendDigest runs on its own schedule, and once more when the application starts&#xA;    q.AddTrigger&lt;SendDigest&gt;(trigger =&gt; trigger&#xA;        .ForJob(&quot;send-digest&quot;)&#xA;        .WithIdentity(&quot;send-digest-at-start&quot;)&#xA;        .StartNow());&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/jobs/attributes/">Declare jobs with attributes</a>: intervals, time zones, schedules from configuration</li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegate jobs</a>: what a lambda can take and return</li>
+<li><a href="/docs/4.x/triggers/">Triggers</a>: every kind of schedule</li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a>: how a changed schedule reaches the database</li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/jobs/data/"><span>Previous</span> Job data</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/jobs/run-once/"><span>Next</span> Run a job once</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#choose-one">Choose one</a></li><li><a href="#mix-them">Mix them</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

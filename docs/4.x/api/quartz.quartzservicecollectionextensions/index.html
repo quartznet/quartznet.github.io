@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuartzServiceCollectionExtensions class | Quartz.NET</title>
+  <meta name="description" content="Registers Quartz schedulers, and the hosted service that runs them, into an application&#x27;s container.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.quartzservicecollectionextensions/">
+
+
+  <meta property="og:title" content="QuartzServiceCollectionExtensions class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Registers Quartz schedulers, and the hosted service that runs them, into an application&#x27;s container.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/quartz.quartzservicecollectionextensions/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a>
+          <ul><li><a href="/docs/4.x/api/quartz.addcalendaroptions/">AddCalendarOptions</a></li><li><a href="/docs/4.x/api/quartz.addjoboptions/">AddJobOptions</a></li><li><a href="/docs/4.x/api/quartz.addtriggeroptions/">AddTriggerOptions</a></li><li><a href="/docs/4.x/api/quartz.adojobstoreoptions/">AdoJobStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.agenttokens/">AgentTokens</a></li><li><a href="/docs/4.x/api/quartz.andmatcher-1/">AndMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.attachstoreoptions/">AttachStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.backfilloptions/">BackfillOptions</a></li><li><a href="/docs/4.x/api/quartz.backfillresult/">BackfillResult</a></li><li><a href="/docs/4.x/api/quartz.calendarintervalschedulebuilder/">CalendarIntervalScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.calendarintervaltriggermisfireinstruction/">CalendarIntervalTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.calendarquery/">CalendarQuery</a></li><li><a href="/docs/4.x/api/quartz.clusternode/">ClusterNode</a></li><li><a href="/docs/4.x/api/quartz.clusternodestate/">ClusterNodeState</a></li><li><a href="/docs/4.x/api/quartz.clusterobserverextensions/">ClusterObserverExtensions</a></li><li><a href="/docs/4.x/api/quartz.clusteringoptions/">ClusteringOptions</a></li><li><a href="/docs/4.x/api/quartz.continuation/">Continuation</a></li><li><a href="/docs/4.x/api/quartz.continuationcondition/">ContinuationCondition</a></li><li><a href="/docs/4.x/api/quartz.cronexpression/">CronExpression</a></li><li><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></li><li><a href="/docs/4.x/api/quartz.cronformat/">CronFormat</a></li><li><a href="/docs/4.x/api/quartz.cronschedulebuilder/">CronScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.crontriggerattribute/">CronTriggerAttribute</a></li><li><a href="/docs/4.x/api/quartz.crontriggermisfireinstruction/">CronTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.dailytimeintervalschedulebuilder/">DailyTimeIntervalScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.dailytimeintervaltriggermisfireinstruction/">DailyTimeIntervalTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.dashboardagentconfigurationextensions/">DashboardAgentConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.dashboardagenthuboptions/">DashboardAgentHubOptions</a></li><li><a href="/docs/4.x/api/quartz.dashboardagentoptions/">DashboardAgentOptions</a></li><li><a href="/docs/4.x/api/quartz.datamapextensions/">DataMapExtensions</a></li><li><a href="/docs/4.x/api/quartz.datasourceoptions/">DataSourceOptions</a></li><li><a href="/docs/4.x/api/quartz.datasourceoptions.providers/">DataSourceOptions.Providers</a></li><li><a href="/docs/4.x/api/quartz.datebuilder/">DateBuilder</a></li><li><a href="/docs/4.x/api/quartz.defaultmisfirehandling/">DefaultMisfireHandling</a></li><li><a href="/docs/4.x/api/quartz.disallowconcurrentexecutionattribute/">DisallowConcurrentExecutionAttribute</a></li><li><a href="/docs/4.x/api/quartz.enlistmentsourcecontext/">EnlistmentSourceContext</a></li><li><a href="/docs/4.x/api/quartz.everythingmatcher-1/">EverythingMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.executiongroupattribute/">ExecutionGroupAttribute</a></li><li><a href="/docs/4.x/api/quartz.executiongroupinflight/">ExecutionGroupInFlight</a></li><li><a href="/docs/4.x/api/quartz.executiongrouplimit/">ExecutionGroupLimit</a></li><li><a href="/docs/4.x/api/quartz.executiongroupscope/">ExecutionGroupScope</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryentry/">ExecutionHistoryEntry</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryoptions/">ExecutionHistoryOptions</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryquery/">ExecutionHistoryQuery</a></li><li><a href="/docs/4.x/api/quartz.executionlimitscope/">ExecutionLimitScope</a></li><li><a href="/docs/4.x/api/quartz.executionlimits/">ExecutionLimits</a></li><li><a href="/docs/4.x/api/quartz.executionlimitsbuilder/">ExecutionLimitsBuilder</a></li><li><a href="/docs/4.x/api/quartz.executionlogcaptureoptions/">ExecutionLogCaptureOptions</a></li><li><a href="/docs/4.x/api/quartz.executionoutcome/">ExecutionOutcome</a></li><li><a href="/docs/4.x/api/quartz.executionslots/">ExecutionSlots</a></li><li><a href="/docs/4.x/api/quartz.executionstatistics/">ExecutionStatistics</a></li><li><a href="/docs/4.x/api/quartz.executionstatisticsbucket/">ExecutionStatisticsBucket</a></li><li><a href="/docs/4.x/api/quartz.executionstatisticsquery/">ExecutionStatisticsQuery</a></li><li><a href="/docs/4.x/api/quartz.existingtriggerhandling/">ExistingTriggerHandling</a></li><li><a href="/docs/4.x/api/quartz.fileschedulingoptions/">FileSchedulingOptions</a></li><li><a href="/docs/4.x/api/quartz.fireinstance/">FireInstance</a></li><li><a href="/docs/4.x/api/quartz.fireinstancequery/">FireInstanceQuery</a></li><li><a href="/docs/4.x/api/quartz.fireinstancestate/">FireInstanceState</a></li><li><a href="/docs/4.x/api/quartz.firebirdweaseloptions/">FirebirdWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.firebirdweaselstorebuilderextensions/">FirebirdWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.firingcancellationcause/">FiringCancellationCause</a></li><li><a href="/docs/4.x/api/quartz.firingoccurrence/">FiringOccurrence</a></li><li><a href="/docs/4.x/api/quartz.firingorigin/">FiringOrigin</a></li><li><a href="/docs/4.x/api/quartz.firingresult/">FiringResult</a></li><li><a href="/docs/4.x/api/quartz.firingwaitstatus/">FiringWaitStatus</a></li><li><a href="/docs/4.x/api/quartz.groupmatcher-1/">GroupMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.httpclientexception/">HttpClientException</a></li><li><a href="/docs/4.x/api/quartz.httpclientoptions/">HttpClientOptions</a></li><li><a href="/docs/4.x/api/quartz.httpscheduler/">HttpScheduler</a></li><li><a href="/docs/4.x/api/quartz.icalendar/">ICalendar</a></li><li><a href="/docs/4.x/api/quartz.icalendarintervaltrigger/">ICalendarIntervalTrigger</a></li><li><a href="/docs/4.x/api/quartz.icrontrigger/">ICronTrigger</a></li><li><a href="/docs/4.x/api/quartz.idailytimeintervaltrigger/">IDailyTimeIntervalTrigger</a></li><li><a href="/docs/4.x/api/quartz.ijob/">IJob</a></li><li><a href="/docs/4.x/api/quartz.ijob-1/">IJob&lt;TInput&gt;</a></li><li><a href="/docs/4.x/api/quartz.ijobconfigurator-1/">IJobConfigurator&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.ijobdetail/">IJobDetail</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutioncontextaccessor/">IJobExecutionContextAccessor</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutionmiddleware/">IJobExecutionMiddleware</a></li><li><a href="/docs/4.x/api/quartz.ijoblistener/">IJobListener</a></li><li><a href="/docs/4.x/api/quartz.ijobrunreport/">IJobRunReport</a></li><li><a href="/docs/4.x/api/quartz.ilistenermanager/">IListenerManager</a></li><li><a href="/docs/4.x/api/quartz.imatcher-1/">IMatcher&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.ioperatoractionauditor/">IOperatorActionAuditor</a></li><li><a href="/docs/4.x/api/quartz.ipersistentstorebuilder/">IPersistentStoreBuilder</a></li><li><a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a></li><li><a href="/docs/4.x/api/quartz.irecurrencetrigger/">IRecurrenceTrigger</a></li><li><a href="/docs/4.x/api/quartz.ischedulebuilder/">IScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.ischeduler/">IScheduler</a></li><li><a href="/docs/4.x/api/quartz.ischedulerfactory/">ISchedulerFactory</a></li><li><a href="/docs/4.x/api/quartz.ischedulerlistener/">ISchedulerListener</a></li><li><a href="/docs/4.x/api/quartz.ischedulerregistry/">ISchedulerRegistry</a></li><li><a href="/docs/4.x/api/quartz.ischedulerruntime/">ISchedulerRuntime</a></li><li><a href="/docs/4.x/api/quartz.isimpletrigger/">ISimpleTrigger</a></li><li><a href="/docs/4.x/api/quartz.itrigger/">ITrigger</a></li><li><a href="/docs/4.x/api/quartz.itriggerconfigurator/">ITriggerConfigurator</a></li><li><a href="/docs/4.x/api/quartz.itriggerconfigurator-1/">ITriggerConfigurator&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.itriggerlistener/">ITriggerListener</a></li><li><a href="/docs/4.x/api/quartz.inmemoryjobstoreoptions/">InMemoryJobStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.intervalunit/">IntervalUnit</a></li><li><a href="/docs/4.x/api/quartz.jobbuilder/">JobBuilder</a></li><li><a href="/docs/4.x/api/quartz.jobbuilder-1/">JobBuilder&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.jobdatamap/">JobDataMap</a></li><li><a href="/docs/4.x/api/quartz.jobdetailextensions/">JobDetailExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextbackfillextensions/">JobExecutionContextBackfillExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextcancellationextensions/">JobExecutionContextCancellationExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextinputextensions/">JobExecutionContextInputExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextoccurrenceextensions/">JobExecutionContextOccurrenceExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutiondelegate/">JobExecutionDelegate</a></li><li><a href="/docs/4.x/api/quartz.jobexecutionexception/">JobExecutionException</a></li><li><a href="/docs/4.x/api/quartz.jobexecutionprocessexception/">JobExecutionProcessException</a></li><li><a href="/docs/4.x/api/quartz.jobfactoryoptions/">JobFactoryOptions</a></li><li><a href="/docs/4.x/api/quartz.jobgroup/">JobGroup</a></li><li><a href="/docs/4.x/api/quartz.jobgroupquery/">JobGroupQuery</a></li><li><a href="/docs/4.x/api/quartz.jobheader/">JobHeader</a></li><li><a href="/docs/4.x/api/quartz.jobhealth/">JobHealth</a></li><li><a href="/docs/4.x/api/quartz.jobhealthquery/">JobHealthQuery</a></li><li><a href="/docs/4.x/api/quartz.jobhealthreason/">JobHealthReason</a></li><li><a href="/docs/4.x/api/quartz.jobhealthreasonkind/">JobHealthReasonKind</a></li><li><a href="/docs/4.x/api/quartz.jobhistoryloggingoptions/">JobHistoryLoggingOptions</a></li><li><a href="/docs/4.x/api/quartz.jobinputbuilderextensions/">JobInputBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobinstantiationexception/">JobInstantiationException</a></li><li><a href="/docs/4.x/api/quartz.jobkey/">JobKey</a></li><li><a href="/docs/4.x/api/quartz.jobpersistenceexception/">JobPersistenceException</a></li><li><a href="/docs/4.x/api/quartz.jobquery/">JobQuery</a></li><li><a href="/docs/4.x/api/quartz.jobreportedfailureexception/">JobReportedFailureException</a></li><li><a href="/docs/4.x/api/quartz.jobrunitem/">JobRunItem</a></li><li><a href="/docs/4.x/api/quartz.jobrunreport/">JobRunReport</a></li><li><a href="/docs/4.x/api/quartz.jobrunresult/">JobRunResult</a></li><li><a href="/docs/4.x/api/quartz.jobrunstatus/">JobRunStatus</a></li><li><a href="/docs/4.x/api/quartz.jobrunstatusquery/">JobRunStatusQuery</a></li><li><a href="/docs/4.x/api/quartz.jobsuccessrequirement/">JobSuccessRequirement</a></li><li><a href="/docs/4.x/api/quartz.jobsuccessrequirementextensions/">JobSuccessRequirementExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutattribute/">JobTimeoutAttribute</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutexception/">JobTimeoutException</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutextensions/">JobTimeoutExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobtype/">JobType</a></li><li><a href="/docs/4.x/api/quartz.jsonserializationexception/">JsonSerializationException</a></li><li><a href="/docs/4.x/api/quartz.key-1/">Key&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.keymatcher-1/">KeyMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.matchers/">Matchers</a></li><li><a href="/docs/4.x/api/quartz.misfirehistoryentry/">MisfireHistoryEntry</a></li><li><a href="/docs/4.x/api/quartz.misfirehistoryquery/">MisfireHistoryQuery</a></li><li><a href="/docs/4.x/api/quartz.misfirereason/">MisfireReason</a></li><li><a href="/docs/4.x/api/quartz.monthday/">MonthDay</a></li><li><a href="/docs/4.x/api/quartz.mysqlweaseloptions/">MySqlWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.mysqlweaselstorebuilderextensions/">MySqlWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.namematcher/">NameMatcher</a></li><li><a href="/docs/4.x/api/quartz.namematcher-1/">NameMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.newtonsoftjsonconfigurationextensions/">NewtonsoftJsonConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.notmatcher-1/">NotMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.objectalreadyexistsexception/">ObjectAlreadyExistsException</a></li><li><a href="/docs/4.x/api/quartz.objectdoesnotexistexception/">ObjectDoesNotExistException</a></li><li><a href="/docs/4.x/api/quartz.oneoffjoboptions/">OneOffJobOptions</a></li><li><a href="/docs/4.x/api/quartz.operatoraction/">OperatorAction</a></li><li><a href="/docs/4.x/api/quartz.operatoractiondecision/">OperatorActionDecision</a></li><li><a href="/docs/4.x/api/quartz.operatoractionoutcome/">OperatorActionOutcome</a></li><li><a href="/docs/4.x/api/quartz.operatoractionresult/">OperatorActionResult</a></li><li><a href="/docs/4.x/api/quartz.operatorchannel/">OperatorChannel</a></li><li><a href="/docs/4.x/api/quartz.ormatcher-1/">OrMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.oracleweaseloptions/">OracleWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.oracleweaselstorebuilderextensions/">OracleWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.overlappolicy/">OverlapPolicy</a></li><li><a href="/docs/4.x/api/quartz.pagedquery/">PagedQuery</a></li><li><a href="/docs/4.x/api/quartz.pagedresult-1/">PagedResult&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.pausedetails/">PauseDetails</a></li><li><a href="/docs/4.x/api/quartz.pauseinfo/">PauseInfo</a></li><li><a href="/docs/4.x/api/quartz.persistjobdataafterexecutionattribute/">PersistJobDataAfterExecutionAttribute</a></li><li><a href="/docs/4.x/api/quartz.persistentstorebuilderextensions/">PersistentStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.pluginconfigurationextensions/">PluginConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.postgresweaseloptions/">PostgresWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.postgresweaselstorebuilderextensions/">PostgresWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.preferrednode/">PreferredNode</a></li><li><a href="/docs/4.x/api/quartz.quartzaspnetcoreconfigurationextensions/">QuartzAspNetCoreConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzaspirehostapplicationbuilderextensions/">QuartzAspireHostApplicationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzaspiresettings/">QuartzAspireSettings</a></li><li><a href="/docs/4.x/api/quartz.quartzbuilderextensions/">QuartzBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardendpointroutebuilderextensions/">QuartzDashboardEndpointRouteBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardoptions/">QuartzDashboardOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardservicecollectionextensions/">QuartzDashboardServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhealthcheckextensions/">QuartzHealthCheckExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhealthcheckoptions/">QuartzHealthCheckOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhostapplicationbuilderextensions/">QuartzHostApplicationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhostedservice/">QuartzHostedService</a></li><li><a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhttpapioptions/">QuartzHttpApiOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhttpclientservicecollectionextensions/">QuartzHttpClientServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzjobattribute/">QuartzJobAttribute</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpendpointroutebuilderextensions/">QuartzMcpEndpointRouteBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpoptions/">QuartzMcpOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpservicecollectionextensions/">QuartzMcpServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmigrationbuilderextensions/">QuartzMigrationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmodelbuilderextensions/">QuartzModelBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzoptions/">QuartzOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzpostgresfeatureschema/">QuartzPostgresFeatureSchema</a></li><li><a href="/docs/4.x/api/quartz.quartzschedulerbuilder/">QuartzSchedulerBuilder</a></li><li><a href="/docs/4.x/api/quartz.quartzscheduleroptions/">QuartzSchedulerOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/" aria-current="page">QuartzServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartztablesoptions/">QuartzTablesOptions</a></li><li><a href="/docs/4.x/api/quartz.recurrenceschedulebuilder/">RecurrenceScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.recurrencetriggermisfireinstruction/">RecurrenceTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.redislockhandlerconfigurationextensions/">RedisLockHandlerConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.redislockhandleroptions/">RedisLockHandlerOptions</a></li><li><a href="/docs/4.x/api/quartz.requiredjoboptions/">RequiredJobOptions</a></li><li><a href="/docs/4.x/api/quartz.reschedulejoboptions/">RescheduleJobOptions</a></li><li><a href="/docs/4.x/api/quartz.retrypolicy/">RetryPolicy</a></li><li><a href="/docs/4.x/api/quartz.retrypolicyattribute/">RetryPolicyAttribute</a></li><li><a href="/docs/4.x/api/quartz.schedulejoboptions/">ScheduleJobOptions</a></li><li><a href="/docs/4.x/api/quartz.scheduleoutcome/">ScheduleOutcome</a></li><li><a href="/docs/4.x/api/quartz.scheduletriggerresult/">ScheduleTriggerResult</a></li><li><a href="/docs/4.x/api/quartz.scheduledoneoffjob/">ScheduledOneOffJob</a></li><li><a href="/docs/4.x/api/quartz.scheduleraccess/">SchedulerAccess</a></li><li><a href="/docs/4.x/api/quartz.scheduleraddoptions/">SchedulerAddOptions</a></li><li><a href="/docs/4.x/api/quartz.schedulerbackfillextensions/">SchedulerBackfillExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerconfigexception/">SchedulerConfigException</a></li><li><a href="/docs/4.x/api/quartz.schedulerconstants/">SchedulerConstants</a></li><li><a href="/docs/4.x/api/quartz.schedulercontext/">SchedulerContext</a></li><li><a href="/docs/4.x/api/quartz.schedulerenlistmentextensions/">SchedulerEnlistmentExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulererrorcontext/">SchedulerErrorContext</a></li><li><a href="/docs/4.x/api/quartz.schedulerexception/">SchedulerException</a></li><li><a href="/docs/4.x/api/quartz.schedulerexecutionhistoryextensions/">SchedulerExecutionHistoryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerfactoryextensions/">SchedulerFactoryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerfiretimesextensions/">SchedulerFireTimesExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerinstruction/">SchedulerInstruction</a></li><li><a href="/docs/4.x/api/quartz.schedulerjobextensions/">SchedulerJobExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerjobhealthextensions/">SchedulerJobHealthExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulermetadata/">SchedulerMetadata</a></li><li><a href="/docs/4.x/api/quartz.schedulernotfoundexception/">SchedulerNotFoundException</a></li><li><a href="/docs/4.x/api/quartz.schedulerorigin/">SchedulerOrigin</a></li><li><a href="/docs/4.x/api/quartz.schedulerqueryextensions/">SchedulerQueryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerref/">SchedulerRef</a></li><li><a href="/docs/4.x/api/quartz.schedulerregistration/">SchedulerRegistration</a></li><li><a href="/docs/4.x/api/quartz.schedulerresource/">SchedulerResource</a></li><li><a href="/docs/4.x/api/quartz.schedulerrestartexception/">SchedulerRestartException</a></li><li><a href="/docs/4.x/api/quartz.schedulerrestartoptions/">SchedulerRestartOptions</a></li><li><a href="/docs/4.x/api/quartz.schedulerroles/">SchedulerRoles</a></li><li><a href="/docs/4.x/api/quartz.schedulerrolesauthorizationextensions/">SchedulerRolesAuthorizationExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerstartfailurebehavior/">SchedulerStartFailureBehavior</a></li><li><a href="/docs/4.x/api/quartz.schedulerstatus/">SchedulerStatus</a></li><li><a href="/docs/4.x/api/quartz.schedulerwaitextensions/">SchedulerWaitExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulingdatavalidationexception/">SchedulingDataValidationException</a></li><li><a href="/docs/4.x/api/quartz.schedulingoptions/">SchedulingOptions</a></li><li><a href="/docs/4.x/api/quartz.schemaprovisioning/">SchemaProvisioning</a></li><li><a href="/docs/4.x/api/quartz.shutdownjobinterruption/">ShutdownJobInterruption</a></li><li><a href="/docs/4.x/api/quartz.simpleschedulebuilder/">SimpleScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.simpletriggerattribute/">SimpleTriggerAttribute</a></li><li><a href="/docs/4.x/api/quartz.simpletriggermisfireinstruction/">SimpleTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.sqlserverweaseloptions/">SqlServerWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.sqlserverweaselstorebuilderextensions/">SqlServerWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.sqliteweaseloptions/">SqliteWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.sqliteweaselstorebuilderextensions/">SqliteWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.standaloneschedulerfactory/">StandaloneSchedulerFactory</a></li><li><a href="/docs/4.x/api/quartz.stringmatcher-1/">StringMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.stringoperator/">StringOperator</a></li><li><a href="/docs/4.x/api/quartz.systemtextjsonconfigurationextensions/">SystemTextJsonConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.threadpooloptions/">ThreadPoolOptions</a></li><li><a href="/docs/4.x/api/quartz.timerange/">TimeRange</a></li><li><a href="/docs/4.x/api/quartz.timespanparserule/">TimeSpanParseRule</a></li><li><a href="/docs/4.x/api/quartz.timespanparseruleattribute/">TimeSpanParseRuleAttribute</a></li><li><a href="/docs/4.x/api/quartz.timezonepluginconfigurationextensions/">TimeZonePluginConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.timezones/">TimeZones</a></li><li><a href="/docs/4.x/api/quartz.triggerbuilder/">TriggerBuilder</a></li><li><a href="/docs/4.x/api/quartz.triggerbuilder-1/">TriggerBuilder&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.triggerconfiguratorextensions/">TriggerConfiguratorExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggerconflict/">TriggerConflict</a></li><li><a href="/docs/4.x/api/quartz.triggerconstants/">TriggerConstants</a></li><li><a href="/docs/4.x/api/quartz.triggerdetailsupdate/">TriggerDetailsUpdate</a></li><li><a href="/docs/4.x/api/quartz.triggerfiringoriginextensions/">TriggerFiringOriginExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggergroup/">TriggerGroup</a></li><li><a href="/docs/4.x/api/quartz.triggergroupquery/">TriggerGroupQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerheader/">TriggerHeader</a></li><li><a href="/docs/4.x/api/quartz.triggerhistoryloggingoptions/">TriggerHistoryLoggingOptions</a></li><li><a href="/docs/4.x/api/quartz.triggerjoboptions/">TriggerJobOptions</a></li><li><a href="/docs/4.x/api/quartz.triggerkey/">TriggerKey</a></li><li><a href="/docs/4.x/api/quartz.triggerquery/">TriggerQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerrunstatus/">TriggerRunStatus</a></li><li><a href="/docs/4.x/api/quartz.triggerrunstatusquery/">TriggerRunStatusQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerscheduledescriptionextensions/">TriggerScheduleDescriptionExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggerstate/">TriggerState</a></li><li><a href="/docs/4.x/api/quartz.typeloaderoptions/">TypeLoaderOptions</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz/">Quartz</a>
+</nav>
+<h1 id="quartzservicecollectionextensions-class">QuartzServiceCollectionExtensions class<a class="heading-anchor" href="#quartzservicecollectionextensions-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">Registers Quartz schedulers, and the hosted service that runs them, into an application&#39;s container.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">class</span> <span class="api-name">QuartzServiceCollectionExtensions</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/4.x/api/quartz/">Quartz</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>QuartzServiceCollectionExtensions</code></dd>
+  <dt>Source</dt><dd><a href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs">View source</a></dd>
+</dl>
+
+
+
+<h2 id="api-remarks">Remarks<a class="heading-anchor" href="#api-remarks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+The other half of this class lives beside the hosted service it registers, in <code>Hosting/QuartzServiceCollectionExtensions.cs</code>. What a scheduler <em>carries</em> — jobs, triggers, calendars — is added through <a href="/docs/4.x/api/quartz.quartzbuilderextensions/"><code>QuartzBuilderExtensions</code></a>, which extends <a href="/docs/4.x/api/quartz.iquartzbuilder/"><code>IQuartzBuilder</code></a> rather than <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection"><code>IServiceCollection</code></a>.<h2 id="api-methods">Methods<a class="heading-anchor" href="#api-methods"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.iquartzbuilder-"><code>AddQuartz(IServiceCollection, Action&lt;IQuartzBuilder&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Registers a Quartz scheduler.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-microsoft.extensions.configuration.iconfiguration-system.action-quartz.iquartzbuilder-"><code>AddQuartz(IServiceCollection, IConfiguration, Action&lt;IQuartzBuilder&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Registers a Quartz scheduler from a configuration section.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-"><code>AddQuartz(IServiceCollection, IEnumerable&lt;KeyValuePair&lt;string, string?&gt;&gt;, Action&lt;IQuartzBuilder&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Registers a Quartz scheduler, seeded with flat <code>quartz.*</code> properties.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.specialized.namevaluecollection-system.action-quartz.iquartzbuilder-"><code>AddQuartz(IServiceCollection, NameValueCollection, Action&lt;IQuartzBuilder&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Registers a Quartz scheduler, seeded with flat <code>quartz.*</code> properties held in a <a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection"><code>NameValueCollection</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.iquartzbuilder-"><code>AddQuartz(IServiceCollection, string, Action&lt;IQuartzBuilder&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Registers a named Quartz scheduler, so several independent schedulers can share a container.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-microsoft.extensions.configuration.iconfiguration-system.action-quartz.iquartzbuilder-"><code>AddQuartz(IServiceCollection, string, IConfiguration, Action&lt;IQuartzBuilder&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Registers a named Quartz scheduler from a configuration section.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-"><code>AddQuartz(IServiceCollection, string, IEnumerable&lt;KeyValuePair&lt;string, string?&gt;&gt;, Action&lt;IQuartzBuilder&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Registers a named Quartz scheduler, seeded with flat <code>quartz.*</code> properties.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.collections.specialized.namevaluecollection-system.action-quartz.iquartzbuilder-"><code>AddQuartz(IServiceCollection, string, NameValueCollection, Action&lt;IQuartzBuilder&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Registers a named Quartz scheduler, seeded with flat <code>quartz.*</code> properties held in a <a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection"><code>NameValueCollection</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzexecutionhistory"><code>AddQuartzExecutionHistory(IServiceCollection, Action&lt;ExecutionHistoryOptions&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Records what every scheduler in the container runs and misses, so that a dashboard, the HTTP API or code of your own can read it back.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.quartzhostedserviceoptions-"><code>AddQuartzHostedService(IServiceCollection, Action&lt;QuartzHostedServiceOptions&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Adds a <a href="/docs/4.x/api/quartz.quartzhostedservice/"><code>QuartzHostedService</code></a> to the <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection"><code>IServiceCollection</code></a>, which starts and stops every scheduler in the container with the application.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.quartzhostedserviceoptions--2"><code>AddQuartzHostedService&lt;T&gt;(IServiceCollection, Action&lt;QuartzHostedServiceOptions&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Adds a hosted service of your own deriving from <a href="/docs/4.x/api/quartz.quartzhostedservice/"><code>QuartzHostedService</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.quartzhostedserviceoptions-"><code>AddQuartzHostedService(IServiceCollection, string, Action&lt;QuartzHostedServiceOptions&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Configures how a named scheduler is started and stopped by the hosted service.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzschedulers"><code>AddQuartzSchedulers(IServiceCollection, IConfiguration, Action&lt;IQuartzBuilder&gt;?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Registers one named Quartz scheduler per child of the section&#39;s <code>Schedulers</code> sub-section.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#configureallquartzschedulers"><code>ConfigureAllQuartzSchedulers(IServiceCollection, Action&lt;IQuartzBuilder&gt;)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td>
+      <td>Configures every Quartz scheduler in the container, whenever it was registered.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, Action&lt;IQuartzBuilder&gt;?)<a class="heading-anchor" href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.iquartzbuilder-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L32" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Registers a Quartz scheduler.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartz</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td></td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;?</code></td><td><code>null</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div><p>Hierarchical sections such as <code>Scheduler</code> and <code>ThreadPool</code> bind onto the typed options directly. Flat <code>quartz.*</code> keys are still accepted and mean the same thing. Several schedulers described by one section are registered with <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzschedulers"><code>QuartzServiceCollectionExtensions.AddQuartzSchedulers</code></a>.</p><p>A scheduler is described by six things, applied in this order — which is what decides who wins when two of them say something about the same setting:</p><ol><li>The flat <code>quartz.*</code> properties are recorded in <a href="/docs/4.x/api/quartz.quartzoptions/#properties"><code>QuartzOptions.Properties</code></a>, so the parts that read the property bag directly — plugins, execution limits — can see them.</li><li>Those properties are translated into typed options.</li><li>Properties contributed later by configuring <a href="/docs/4.x/api/quartz.quartzoptions/"><code>QuartzOptions</code></a> are translated too, which is what makes <code>services.Configure&lt;QuartzOptions&gt;</code> equivalent to passing them here.</li><li>The <code>configure</code> callback runs. Options are <em>last-wins</em>, so anything it sets is applied over the property-derived values: configuration written in code beats a string.</li><li>The implementations the properties name — a job store type, a thread pool type, a serializer — are registered. Registration is <em>first-wins</em>, so this comes after the callback: a store chosen by <code>UsePersistentStore</code> has to beat a leftover <code>quartz.jobStore.type</code> from an old configuration file. Code beats strings in both directions, opposite orders notwithstanding.</li><li>Quartz&#39;s own defaults are registered last, so an explicitly configured job store, thread pool or serializer is never beaten to the registration by the fallback it was meant to replace.</li></ol><p>The scheduler this registers is the container&#39;s unkeyed <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a>, which is what <code>GetRequiredService&lt;IScheduler&gt;()</code> answers with. Registering it when something else already owns that slot throws an <a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception"><code>InvalidOperationException</code></a> rather than quietly leaving &quot;the scheduler&quot; meaning the other one; <code>AddQuartzHttpClient</code> is the one in the box that takes it. The other order is fine and needs no thought: <code>AddQuartz()</code> followed by <code>AddQuartzHttpClient(…)</code> leaves the local default scheduler unkeyed and the remote one reachable as <code>GetRequiredKeyedService&lt;IScheduler&gt;(schedulerName)</code>.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartz-microsoft.extensions.dependencyinjection.iservicecollection-microsoft.extensions.configuration.iconfiguration-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, IConfiguration, Action&lt;IQuartzBuilder&gt;?)<a class="heading-anchor" href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-microsoft.extensions.configuration.iconfiguration-system.action-quartz.iquartzbuilder-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L136" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Registers a Quartz scheduler from a configuration section.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartz</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration">IConfiguration</a> configuration,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td></td></tr>
+    <tr><td><code>configuration</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration">IConfiguration</a></code></td><td></td><td></td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;?</code></td><td><code>null</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div><p>Hierarchical sections such as <code>Scheduler</code> and <code>ThreadPool</code> bind onto the typed options directly. Flat <code>quartz.*</code> keys are still accepted and mean the same thing. Several schedulers described by one section are registered with <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzschedulers"><code>QuartzServiceCollectionExtensions.AddQuartzSchedulers</code></a>.</p><p>A scheduler is described by six things, applied in this order — which is what decides who wins when two of them say something about the same setting:</p><ol><li>The flat <code>quartz.*</code> properties are recorded in <a href="/docs/4.x/api/quartz.quartzoptions/#properties"><code>QuartzOptions.Properties</code></a>, so the parts that read the property bag directly — plugins, execution limits — can see them.</li><li>Those properties are translated into typed options.</li><li>Properties contributed later by configuring <a href="/docs/4.x/api/quartz.quartzoptions/"><code>QuartzOptions</code></a> are translated too, which is what makes <code>services.Configure&lt;QuartzOptions&gt;</code> equivalent to passing them here.</li><li>The <code>configure</code> callback runs. Options are <em>last-wins</em>, so anything it sets is applied over the property-derived values: configuration written in code beats a string.</li><li>The implementations the properties name — a job store type, a thread pool type, a serializer — are registered. Registration is <em>first-wins</em>, so this comes after the callback: a store chosen by <code>UsePersistentStore</code> has to beat a leftover <code>quartz.jobStore.type</code> from an old configuration file. Code beats strings in both directions, opposite orders notwithstanding.</li><li>Quartz&#39;s own defaults are registered last, so an explicitly configured job store, thread pool or serializer is never beaten to the registration by the fallback it was meant to replace.</li></ol><p>The scheduler this registers is the container&#39;s unkeyed <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a>, which is what <code>GetRequiredService&lt;IScheduler&gt;()</code> answers with. Registering it when something else already owns that slot throws an <a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception"><code>InvalidOperationException</code></a> rather than quietly leaving &quot;the scheduler&quot; meaning the other one; <code>AddQuartzHttpClient</code> is the one in the box that takes it. The other order is fine and needs no thought: <code>AddQuartz()</code> followed by <code>AddQuartzHttpClient(…)</code> leaves the local default scheduler unkeyed and the remote one reachable as <code>GetRequiredKeyedService&lt;IScheduler&gt;(schedulerName)</code>.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, IEnumerable&lt;KeyValuePair&lt;string, string?&gt;&gt;, Action&lt;IQuartzBuilder&gt;?)<a class="heading-anchor" href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L54" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Registers a Quartz scheduler, seeded with flat <code>quartz.*</code> properties.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartz</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>?&gt;&gt; properties,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The service collection to register into.</td></tr>
+    <tr><td><code>properties</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>?&gt;&gt;</code></td><td></td><td>The flat <code>quartz.*</code> properties, in the shape every dictionary already has — a <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2"><code>Dictionary&lt;T1, T2&gt;</code></a>, an <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2"><code>IReadOnlyDictionary&lt;T1, T2&gt;</code></a> and <a href="/docs/4.x/api/quartz.quartzoptions/#properties"><code>QuartzOptions.Properties</code></a> all go in without a conversion step. They are checked against the keys Quartz reads, as they are on the standalone builder, so a misspelling — or a key 4.0 stopped reading — is reported rather than silently ignored. Set <code>quartz.checkConfiguration</code> to <code>false</code> to allow keys of your own.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;?</code></td><td><code>null</code></td><td>Configures the scheduler.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div><p>Hierarchical sections such as <code>Scheduler</code> and <code>ThreadPool</code> bind onto the typed options directly. Flat <code>quartz.*</code> keys are still accepted and mean the same thing. Several schedulers described by one section are registered with <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzschedulers"><code>QuartzServiceCollectionExtensions.AddQuartzSchedulers</code></a>.</p><p>A scheduler is described by six things, applied in this order — which is what decides who wins when two of them say something about the same setting:</p><ol><li>The flat <code>quartz.*</code> properties are recorded in <a href="/docs/4.x/api/quartz.quartzoptions/#properties"><code>QuartzOptions.Properties</code></a>, so the parts that read the property bag directly — plugins, execution limits — can see them.</li><li>Those properties are translated into typed options.</li><li>Properties contributed later by configuring <a href="/docs/4.x/api/quartz.quartzoptions/"><code>QuartzOptions</code></a> are translated too, which is what makes <code>services.Configure&lt;QuartzOptions&gt;</code> equivalent to passing them here.</li><li>The <code>configure</code> callback runs. Options are <em>last-wins</em>, so anything it sets is applied over the property-derived values: configuration written in code beats a string.</li><li>The implementations the properties name — a job store type, a thread pool type, a serializer — are registered. Registration is <em>first-wins</em>, so this comes after the callback: a store chosen by <code>UsePersistentStore</code> has to beat a leftover <code>quartz.jobStore.type</code> from an old configuration file. Code beats strings in both directions, opposite orders notwithstanding.</li><li>Quartz&#39;s own defaults are registered last, so an explicitly configured job store, thread pool or serializer is never beaten to the registration by the fallback it was meant to replace.</li></ol><p>The scheduler this registers is the container&#39;s unkeyed <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a>, which is what <code>GetRequiredService&lt;IScheduler&gt;()</code> answers with. Registering it when something else already owns that slot throws an <a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception"><code>InvalidOperationException</code></a> rather than quietly leaving &quot;the scheduler&quot; meaning the other one; <code>AddQuartzHttpClient</code> is the one in the box that takes it. The other order is fine and needs no thought: <code>AddQuartz()</code> followed by <code>AddQuartzHttpClient(…)</code> leaves the local default scheduler unkeyed and the remote one reachable as <code>GetRequiredKeyedService&lt;IScheduler&gt;(schedulerName)</code>.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.specialized.namevaluecollection-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, NameValueCollection, Action&lt;IQuartzBuilder&gt;?)<a class="heading-anchor" href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.specialized.namevaluecollection-system.action-quartz.iquartzbuilder-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L76" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Registers a Quartz scheduler, seeded with flat <code>quartz.*</code> properties held in a <a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection"><code>NameValueCollection</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartz</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection">NameValueCollection</a> properties,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The service collection to register into.</td></tr>
+    <tr><td><code>properties</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection">NameValueCollection</a></code></td><td></td><td>The flat <code>quartz.*</code> properties.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;?</code></td><td><code>null</code></td><td>Configures the scheduler.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div>A <a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection"><code>NameValueCollection</code></a> is what a caller migrating from 3.x already holds — it is what <code>StdSchedulerFactory</code> took — so it stays a single call. Everything else about it is <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-"><code>QuartzServiceCollectionExtensions.AddQuartz</code></a>, which this forwards to.</div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, string, Action&lt;IQuartzBuilder&gt;?)<a class="heading-anchor" href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.iquartzbuilder-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L300" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Registers a named Quartz scheduler, so several independent schedulers can share a container.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartz</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> name,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td></td></tr>
+    <tr><td><code>name</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;?</code></td><td><code>null</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div>The name is the scheduler&#39;s instance name, the key its components are registered under, and the name of its options, so its registrations and its configuration always agree.</div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-microsoft.extensions.configuration.iconfiguration-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, string, IConfiguration, Action&lt;IQuartzBuilder&gt;?)<a class="heading-anchor" href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-microsoft.extensions.configuration.iconfiguration-system.action-quartz.iquartzbuilder-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L344" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Registers a named Quartz scheduler from a configuration section.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartz</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> name,
+    <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration">IConfiguration</a> configuration,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td></td></tr>
+    <tr><td><code>name</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>configuration</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration">IConfiguration</a></code></td><td></td><td></td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;?</code></td><td><code>null</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, string, IEnumerable&lt;KeyValuePair&lt;string, string?&gt;&gt;, Action&lt;IQuartzBuilder&gt;?)<a class="heading-anchor" href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L314" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Registers a named Quartz scheduler, seeded with flat <code>quartz.*</code> properties.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartz</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> name,
+    <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>?&gt;&gt; properties,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The service collection to register into.</td></tr>
+    <tr><td><code>name</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>properties</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>?&gt;&gt;</code></td><td></td><td>The flat <code>quartz.*</code> properties, in the shape every dictionary already has — a <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2"><code>Dictionary&lt;T1, T2&gt;</code></a>, an <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2"><code>IReadOnlyDictionary&lt;T1, T2&gt;</code></a> and <a href="/docs/4.x/api/quartz.quartzoptions/#properties"><code>QuartzOptions.Properties</code></a> all go in without a conversion step. They are checked against the keys Quartz reads, as they are on the standalone builder, so a misspelling — or a key 4.0 stopped reading — is reported rather than silently ignored. Set <code>quartz.checkConfiguration</code> to <code>false</code> to allow keys of your own.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;?</code></td><td><code>null</code></td><td>Configures the scheduler.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div><p>Hierarchical sections such as <code>Scheduler</code> and <code>ThreadPool</code> bind onto the typed options directly. Flat <code>quartz.*</code> keys are still accepted and mean the same thing. Several schedulers described by one section are registered with <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzschedulers"><code>QuartzServiceCollectionExtensions.AddQuartzSchedulers</code></a>.</p><p>A scheduler is described by six things, applied in this order — which is what decides who wins when two of them say something about the same setting:</p><ol><li>The flat <code>quartz.*</code> properties are recorded in <a href="/docs/4.x/api/quartz.quartzoptions/#properties"><code>QuartzOptions.Properties</code></a>, so the parts that read the property bag directly — plugins, execution limits — can see them.</li><li>Those properties are translated into typed options.</li><li>Properties contributed later by configuring <a href="/docs/4.x/api/quartz.quartzoptions/"><code>QuartzOptions</code></a> are translated too, which is what makes <code>services.Configure&lt;QuartzOptions&gt;</code> equivalent to passing them here.</li><li>The <code>configure</code> callback runs. Options are <em>last-wins</em>, so anything it sets is applied over the property-derived values: configuration written in code beats a string.</li><li>The implementations the properties name — a job store type, a thread pool type, a serializer — are registered. Registration is <em>first-wins</em>, so this comes after the callback: a store chosen by <code>UsePersistentStore</code> has to beat a leftover <code>quartz.jobStore.type</code> from an old configuration file. Code beats strings in both directions, opposite orders notwithstanding.</li><li>Quartz&#39;s own defaults are registered last, so an explicitly configured job store, thread pool or serializer is never beaten to the registration by the fallback it was meant to replace.</li></ol><p>The scheduler this registers is the container&#39;s unkeyed <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a>, which is what <code>GetRequiredService&lt;IScheduler&gt;()</code> answers with. Registering it when something else already owns that slot throws an <a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception"><code>InvalidOperationException</code></a> rather than quietly leaving &quot;the scheduler&quot; meaning the other one; <code>AddQuartzHttpClient</code> is the one in the box that takes it. The other order is fine and needs no thought: <code>AddQuartz()</code> followed by <code>AddQuartzHttpClient(…)</code> leaves the local default scheduler unkeyed and the remote one reachable as <code>GetRequiredKeyedService&lt;IScheduler&gt;(schedulerName)</code>.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.collections.specialized.namevaluecollection-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, string, NameValueCollection, Action&lt;IQuartzBuilder&gt;?)<a class="heading-anchor" href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.collections.specialized.namevaluecollection-system.action-quartz.iquartzbuilder-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L330" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Registers a named Quartz scheduler, seeded with flat <code>quartz.*</code> properties held in a <a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection"><code>NameValueCollection</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartz</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> name,
+    <a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection">NameValueCollection</a> properties,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The service collection to register into.</td></tr>
+    <tr><td><code>name</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>properties</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection">NameValueCollection</a></code></td><td></td><td>The flat <code>quartz.*</code> properties.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;?</code></td><td><code>null</code></td><td>Configures the scheduler.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div>A <a href="https://learn.microsoft.com/dotnet/api/system.collections.specialized.namevaluecollection"><code>NameValueCollection</code></a> is what a caller migrating from 3.x already holds — it is what <code>StdSchedulerFactory</code> took — so it stays a single call. Everything else about it is <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-"><code>QuartzServiceCollectionExtensions.AddQuartz</code></a>, which this forwards to.</div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartzexecutionhistory">AddQuartzExecutionHistory(IServiceCollection, Action&lt;ExecutionHistoryOptions&gt;?)<a class="heading-anchor" href="#addquartzexecutionhistory"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzExecutionHistoryServiceCollectionExtensions.cs#L62" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Records what every scheduler in the container runs and misses, so that a dashboard, the HTTP API or code of your own can read it back.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartzExecutionHistory</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.executionhistoryoptions/">ExecutionHistoryOptions</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The service collection to register into.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.executionhistoryoptions/">ExecutionHistoryOptions</a>&gt;?</code></td><td><code>null</code></td><td>Configures the bounds the history is kept under.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code> <div>The same collection, so calls can be chained.</div></div>
+
+<p class="api-label">Remarks</p>
+<div><p>Registers three things: the recorder, added to every scheduler in the container through <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#configureallquartzschedulers"><code>QuartzServiceCollectionExtensions.ConfigureAllQuartzSchedulers</code></a> so a named scheduler is covered too; the bounds the history is kept under; and an <a href="/docs/4.x/api/quartz.extensibility.iexecutionhistorystore/"><code>IExecutionHistoryStore</code></a> to record into, with <code>TryAdd</code> — so an application that registers a store of its own <em>before</em> this keeps it, and one that wants history it can query after a restart registers that store rather than configuring this one.</p><p>Calling it twice installs one recorder. It is called by <code>AddQuartzHttpApi()</code> and by <code>AddQuartzDashboard()</code>, so an application that maps both — or that calls it itself as well — must not end up with every execution recorded two or three times. As with <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#configureallquartzschedulers"><code>QuartzServiceCollectionExtensions.ConfigureAllQuartzSchedulers</code></a>, the order against <code>AddQuartz</code> does not matter.</p><p>Set <a href="/docs/4.x/api/quartz.executionhistoryoptions/#maxentriesperscheduler"><code>ExecutionHistoryOptions.MaxEntriesPerScheduler</code></a> to <code>0</code> to record nothing, which is how a process that maps the HTTP API opts out of the history it turns on.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.quartzhostedserviceoptions-">AddQuartzHostedService(IServiceCollection, Action&lt;QuartzHostedServiceOptions&gt;?)<a class="heading-anchor" href="#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.quartzhostedserviceoptions-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Hosting/QuartzServiceCollectionExtensions.cs#L26" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Adds a <a href="/docs/4.x/api/quartz.quartzhostedservice/"><code>QuartzHostedService</code></a> to the <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection"><code>IServiceCollection</code></a>, which starts and stops every scheduler in the container with the application.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartzHostedService</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection"><code>IServiceCollection</code></a>.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a>&gt;?</code></td><td><code>null</code></td><td>A delegate that is used to configure an <a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/"><code>QuartzHostedServiceOptions</code></a>.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div>The options configured here apply to every scheduler, which is what they have always meant. One scheduler that has to differ says so with <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.quartzhostedserviceoptions-"><code>QuartzServiceCollectionExtensions.AddQuartzHostedService</code></a>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.quartzhostedserviceoptions--2">AddQuartzHostedService&lt;T&gt;(IServiceCollection, Action&lt;QuartzHostedServiceOptions&gt;?)<a class="heading-anchor" href="#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.quartzhostedserviceoptions--2"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Hosting/QuartzServiceCollectionExtensions.cs#L41" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Adds a hosted service of your own deriving from <a href="/docs/4.x/api/quartz.quartzhostedservice/"><code>QuartzHostedService</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartzHostedService</span>&lt;T&gt;(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a>&gt;? configure = <span class="api-keyword">null</span>)
+    <span class="api-keyword">where</span> T : <a href="/docs/4.x/api/quartz.quartzhostedservice/">QuartzHostedService</a></code></pre>
+
+
+<table class="api-table">
+  <caption>Type parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Constraints</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>T</code></td><td><code><a href="/docs/4.x/api/quartz.quartzhostedservice/">QuartzHostedService</a></code></td><td>Type extending the <a href="/docs/4.x/api/quartz.quartzhostedservice/"><code>QuartzHostedService</code></a> class.</td></tr>
+  </tbody>
+</table>
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection"><code>IServiceCollection</code></a>.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a>&gt;?</code></td><td><code>null</code></td><td>A delegate that is used to configure an <a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/"><code>QuartzHostedServiceOptions</code></a>.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div>The options configured here apply to every scheduler, which is what they have always meant. One scheduler that has to differ says so with <a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.quartzhostedserviceoptions-"><code>QuartzServiceCollectionExtensions.AddQuartzHostedService</code></a>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.quartzhostedserviceoptions-">AddQuartzHostedService(IServiceCollection, string, Action&lt;QuartzHostedServiceOptions&gt;?)<a class="heading-anchor" href="#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.quartzhostedserviceoptions-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Hosting/QuartzServiceCollectionExtensions.cs#L76" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Configures how a named scheduler is started and stopped by the hosted service.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartzHostedService</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> schedulerName,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection"><code>IServiceCollection</code></a>.</td></tr>
+    <tr><td><code>schedulerName</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td>The name the scheduler was registered under with <code>AddQuartz(name, …)</code>.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a>&gt;?</code></td><td><code>null</code></td><td>A delegate that is used to configure an <a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/"><code>QuartzHostedServiceOptions</code></a>.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div>The hosted service starts every scheduler in the container; this says how one of them is treated. A scheduler that should wait for application startup while another does not, or that needs longer to drain on shutdown, is configured here. It refines the settings shared by every scheduler, whichever order the two calls are made in.</div>
+</section>
+
+<section class="api-member">
+<h3 id="addquartzschedulers">AddQuartzSchedulers(IServiceCollection, IConfiguration, Action&lt;IQuartzBuilder&gt;?)<a class="heading-anchor" href="#addquartzschedulers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L184" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Registers one named Quartz scheduler per child of the section&#39;s <code>Schedulers</code> sub-section.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">AddQuartzSchedulers</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration">IConfiguration</a> configuration,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;? configure = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The service collection to register into.</td></tr>
+    <tr><td><code>configuration</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration">IConfiguration</a></code></td><td></td><td>The Quartz configuration section, containing a <code>Schedulers</code> sub-section.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;?</code></td><td><code>null</code></td><td>Applied to every scheduler described by the section.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div><p>Each child&#39;s key is the scheduler&#39;s name, and its contents are that scheduler&#39;s configuration — exactly what <code>AddQuartz(name, section)</code> would be given. The fan-out is its own method because registering several schedulers is a different act from registering one, and reading it out of the shape of a configuration file made <code>AddQuartz</code> mean two things depending on data it was handed.</p><p>The section is a parameter because this receiver has no configuration of its own, which is the rule every method here follows: a service collection is handed its configuration and never goes looking for one, so <code>AddQuartz(configure)</code> means a scheduler configured entirely in code rather than one that quietly reads whatever <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.iconfiguration"><code>IConfiguration</code></a> the container holds. On a host application builder, which does hold configuration, this is <code>builder.AddQuartzSchedulers(…)</code> and takes no section — the same difference <code>AddQuartz</code> has between the two receivers.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="configureallquartzschedulers">ConfigureAllQuartzSchedulers(IServiceCollection, Action&lt;IQuartzBuilder&gt;)<a class="heading-anchor" href="#configureallquartzschedulers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Configuration/QuartzServiceCollectionExtensions.cs#L264" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Configures every Quartz scheduler in the container, whenever it was registered.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> <span class="api-name">ConfigureAllQuartzSchedulers</span>(
+    <span class="api-keyword">this</span> <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a> services,
+    <a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt; configure)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>services</code></td><td><code>this <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></td><td></td><td>The service collection to register into.</td></tr>
+    <tr><td><code>configure</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a>&gt;</code></td><td></td><td>Applied to every scheduler in the container.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection">IServiceCollection</a></code></div>
+
+<p class="api-label">Remarks</p>
+<div><p>This is the options pattern&#39;s <code>ConfigureAll</code>, for schedulers. <code>configure</code> is applied to every scheduler <code>AddQuartz()</code>, <code>AddQuartz(name, …)</code> or <code>AddQuartzSchedulers(…)</code> registers in this container: the ones already registered when this is called, and the ones registered after it. <strong>The order of the calls does not matter</strong> — which is the point, since a package that adds something to every scheduler cannot know whether the application registers its schedulers before or after calling it.</p><p>The delegate is given a builder <em>per scheduler</em>, so what it registers lands under that scheduler&#39;s own service key, exactly as if it had been written inside that scheduler&#39;s <code>AddQuartz(name, q =&gt; …)</code> callback. A plugin or listener added here is therefore one instance per scheduler, each initialized with the name of the scheduler it belongs to — not one instance shared between them, which would leave each scheduler but the last with a component pointing at somebody else&#39;s.</p><p>It runs after each scheduler&#39;s own configuration callback, which is what makes the order of the two calls immaterial: a scheduler registered later is configured then, and one registered earlier is configured here, and both are after its own callback either way. One consequence is worth naming: a middleware added here always composes <em>inside</em> one a scheduler&#39;s own <code>AddQuartz</code> callback added, because middleware runs in registration order and this registration is always the later of the two. That is the right way round — what a library wraps, an outbox or a unit of work, belongs within what the application wraps, such as its tenant scope.</p><p>A part chosen here — a job store, a thread pool, a job factory — replaces a Quartz default, never a part the scheduler chose for itself in its callback, its configuration or a key. Options are last-wins, so a value set here overrides the same option set on one scheduler, exactly as <code>ConfigureAll&lt;TOptions&gt;</code> overrides an earlier named <code>Configure</code>.</p><p>Remote schedulers registered with <code>AddQuartzHttpClient</code> are not built by a builder and are skipped. Calling this when no scheduler is registered at all is not an error: the delegate simply applies to nothing.</p></div>
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-remarks">Remarks</a></li><li><a href="#api-methods">Methods</a><ul><li><a href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, Action&lt;IQuartzBuilder&gt;?)</a></li><li><a href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-microsoft.extensions.configuration.iconfiguration-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, IConfiguration, Action&lt;IQuartzBuilder&gt;?)</a></li><li><a href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, IEnumerable&lt;KeyValuePair&lt;string, string?&gt;&gt;, Action&lt;IQuartzBuilder&gt;?)</a></li><li><a href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.collections.specialized.namevaluecollection-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, NameValueCollection, Action&lt;IQuartzBuilder&gt;?)</a></li><li><a href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, string, Action&lt;IQuartzBuilder&gt;?)</a></li><li><a href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-microsoft.extensions.configuration.iconfiguration-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, string, IConfiguration, Action&lt;IQuartzBuilder&gt;?)</a></li><li><a href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.collections.generic.ienumerable-system.collections.generic.keyvaluepair-system.string-system.string---system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, string, IEnumerable&lt;KeyValuePair&lt;string, string?&gt;&gt;, Action&lt;IQuartzBuilder&gt;?)</a></li><li><a href="#addquartz-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.collections.specialized.namevaluecollection-system.action-quartz.iquartzbuilder-">AddQuartz(IServiceCollection, string, NameValueCollection, Action&lt;IQuartzBuilder&gt;?)</a></li><li><a href="#addquartzexecutionhistory">AddQuartzExecutionHistory(IServiceCollection, Action&lt;ExecutionHistoryOptions&gt;?)</a></li><li><a href="#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.quartzhostedserviceoptions-">AddQuartzHostedService(IServiceCollection, Action&lt;QuartzHostedServiceOptions&gt;?)</a></li><li><a href="#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.action-quartz.quartzhostedserviceoptions--2">AddQuartzHostedService&lt;T&gt;(IServiceCollection, Action&lt;QuartzHostedServiceOptions&gt;?)</a></li><li><a href="#addquartzhostedservice-microsoft.extensions.dependencyinjection.iservicecollection-system.string-system.action-quartz.quartzhostedserviceoptions-">AddQuartzHostedService(IServiceCollection, string, Action&lt;QuartzHostedServiceOptions&gt;?)</a></li><li><a href="#addquartzschedulers">AddQuartzSchedulers(IServiceCollection, IConfiguration, Action&lt;IQuartzBuilder&gt;?)</a></li><li><a href="#configureallquartzschedulers">ConfigureAllQuartzSchedulers(IServiceCollection, Action&lt;IQuartzBuilder&gt;)</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

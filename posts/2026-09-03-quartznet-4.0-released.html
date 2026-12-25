@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quartz.NET 4.0 Released | Quartz.NET</title>
+  <meta name="description" content="Open-source job scheduling for .NET.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/posts/2026-09-03-quartznet-4.0-released.html">
+
+
+  <meta property="og:title" content="Quartz.NET 4.0 Released">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Open-source job scheduling for .NET.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar sidebar--menu-only" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+
+      <div>
+        <h1>Quartz.NET 4.0 Released</h1>
+        
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#what-40-is">What 4.0 is</a></li><li><a href="#before-you-upgrade">Before you upgrade</a></li><li><a href="#where-to-start">Where to start</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>Quartz.NET 4.0 is released. It targets <code>net10.0</code>, the container builds the scheduler, and a public
+surface that had accumulated for a decade has been read, argued over and trimmed.</p>
+<p><strong>It is a major version with extensive breaking changes and a mandatory schema migration.</strong> Nothing
+here is a surprise if you have read the <a href="/docs/4.x/upgrade/">migration guide</a>,
+which lists every one of them with before and after, and carries an ordered runbook for upgrading a
+running deployment.</p>
+<h2 id="what-40-is">What 4.0 is<a class="heading-anchor" href="#what-40-is"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong><code>net10.0</code> only.</strong> There is no <code>netstandard2.0</code> build and no Full Framework <code>.config</code> support. If
+you need either, <a href="/docs/3.x/quick-start/">3.x</a> is maintained.</li>
+<li><strong>The container builds the scheduler.</strong> Dependency injection and hosting are in the core <code>Quartz</code>
+package, <code>quartz.config</code> is no longer read, and the process-global singletons are gone. Flat
+<code>quartz.*</code> keys still work — they are translated into typed options, which have the same names in
+code and in <code>appsettings.json</code>.</li>
+<li><strong>Asynchronous throughout.</strong> Every public <code>Task</code> became a <code>ValueTask</code>, every async member ends with
+a cancellation token, and <code>IJob.Execute</code> takes one — so a job that ignores a shutdown is a compiler
+warning rather than a mystery.</li>
+<li><strong>Listings became queries.</strong> <code>QueryJobs</code> and <code>QueryTriggers</code> answer with a page of headers that
+already carry what a listing needs, so a UI over a large schema stops paying for the whole schema.
+The old call shapes remain as extension methods.</li>
+<li><strong>New ways to say when.</strong> <a href="/docs/4.x/triggers/recurrence/">Recurrence triggers</a>
+take an RFC 5545 rule, the cron parser reads Unix five-field expressions beside Quartz's own, and
+<code>TriggerState.Executing</code> tells you a trigger's job is running anywhere in the cluster.</li>
+<li><strong>Operable out of the box.</strong> An <a href="/docs/4.x/http-api/">HTTP API</a>, a
+<a href="/docs/4.x/dashboard/">dashboard</a>, a
+<a href="/docs/4.x/operations/health/">health check</a>,
+<a href="/docs/4.x/operations/telemetry/">OpenTelemetry</a> spans and
+metrics, and <a href="/docs/4.x/reference/log-events/">an event id on every log message</a>. Both
+web surfaces refuse to start unless something authorizes them: either can schedule any job type by
+name.</li>
+<li><strong>Faster per firing than 3.20</strong> — 1.5× faster and 2.4× less allocation on PostgreSQL, faster with
+21 % less allocation in memory. The <a href="/docs/4.x/operations/performance/">operations guide</a>
+has the numbers and what was run to get them.</li>
+</ul>
+<h2 id="before-you-upgrade">Before you upgrade<a class="heading-anchor" href="#before-you-upgrade"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong>Run the schema migration.</strong> <code>database/migrations/4.0/schema_30_to_40_upgrade_&lt;database&gt;.sql</code> is
+the mandatory half and is safe to apply while 3.x nodes are still running;
+<code>schema_30_to_40_indexes_&lt;database&gt;.sql</code> is the half that waits until the last one is gone. A 4.0
+node against an unmigrated schema refuses to start, and says which column is missing.</li>
+<li><strong>Daylight saving fire times changed.</strong> Interval cron expressions fire through <em>both</em> halves of a
+repeated fall-back hour instead of skipping one, and <code>CalendarIntervalTrigger</code> with
+<code>PreserveHourOfDayAcrossDaylightSavings</code> no longer drifts in zones whose offset is not a whole
+hour. Review any schedule that crosses a transition.</li>
+<li><strong>The 3.20 → 4.0 upgrade is rehearsed</strong> on every dialect in CI, against rows a released 3.20 wrote,
+and by hand on a running two-node cluster on PostgreSQL and SQL Server. The
+<a href="/docs/4.x/operations/">production checklist</a> is the short form of
+what that found.</li>
+</ul>
+<h2 id="where-to-start">Where to start<a class="heading-anchor" href="#where-to-start"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The <a href="/docs/4.x/quick-start/">quick start</a> is one package and a few lines, and the
+<a href="/docs/4.x/concepts/">tutorial</a> is the guided tour from there to a cluster.</p>
+<p>Thank you to everyone who filed an issue, sent a pull request or ran a pre-release and told us what
+broke. If something you relied on is gone, open an issue — decisions taken during 4.0's development
+can be reopened.</p>
+<p><a href="/download/">See the download and installation instructions</a>.</p>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#what-40-is">What 4.0 is</a></li><li><a href="#before-you-upgrade">Before you upgrade</a></li><li><a href="#where-to-start">Where to start</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/site/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

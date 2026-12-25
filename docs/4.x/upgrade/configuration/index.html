@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration and hosting | Quartz.NET</title>
+  <meta name="description" content="How the code and settings that build a scheduler change from 3.x to 4.x.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/upgrade/configuration/">
+
+
+  <meta property="og:title" content="Configuration and hosting">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How the code and settings that build a scheduler change from 3.x to 4.x.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/upgrade/configuration/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/migration-guide/">3.x</a></li>
+    <li><a href="/docs/2.x/migration-guide/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/" aria-current="page">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Upgrade</li>
+    <li>From 3.x</li>
+    <li><span aria-current="page">Configuration and hosting</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Configuration and hosting</h1>
+        
+<p class="lede">How the code and settings that build a scheduler change from 3.x to 4.x.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#without-a-host">Without a host</a></li><li><a href="#the-addquartz-callback">The AddQuartz callback</a><ul><li><a href="#use-a-service-while-configuring">Use a service while configuring</a></li><li><a href="#jobs-are-registered-for-you">Jobs are registered for you</a></li></ul></li><li><a href="#settings-and-keys">Settings and keys</a><ul><li><a href="#values-that-are-refused">Values that are refused</a></li></ul></li><li><a href="#quartzoptions">QuartzOptions</a></li><li><a href="#the-database-store">The database store</a></li><li><a href="#the-hosted-service">The hosted service</a></li><li><a href="#find-a-scheduler">Find a scheduler</a></li><li><a href="#components-of-your-own">Components of your own</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>The dependency injection container builds the scheduler now, and every setting is a typed option. Your <code>quartz.*</code> keys keep working. The code that builds a scheduler usually has to change.</p>
+<p>In a host, this is the whole setup:</p>
+<!-- snippet: sample_upgrade_configuration_host -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">HostApplicationBuilder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">builder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> Host.</span><span style="--0:#6F42C1;--1:#B392F0">CreateApplicationBuilder</span><span style="--0:#24292E;--1:#E1E4E8">(args);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 6 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> options.WaitForJobsToComplete </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">().</span><span style="--0:#6F42C1;--1:#B392F0">Run</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);&#xA;&#xA;builder.AddQuartz(q =&gt; q.ScheduleJob&lt;SendDigest&gt;(trigger =&gt; trigger&#xA;    .WithIdentity(&quot;send-digest&quot;)&#xA;    .WithCronSchedule(&quot;0 0 6 * * ?&quot;)));&#xA;builder.AddQuartzHostedService(options =&gt; options.WaitForJobsToComplete = true);&#xA;&#xA;builder.Build().Run();">Copy</button></figure>
+<!-- endSnippet -->
+<p>It reads the section <code>Quartz</code> of <code>appsettings.json</code> by itself. The old calls on <code>IServiceCollection</code> are still there, for a section with another name. <a href="/docs/4.x/configuration/hosting/">Hosting</a> has the options.</p>
+<table>
+<thead>
+<tr>
+<th>You use</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new StdSchedulerFactory(…)</code> or <code>SchedulerBuilder</code></td>
+<td><a href="#without-a-host">Without a host</a></td>
+</tr>
+<tr>
+<td><code>services.AddQuartz(q =&gt; …)</code></td>
+<td><a href="#the-addquartz-callback">The AddQuartz callback</a></td>
+</tr>
+<tr>
+<td><code>quartz.*</code> keys in a file</td>
+<td><a href="#settings-and-keys">Settings and keys</a></td>
+</tr>
+<tr>
+<td>A database</td>
+<td><a href="#the-database-store">The database store</a></td>
+</tr>
+<tr>
+<td><code>Configure&lt;QuartzOptions&gt;(…)</code></td>
+<td><a href="#quartzoptions">QuartzOptions</a></td>
+</tr>
+<tr>
+<td><code>AddQuartzHostedService</code> or <code>AddQuartzServer</code></td>
+<td><a href="#the-hosted-service">The hosted service</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="without-a-host">Without a host<a class="heading-anchor" href="#without-a-host"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>QuartzSchedulerBuilder</code> replaces three classes. Its callback takes the same calls as <code>AddQuartz</code>:</p>
+<!-- snippet: sample_upgrade_configuration_without_host -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">using</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">StandaloneSchedulerFactory</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">factory</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzSchedulerBuilder</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">UseDefaultThreadPool</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">20</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 6 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">IScheduler</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">scheduler</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> factory.</span><span style="--0:#6F42C1;--1:#B392F0">GetScheduler</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">Start</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="await using StandaloneSchedulerFactory factory = QuartzSchedulerBuilder&#xA;    .Create(q =&gt; q&#xA;        .UseDefaultThreadPool(20)&#xA;        .ScheduleJob&lt;SendDigest&gt;(trigger =&gt; trigger&#xA;            .WithIdentity(&quot;send-digest&quot;)&#xA;            .WithCronSchedule(&quot;0 0 6 * * ?&quot;)))&#xA;    .Build();&#xA;&#xA;IScheduler scheduler = await factory.GetScheduler();&#xA;await scheduler.Start();">Copy</button></figure>
+<!-- endSnippet -->
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new StdSchedulerFactory(properties)</code></td>
+<td><code>QuartzSchedulerBuilder.Create().UseProperties(properties)</code></td>
+</tr>
+<tr>
+<td><code>new StdSchedulerFactory()</code>, <code>GetDefaultScheduler()</code></td>
+<td><code>QuartzSchedulerBuilder.Create()</code>. Keep the scheduler in a field: there is no global one</td>
+</tr>
+<tr>
+<td><code>SchedulerBuilder.Create()…</code></td>
+<td><code>QuartzSchedulerBuilder.Create(q =&gt; …)</code></td>
+</tr>
+<tr>
+<td><code>DirectSchedulerFactory</code></td>
+<td>The same, with <code>UseThreadPool(…)</code> and <code>UseJobStore(…)</code> for parts you built</td>
+</tr>
+<tr>
+<td><code>UseZeroSizeThreadPool()</code></td>
+<td><code>UseThreadPool&lt;ZeroSizeThreadPool&gt;()</code>, see <a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></td>
+</tr>
+<tr>
+<td><code>UseDedicatedThreadPool()</code></td>
+<td><code>UseDefaultThreadPool(…)</code></td>
+</tr>
+<tr>
+<td><code>UseMicrosoftDependencyInjectionJobFactory()</code></td>
+<td>Leave it out. It is the default</td>
+</tr>
+<tr>
+<td>A subclass that allows keys of your own</td>
+<td><code>quartz.checkConfiguration = false</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Build()</code> returns a factory that you dispose with <code>await using</code>. That shuts the scheduler down. See <a href="/docs/4.x/configuration/without-a-host/">Without a host</a>.</p>
+<aside aria-label="Two sources of settings are gone" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Two sources of settings are gone</p>
+<div class="aside__content">
+<p>4.x reads neither a <code>quartz.config</code> file nor <code>quartz.*</code> environment variables. <code>new StdSchedulerFactory()</code> read both. Put the settings in <code>appsettings.json</code>, or load them with <code>IConfiguration</code> and pass them to <code>UseConfiguration</code>. If you set nothing on 3.x, read <a href="/docs/4.x/upgrade/behavior/#defaults-that-changed">the defaults that changed</a>.</p>
+</div>
+</aside>
+<h2 id="the-addquartz-callback">The AddQuartz callback<a class="heading-anchor" href="#the-addquartz-callback"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The type of <code>q</code> is <code>IQuartzBuilder</code>. On 3.x it was <code>IServiceCollectionQuartzConfigurator</code>. Settings moved from properties to <code>ConfigureScheduler</code>:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">q.SchedulerName </span><span style="--0:#982934;--1:#FA96A1">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">q.SchedulerId </span><span style="--0:#982934;--1:#FA96A1">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;node-1&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">q.MaxBatchSize </span><span style="--0:#982934;--1:#FA96A1">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#004FA9;--1:#79B8FF">5</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">q.InterruptJobsOnShutdown </span><span style="--0:#982934;--1:#FA96A1">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#004FA9;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#633BAC;--1:#C2A8F3">ConfigureScheduler</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#633BAC;--1:#C2A8F3">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">=&gt;</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line ins"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.InstanceName </span><span style="--0:#9B2A35;--1:#FB99A3">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line ins"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.InstanceId </span><span style="--0:#9B2A35;--1:#FB99A3">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;node-1&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line ins"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.MaxBatchSize </span><span style="--0:#9B2A35;--1:#FB99A3">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#0051AC;--1:#79B8FF">5</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line ins"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">options.ShutdownJobInterruption </span><span style="--0:#9B2A35;--1:#FB99A3">=</span><span style="--0:#24292E;--1:#E1E4E8"> ShutdownJobInterruption.WhenNotWaitingForJobs;</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="services.AddQuartz(q =&gt;&#xA;{&#xA;    q.SchedulerName = &quot;orders&quot;;&#xA;    q.SchedulerId = &quot;node-1&quot;;&#xA;    q.MaxBatchSize = 5;&#xA;    q.InterruptJobsOnShutdown = true;&#xA;    q.ConfigureScheduler(options =&gt;&#xA;    {&#xA;        options.InstanceName = &quot;orders&quot;;&#xA;        options.InstanceId = &quot;node-1&quot;;&#xA;        options.MaxBatchSize = 5;&#xA;        options.ShutdownJobInterruption = ShutdownJobInterruption.WhenNotWaitingForJobs;&#xA;    });&#xA;});">Copy</button></figure>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AddJob&lt;T&gt;(jobKey, j =&gt; …)</code></td>
+<td><code>AddJob&lt;T&gt;(j =&gt; j.WithIdentity(jobKey)…)</code></td>
+</tr>
+<tr>
+<td><code>AddJob&lt;T&gt;()</code>, <code>AddJob&lt;T&gt;(jobKey)</code></td>
+<td><code>AddJob&lt;T&gt;(j =&gt; j.WithIdentity(jobKey))</code>. The configurator is required</td>
+</tr>
+<tr>
+<td><code>AddCalendar&lt;T&gt;(name, replace: true, updateTriggers: true, …)</code></td>
+<td><code>AddCalendar&lt;T&gt;(name, AddCalendarOptions.ReplacingAndUpdatingTriggers, …)</code></td>
+</tr>
+<tr>
+<td><code>UsePlugin&lt;T&gt;(name)</code></td>
+<td><code>AddPlugin&lt;T&gt;(name)</code></td>
+</tr>
+<tr>
+<td><code>UseThreadPool&lt;T&gt;(o =&gt; o.MaxConcurrency = 20)</code></td>
+<td><code>UseDefaultThreadPool(20)</code></td>
+</tr>
+<tr>
+<td><code>UseJobAutoInterrupt(…)</code>, <code>UseShutdownHook(…)</code></td>
+<td>See <a href="/docs/4.x/upgrade/listeners/#plugins">Listeners and plugins</a></td>
+</tr>
+<tr>
+<td><code>InterruptJobsOnShutdown</code></td>
+<td><code>ShutdownJobInterruption.WhenNotWaitingForJobs</code></td>
+</tr>
+<tr>
+<td><code>InterruptJobsOnShutdownWithWait</code></td>
+<td><code>ShutdownJobInterruption.WhenWaitingForJobs</code>. For both, <code>Always</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="use-a-service-while-configuring">Use a service while configuring<a class="heading-anchor" href="#use-a-service-while-configuring"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>The overload <code>AddQuartz((q, provider) =&gt; …)</code> is gone. Ask for the service where you need the value:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#613AA9;--1:#C0A5F3">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">((</span><span style="--0:#613AA9;--1:#C0A5F3">q</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#613AA9;--1:#C0A5F3">provider</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#982934;--1:#FA96A1">=&gt;</span></span>
+<span class="line del"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#982934;--1:#FA96A1">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">cron</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">=</span><span style="--0:#24292E;--1:#E1E4E8"> provider.</span><span style="--0:#613AA9;--1:#C0A5F3">GetRequiredService</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#613AA9;--1:#C0A5F3">IOptions</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#613AA9;--1:#C0A5F3">DigestOptions</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;().Value.Cron;</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#613AA9;--1:#C0A5F3">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#613AA9;--1:#C0A5F3">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#613AA9;--1:#C0A5F3">t</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> t.</span><span style="--0:#613AA9;--1:#C0A5F3">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">).</span><span style="--0:#613AA9;--1:#C0A5F3">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(cron));</span></span>
+<span class="line del"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#633BAC;--1:#C2A8F3">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#633BAC;--1:#C2A8F3">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#633BAC;--1:#C2A8F3">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#633BAC;--1:#C2A8F3">SendDigest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;((</span><span style="--0:#633BAC;--1:#C2A8F3">provider</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#633BAC;--1:#C2A8F3">t</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#9B2A35;--1:#FB99A3">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> t</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#633BAC;--1:#C2A8F3">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;send-digest&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#633BAC;--1:#C2A8F3">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(provider.</span><span style="--0:#633BAC;--1:#C2A8F3">GetRequiredService</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#633BAC;--1:#C2A8F3">IOptions</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#633BAC;--1:#C2A8F3">DigestOptions</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;().Value.Cron)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="services.AddQuartz((q, provider) =&gt;&#xA;{&#xA;    string cron = provider.GetRequiredService&lt;IOptions&lt;DigestOptions&gt;&gt;().Value.Cron;&#xA;    q.ScheduleJob&lt;SendDigest&gt;(t =&gt; t.WithIdentity(&quot;send-digest&quot;).WithCronSchedule(cron));&#xA;});&#xA;services.AddQuartz(q =&gt; q.ScheduleJob&lt;SendDigest&gt;((provider, t) =&gt; t&#xA;    .WithIdentity(&quot;send-digest&quot;)&#xA;    .WithCronSchedule(provider.GetRequiredService&lt;IOptions&lt;DigestOptions&gt;&gt;().Value.Cron)));">Copy</button></figure>
+<ul>
+<li><code>AddJob</code>, <code>AddTrigger</code>, <code>AddCalendar</code>, <code>UseJobStore</code>, <code>UseExecutionLimits</code>, <code>AddJobTimeout</code> and the listener and plugin calls have such an overload.</li>
+<li>For a setting, use the options pattern: <code>services.AddOptions&lt;AdoJobStoreOptions&gt;().Configure&lt;IMyService&gt;(…)</code>.</li>
+<li>Options belong to one scheduler. For <code>AddQuartz(&quot;reports&quot;, …)</code>, use <code>AddOptions&lt;AdoJobStoreOptions&gt;(&quot;reports&quot;)</code>.</li>
+</ul>
+<h3 id="jobs-are-registered-for-you">Jobs are registered for you<a class="heading-anchor" href="#jobs-are-registered-for-you"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p><code>AddJob</code> and <code>ScheduleJob</code> register the job class as a scoped service, unless you have registered it yourself. Two things follow:</p>
+<ul>
+<li><strong>A missing dependency fails at startup</strong> in the Development environment. On 3.x the first run failed.</li>
+<li><strong>A job must not take scheduler parts in its constructor</strong>: <code>IScheduler</code>, <code>ISchedulerFactory</code>, <code>IJobStore</code>, <code>IThreadPool</code> or <code>IOptions&lt;QuartzSchedulerOptions&gt;</code>. The host refuses to start. Use <code>context.Scheduler</code> in <code>Execute</code>.</li>
+</ul>
+<h2 id="settings-and-keys">Settings and keys<a class="heading-anchor" href="#settings-and-keys"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Flat keys and the sections of <code>appsettings.json</code> set the same options, so you can move over one at a time. <a href="/docs/4.x/configuration/json/">JSON configuration</a> shows the new form, and <a href="/docs/4.x/reference/property-keys/">Property keys</a> lists each key.</p>
+<p>These are stricter now:</p>
+<ul>
+<li><strong>An unknown <code>quartz.*</code> key</strong> in properties that you pass to <code>AddQuartz</code> throws <code>SchedulerConfigException</code>. A typing error such as <code>quartz.jobstore.type</code> used to give you a store in memory. To keep keys of your own, set <code>quartz.checkConfiguration</code> to <code>false</code>. Keys from <code>IConfiguration</code> are not checked.</li>
+<li><strong>A key without the prefix <code>quartz.</code></strong> in <code>QuartzOptions.Properties</code> stops the host.</li>
+<li><strong>Old type names still work</strong> in a <code>….type</code> key, with a warning. See <a href="/docs/4.x/upgrade/names/#old-names">Old names in settings and data</a>.</li>
+<li><strong>Properties are any dictionary</strong> of <code>string</code> to <code>string?</code>. A <code>NameValueCollection</code> still works.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Key or option</th>
+<th>In 4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quartz.scheduler.proxy…</code>, <code>quartz.scheduler.exporter…</code></td>
+<td>Refused. Use the <a href="/docs/4.x/http-api/">HTTP API</a></td>
+</tr>
+<tr>
+<td><code>quartz.jobListener.…</code>, <code>quartz.triggerListener.…</code></td>
+<td>Refused. See <a href="/docs/4.x/upgrade/listeners/#register-and-remove">Listeners</a></td>
+</tr>
+<tr>
+<td><code>quartz.scheduler.threadName</code>, <code>quartz.scheduler.makeSchedulerThreadDaemon</code></td>
+<td>Refused. They have no effect to replace</td>
+</tr>
+<tr>
+<td><code>quartz.jobStore.makeThreadsDaemons</code></td>
+<td>Works. The option is <code>UseBackgroundThreads</code></td>
+</tr>
+<tr>
+<td><code>quartz.jobStore.performSchemaValidation</code></td>
+<td>Works. The option is <code>SchemaProvisioning</code></td>
+</tr>
+<tr>
+<td><code>quartz.jobStore.useProperties</code></td>
+<td>Works. The option is <code>StoreJobDataAsStrings</code></td>
+</tr>
+<tr>
+<td><code>quartz.jobStore.lockHandler.lockTtlMilliseconds</code>, <code>.lockRetryIntervalMilliseconds</code> (Redis)</td>
+<td>Stop the start. Write <code>.lockTimeToLive</code> and <code>.lockRetryInterval</code>, such as <code>00:00:30</code></td>
+</tr>
+<tr>
+<td><code>quartz.timeProvider.type</code></td>
+<td>Works, but only if no code or service sets the clock</td>
+</tr>
+</tbody>
+</table>
+<h3 id="values-that-are-refused">Values that are refused<a class="heading-anchor" href="#values-that-are-refused"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>Options are checked when the host starts, and the message lists every error:</p>
+<ul>
+<li><code>IdleWaitTime</code> of zero or less. 3.x used 30 seconds instead.</li>
+<li><code>BatchTriggerAcquisitionFireAheadTimeWindow</code> below zero.</li>
+<li><code>MaxBatchSize</code> below zero or above the number of threads.</li>
+<li>A wait longer than about 49 days: <code>MisfireHandlerFrequency</code>, <code>MisfireThreshold</code>, <code>DbRetryInterval</code>, <code>TransientRetryInterval</code>, <code>CheckinInterval</code>, <code>StartDelay</code>.</li>
+<li><code>UseClustering(c =&gt; c.Enabled = false)</code>. Leave the call out.</li>
+<li><code>IgnoreDuplicates</code> together with <code>OverwriteExistingData</code>. <code>IgnoreDuplicates</code> alone now works: a job or trigger that exists is left as it is. On 3.x it was replaced.</li>
+</ul>
+<h2 id="quartzoptions">QuartzOptions<a class="heading-anchor" href="#quartzoptions"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>QuartzOptions</code> was a dictionary that also held jobs and triggers. Now it holds little:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>options[&quot;quartz.…&quot;] = value</code></td>
+<td><code>options.Properties[&quot;quartz.…&quot;] = value</code>, or the typed option</td>
+</tr>
+<tr>
+<td><code>options.AddJob…</code>, <code>options.AddTrigger…</code></td>
+<td><code>q.AddJob(…)</code>, <code>q.AddTrigger(…)</code></td>
+</tr>
+<tr>
+<td><code>options.SchedulerName</code>, <code>options.SchedulerId</code></td>
+<td><code>InstanceName</code>, <code>InstanceId</code> in <code>ConfigureScheduler</code></td>
+</tr>
+<tr>
+<td><code>options.MisfireThreshold</code></td>
+<td><code>MisfireThreshold</code> in <code>UseInMemoryStore</code> or <code>ConfigureStore</code></td>
+</tr>
+<tr>
+<td><code>options.Scheduling = new …</code></td>
+<td>Set its properties, such as <code>options.Scheduling.IgnoreDuplicates</code></td>
+</tr>
+<tr>
+<td><code>options.ToNameValueCollection()</code></td>
+<td><code>options.ToProperties()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Do not bind the section to <code>QuartzOptions</code> any more. Nothing would be read from it:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#613AA9;--1:#C0A5F3">Configure</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#613AA9;--1:#C0A5F3">QuartzOptions</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(configuration.</span><span style="--0:#613AA9;--1:#C0A5F3">GetSection</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line del"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#613AA9;--1:#C0A5F3">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#613AA9;--1:#C0A5F3">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> { … });</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#633BAC;--1:#C2A8F3">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(configuration.</span><span style="--0:#633BAC;--1:#C2A8F3">GetSection</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">), </span><span style="--0:#633BAC;--1:#C2A8F3">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> { … });</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="services.Configure&lt;QuartzOptions&gt;(configuration.GetSection(&quot;Quartz&quot;));&#xA;services.AddQuartz(q =&gt; { … });&#xA;services.AddQuartz(configuration.GetSection(&quot;Quartz&quot;), q =&gt; { … });">Copy</button></figure>
+<h2 id="the-database-store">The database store<a class="heading-anchor" href="#the-database-store"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A scheduler has one database, so the data source has no name. Settings moved to <code>ConfigureStore</code>:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">UsePersistentStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">store</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.UseProperties </span><span style="--0:#982934;--1:#FA96A1">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#004FA9;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#613AA9;--1:#C0A5F3">UseClustering</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#613AA9;--1:#C0A5F3">UseSqlServer</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;orders-db&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, connectionString);</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#633BAC;--1:#C2A8F3">ConfigureStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#633BAC;--1:#C2A8F3">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> options.StoreJobDataAsStrings </span><span style="--0:#9B2A35;--1:#FB99A3">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#0051AC;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#633BAC;--1:#C2A8F3">UseClustering</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#633BAC;--1:#C2A8F3">UseSqlServer</span><span style="--0:#24292E;--1:#E1E4E8">(connectionString);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UseSystemTextJsonSerializer</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="q.UsePersistentStore(store =&gt;&#xA;{&#xA;    store.UseProperties = true;&#xA;    store.UseClustering();&#xA;    store.UseSqlServer(&quot;orders-db&quot;, connectionString);&#xA;    store.ConfigureStore(options =&gt; options.StoreJobDataAsStrings = true);&#xA;    store.UseClustering();&#xA;    store.UseSqlServer(connectionString);&#xA;    store.UseSystemTextJsonSerializer();&#xA;});">Copy</button></figure>
+<aside aria-label="UseSqlite is another driver than UseSQLite" class="aside aside--caution"><p class="aside__title" aria-hidden="true">UseSqlite is another driver than UseSQLite</p>
+<div class="aside__content">
+<p>Fixing the capital letters compiles and changes your database driver.</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+<th>Driver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UseSQLite</code></td>
+<td><code>UseSystemDataSqlite</code></td>
+<td>System.Data.SQLite</td>
+</tr>
+<tr>
+<td><code>UseMicrosoftSQLite</code></td>
+<td><code>UseSqlite</code></td>
+<td>Microsoft.Data.Sqlite</td>
+</tr>
+</tbody>
+</table>
+</div>
+</aside>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>store.PerformSchemaValidation = false</code></td>
+<td><code>options.SchemaProvisioning = SchemaProvisioning.None</code></td>
+</tr>
+<tr>
+<td><code>Clustered</code>, <code>ClusterCheckinInterval</code>, <code>ClusterCheckinMisfireThreshold</code></td>
+<td><code>Enabled</code>, <code>CheckinInterval</code>, <code>CheckinMisfireThreshold</code> in <code>UseClustering(c =&gt; …)</code></td>
+</tr>
+<tr>
+<td><code>AcceptEnlistedTransactions()</code></td>
+<td><code>options.AcceptEnlistedTransactions = true</code></td>
+</tr>
+<tr>
+<td><code>RetryInterval</code></td>
+<td><code>options.DbRetryInterval</code></td>
+</tr>
+<tr>
+<td><code>IdleWaitTime</code>, in milliseconds</td>
+<td><code>IdleWaitTime</code> in <code>ConfigureScheduler</code>, a <code>TimeSpan</code></td>
+</tr>
+<tr>
+<td><code>TxIsolationLevelSerializable</code></td>
+<td><code>TransactionIsolationLevel</code>, an <code>IsolationLevel</code></td>
+</tr>
+<tr>
+<td><code>UseDataSourceConnectionProvider()</code> with <code>AddDataSourceProvider()</code></td>
+<td><code>store.UsePostgres(db =&gt; db.UseRegisteredDataSource = true)</code></td>
+</tr>
+<tr>
+<td><code>DbProvider.RegisterDbMetadata</code></td>
+<td>The last argument of <code>UseGenericDatabase</code>, see <a href="/docs/4.x/stores/drivers/">Drivers</a></td>
+</tr>
+<tr>
+<td><code>DBConnectionManager.Instance</code></td>
+<td><code>store.UseConnectionProvider(…)</code>, and <code>IDbProvider</code> from the container</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>UseRegisteredDataSource</code></strong> takes the one <code>DbDataSource</code> that you registered. For one of several, set <code>DataSourceServiceKey</code>.</li>
+<li><strong>Provider names</strong> in <code>quartz.dataSource.….provider</code> are unchanged.</li>
+<li><strong>Oracle</strong> now stores job data as a <code>BLOB</code>. The limit of 2,000 bytes is gone.</li>
+</ul>
+<h2 id="the-hosted-service">The hosted service<a class="heading-anchor" href="#the-hosted-service"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong>Order does not matter.</strong> <code>AddQuartzHostedService</code> starts every scheduler in the container, also when you call it before <code>AddQuartz</code>. Without any scheduler the host fails to start.</li>
+<li><strong><code>AddQuartzServer</code> is gone.</strong> Use <code>builder.AddQuartzHostedService(…)</code>, and for the health check <code>services.AddHealthChecks().AddQuartz()</code>. Tags go to <code>options.Tags.AddRange(…)</code>.</li>
+<li><strong>Several schedulers stop at the same time</strong>, not one after the other.</li>
+<li><strong>Settings for one scheduler</strong>: <code>AddQuartzHostedService(&quot;reports&quot;, options =&gt; …)</code>.</li>
+</ul>
+<p>If you derive from <code>QuartzHostedService</code>:</p>
+<ul>
+<li><code>StartAsync</code> and <code>StopAsync</code> cannot be overridden. Use <code>StartingAsync</code>, <code>StartedAsync</code>, <code>StoppingAsync</code> and <code>StoppedAsync</code>.</li>
+<li>The constructor takes an <code>IServiceProvider</code> and an <code>IOptionsMonitor&lt;QuartzHostedServiceOptions&gt;</code>.</li>
+</ul>
+<h2 id="find-a-scheduler">Find a scheduler<a class="heading-anchor" href="#find-a-scheduler"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>You can inject <code>IScheduler</code>. The global registries are gone:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SchedulerRepository.Instance</code></td>
+<td><code>ISchedulerRepository</code> from the container</td>
+</tr>
+<tr>
+<td><code>factory.GetScheduler(&quot;reports&quot;)</code></td>
+<td><code>factory.LookupScheduler(&quot;reports&quot;)</code>, or <code>GetRequiredScheduler</code>, which throws</td>
+</tr>
+<tr>
+<td><code>StdSchedulerFactory.GetSchedulerRepository()</code></td>
+<td><code>ISchedulerRepository</code> from the container</td>
+</tr>
+<tr>
+<td>Named schedulers</td>
+<td><code>[FromKeyedServices(&quot;reports&quot;)] IScheduler scheduler</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A container sees only its own schedulers.</strong> One from <code>AddQuartz</code> and one from <code>QuartzSchedulerBuilder</code> do not see each other.</li>
+<li><strong>A <code>Schedulers</code> section</strong> needs <code>AddQuartzSchedulers(…)</code>. <code>AddQuartz(configuration)</code> throws if it finds one. See <a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a>.</li>
+<li><strong>An injected <code>IScheduler</code></strong> is built on first use. Before the host has started, <code>Status</code>, <code>Context</code>, <code>ListenerManager</code> and <code>SchedulerInstanceId</code> throw. The async members wait.</li>
+<li><strong>Dispose a container of your own</strong> with <code>await using</code>, because that shuts down the scheduler.</li>
+</ul>
+<h2 id="components-of-your-own">Components of your own<a class="heading-anchor" href="#components-of-your-own"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li>A plugin, job store or thread pool gets its services through its constructor.</li>
+<li><code>IInstanceIdGenerator.GenerateInstanceId</code> returns <code>ValueTask&lt;string&gt;</code>. Register it with <code>UseInstanceIdGenerator&lt;T&gt;()</code>.</li>
+<li>Properties of the shipped components can no longer be set. Use their options, such as <code>UseRedisLockHandler(o =&gt; …)</code> or <code>UseJobHistoryLogging(o =&gt; …)</code>.</li>
+<li><code>FileSchedulingOptions.Files</code> and <code>QuartzHealthCheckOptions.Tags</code> are lists. Add to them.</li>
+<li><code>XmlSchedulingOptions</code> and <code>JsonSchedulingOptions</code> are one type, <code>FileSchedulingOptions</code>.</li>
+<li><code>IPropertySetter</code>, <code>PropertiesHolder</code> and <code>PropertiesSetter</code> are gone. A method that configures your component extends <code>IQuartzBuilder</code>.</li>
+<li>All options classes are sealed.</li>
+<li><code>IJobStore</code> changed in many places. See <a href="/docs/4.x/upgrade/job-stores/">Custom job stores</a>.</li>
+</ul>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/configuration/">Configuration</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/upgrade/cron/"><span>Previous</span> Cron and daylight saving time</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/upgrade/jobs/"><span>Next</span> Jobs, job data and job factories</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#without-a-host">Without a host</a></li><li><a href="#the-addquartz-callback">The AddQuartz callback</a><ul><li><a href="#use-a-service-while-configuring">Use a service while configuring</a></li><li><a href="#jobs-are-registered-for-you">Jobs are registered for you</a></li></ul></li><li><a href="#settings-and-keys">Settings and keys</a><ul><li><a href="#values-that-are-refused">Values that are refused</a></li></ul></li><li><a href="#quartzoptions">QuartzOptions</a></li><li><a href="#the-database-store">The database store</a></li><li><a href="#the-hosted-service">The hosted service</a></li><li><a href="#find-a-scheduler">Find a scheduler</a></li><li><a href="#components-of-your-own">Components of your own</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

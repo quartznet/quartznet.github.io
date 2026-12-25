@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wolverine | Quartz.NET</title>
+  <meta name="description" content="Publish messages on a schedule, schedule jobs from handlers, and share one transaction.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/integrations/wolverine/">
+
+
+  <meta property="og:title" content="Wolverine">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Publish messages on a schedule, schedule jobs from handlers, and share one transaction.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/integrations/wolverine/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/" aria-current="page">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Integrations</li>
+    <li><span aria-current="page">Wolverine</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Wolverine</h1>
+        
+<p class="lede">Publish messages on a schedule, schedule jobs from handlers, and share one transaction.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#choose">Which one should own the schedule</a></li><li><a href="#setup">Set up both</a></li><li><a href="#publish">Publish a message on a schedule</a></li><li><a href="#handler">Schedule a job from a handler</a></li><li><a href="#transaction">Share the outbox's transaction</a></li><li><a href="#raw">Store a finished message</a></li><li><a href="#start">Start the scheduler from Wolverine</a></li><li><a href="#latency">Tune the scheduler</a></li><li><a href="#wolverine-schedules">Use Wolverine's own schedules</a></li><li><a href="#telemetry">Look like a Wolverine schedule</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p><a href="https://wolverinefx.net">Wolverine</a> moves messages, and it can also publish one on a schedule. Quartz adds what a schedule needs beyond that. Both run in one host, and there is no integration package: the code on this page is all you need.</p>
+<p>The code is built with Wolverine 6.64.2, and the facts are checked against 7.4.3. The complete app is in <a href="https://github.com/quartznet/quartznet/tree/main/src/Quartz.Examples.Wolverine"><code>src/Quartz.Examples.Wolverine</code></a>.</p>
+<h2 id="choose">Which one should own the schedule<a class="heading-anchor" href="#choose"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A delayed message or a saga timeout</td>
+<td>Wolverine: <code>ScheduleAsync</code>, <code>TimeoutMessage</code></td>
+</tr>
+<tr>
+<td>A message on a cron schedule, where a missed one does not matter</td>
+<td>Wolverine: <a href="#wolverine-schedules"><code>opts.Schedules</code></a></td>
+</tr>
+<tr>
+<td>A decision about <a href="/docs/4.x/triggers/misfires/">missed runs</a></td>
+<td>Quartz</td>
+</tr>
+<tr>
+<td>Schedules that change while the app runs</td>
+<td>Quartz</td>
+</tr>
+<tr>
+<td><a href="/docs/4.x/triggers/calendars/">Dates to skip</a>, or a <a href="/docs/4.x/triggers/backfill/">past period to repeat</a></td>
+<td>Quartz</td>
+</tr>
+<tr>
+<td><a href="/docs/4.x/jobs/retries/">Retries</a> or an <a href="/docs/4.x/triggers/overlap/">overlap policy</a> for each schedule</td>
+<td>Quartz</td>
+</tr>
+<tr>
+<td>To cancel everything for one order or customer</td>
+<td>Quartz</td>
+</tr>
+</tbody>
+</table>
+<h2 id="setup">Set up both<a class="heading-anchor" href="#setup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<figure class="code code-terminal" data-language="shell"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">add</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">package</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Quartz</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">add</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">package</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">WolverineFx</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">add</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">package</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">WolverineFx.RuntimeCompilation</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet add package Quartz&#xA;dotnet add package WolverineFx&#xA;dotnet add package WolverineFx.RuntimeCompilation">Copy</button></figure>
+<p><code>WolverineFx.RuntimeCompilation</code> compiles the handler code when the app starts. Without it, Wolverine 6 and later fail at startup, unless you generate that code before.</p>
+<aside aria-label="Wolverine 7 outside Development" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Wolverine 7 outside Development</p>
+<div class="aside__content">
+<p>There, the app starts only if the code was generated before. Run <code>dotnet run -- codegen write</code> in your build, or <a href="https://wolverinefx.net/guide/codegen.html">turn this off</a>.</p>
+</div>
+</aside>
+<p>Call <code>builder.UseWolverine(…)</code> first, and <code>builder.AddQuartz(…)</code> and <code>builder.AddQuartzHostedService(…)</code> after it. Services start in this order, so the bus is ready before the first job publishes.</p>
+<p>In production, keep the jobs in the database that Wolverine uses. This goes into <code>AddQuartz</code>:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Program.cs:55 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">UsePersistentStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">store</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UsePostgres</span><span style="--0:#24292E;--1:#E1E4E8">(options.PostgresConnectionString</span><span style="--0:#BF3441;--1:#F97583">!</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UseSystemTextJsonSerializer</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Weasel creates and migrates Quartz's tables with Wolverine's: at startup, and from</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// db-apply and resources setup. Quartz.Weasel.PostgreSQL; ProvisionSchema() without it.</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UseWeaselForPostgres</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Part 6 throws without this, rather than silently scheduling outside the caller's</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// transaction.</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">o</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> o.AcceptEnlistedTransactions </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="q.UsePersistentStore(store =&gt;&#xA;{&#xA;    store.UsePostgres(options.PostgresConnectionString!);&#xA;    store.UseSystemTextJsonSerializer();&#xA;&#xA;    // Weasel creates and migrates Quartz&#x27;s tables with Wolverine&#x27;s: at startup, and from&#xA;    // db-apply and resources setup. Quartz.Weasel.PostgreSQL; ProvisionSchema() without it.&#xA;    store.UseWeaselForPostgres();&#xA;&#xA;    // Part 6 throws without this, rather than silently scheduling outside the caller&#x27;s&#xA;    // transaction.&#xA;    store.ConfigureStore(o =&gt; o.AcceptEnlistedTransactions = true);&#xA;});">Copy</button></figure>
+<p><code>UseWeaselForPostgres</code> comes from the package <code>Quartz.Weasel.PostgreSQL</code>. It creates and updates the Quartz tables together with those of Wolverine: see <a href="/docs/4.x/stores/weasel/">Weasel</a>. <code>AcceptEnlistedTransactions</code> is needed only to <a href="#transaction">share a transaction</a>.</p>
+<aside aria-label="In memory, a restart loses what is planned" class="aside aside--caution"><p class="aside__title" aria-hidden="true">In memory, a restart loses what is planned</p>
+<div class="aside__content">
+<p>This is true for both libraries. Use a database when a reminder or a delayed message must not get lost.</p>
+</div>
+</aside>
+<h2 id="publish">Publish a message on a schedule<a class="heading-anchor" href="#publish"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Write a job that publishes. <code>IMessageBus</code> comes from the constructor:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part1RecurringPublishing.cs:57 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">context</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">ReconciliationWindow</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">input</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// The occurrence this firing serves, not the clock: the same instant on a retry, a late</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// misfire catch-up and a recovery, and the slot on a backfill. The window is the one it names.</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">FiringOccurrence</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">occurrence</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> context.</span><span style="--0:#6F42C1;--1:#B392F0">GetOccurrence</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">to</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> occurrence.OccurrenceUtc;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">RunReconciliation</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">message</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">(to </span><span style="--0:#BF3441;--1:#F97583">-</span><span style="--0:#24292E;--1:#E1E4E8"> input.Length, to);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> bus.</span><span style="--0:#6F42C1;--1:#B392F0">PublishAsync</span><span style="--0:#24292E;--1:#E1E4E8">(message, WolverineOccurrence.</span><span style="--0:#6F42C1;--1:#B392F0">For</span><span style="--0:#24292E;--1:#E1E4E8">(ScheduleName, context, occurrence));</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">logger.</span><span style="--0:#6F42C1;--1:#B392F0">LogInformation</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Published {Message} for the window ending {To:O}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">nameof</span><span style="--0:#24292E;--1:#E1E4E8">(RunReconciliation), to);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public async ValueTask Execute(&#xA;    IJobExecutionContext context,&#xA;    ReconciliationWindow input,&#xA;    CancellationToken cancellationToken = default)&#xA;{&#xA;    // The occurrence this firing serves, not the clock: the same instant on a retry, a late&#xA;    // misfire catch-up and a recovery, and the slot on a backfill. The window is the one it names.&#xA;    FiringOccurrence occurrence = context.GetOccurrence();&#xA;    DateTimeOffset to = occurrence.OccurrenceUtc;&#xA;&#xA;    RunReconciliation message = new(to - input.Length, to);&#xA;    await bus.PublishAsync(message, WolverineOccurrence.For(ScheduleName, context, occurrence));&#xA;&#xA;    logger.LogInformation(&quot;Published {Message} for the window ending {To:O}&quot;, nameof(RunReconciliation), to);&#xA;}">Copy</button></figure>
+<p><code>GetOccurrence()</code> gives the time that the run is for. It stays the same when the run is late or repeated, so the message always describes the right day. <a href="#telemetry"><code>WolverineOccurrence.For</code></a> is optional.</p>
+<p>Then add the schedule:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part1RecurringPublishing.cs:149 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ReconciliationJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;reconciliation&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;recurring&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(cron, </span><span style="--0:#6F42C1;--1:#B392F0">x</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> x</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// The expression is read in this zone, so a deployment that means &quot;03:00 local&quot; says</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// so here rather than hoping the host agrees.</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">InTimeZone</span><span style="--0:#24292E;--1:#E1E4E8">(TimeZoneInfo.Utc)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// What happens when the process was down at 03:00. DoNothing skips to the next</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// firing, which is what part 7's schedule does and all it does; FireAndProceed</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// publishes one catch-up message, which is the choice Wolverine's own schedules do</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// not offer.</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithMisfireInstruction</span><span style="--0:#24292E;--1:#E1E4E8">(CronTriggerMisfireInstruction.DoNothing))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">UsingInput</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ReconciliationWindow</span><span style="--0:#24292E;--1:#E1E4E8">(TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromDays</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">))));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="q.ScheduleJob&lt;ReconciliationJob&gt;(trigger =&gt; trigger&#xA;    .WithIdentity(&quot;reconciliation&quot;, &quot;recurring&quot;)&#xA;    .WithCronSchedule(cron, x =&gt; x&#xA;        // The expression is read in this zone, so a deployment that means &quot;03:00 local&quot; says&#xA;        // so here rather than hoping the host agrees.&#xA;        .InTimeZone(TimeZoneInfo.Utc)&#xA;        // What happens when the process was down at 03:00. DoNothing skips to the next&#xA;        // firing, which is what part 7&#x27;s schedule does and all it does; FireAndProceed&#xA;        // publishes one catch-up message, which is the choice Wolverine&#x27;s own schedules do&#xA;        // not offer.&#xA;        .WithMisfireInstruction(CronTriggerMisfireInstruction.DoNothing))&#xA;    .UsingInput(new ReconciliationWindow(TimeSpan.FromDays(1))));">Copy</button></figure>
+<p><code>DoNothing</code> skips a run that was missed. <code>FireAndProceed</code> publishes one message to catch up.</p>
+<h2 id="handler">Schedule a job from a handler<a class="heading-anchor" href="#handler"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A handler can take an <code>IScheduler</code> as a parameter. This one plans a reminder when an order arrives:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part2OneOffFromHandler.cs:45 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">ScheduledOneOffJob</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">scheduled</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">PaymentReminderJob</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">PaymentReminder</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">PaymentReminder</span><span style="--0:#24292E;--1:#E1E4E8">(message.OrderId, message.Amount),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">ExampleOptions.Current.ReminderDelay,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OneOffJobOptions</span><span style="--0:#24292E;--1:#E1E4E8"> { Group </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> OrderGroup.</span><span style="--0:#6F42C1;--1:#B392F0">For</span><span style="--0:#24292E;--1:#E1E4E8">(message.OrderId) },</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="ScheduledOneOffJob scheduled = await scheduler.ScheduleJob&lt;PaymentReminderJob, PaymentReminder&gt;(&#xA;    new PaymentReminder(message.OrderId, message.Amount),&#xA;    ExampleOptions.Current.ReminderDelay,&#xA;    new OneOffJobOptions { Group = OrderGroup.For(message.OrderId) },&#xA;    cancellationToken);">Copy</button></figure>
+<p>The group ties the run to the order. When the order is paid, one call cancels everything planned for it:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part2OneOffFromHandler.cs:68 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">List</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">TriggerKey</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">cancelled</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">UnscheduleJobs</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">GroupMatcher&lt;</span><span style="--0:#6F42C1;--1:#B392F0">TriggerKey</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">GroupEquals</span><span style="--0:#24292E;--1:#E1E4E8">(OrderGroup.</span><span style="--0:#6F42C1;--1:#B392F0">For</span><span style="--0:#24292E;--1:#E1E4E8">(message.OrderId)),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="List&lt;TriggerKey&gt; cancelled = await scheduler.UnscheduleJobs(&#xA;    GroupMatcher&lt;TriggerKey&gt;.GroupEquals(OrderGroup.For(message.OrderId)),&#xA;    cancellationToken);">Copy</button></figure>
+<p>It returns the runs that it canceled. If the list is empty, the reminder was already sent. When its time comes, the job publishes a message, as above. <a href="/docs/4.x/jobs/run-once/">Run a job once</a> has the other options.</p>
+<h2 id="transaction">Share the outbox's transaction<a class="heading-anchor" href="#transaction"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Your row, the outgoing message and the planned job can be saved together, or not at all. All three must be in the same PostgreSQL database.</p>
+<p>Open a transaction and give it to Wolverine's outbox:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part6EnlistedTransaction.cs:77 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">IMessageDatabase</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">database</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#6F42C1;--1:#B392F0">IMessageDatabase</span><span style="--0:#24292E;--1:#E1E4E8">) runtime.Storage;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">using</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">NpgsqlConnection</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">connection</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">(ExampleOptions.Current.PostgresConnectionString</span><span style="--0:#BF3441;--1:#F97583">!</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> connection.</span><span style="--0:#6F42C1;--1:#B392F0">OpenAsync</span><span style="--0:#24292E;--1:#E1E4E8">(cancellationToken);</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">using</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DbTransaction</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">transaction</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> connection.</span><span style="--0:#6F42C1;--1:#B392F0">BeginTransactionAsync</span><span style="--0:#24292E;--1:#E1E4E8">(cancellationToken);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Wolverine's outgoing envelopes are now written into this transaction rather than sent</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// immediately. This is the manual form of what [Transactional] does for a Marten or EF Core</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// application.</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> context.</span><span style="--0:#6F42C1;--1:#B392F0">EnlistInOutboxAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">DatabaseEnvelopeTransaction</span><span style="--0:#24292E;--1:#E1E4E8">(database, transaction));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="IMessageDatabase database = (IMessageDatabase) runtime.Storage;&#xA;&#xA;await using NpgsqlConnection connection = new(ExampleOptions.Current.PostgresConnectionString!);&#xA;await connection.OpenAsync(cancellationToken);&#xA;await using DbTransaction transaction = await connection.BeginTransactionAsync(cancellationToken);&#xA;&#xA;// Wolverine&#x27;s outgoing envelopes are now written into this transaction rather than sent&#xA;// immediately. This is the manual form of what [Transactional] does for a Marten or EF Core&#xA;// application.&#xA;await context.EnlistInOutboxAsync(new DatabaseEnvelopeTransaction(database, transaction));">Copy</button></figure>
+<p>Save your row and publish the message with it. Then schedule, commit and send:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part6EnlistedTransaction.cs:102 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// 3. the trigger, in the same transaction as both, with the commit inside the scope so the</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// scheduler is signalled once the trigger is visible to it</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">using</span><span style="--0:#24292E;--1:#E1E4E8"> (scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">EnlistTransaction</span><span style="--0:#24292E;--1:#E1E4E8">(transaction))</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">PaymentReminderJob</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">PaymentReminder</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">PaymentReminder</span><span style="--0:#24292E;--1:#E1E4E8">(message.OrderId, message.Amount),</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromDays</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">7</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OneOffJobOptions</span><span style="--0:#24292E;--1:#E1E4E8"> { Group </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> OrderGroup.</span><span style="--0:#6F42C1;--1:#B392F0">For</span><span style="--0:#24292E;--1:#E1E4E8">(message.OrderId) },</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> transaction.</span><span style="--0:#6F42C1;--1:#B392F0">CommitAsync</span><span style="--0:#24292E;--1:#E1E4E8">(cancellationToken);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Releases the envelopes the outbox held back. Nothing left the process before the commit.</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> context.</span><span style="--0:#6F42C1;--1:#B392F0">FlushOutgoingMessagesAsync</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// 3. the trigger, in the same transaction as both, with the commit inside the scope so the&#xA;// scheduler is signalled once the trigger is visible to it&#xA;using (scheduler.EnlistTransaction(transaction))&#xA;{&#xA;    await scheduler.ScheduleJob&lt;PaymentReminderJob, PaymentReminder&gt;(&#xA;        new PaymentReminder(message.OrderId, message.Amount),&#xA;        TimeSpan.FromDays(7),&#xA;        new OneOffJobOptions { Group = OrderGroup.For(message.OrderId) },&#xA;        cancellationToken);&#xA;&#xA;    await transaction.CommitAsync(cancellationToken);&#xA;}&#xA;&#xA;// Releases the envelopes the outbox held back. Nothing left the process before the commit.&#xA;await context.FlushOutgoingMessagesAsync();">Copy</button></figure>
+<ul>
+<li><strong>Commit inside the <code>using</code> block.</strong> Its end wakes the scheduler. If you commit later, the scheduler does not see the job yet, and it can start late by up to <code>IdleWaitTime</code>.</li>
+<li><strong>Keep the transaction short.</strong> Other servers may have to wait for its locks.</li>
+<li><strong>Do not let Wolverine commit.</strong> With <code>[Transactional]</code> for Marten or EF Core, or <code>[SqlTransaction]</code> for plain SQL (Wolverine 7.4 and later), the commit comes after your handler returns. The job can then start late, as above. <code>[Transactional]</code> gives a handler with plain SQL no transaction.</li>
+</ul>
+<p><a href="/docs/4.x/stores/transactions/">Schedule in your own transaction</a> has all the rules.</p>
+<h2 id="raw">Store a finished message<a class="heading-anchor" href="#raw"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A job normally creates its message when it runs. To fix the content now instead, store the serialized message as the job's input:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part3RawMessageData.cs:66 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Serialized here, at the moment the decision was made, rather than at fire time.</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">DeferredEnvelope</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">envelope</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">EndpointName,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">typeof</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">TMessage</span><span style="--0:#24292E;--1:#E1E4E8">).</span><span style="--0:#6F42C1;--1:#B392F0">ToMessageTypeName</span><span style="--0:#24292E;--1:#E1E4E8">(),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">runtime.Options.DefaultSerializer.</span><span style="--0:#6F42C1;--1:#B392F0">WriteMessage</span><span style="--0:#24292E;--1:#E1E4E8">(message));</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">ScheduledOneOffJob</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">scheduled</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">DeferredEnvelopeJob</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">DeferredEnvelope</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">envelope,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">delay,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">OneOffJobOptions</span><span style="--0:#24292E;--1:#E1E4E8"> { Group </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;deferred-envelopes&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Serialized here, at the moment the decision was made, rather than at fire time.&#xA;DeferredEnvelope envelope = new(&#xA;    EndpointName,&#xA;    typeof(TMessage).ToMessageTypeName(),&#xA;    runtime.Options.DefaultSerializer.WriteMessage(message));&#xA;&#xA;ScheduledOneOffJob scheduled = await scheduler.ScheduleJob&lt;DeferredEnvelopeJob, DeferredEnvelope&gt;(&#xA;    envelope,&#xA;    delay,&#xA;    new OneOffJobOptions { Group = &quot;deferred-envelopes&quot; },&#xA;    cancellationToken);">Copy</button></figure>
+<p>When the job runs, it hands the bytes to Wolverine:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part3RawMessageData.cs:99 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">IDestinationEndpoint</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">endpoint</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> bus.</span><span style="--0:#6F42C1;--1:#B392F0">EndpointFor</span><span style="--0:#24292E;--1:#E1E4E8">(input.EndpointName);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> endpoint.</span><span style="--0:#6F42C1;--1:#B392F0">SendRawMessageAsync</span><span style="--0:#24292E;--1:#E1E4E8">(input.Data, </span><span style="--0:#6F42C1;--1:#B392F0">configure</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#6F42C1;--1:#B392F0">envelope</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// The stored name rather than SetMessageType&lt;T&gt;(): the type this envelope describes is</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// whatever was serialized, which this job has no static knowledge of.</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">envelope.MessageType </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> input.MessageTypeName;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Setting Destination is not optional, and Wolverine 6.64.2 does not do it for you.</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// DestinationEndpoint.SendRawMessageAsync assigns Sender but leaves Destination null, and</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Executor.ExecuteAsync logs both success and failure through envelope.Destination!, so a</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// raw message that is handled perfectly still ends the pipeline with a</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// NullReferenceException out of the logging call. One line here avoids it.</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">envelope.Destination </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> endpoint.Uri;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="IDestinationEndpoint endpoint = bus.EndpointFor(input.EndpointName);&#xA;&#xA;await endpoint.SendRawMessageAsync(input.Data, configure: envelope =&gt;&#xA;{&#xA;    // The stored name rather than SetMessageType&lt;T&gt;(): the type this envelope describes is&#xA;    // whatever was serialized, which this job has no static knowledge of.&#xA;    envelope.MessageType = input.MessageTypeName;&#xA;&#xA;    // Setting Destination is not optional, and Wolverine 6.64.2 does not do it for you.&#xA;    // DestinationEndpoint.SendRawMessageAsync assigns Sender but leaves Destination null, and&#xA;    // Executor.ExecuteAsync logs both success and failure through envelope.Destination!, so a&#xA;    // raw message that is handled perfectly still ends the pipeline with a&#xA;    // NullReferenceException out of the logging call. One line here avoids it.&#xA;    envelope.Destination = endpoint.Uri;&#xA;});">Copy</button></figure>
+<ul>
+<li><strong>Set <code>Destination</code> yourself.</strong> Wolverine does not, also in 7.4.3, and logs a <code>NullReferenceException</code> although the message arrives.</li>
+<li><strong>Use <code>ToMessageTypeName()</code></strong>, not the name of the class. It respects <code>[MessageIdentity]</code>.</li>
+</ul>
+<h2 id="start">Start the scheduler from Wolverine<a class="heading-anchor" href="#start"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>You need this only when the scheduler should run on one server that Wolverine picks. Turn off the automatic start:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Program.cs:76 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">hosted</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">hosted.AutoStart </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">false</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">hosted.WaitForJobsToComplete </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.Services.AddQuartzHostedService(hosted =&gt;&#xA;{&#xA;    hosted.AutoStart = false;&#xA;    hosted.WaitForJobsToComplete = true;&#xA;});">Copy</button></figure>
+<p><strong>With a message store</strong>, write a Wolverine agent. It runs on one server at a time, and Wolverine moves it when that server is gone. Register it with <code>AddSingularAgent&lt;QuartzSchedulerAgent&gt;()</code>:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part5StartedByWolverine.cs:97 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">protected</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">override</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">startAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">started </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> schedulerFactory.</span><span style="--0:#6F42C1;--1:#B392F0">GetScheduler</span><span style="--0:#24292E;--1:#E1E4E8">(cancellationToken);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> started.</span><span style="--0:#6F42C1;--1:#B392F0">Start</span><span style="--0:#24292E;--1:#E1E4E8">(cancellationToken);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">logger.</span><span style="--0:#6F42C1;--1:#B392F0">LogInformation</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Scheduler '{Name}' started on this node by Wolverine&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, started.SchedulerName);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">Ledger.</span><span style="--0:#6F42C1;--1:#B392F0">Record</span><span style="--0:#24292E;--1:#E1E4E8">(Events.SchedulerStartedByWolverine, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Wolverine SingularAgent&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">protected</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">override</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Task</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">stopAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// The scheduler the agent started, not a fresh ISchedulerFactory.GetScheduler(): on host</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// shutdown Wolverine stops its agents after the Quartz hosted service has already shut the</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// scheduler down, and asking the factory for it again throws rather than handing back the</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// shut-down instance. Holding the reference and checking Status keeps the stop quiet.</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (started </span><span style="--0:#BF3441;--1:#F97583">is</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">||</span><span style="--0:#24292E;--1:#E1E4E8"> started.Status </span><span style="--0:#BF3441;--1:#F97583">is</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SchedulerStatus</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">ShuttingDown</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">or</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SchedulerStatus</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Shutdown</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// Standby rather than Shutdown: the agent may be re-assigned to this node later, and a</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// shut-down scheduler cannot be started again in the same container.</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> started.</span><span style="--0:#6F42C1;--1:#B392F0">Standby</span><span style="--0:#24292E;--1:#E1E4E8">(cancellationToken);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="protected override async Task startAsync(CancellationToken cancellationToken)&#xA;{&#xA;    started = await schedulerFactory.GetScheduler(cancellationToken);&#xA;    await started.Start(cancellationToken);&#xA;&#xA;    logger.LogInformation(&quot;Scheduler &#x27;{Name}&#x27; started on this node by Wolverine&quot;, started.SchedulerName);&#xA;    Ledger.Record(Events.SchedulerStartedByWolverine, &quot;Wolverine SingularAgent&quot;);&#xA;}&#xA;&#xA;protected override async Task stopAsync(CancellationToken cancellationToken)&#xA;{&#xA;    // The scheduler the agent started, not a fresh ISchedulerFactory.GetScheduler(): on host&#xA;    // shutdown Wolverine stops its agents after the Quartz hosted service has already shut the&#xA;    // scheduler down, and asking the factory for it again throws rather than handing back the&#xA;    // shut-down instance. Holding the reference and checking Status keeps the stop quiet.&#xA;    if (started is null || started.Status is SchedulerStatus.ShuttingDown or SchedulerStatus.Shutdown)&#xA;    {&#xA;        return;&#xA;    }&#xA;&#xA;    // Standby rather than Shutdown: the agent may be re-assigned to this node later, and a&#xA;    // shut-down scheduler cannot be started again in the same container.&#xA;    await started.Standby(cancellationToken);&#xA;}">Copy</button></figure>
+<ul>
+<li>Wolverine prefers a server that is <em>not</em> the leader.</li>
+<li>The agent must not use <code>Shutdown</code>, because a scheduler that was shut down cannot start again.</li>
+<li>A <a href="/docs/4.x/operations/clustering/">cluster</a> does not need the agent. There, all servers run the scheduler, and each trigger still fires once.</li>
+</ul>
+<p><strong>Without a message store</strong>, Wolverine never starts your agents, and does not tell you. Call <code>Start</code> in an <code>IHostedService</code> that you register after <code>UseWolverine</code>.</p>
+<h2 id="latency">Tune the scheduler<a class="heading-anchor" href="#latency"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>You rarely have to. A job that this app schedules starts on time with the default values, also from a handler. <code>IdleWaitTime</code> (30 seconds) is not a delay for each message. It only limits how late a server notices work that <em>another</em> one scheduled for soon.</p>
+<p>If many jobs are due at the same moment, a server can take several in one step:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part4TunedLatency.cs:57 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// Default automatic: the pool on a persistent store, clustered or not, 1 in memory.</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Must not exceed ThreadPoolOptions.MaxConcurrency, which defaults to 10.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">options.MaxBatchSize </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">10</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Default TimeSpan.Zero, which batches only triggers already due. This also batches</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// triggers due up to half a second after the first, and fires them that much early.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">options.BatchTriggerAcquisitionFireAheadTimeWindow </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMilliseconds</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">500</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// Default automatic: the pool on a persistent store, clustered or not, 1 in memory.&#xA;// Must not exceed ThreadPoolOptions.MaxConcurrency, which defaults to 10.&#xA;options.MaxBatchSize = 10;&#xA;&#xA;// Default TimeSpan.Zero, which batches only triggers already due. This also batches&#xA;// triggers due up to half a second after the first, and fires them that much early.&#xA;options.BatchTriggerAcquisitionFireAheadTimeWindow = TimeSpan.FromMilliseconds(500);">Copy</button></figure>
+<p><code>MaxBatchSize</code> must not be larger than the thread pool. The time window lets jobs start early by that much. <a href="/docs/4.x/operations/sizing/">Size the pools</a> has more.</p>
+<h2 id="wolverine-schedules">Use Wolverine's own schedules<a class="heading-anchor" href="#wolverine-schedules"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Wolverine publishes on a cron schedule by itself (Wolverine 6.34 and later). Add this in <code>UseWolverine</code>:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part7WolverineSchedules.cs:74 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">CronSchedule</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">schedule</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">(cron, TimeZoneInfo.Utc);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// The factory is handed the occurrence time, which is this feature's answer to reading</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// context.ScheduledFireTimeUtc rather than the clock: the message describes the window the</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// schedule says it is for. Without a name the schedule is named for its message type, and</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// ScheduleRecurring&lt;T&gt;(cron) is the whole registration for a message with a parameterless</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// constructor.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">opts.Schedules.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleRecurring</span><span style="--0:#24292E;--1:#E1E4E8">(ScheduleName, schedule, </span><span style="--0:#6F42C1;--1:#B392F0">occurrence</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ExpireUnpaidOrders</span><span style="--0:#24292E;--1:#E1E4E8">(occurrence));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="CronSchedule schedule = new(cron, TimeZoneInfo.Utc);&#xA;&#xA;// The factory is handed the occurrence time, which is this feature&#x27;s answer to reading&#xA;// context.ScheduledFireTimeUtc rather than the clock: the message describes the window the&#xA;// schedule says it is for. Without a name the schedule is named for its message type, and&#xA;// ScheduleRecurring&lt;T&gt;(cron) is the whole registration for a message with a parameterless&#xA;// constructor.&#xA;opts.Schedules.ScheduleRecurring(ScheduleName, schedule, occurrence =&gt; new ExpireUnpaidOrders(occurrence));">Copy</button></figure>
+<ul>
+<li><strong>Another cron format:</strong> five fields, or six with seconds first. When both a day of the month and a weekday are set, both must match.</li>
+<li><strong>Missed times are skipped</strong>, also while a schedule is paused. With 15 minutes or more between two times, the next message is stored ahead, and that one is still sent.</li>
+<li><strong>At most once a second</strong> (Wolverine 6.61 and later).</li>
+<li><strong><code>SkipWhileRunning()</code></strong> (6.61 and later) drops a message while the last one is still handled. The handler then runs without a queue: a message that fails is logged, with no retry from the queue's rules and no dead letter.</li>
+<li><strong>Without a message store</strong>, a restart loses the messages that were due. In the modes <code>Serverless</code>, <code>ServerlessWithOutbox</code> and <code>MediatorOnly</code>, an app with a schedule does not start.</li>
+<li><code>IRecurringScheduleControl</code> pauses, resumes and starts a schedule at run time.</li>
+</ul>
+<p><a href="https://wolverinefx.net/guide/messaging/recurring.html">Wolverine's documentation</a> has the details.</p>
+<h2 id="telemetry">Look like a Wolverine schedule<a class="heading-anchor" href="#telemetry"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Wolverine marks the messages of its own schedules. If your job sets the same marks, its messages show the schedule in traces, metrics and dead letters, and duplicates can be dropped:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part1RecurringPublishing.cs:84 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">at</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> occurrence.OccurrenceUtc.</span><span style="--0:#6F42C1;--1:#B392F0">ToString</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;O&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, CultureInfo.InvariantCulture);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">DeliveryOptions</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">DeduplicationId </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> occurrence.Origin </span><span style="--0:#BF3441;--1:#F97583">switch</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// RecurringMessage.DeduplicationIdFor's form: a republish collapses at consumption.</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">FiringOrigin</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Schedule</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;{</span><span style="--0:#24292E;--1:#E1E4E8">scheduleName</span><span style="--0:#032F62;--1:#9ECBFF">}:{</span><span style="--0:#24292E;--1:#E1E4E8">at</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// ManualDeduplicationIdFor's form: a run asked for by TriggerJob is a run of its own.</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">FiringOrigin</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Manual</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;{</span><span style="--0:#24292E;--1:#E1E4E8">scheduleName</span><span style="--0:#032F62;--1:#9ECBFF">}:manual:{</span><span style="--0:#24292E;--1:#E1E4E8">at</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// A form of its own. The scheduled form would collapse a backfill into the run it</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// repeats; when each backfill started tells two backfills of one slot apart.</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">FiringOrigin</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Backfill</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;{</span><span style="--0:#24292E;--1:#E1E4E8">scheduleName</span><span style="--0:#032F62;--1:#9ECBFF">}:backfill:{</span><span style="--0:#24292E;--1:#E1E4E8">at</span><span style="--0:#032F62;--1:#9ECBFF">}:{</span><span style="--0:#24292E;--1:#E1E4E8">context</span><span style="--0:#032F62;--1:#9ECBFF">.</span><span style="--0:#24292E;--1:#E1E4E8">ScheduledFireTimeUtc</span><span style="--0:#BF3441;--1:#F97583">:</span><span style="--0:#24292E;--1:#E1E4E8">O</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#005CC5;--1:#79B8FF">_</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">throw</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">UnreachableException</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// wolverine.schedule.name on the handler's span and schedule.name on its metrics, and what</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// DeadLetterEnvelopeQuery.Header filters dead letters by.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">options.Headers[RecurringMessage.HeaderKey] </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> scheduleName;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// wolverine.schedule.occurrence on the handler's span.</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">options.Headers[RecurringMessage.OccurrenceHeaderKey] </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> at;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="string at = occurrence.OccurrenceUtc.ToString(&quot;O&quot;, CultureInfo.InvariantCulture);&#xA;&#xA;DeliveryOptions options = new()&#xA;{&#xA;    DeduplicationId = occurrence.Origin switch&#xA;    {&#xA;        // RecurringMessage.DeduplicationIdFor&#x27;s form: a republish collapses at consumption.&#xA;        FiringOrigin.Schedule =&gt; $&quot;{scheduleName}:{at}&quot;,&#xA;&#xA;        // ManualDeduplicationIdFor&#x27;s form: a run asked for by TriggerJob is a run of its own.&#xA;        FiringOrigin.Manual =&gt; $&quot;{scheduleName}:manual:{at}&quot;,&#xA;&#xA;        // A form of its own. The scheduled form would collapse a backfill into the run it&#xA;        // repeats; when each backfill started tells two backfills of one slot apart.&#xA;        FiringOrigin.Backfill =&gt; $&quot;{scheduleName}:backfill:{at}:{context.ScheduledFireTimeUtc:O}&quot;,&#xA;&#xA;        _ =&gt; throw new UnreachableException()&#xA;    }&#xA;};&#xA;&#xA;// wolverine.schedule.name on the handler&#x27;s span and schedule.name on its metrics, and what&#xA;// DeadLetterEnvelopeQuery.Header filters dead letters by.&#xA;options.Headers[RecurringMessage.HeaderKey] = scheduleName;&#xA;&#xA;// wolverine.schedule.occurrence on the handler&#x27;s span.&#xA;options.Headers[RecurringMessage.OccurrenceHeaderKey] = at;">Copy</button></figure>
+<p>The id tells three cases apart: a normal run, a run that someone started by hand, and a backfill. Only a repeated normal run counts as a duplicate.</p>
+<p>Wolverine drops duplicates only where you ask for it. Put <code>[Deduplicated]</code> on the handler, or set a policy:</p>
+<!-- Not a compiled sample: the samples project does not reference `WolverineFx`.
+     Copied from src/Quartz.Examples.Wolverine/Part1RecurringPublishing.cs:172 — WolverineHowToTest compares the two. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">opts.Durability.MessageDeduplicationMode </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> MessageDeduplicationMode.CompareByHash;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">opts.Policies.</span><span style="--0:#6F42C1;--1:#B392F0">RequireDeduplicationId</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">chain</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> chain.MessageType </span><span style="--0:#BF3441;--1:#F97583">==</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">typeof</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">RunReconciliation</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="opts.Durability.MessageDeduplicationMode = MessageDeduplicationMode.CompareByHash;&#xA;opts.Policies.RequireDeduplicationId(chain =&gt; chain.MessageType == typeof(RunReconciliation));">Copy</button></figure>
+<ul>
+<li><strong>It needs a message store that supports it.</strong> Without one, the handler throws at the first message.</li>
+<li><strong>Do not reuse the name of a schedule in <code>opts.Schedules</code>.</strong> Their ids and metrics would mix.</li>
+<li><strong>Check this code when you update Wolverine.</strong> It copies internals that Wolverine does not document for others.</li>
+</ul>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/stores/transactions/">Schedule in your own transaction</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Use Quartz inside a library</a></li>
+<li><a href="/docs/4.x/comparison/">Compare Quartz with others</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/integrations/aspire/dashboard/"><span>Previous</span> Aspire dashboard hosting</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/integrations/quartz-jobs/"><span>Next</span> Ready-made jobs</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#choose">Which one should own the schedule</a></li><li><a href="#setup">Set up both</a></li><li><a href="#publish">Publish a message on a schedule</a></li><li><a href="#handler">Schedule a job from a handler</a></li><li><a href="#transaction">Share the outbox's transaction</a></li><li><a href="#raw">Store a finished message</a></li><li><a href="#start">Start the scheduler from Wolverine</a></li><li><a href="#latency">Tune the scheduler</a></li><li><a href="#wolverine-schedules">Use Wolverine's own schedules</a></li><li><a href="#telemetry">Look like a Wolverine schedule</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

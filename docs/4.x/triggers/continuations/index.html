@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continuations | Quartz.NET</title>
+  <meta name="description" content="Run a job after another one has finished, depending on how it ended.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/triggers/continuations/">
+
+
+  <meta property="og:title" content="Continuations">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Run a job after another one has finished, depending on how it ended.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/triggers/continuations/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/how-tos/multiple-triggers/">3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/more-about-triggers/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/more-about-triggers/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/" aria-current="page">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Triggers</li>
+    <li><span aria-current="page">Continuations</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Continuations</h1>
+        
+<p class="lede">Run a job after another one has finished, depending on how it ended.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#continuation-or-chain">Continuation or chain</a></li><li><a href="#choose-the-outcome">Choose the outcome</a></li><li><a href="#schedule-it-in-time">Schedule it in time</a></li><li><a href="#when-the-first-trigger-is-deleted">When the first trigger is deleted</a></li><li><a href="#see-what-is-waiting">See what is waiting</a></li><li><a href="#declare-one-in-a-file">Declare one in a file</a></li><li><a href="#before-you-use-it-in-an-older-cluster">Before you use it in an older cluster</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>A continuation is a trigger that waits for another trigger instead of a time. This import runs in six hours, and the second job runs when it has succeeded:</p>
+<!-- snippet: sample_triggers_continuations_once -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">ImportRequest</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">input</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) ImportRequest input</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;eu-west&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ScheduledOneOffJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ScheduledOneOffJob</span></span>
+</code></pre></figure><p>What one call to the <code>ScheduleJob&lt;TJob, TInput&gt;</code> one-liners arranged: the trigger that was stored, and when it will first fire.</p>
+<p>The key is the handle, and the fire time is what a caller logging &quot;scheduled for X&quot; would otherwise have to guess from the time it asked for — which is not the same answer once a calendar or a misfire policy has had its say. ScheduledOneOffJob.Outcome says whether a firing already scheduled under the name was replaced or kept.</p>
+<p>It is not a query object. Everything else about the firing is a property of the trigger the key names, and IScheduler.GetTrigger(TriggerKey, CancellationToken) is how to ask for it.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">import</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) ScheduledOneOffJob import</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ImportOrders</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">ImportRequest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">input</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) ImportRequest input</span></span>
+</code></pre></figure><p>'input' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.TimeSpan</span></span>
+</code></pre></figure><p>Represents a time interval.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">FromHours</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromHours</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> hours) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Initializes a new instance of the TimeSpan structure to a specified number of hours.</p>
+<p>Returns:
+Returns a TimeSpan that represents a specified number of hours.</p>
+<p>Exceptions:
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">6</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8">: cancellationToken);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ReconcileOrders</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">ImportRequest</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">input</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) ImportRequest input</span></span>
+</code></pre></figure><p>'input' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Continuation</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.Continuation</span></span>
+</code></pre></figure><p>Which trigger's firing a trigger waits for, and on which outcomes of it the wait ends.</p>
+<p>A trigger carrying a continuation is stored in TriggerState.Awaiting and is never acquired while it is there. The parent's completion settles it, inside the parent's own lock and transaction: a matching outcome releases the trigger into the ordinary schedule, and any other outcome deletes it. Whichever node completes the parent is the node that settles, so a continuation survives the failure of the node that scheduled it. A one-shot parent lost with the node <em>running</em> it is deleted by cluster recovery, so its continuations are settled as for a deleted parent, and the recovery firing — under a key of its own — settles nothing.</p>
+<p>The parent is a TriggerKey rather than a JobKey because a continuation waits for one <em>firing</em>, and a job may be fired by several triggers. The one-call scheduling overloads answer with the key to use as ScheduledOneOffJob.TriggerKey.</p>
+<p>ITrigger.StartTimeUtc stays a floor rather than a schedule: releasing a continuation sets its next fire time to the later of &quot;now&quot; and its start time, so &quot;an hour after the import, and never before nine&quot; is expressible. A calendar the trigger names moves that instant on to the next one it includes, and a continuation whose ITrigger.EndTimeUtc is behind it by then is discarded rather than released.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">After</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">Continuation Continuation.</span><span style="--0:#6F42C1;--1:#B392F0">After</span><span style="--0:#24292E;--1:#E1E4E8">(TriggerKey parent, [ContinuationCondition condition </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ContinuationCondition.OnSuccess])</span></span>
+</code></pre></figure><p>Wait for the given trigger's firing, and be released when it ends in one of the named ways.</p>
+<p>The parent has to be in the store when the trigger carrying this is stored, or the store refuses it with ObjectDoesNotExistException naming both keys. A one-shot parent is deleted once it has fired, so schedule the continuation before the parent can finish, or check the parent's key.</p>
+<p>Exceptions:
+ArgumentNullException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">import</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) ScheduledOneOffJob import</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TriggerKey</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerKey ScheduledOneOffJob.TriggerKey { get; init; }</span></span>
+</code></pre></figure><p>The key of the trigger that was stored, which is the handle to cancel it with — see IScheduler.UnscheduleJob(TriggerKey, CancellationToken) — or to replace it by scheduling the same name again.
+'TriggerKey' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8">: cancellationToken);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="ImportRequest input = new(&quot;eu-west&quot;);&#xA;&#xA;ScheduledOneOffJob import = await scheduler.ScheduleJob&lt;ImportOrders, ImportRequest&gt;(&#xA;    input,&#xA;    TimeSpan.FromHours(6),&#xA;    cancellationToken: cancellationToken);&#xA;&#xA;await scheduler.ScheduleJob&lt;ReconcileOrders, ImportRequest&gt;(&#xA;    input,&#xA;    Continuation.After(import.TriggerKey),&#xA;    cancellationToken: cancellationToken);">Copy</button></figure>
+<!-- endSnippet -->
+<p>The wait is kept in the job store (4.2 and later). With a database, it survives a restart, and any node can run the second job.</p>
+<h2 id="continuation-or-chain">Continuation or chain<a class="heading-anchor" href="#continuation-or-chain"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Continuation</th>
+<th>Chain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs</td>
+<td>Once, after one run</td>
+<td>After every run of the first job</td>
+</tr>
+<tr>
+<td>Kept in</td>
+<td>The job store</td>
+<td>Your code, on each node</td>
+</tr>
+<tr>
+<td>You can list, pause or cancel it</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Use it for</td>
+<td>Work planned at run time</td>
+<td>&quot;Whenever the nightly import fails, send an alert&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>A chain is a listener. Register it on every node:</p>
+<!-- snippet: sample_triggers_continuations_chain -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">JobChainingJobListener</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">chain</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) JobChainingJobListener chain</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly-chain&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">chain</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) JobChainingJobListener chain</span></span>
+</code></pre></figure><p>'chain' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">AddJobChainLink</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">JobKey</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">JobKey.</span><span style="--0:#6F42C1;--1:#B392F0">JobKey</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> group) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Names a job in a group.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;import-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly&quot;</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">JobKey</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">JobKey.</span><span style="--0:#6F42C1;--1:#B392F0">JobKey</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> group) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Names a job in a group.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;alert-operations&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly&quot;</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ContinuationCondition</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ContinuationCondition</span></span>
+</code></pre></figure><p>Which outcomes of a parent trigger's firing release the continuation waiting on it.</p>
+<p>Flags rather than one outcome, so that &quot;whenever it did not succeed&quot; — <code>OnFailure | OnCancellation</code> — needs no member of its own. An outcome the condition does not name discards the continuation rather than leaving it waiting: a continuation settles exactly once, on the firing it was waiting for.</p>
+<p>Persisted as the integer, in the <code>CONTINUATION_CONDITION</code> column of the triggers table, so the values are a storage contract: members are never renumbered and a new one is appended.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">OnFailure</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ContinuationCondition.OnFailure </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span></span>
+</code></pre></figure><p>The parent's job failed, by throwing or by reporting JobRunReport.Failed(string), and had no retry left to take. Matches ExecutionOutcome.Failed.</p>
+<p>A failure the firing's IJobExecutionContext.RetryPolicy answers with another attempt settles nothing, and the continuation keeps waiting until the attempts are spent or one of them succeeds. The firing is still reported as ExecutionOutcome.Failed — it ran and it threw — but it asks for SchedulerInstruction.RetryTrigger, and that is the instruction on which a store skips settling.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">AddJobListener</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddJobListener</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(params IReadOnlyCollection</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IMatcher</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">JobKey</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> matchers) where </span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8"> : class, IJobListener (+ 2 overloads)</span></span>
+</code></pre></figure><p>The listener's shape is checked here, while the application is still writing its configuration. Every member of ISchedulerListener, IJobListener and ITriggerListener has a default implementation, so a public method that carries a notification's name but not its signature still compiles — it just stops implementing anything, and the default runs in its place with nothing to say the method is dead. Such a listener is refused with a SchedulerConfigException naming the member and the signature it should have.</p>
+<p>What is examined is T: for an instance overload that is the type the call was written with rather than the instance's own, so a listener handed over as its base type is checked as that base, and a factory overload declared as the interface has nothing to examine at all. Neither escapes — the listener's runtime type is checked again when it is attached to a scheduler, which is only a later moment to hear about it.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">chain</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) JobChainingJobListener chain</span></span>
+</code></pre></figure><p>'chain' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="JobChainingJobListener chain = new(&quot;nightly-chain&quot;);&#xA;chain.AddJobChainLink(&#xA;    new JobKey(&quot;import-orders&quot;, &quot;nightly&quot;),&#xA;    new JobKey(&quot;alert-operations&quot;, &quot;nightly&quot;),&#xA;    ContinuationCondition.OnFailure);&#xA;&#xA;builder.AddQuartz(q =&gt; q.AddJobListener(chain));">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>JobChainingJobListener</code> is in <code>Quartz.Listeners</code>. The second job must be stored, so make it durable.</p>
+<aside aria-label="A continuation of a cron trigger runs once" class="aside aside--caution"><p class="aside__title" aria-hidden="true">A continuation of a cron trigger runs once</p>
+<div class="aside__content">
+<p>It waits for the next run of that trigger and is then used up. To follow every run, use a chain.</p>
+</div>
+</aside>
+<h2 id="choose-the-outcome">Choose the outcome<a class="heading-anchor" href="#choose-the-outcome"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The default is <code>OnSuccess</code>. Combine conditions with <code>|</code>:</p>
+<!-- snippet: sample_triggers_continuations_trigger -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ITrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ITrigger</span></span>
+</code></pre></figure><p>The base interface with properties common to all ITriggers - use TriggerBuilder to instantiate an actual Trigger.</p>
+<p><strong>Quartz owns the implementations of this interface.</strong> Build triggers with TriggerBuilder (or the DI configuration equivalents); a custom trigger type derives from <code>TriggerBase</code>, which implements the mutable and operational contracts the scheduler and the job stores rely on. An object that implements only ITrigger is a read model — handing one to the scheduler is rejected with a clear error rather than scheduled.</p>
+<p>ITriggers have a TriggerKey associated with them, which should uniquely identify them within a single IScheduler.</p>
+<p>ITriggers are the 'mechanism' by which IJob s are scheduled. Many ITrigger s can point to the same IJob, but a single ITrigger can only point to one IJob.</p>
+<p>Triggers can 'send' parameters/data to IJobs by placing contents into the ITrigger.JobDataMap on the ITrigger.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">alert</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) ITrigger alert</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TriggerBuilder</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.TriggerBuilder</span></span>
+</code></pre></figure><p>TriggerBuilder is used to instantiate ITriggers.</p>
+<p>The builder will always try to keep itself in a valid state, with reasonable defaults set for calling build() at any point. For instance if you do not invoke <em>WithSchedule(..)</em> method, a default schedule of firing once immediately will be used. As another example, if you do not invoked <em>WithIdentity(..)</em> a trigger name will be generated for you.</p>
+<p>Quartz provides a builder-style API for constructing scheduling-related entities via a Domain-Specific Language (DSL). The DSL can best be utilized through the usage of static imports of the methods on the classes TriggerBuilder, JobBuilder, DateBuilder, JobKey, TriggerKey and the various IScheduleBuilder implementations.</p>
+<p>Client code can then use the DSL to write code such as this:</p>
+<figure class="code code-code" data-language="text"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">IJobDetail job = JobBuilder.Create&lt;MyJob&gt;()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.WithIdentity(&quot;myJob&quot;)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.Build();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITrigger trigger = TriggerBuilder.Create()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.WithIdentity(&quot;myTrigger&quot;, &quot;myTriggerGroup&quot;)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.WithSimpleSchedule(x =&gt; x</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.WithInterval(TimeSpan.FromHours(1))</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.RepeatForever())</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.StartAt(DateTimeOffset.UtcNow.AddMinutes(10))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.Build();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">scheduler.scheduleJob(job, trigger);</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Create</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerBuilder</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJob</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> TriggerBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">([TimeProvider</span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> timeProvider </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Create a new TriggerBuilder with which to define a specification for a Trigger.</p>
+<p>Returns:
+the new TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerBuilder</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJob</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> TriggerBuilder&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> group) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Use a TriggerKey with the given name and group to identify the Trigger.</p>
+<p>If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;alert-operations&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerBuilder</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJob</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> TriggerBuilder&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">ForJob</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> jobName, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> jobGroup) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the identity of the Job which should be fired by the produced Trigger - a JobKey will be produced with the given name and group.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;alert-operations&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">StartAfter</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerBuilder</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJob</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> TriggerBuilder&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">StartAfter</span><span style="--0:#24292E;--1:#E1E4E8">(TriggerKey parent, [ContinuationCondition condition </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ContinuationCondition.OnSuccess])</span></span>
+</code></pre></figure><p>Hold the Trigger until the named trigger's firing has ended, and release it when that firing ended in one of the named ways.</p>
+<p>The trigger is stored in TriggerState.Awaiting and is never acquired while it is there. The parent's completion settles it inside the parent's own lock and transaction, so whichever node ran the parent is the node that releases the continuation — nothing is lost if the node that scheduled it goes away in between.</p>
+<p>The node running the parent going away is different. A one-shot parent lost with its node is deleted by cluster recovery, so its continuations are settled as for a deleted parent — parked in TriggerState.Error, or released if they wait on ContinuationCondition.OnAnyOutcome — and the recovery firing, which runs under a key of its own, settles nothing. A parent with firings left keeps them waiting for its next one.</p>
+<p>This composes with a schedule rather than replacing one: <code>StartAfter</code> plus <code>WithCronSchedule</code> is &quot;start this cron once the import has finished&quot;. It composes with TriggerBuilder&lt;TJob&gt;.StartAt(DateTimeOffset) too, which stays a floor — a released continuation fires at the later of &quot;now&quot; and the start time — and with TriggerBuilder&lt;TJob&gt;.WithCalendarName(string) and TriggerBuilder&lt;TJob&gt;.EndAt(DateTimeOffset?): a calendar that excludes that instant moves it on to the next one it includes, and a continuation whose end time has passed by then is discarded rather than released.</p>
+<p>The parent has to be in the store when this trigger is stored, or the store refuses it with ObjectDoesNotExistException naming both keys — a continuation of a trigger that does not exist would wait for ever. A one-shot parent is deleted once it has fired, so schedule the continuation before the parent can finish, or check the parent's key.</p>
+<p>For a <em>recurring</em> conditional chain — &quot;run the cleanup whenever the nightly job fails&quot; — use Quartz.Listeners.JobChainingJobListener instead: a continuation settles once, on the firing it was waiting for.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">TriggerKey</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerKey.</span><span style="--0:#6F42C1;--1:#B392F0">TriggerKey</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> group) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Names a trigger in a group.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;import-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly&quot;</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ContinuationCondition</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ContinuationCondition</span></span>
+</code></pre></figure><p>Which outcomes of a parent trigger's firing release the continuation waiting on it.</p>
+<p>Flags rather than one outcome, so that &quot;whenever it did not succeed&quot; — <code>OnFailure | OnCancellation</code> — needs no member of its own. An outcome the condition does not name discards the continuation rather than leaving it waiting: a continuation settles exactly once, on the firing it was waiting for.</p>
+<p>Persisted as the integer, in the <code>CONTINUATION_CONDITION</code> column of the triggers table, so the values are a storage contract: members are never renumbered and a new one is appended.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">OnFailure</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ContinuationCondition.OnFailure </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span></span>
+</code></pre></figure><p>The parent's job failed, by throwing or by reporting JobRunReport.Failed(string), and had no retry left to take. Matches ExecutionOutcome.Failed.</p>
+<p>A failure the firing's IJobExecutionContext.RetryPolicy answers with another attempt settles nothing, and the continuation keeps waiting until the attempts are spent or one of them succeeds. The firing is still reported as ExecutionOutcome.Failed — it ran and it threw — but it asks for SchedulerInstruction.RetryTrigger, and that is the instruction on which a store skips settling.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">|</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ContinuationCondition</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ContinuationCondition</span></span>
+</code></pre></figure><p>Which outcomes of a parent trigger's firing release the continuation waiting on it.</p>
+<p>Flags rather than one outcome, so that &quot;whenever it did not succeed&quot; — <code>OnFailure | OnCancellation</code> — needs no member of its own. An outcome the condition does not name discards the continuation rather than leaving it waiting: a continuation settles exactly once, on the firing it was waiting for.</p>
+<p>Persisted as the integer, in the <code>CONTINUATION_CONDITION</code> column of the triggers table, so the values are a storage contract: members are never renumbered and a new one is appended.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">OnCancellation</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ContinuationCondition.OnCancellation </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span></span>
+</code></pre></figure><p>The parent's job was interrupted — its firing's cancellation token was signalled and the job stopped. Matches ExecutionOutcome.Cancelled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Build</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITrigger TriggerBuilder&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>Produce the ITrigger.</p>
+<p>The builder can be built more than once and answers with the same identity each time: a key it generated is kept rather than generated afresh, so two builds of one builder are the same trigger twice rather than two triggers. Any <code>H</code> token in a cron schedule is resolved here, from that identity, which is why it has to be settled first. So is any <code>{key}</code> placeholder in the execution group, from this builder's job data, and the trigger stores the resolved name.</p>
+<p>Returns:
+a Trigger that meets the specifications of the builder.</p>
+<p>Exceptions:
+FormatException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">alert</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) ITrigger alert</span></span>
+</code></pre></figure><p>'alert' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8">: cancellationToken);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="ITrigger alert = TriggerBuilder.Create()&#xA;    .WithIdentity(&quot;alert-operations&quot;, &quot;nightly&quot;)&#xA;    .ForJob(&quot;alert-operations&quot;, &quot;nightly&quot;)&#xA;    .StartAfter(&#xA;        new TriggerKey(&quot;import-orders&quot;, &quot;nightly&quot;),&#xA;        ContinuationCondition.OnFailure | ContinuationCondition.OnCancellation)&#xA;    .Build();&#xA;&#xA;await scheduler.ScheduleJob(alert, cancellationToken: cancellationToken);">Copy</button></figure>
+<!-- endSnippet -->
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>The first job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OnSuccess</code></td>
+<td>Returned, and did not report a failure</td>
+</tr>
+<tr>
+<td><code>OnFailure</code></td>
+<td>Threw and has no retries left, or <a href="/docs/4.x/jobs/results/">reported a failure</a></td>
+</tr>
+<tr>
+<td><code>OnCancellation</code></td>
+<td>Was canceled and stopped</td>
+</tr>
+<tr>
+<td><code>OnVeto</code></td>
+<td>Did not run, because a <a href="/docs/4.x/jobs/listeners/">listener</a> refused it</td>
+</tr>
+<tr>
+<td><code>OnAnyOutcome</code></td>
+<td>Any of these</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>When the outcome does not match, the continuation is deleted, together with everything that waits for it.</li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a> count as part of the run. A continuation waits until the last attempt.</li>
+<li>A run that could not start, for example because the job could not be created, has no outcome. The continuation keeps waiting.</li>
+<li><code>StartAfter</code> works with the other methods of a trigger. With <code>StartAt</code>, it runs after the first job but not before that time. With a schedule, the schedule begins after the first job.</li>
+</ul>
+<h2 id="schedule-it-in-time">Schedule it in time<a class="heading-anchor" href="#schedule-it-in-time"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The trigger it waits for must be in the store, or scheduling throws <code>ObjectDoesNotExistException</code>. A one-time trigger is gone as soon as it has run. So schedule both together, before the first one can finish. <code>ScheduleJobs</code> takes both in one call, in any order.</p>
+<p>Triggers that wait for each other in a circle are refused with <code>JobPersistenceException</code>.</p>
+<h2 id="when-the-first-trigger-is-deleted">When the first trigger is deleted<a class="heading-anchor" href="#when-the-first-trigger-is-deleted"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Without a first run, there is no outcome:</p>
+<ul>
+<li>A continuation with <code>OnAnyOutcome</code> runs.</li>
+<li>Any other goes to the state <code>Error</code> and stays there. Delete it with <code>UnscheduleJob</code>, or run it with <code>ResetTriggerFromErrorState</code>.</li>
+</ul>
+<p>The same happens to a one-time first trigger when its node crashes during the run. If the first job requests recovery, that recovery run does not start the continuation.</p>
+<h2 id="see-what-is-waiting">See what is waiting<a class="heading-anchor" href="#see-what-is-waiting"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<!-- snippet: sample_triggers_continuations_list -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">PagedResult</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.PagedResult&lt;</span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre></figure><p>One page of results for a PagedQuery.</p>
+<p>T is TriggerHeader</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">TriggerHeader</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.TriggerHeader</span></span>
+</code></pre></figure><p>A trigger listing entry: everything a listing needs — including the state and execution group that previously required one extra round trip per trigger — without materializing the trigger or its JobDataMap.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">waiting</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) PagedResult</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">TriggerHeader</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> waiting</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">QueryTriggers</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">TriggerQuery</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerQuery.</span><span style="--0:#6F42C1;--1:#B392F0">TriggerQuery</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">State</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerState</span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> TriggerQuery.State { get; init; }</span></span>
+</code></pre></figure><p>Limits the result to triggers in the given state — for example TriggerState.Error to list or count failed triggers.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TriggerState</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.TriggerState</span></span>
+</code></pre></figure><p>All trigger states known to Scheduler.</p>
+<p>Both the numeric values and the member names are a wire contract. The HTTP API returns this enum as its name and accepts a state filter by name, so members must never be renamed; the numeric values are persisted by job stores and still accepted on the wire, so members must never be renumbered or reordered either. New members are appended.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Awaiting</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerState.Awaiting </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">7</span></span>
+</code></pre></figure><p>Indicates that the ITrigger is waiting, in the store, for another trigger's firing to end.</p>
+<p>A trigger arrives here by carrying a Continuation. It is never acquired while it is awaiting, and no misfire accrues: it has no fire time to miss until the firing it waits for has ended. The parent's completion is what moves it on, inside the parent's own lock and transaction — to TriggerState.Normal (or TriggerState.Paused, if its group is) when the outcome matches the condition, and out of the store altogether when it does not.</p>
+<p>IScheduler.PauseTrigger(TriggerKey, CancellationToken) refuses an awaiting trigger: there is nothing to hold back that is not already held back, and a pause would have to be undone before the parent could release it.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">foreach</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">TriggerHeader</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">record</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.TriggerHeader</span></span>
+</code></pre></figure><p>A trigger listing entry: everything a listing needs — including the state and execution group that previously required one extra round trip per trigger — without materializing the trigger or its JobDataMap.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) TriggerHeader trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">in</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">waiting</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) PagedResult</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">TriggerHeader</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> waiting</span></span>
+</code></pre></figure><p>'waiting' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Items</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">IReadOnlyList</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">TriggerHeader</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> PagedResult&lt;</span><span style="--0:#6F42C1;--1:#B392F0">TriggerHeader</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.Items { get; init; }</span></span>
+</code></pre></figure><p>The items on this page, ordered by group and then name (ordinal).
+'Items' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Console</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Console</span></span>
+</code></pre></figure><p>Represents the standard input, output, and error streams for console applications. This class cannot be inherited.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WriteLine</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> Console.</span><span style="--0:#6F42C1;--1:#B392F0">WriteLine</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> value) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">19</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Writes the specified string value, followed by the current line terminator, to the standard output stream.</p>
+<p>Exceptions:
+IOException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">$&quot;{</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) TriggerHeader trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Key</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerKey TriggerHeader.Key { get; init; }</span></span>
+</code></pre></figure><p>The trigger's key.
+'Key' is not null here.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">} waits for {</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) TriggerHeader trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ContinuesAfter</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TriggerKey</span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> TriggerHeader.ContinuesAfter { get; init; }</span></span>
+</code></pre></figure><p>The trigger whose firing this one is waiting for, or null when it waits for nothing. Set while TriggerHeader.State is TriggerState.Awaiting, and on a continuation parked in TriggerState.Error because its parent was deleted. A released continuation waits for nothing — the release clears the parent — so it is null for one.</p>
+<p>An <code>init</code> property rather than a positional parameter, and the same goes for TriggerHeader.ContinuationCondition: the record's constructor is a public signature that 4.0 promised not to change, so 4.2 adds beside it rather than to it.
+'ContinuesAfter' may be null here.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="PagedResult&lt;TriggerHeader&gt; waiting = await scheduler.QueryTriggers(&#xA;    new TriggerQuery { State = TriggerState.Awaiting },&#xA;    cancellationToken);&#xA;&#xA;foreach (TriggerHeader trigger in waiting.Items)&#xA;{&#xA;    Console.WriteLine($&quot;{trigger.Key} waits for {trigger.ContinuesAfter}&quot;);&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p>A waiting trigger has no fire time and cannot be paused or misfire. Once released, it is an ordinary trigger.</p>
+<h2 id="declare-one-in-a-file">Declare one in a file<a class="heading-anchor" href="#declare-one-in-a-file"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Schedule files take a continuation on any trigger:</p>
+<figure class="code code-code" data-language="json"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Name&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;reconcile-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;JobName&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;reconcile-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;ContinuesAfter&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: { </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Name&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;import-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Group&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;ContinuationCondition&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;OnSuccess&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Simple&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: { </span><span style="--0:#005CC5;--1:#79B8FF">&quot;RepeatCount&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8"> }</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;Name&quot;: &quot;reconcile-orders&quot;,&#xA;  &quot;JobName&quot;: &quot;reconcile-orders&quot;,&#xA;  &quot;ContinuesAfter&quot;: { &quot;Name&quot;: &quot;import-orders&quot;, &quot;Group&quot;: &quot;nightly&quot; },&#xA;  &quot;ContinuationCondition&quot;: &quot;OnSuccess&quot;,&#xA;  &quot;Simple&quot;: { &quot;RepeatCount&quot;: 0 }&#xA;}">Copy</button></figure>
+<p>The first trigger can be anywhere in the file, or already in the store. Combine conditions with <code>|</code>. See <a href="/docs/4.x/configuration/schedule-files/">Schedule from JSON and XML files</a>.</p>
+<h2 id="before-you-use-it-in-an-older-cluster">Before you use it in an older cluster<a class="heading-anchor" href="#before-you-use-it-in-an-older-cluster"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Run the <a href="/docs/4.x/upgrade/schema/4x-releases/">4.2 schema change</a>, then update every node, then schedule continuations. A 4.1 node does not release them, and can start one too early when it pauses and resumes it.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/results/">Report a job's result</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retry failed jobs</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/triggers/overlap/"><span>Previous</span> Overlap policies</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/triggers/reschedule/"><span>Next</span> Reschedule and edit</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#continuation-or-chain">Continuation or chain</a></li><li><a href="#choose-the-outcome">Choose the outcome</a></li><li><a href="#schedule-it-in-time">Schedule it in time</a></li><li><a href="#when-the-first-trigger-is-deleted">When the first trigger is deleted</a></li><li><a href="#see-what-is-waiting">See what is waiting</a></li><li><a href="#declare-one-in-a-file">Declare one in a file</a></li><li><a href="#before-you-use-it-in-an-older-cluster">Before you use it in an older cluster</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

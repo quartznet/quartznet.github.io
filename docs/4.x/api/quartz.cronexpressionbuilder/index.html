@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CronExpressionBuilder class | Quartz.NET</title>
+  <meta name="description" content="CronExpressionBuilder provides a fluent API for composing cron expression strings programmatically, one field at a time - useful when a schedule is assembled from user input (e.g. a scheduling UI)…">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.cronexpressionbuilder/">
+
+
+  <meta property="og:title" content="CronExpressionBuilder class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="CronExpressionBuilder provides a fluent API for composing cron expression strings programmatically, one field at a time - useful when a schedule is assembled from user input (e.g. a scheduling UI)…">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.cronexpressionbuilder/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/quartz.cronexpressionbuilder/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a>
+          <ul><li><a href="/docs/4.x/api/quartz.addcalendaroptions/">AddCalendarOptions</a></li><li><a href="/docs/4.x/api/quartz.addjoboptions/">AddJobOptions</a></li><li><a href="/docs/4.x/api/quartz.addtriggeroptions/">AddTriggerOptions</a></li><li><a href="/docs/4.x/api/quartz.adojobstoreoptions/">AdoJobStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.agenttokens/">AgentTokens</a></li><li><a href="/docs/4.x/api/quartz.andmatcher-1/">AndMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.attachstoreoptions/">AttachStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.backfilloptions/">BackfillOptions</a></li><li><a href="/docs/4.x/api/quartz.backfillresult/">BackfillResult</a></li><li><a href="/docs/4.x/api/quartz.calendarintervalschedulebuilder/">CalendarIntervalScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.calendarintervaltriggermisfireinstruction/">CalendarIntervalTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.calendarquery/">CalendarQuery</a></li><li><a href="/docs/4.x/api/quartz.clusternode/">ClusterNode</a></li><li><a href="/docs/4.x/api/quartz.clusternodestate/">ClusterNodeState</a></li><li><a href="/docs/4.x/api/quartz.clusterobserverextensions/">ClusterObserverExtensions</a></li><li><a href="/docs/4.x/api/quartz.clusteringoptions/">ClusteringOptions</a></li><li><a href="/docs/4.x/api/quartz.continuation/">Continuation</a></li><li><a href="/docs/4.x/api/quartz.continuationcondition/">ContinuationCondition</a></li><li><a href="/docs/4.x/api/quartz.cronexpression/">CronExpression</a></li><li><a href="/docs/4.x/api/quartz.cronexpressionbuilder/" aria-current="page">CronExpressionBuilder</a></li><li><a href="/docs/4.x/api/quartz.cronformat/">CronFormat</a></li><li><a href="/docs/4.x/api/quartz.cronschedulebuilder/">CronScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.crontriggerattribute/">CronTriggerAttribute</a></li><li><a href="/docs/4.x/api/quartz.crontriggermisfireinstruction/">CronTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.dailytimeintervalschedulebuilder/">DailyTimeIntervalScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.dailytimeintervaltriggermisfireinstruction/">DailyTimeIntervalTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.dashboardagentconfigurationextensions/">DashboardAgentConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.dashboardagenthuboptions/">DashboardAgentHubOptions</a></li><li><a href="/docs/4.x/api/quartz.dashboardagentoptions/">DashboardAgentOptions</a></li><li><a href="/docs/4.x/api/quartz.datamapextensions/">DataMapExtensions</a></li><li><a href="/docs/4.x/api/quartz.datasourceoptions/">DataSourceOptions</a></li><li><a href="/docs/4.x/api/quartz.datasourceoptions.providers/">DataSourceOptions.Providers</a></li><li><a href="/docs/4.x/api/quartz.datebuilder/">DateBuilder</a></li><li><a href="/docs/4.x/api/quartz.defaultmisfirehandling/">DefaultMisfireHandling</a></li><li><a href="/docs/4.x/api/quartz.disallowconcurrentexecutionattribute/">DisallowConcurrentExecutionAttribute</a></li><li><a href="/docs/4.x/api/quartz.enlistmentsourcecontext/">EnlistmentSourceContext</a></li><li><a href="/docs/4.x/api/quartz.everythingmatcher-1/">EverythingMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.executiongroupattribute/">ExecutionGroupAttribute</a></li><li><a href="/docs/4.x/api/quartz.executiongroupinflight/">ExecutionGroupInFlight</a></li><li><a href="/docs/4.x/api/quartz.executiongrouplimit/">ExecutionGroupLimit</a></li><li><a href="/docs/4.x/api/quartz.executiongroupscope/">ExecutionGroupScope</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryentry/">ExecutionHistoryEntry</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryoptions/">ExecutionHistoryOptions</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryquery/">ExecutionHistoryQuery</a></li><li><a href="/docs/4.x/api/quartz.executionlimitscope/">ExecutionLimitScope</a></li><li><a href="/docs/4.x/api/quartz.executionlimits/">ExecutionLimits</a></li><li><a href="/docs/4.x/api/quartz.executionlimitsbuilder/">ExecutionLimitsBuilder</a></li><li><a href="/docs/4.x/api/quartz.executionlogcaptureoptions/">ExecutionLogCaptureOptions</a></li><li><a href="/docs/4.x/api/quartz.executionoutcome/">ExecutionOutcome</a></li><li><a href="/docs/4.x/api/quartz.executionslots/">ExecutionSlots</a></li><li><a href="/docs/4.x/api/quartz.executionstatistics/">ExecutionStatistics</a></li><li><a href="/docs/4.x/api/quartz.executionstatisticsbucket/">ExecutionStatisticsBucket</a></li><li><a href="/docs/4.x/api/quartz.executionstatisticsquery/">ExecutionStatisticsQuery</a></li><li><a href="/docs/4.x/api/quartz.existingtriggerhandling/">ExistingTriggerHandling</a></li><li><a href="/docs/4.x/api/quartz.fileschedulingoptions/">FileSchedulingOptions</a></li><li><a href="/docs/4.x/api/quartz.fireinstance/">FireInstance</a></li><li><a href="/docs/4.x/api/quartz.fireinstancequery/">FireInstanceQuery</a></li><li><a href="/docs/4.x/api/quartz.fireinstancestate/">FireInstanceState</a></li><li><a href="/docs/4.x/api/quartz.firebirdweaseloptions/">FirebirdWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.firebirdweaselstorebuilderextensions/">FirebirdWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.firingcancellationcause/">FiringCancellationCause</a></li><li><a href="/docs/4.x/api/quartz.firingoccurrence/">FiringOccurrence</a></li><li><a href="/docs/4.x/api/quartz.firingorigin/">FiringOrigin</a></li><li><a href="/docs/4.x/api/quartz.firingresult/">FiringResult</a></li><li><a href="/docs/4.x/api/quartz.firingwaitstatus/">FiringWaitStatus</a></li><li><a href="/docs/4.x/api/quartz.groupmatcher-1/">GroupMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.httpclientexception/">HttpClientException</a></li><li><a href="/docs/4.x/api/quartz.httpclientoptions/">HttpClientOptions</a></li><li><a href="/docs/4.x/api/quartz.httpscheduler/">HttpScheduler</a></li><li><a href="/docs/4.x/api/quartz.icalendar/">ICalendar</a></li><li><a href="/docs/4.x/api/quartz.icalendarintervaltrigger/">ICalendarIntervalTrigger</a></li><li><a href="/docs/4.x/api/quartz.icrontrigger/">ICronTrigger</a></li><li><a href="/docs/4.x/api/quartz.idailytimeintervaltrigger/">IDailyTimeIntervalTrigger</a></li><li><a href="/docs/4.x/api/quartz.ijob/">IJob</a></li><li><a href="/docs/4.x/api/quartz.ijob-1/">IJob&lt;TInput&gt;</a></li><li><a href="/docs/4.x/api/quartz.ijobconfigurator-1/">IJobConfigurator&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.ijobdetail/">IJobDetail</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutioncontextaccessor/">IJobExecutionContextAccessor</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutionmiddleware/">IJobExecutionMiddleware</a></li><li><a href="/docs/4.x/api/quartz.ijoblistener/">IJobListener</a></li><li><a href="/docs/4.x/api/quartz.ijobrunreport/">IJobRunReport</a></li><li><a href="/docs/4.x/api/quartz.ilistenermanager/">IListenerManager</a></li><li><a href="/docs/4.x/api/quartz.imatcher-1/">IMatcher&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.ioperatoractionauditor/">IOperatorActionAuditor</a></li><li><a href="/docs/4.x/api/quartz.ipersistentstorebuilder/">IPersistentStoreBuilder</a></li><li><a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a></li><li><a href="/docs/4.x/api/quartz.irecurrencetrigger/">IRecurrenceTrigger</a></li><li><a href="/docs/4.x/api/quartz.ischedulebuilder/">IScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.ischeduler/">IScheduler</a></li><li><a href="/docs/4.x/api/quartz.ischedulerfactory/">ISchedulerFactory</a></li><li><a href="/docs/4.x/api/quartz.ischedulerlistener/">ISchedulerListener</a></li><li><a href="/docs/4.x/api/quartz.ischedulerregistry/">ISchedulerRegistry</a></li><li><a href="/docs/4.x/api/quartz.ischedulerruntime/">ISchedulerRuntime</a></li><li><a href="/docs/4.x/api/quartz.isimpletrigger/">ISimpleTrigger</a></li><li><a href="/docs/4.x/api/quartz.itrigger/">ITrigger</a></li><li><a href="/docs/4.x/api/quartz.itriggerconfigurator/">ITriggerConfigurator</a></li><li><a href="/docs/4.x/api/quartz.itriggerconfigurator-1/">ITriggerConfigurator&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.itriggerlistener/">ITriggerListener</a></li><li><a href="/docs/4.x/api/quartz.inmemoryjobstoreoptions/">InMemoryJobStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.intervalunit/">IntervalUnit</a></li><li><a href="/docs/4.x/api/quartz.jobbuilder/">JobBuilder</a></li><li><a href="/docs/4.x/api/quartz.jobbuilder-1/">JobBuilder&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.jobdatamap/">JobDataMap</a></li><li><a href="/docs/4.x/api/quartz.jobdetailextensions/">JobDetailExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextbackfillextensions/">JobExecutionContextBackfillExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextcancellationextensions/">JobExecutionContextCancellationExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextinputextensions/">JobExecutionContextInputExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextoccurrenceextensions/">JobExecutionContextOccurrenceExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutiondelegate/">JobExecutionDelegate</a></li><li><a href="/docs/4.x/api/quartz.jobexecutionexception/">JobExecutionException</a></li><li><a href="/docs/4.x/api/quartz.jobexecutionprocessexception/">JobExecutionProcessException</a></li><li><a href="/docs/4.x/api/quartz.jobfactoryoptions/">JobFactoryOptions</a></li><li><a href="/docs/4.x/api/quartz.jobgroup/">JobGroup</a></li><li><a href="/docs/4.x/api/quartz.jobgroupquery/">JobGroupQuery</a></li><li><a href="/docs/4.x/api/quartz.jobheader/">JobHeader</a></li><li><a href="/docs/4.x/api/quartz.jobhealth/">JobHealth</a></li><li><a href="/docs/4.x/api/quartz.jobhealthquery/">JobHealthQuery</a></li><li><a href="/docs/4.x/api/quartz.jobhealthreason/">JobHealthReason</a></li><li><a href="/docs/4.x/api/quartz.jobhealthreasonkind/">JobHealthReasonKind</a></li><li><a href="/docs/4.x/api/quartz.jobhistoryloggingoptions/">JobHistoryLoggingOptions</a></li><li><a href="/docs/4.x/api/quartz.jobinputbuilderextensions/">JobInputBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobinstantiationexception/">JobInstantiationException</a></li><li><a href="/docs/4.x/api/quartz.jobkey/">JobKey</a></li><li><a href="/docs/4.x/api/quartz.jobpersistenceexception/">JobPersistenceException</a></li><li><a href="/docs/4.x/api/quartz.jobquery/">JobQuery</a></li><li><a href="/docs/4.x/api/quartz.jobreportedfailureexception/">JobReportedFailureException</a></li><li><a href="/docs/4.x/api/quartz.jobrunitem/">JobRunItem</a></li><li><a href="/docs/4.x/api/quartz.jobrunreport/">JobRunReport</a></li><li><a href="/docs/4.x/api/quartz.jobrunresult/">JobRunResult</a></li><li><a href="/docs/4.x/api/quartz.jobrunstatus/">JobRunStatus</a></li><li><a href="/docs/4.x/api/quartz.jobrunstatusquery/">JobRunStatusQuery</a></li><li><a href="/docs/4.x/api/quartz.jobsuccessrequirement/">JobSuccessRequirement</a></li><li><a href="/docs/4.x/api/quartz.jobsuccessrequirementextensions/">JobSuccessRequirementExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutattribute/">JobTimeoutAttribute</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutexception/">JobTimeoutException</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutextensions/">JobTimeoutExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobtype/">JobType</a></li><li><a href="/docs/4.x/api/quartz.jsonserializationexception/">JsonSerializationException</a></li><li><a href="/docs/4.x/api/quartz.key-1/">Key&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.keymatcher-1/">KeyMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.matchers/">Matchers</a></li><li><a href="/docs/4.x/api/quartz.misfirehistoryentry/">MisfireHistoryEntry</a></li><li><a href="/docs/4.x/api/quartz.misfirehistoryquery/">MisfireHistoryQuery</a></li><li><a href="/docs/4.x/api/quartz.misfirereason/">MisfireReason</a></li><li><a href="/docs/4.x/api/quartz.monthday/">MonthDay</a></li><li><a href="/docs/4.x/api/quartz.mysqlweaseloptions/">MySqlWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.mysqlweaselstorebuilderextensions/">MySqlWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.namematcher/">NameMatcher</a></li><li><a href="/docs/4.x/api/quartz.namematcher-1/">NameMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.newtonsoftjsonconfigurationextensions/">NewtonsoftJsonConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.notmatcher-1/">NotMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.objectalreadyexistsexception/">ObjectAlreadyExistsException</a></li><li><a href="/docs/4.x/api/quartz.objectdoesnotexistexception/">ObjectDoesNotExistException</a></li><li><a href="/docs/4.x/api/quartz.oneoffjoboptions/">OneOffJobOptions</a></li><li><a href="/docs/4.x/api/quartz.operatoraction/">OperatorAction</a></li><li><a href="/docs/4.x/api/quartz.operatoractiondecision/">OperatorActionDecision</a></li><li><a href="/docs/4.x/api/quartz.operatoractionoutcome/">OperatorActionOutcome</a></li><li><a href="/docs/4.x/api/quartz.operatoractionresult/">OperatorActionResult</a></li><li><a href="/docs/4.x/api/quartz.operatorchannel/">OperatorChannel</a></li><li><a href="/docs/4.x/api/quartz.ormatcher-1/">OrMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.oracleweaseloptions/">OracleWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.oracleweaselstorebuilderextensions/">OracleWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.overlappolicy/">OverlapPolicy</a></li><li><a href="/docs/4.x/api/quartz.pagedquery/">PagedQuery</a></li><li><a href="/docs/4.x/api/quartz.pagedresult-1/">PagedResult&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.pausedetails/">PauseDetails</a></li><li><a href="/docs/4.x/api/quartz.pauseinfo/">PauseInfo</a></li><li><a href="/docs/4.x/api/quartz.persistjobdataafterexecutionattribute/">PersistJobDataAfterExecutionAttribute</a></li><li><a href="/docs/4.x/api/quartz.persistentstorebuilderextensions/">PersistentStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.pluginconfigurationextensions/">PluginConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.postgresweaseloptions/">PostgresWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.postgresweaselstorebuilderextensions/">PostgresWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.preferrednode/">PreferredNode</a></li><li><a href="/docs/4.x/api/quartz.quartzaspnetcoreconfigurationextensions/">QuartzAspNetCoreConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzaspirehostapplicationbuilderextensions/">QuartzAspireHostApplicationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzaspiresettings/">QuartzAspireSettings</a></li><li><a href="/docs/4.x/api/quartz.quartzbuilderextensions/">QuartzBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardendpointroutebuilderextensions/">QuartzDashboardEndpointRouteBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardoptions/">QuartzDashboardOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardservicecollectionextensions/">QuartzDashboardServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhealthcheckextensions/">QuartzHealthCheckExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhealthcheckoptions/">QuartzHealthCheckOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhostapplicationbuilderextensions/">QuartzHostApplicationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhostedservice/">QuartzHostedService</a></li><li><a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhttpapioptions/">QuartzHttpApiOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhttpclientservicecollectionextensions/">QuartzHttpClientServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzjobattribute/">QuartzJobAttribute</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpendpointroutebuilderextensions/">QuartzMcpEndpointRouteBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpoptions/">QuartzMcpOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpservicecollectionextensions/">QuartzMcpServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmigrationbuilderextensions/">QuartzMigrationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmodelbuilderextensions/">QuartzModelBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzoptions/">QuartzOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzpostgresfeatureschema/">QuartzPostgresFeatureSchema</a></li><li><a href="/docs/4.x/api/quartz.quartzschedulerbuilder/">QuartzSchedulerBuilder</a></li><li><a href="/docs/4.x/api/quartz.quartzscheduleroptions/">QuartzSchedulerOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/">QuartzServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartztablesoptions/">QuartzTablesOptions</a></li><li><a href="/docs/4.x/api/quartz.recurrenceschedulebuilder/">RecurrenceScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.recurrencetriggermisfireinstruction/">RecurrenceTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.redislockhandlerconfigurationextensions/">RedisLockHandlerConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.redislockhandleroptions/">RedisLockHandlerOptions</a></li><li><a href="/docs/4.x/api/quartz.requiredjoboptions/">RequiredJobOptions</a></li><li><a href="/docs/4.x/api/quartz.reschedulejoboptions/">RescheduleJobOptions</a></li><li><a href="/docs/4.x/api/quartz.retrypolicy/">RetryPolicy</a></li><li><a href="/docs/4.x/api/quartz.retrypolicyattribute/">RetryPolicyAttribute</a></li><li><a href="/docs/4.x/api/quartz.schedulejoboptions/">ScheduleJobOptions</a></li><li><a href="/docs/4.x/api/quartz.scheduleoutcome/">ScheduleOutcome</a></li><li><a href="/docs/4.x/api/quartz.scheduletriggerresult/">ScheduleTriggerResult</a></li><li><a href="/docs/4.x/api/quartz.scheduledoneoffjob/">ScheduledOneOffJob</a></li><li><a href="/docs/4.x/api/quartz.scheduleraccess/">SchedulerAccess</a></li><li><a href="/docs/4.x/api/quartz.scheduleraddoptions/">SchedulerAddOptions</a></li><li><a href="/docs/4.x/api/quartz.schedulerbackfillextensions/">SchedulerBackfillExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerconfigexception/">SchedulerConfigException</a></li><li><a href="/docs/4.x/api/quartz.schedulerconstants/">SchedulerConstants</a></li><li><a href="/docs/4.x/api/quartz.schedulercontext/">SchedulerContext</a></li><li><a href="/docs/4.x/api/quartz.schedulerenlistmentextensions/">SchedulerEnlistmentExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulererrorcontext/">SchedulerErrorContext</a></li><li><a href="/docs/4.x/api/quartz.schedulerexception/">SchedulerException</a></li><li><a href="/docs/4.x/api/quartz.schedulerexecutionhistoryextensions/">SchedulerExecutionHistoryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerfactoryextensions/">SchedulerFactoryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerfiretimesextensions/">SchedulerFireTimesExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerinstruction/">SchedulerInstruction</a></li><li><a href="/docs/4.x/api/quartz.schedulerjobextensions/">SchedulerJobExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerjobhealthextensions/">SchedulerJobHealthExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulermetadata/">SchedulerMetadata</a></li><li><a href="/docs/4.x/api/quartz.schedulernotfoundexception/">SchedulerNotFoundException</a></li><li><a href="/docs/4.x/api/quartz.schedulerorigin/">SchedulerOrigin</a></li><li><a href="/docs/4.x/api/quartz.schedulerqueryextensions/">SchedulerQueryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerref/">SchedulerRef</a></li><li><a href="/docs/4.x/api/quartz.schedulerregistration/">SchedulerRegistration</a></li><li><a href="/docs/4.x/api/quartz.schedulerresource/">SchedulerResource</a></li><li><a href="/docs/4.x/api/quartz.schedulerrestartexception/">SchedulerRestartException</a></li><li><a href="/docs/4.x/api/quartz.schedulerrestartoptions/">SchedulerRestartOptions</a></li><li><a href="/docs/4.x/api/quartz.schedulerroles/">SchedulerRoles</a></li><li><a href="/docs/4.x/api/quartz.schedulerrolesauthorizationextensions/">SchedulerRolesAuthorizationExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerstartfailurebehavior/">SchedulerStartFailureBehavior</a></li><li><a href="/docs/4.x/api/quartz.schedulerstatus/">SchedulerStatus</a></li><li><a href="/docs/4.x/api/quartz.schedulerwaitextensions/">SchedulerWaitExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulingdatavalidationexception/">SchedulingDataValidationException</a></li><li><a href="/docs/4.x/api/quartz.schedulingoptions/">SchedulingOptions</a></li><li><a href="/docs/4.x/api/quartz.schemaprovisioning/">SchemaProvisioning</a></li><li><a href="/docs/4.x/api/quartz.shutdownjobinterruption/">ShutdownJobInterruption</a></li><li><a href="/docs/4.x/api/quartz.simpleschedulebuilder/">SimpleScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.simpletriggerattribute/">SimpleTriggerAttribute</a></li><li><a href="/docs/4.x/api/quartz.simpletriggermisfireinstruction/">SimpleTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.sqlserverweaseloptions/">SqlServerWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.sqlserverweaselstorebuilderextensions/">SqlServerWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.sqliteweaseloptions/">SqliteWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.sqliteweaselstorebuilderextensions/">SqliteWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.standaloneschedulerfactory/">StandaloneSchedulerFactory</a></li><li><a href="/docs/4.x/api/quartz.stringmatcher-1/">StringMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.stringoperator/">StringOperator</a></li><li><a href="/docs/4.x/api/quartz.systemtextjsonconfigurationextensions/">SystemTextJsonConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.threadpooloptions/">ThreadPoolOptions</a></li><li><a href="/docs/4.x/api/quartz.timerange/">TimeRange</a></li><li><a href="/docs/4.x/api/quartz.timespanparserule/">TimeSpanParseRule</a></li><li><a href="/docs/4.x/api/quartz.timespanparseruleattribute/">TimeSpanParseRuleAttribute</a></li><li><a href="/docs/4.x/api/quartz.timezonepluginconfigurationextensions/">TimeZonePluginConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.timezones/">TimeZones</a></li><li><a href="/docs/4.x/api/quartz.triggerbuilder/">TriggerBuilder</a></li><li><a href="/docs/4.x/api/quartz.triggerbuilder-1/">TriggerBuilder&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.triggerconfiguratorextensions/">TriggerConfiguratorExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggerconflict/">TriggerConflict</a></li><li><a href="/docs/4.x/api/quartz.triggerconstants/">TriggerConstants</a></li><li><a href="/docs/4.x/api/quartz.triggerdetailsupdate/">TriggerDetailsUpdate</a></li><li><a href="/docs/4.x/api/quartz.triggerfiringoriginextensions/">TriggerFiringOriginExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggergroup/">TriggerGroup</a></li><li><a href="/docs/4.x/api/quartz.triggergroupquery/">TriggerGroupQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerheader/">TriggerHeader</a></li><li><a href="/docs/4.x/api/quartz.triggerhistoryloggingoptions/">TriggerHistoryLoggingOptions</a></li><li><a href="/docs/4.x/api/quartz.triggerjoboptions/">TriggerJobOptions</a></li><li><a href="/docs/4.x/api/quartz.triggerkey/">TriggerKey</a></li><li><a href="/docs/4.x/api/quartz.triggerquery/">TriggerQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerrunstatus/">TriggerRunStatus</a></li><li><a href="/docs/4.x/api/quartz.triggerrunstatusquery/">TriggerRunStatusQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerscheduledescriptionextensions/">TriggerScheduleDescriptionExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggerstate/">TriggerState</a></li><li><a href="/docs/4.x/api/quartz.typeloaderoptions/">TypeLoaderOptions</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz/">Quartz</a>
+</nav>
+<h1 id="cronexpressionbuilder-class">CronExpressionBuilder class<a class="heading-anchor" href="#cronexpressionbuilder-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">CronExpressionBuilder provides a fluent API for composing cron expression strings programmatically, one field at a time - useful when a schedule is assembled from user input (e.g. a scheduling UI) rather than hand-written.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">sealed</span> <span class="api-keyword">class</span> <span class="api-name">CronExpressionBuilder</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/4.x/api/quartz/">Quartz</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>CronExpressionBuilder</code></dd>
+  <dt>Source</dt><dd><a href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs">View source</a></dd>
+</dl>
+
+
+
+<h2 id="api-remarks">Remarks<a class="heading-anchor" href="#api-remarks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>An unconfigured second is &#39;0&#39;, so a builder that names only a minute or an hour fires once in each minute it matches. Every other unconfigured field is every value (&#39;*&#39;), and an unconfigured year is left out; <a href="/docs/4.x/api/quartz.cronexpressionbuilder/#build"><code>CronExpressionBuilder.Build</code></a> lists them. Before 4.7 an unconfigured second was &#39;*&#39;. For every second, say so: <code>WithSecondRange(0, 59)</code>.</p><p>One expression carries one day field here: configuring day-of-month and day-of-week both is refused, and the unused one renders as &#39;?&#39;. That is this builder&#39;s constraint rather than cron&#39;s — an expression naming both days fires on the union of the two, which <a href="/docs/4.x/api/quartz.cronexpression/#parse-system.string"><code>CronExpression.Parse</code></a> accepts and reads that way. Each field can be configured only once. Day-of-week values are emitted using their textual names (SUN-SAT) so that the produced expressions stay unambiguous across cron dialects that use different day-of-week numbering.</p><p>Client code can use the builder to write code such as this:</p><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">ITrigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TriggerBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;myTrigger&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(CronExpressionBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithMinuteIncrements</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">15</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithHourRange</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">8</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">17</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">OnWeekdays</span><span style="--0:#24292E;--1:#E1E4E8">()) </span><span style="--0:#616972;--1:#99A0A6">// &quot;0 0/15 8-17 ? * MON-FRI&quot;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="ITrigger trigger = TriggerBuilder.Create()&#xA;    .WithIdentity(&quot;myTrigger&quot;)&#xA;    .WithCronSchedule(CronExpressionBuilder.Create()&#xA;        .WithMinuteIncrements(0, 15)&#xA;        .WithHourRange(8, 17)&#xA;        .OnWeekdays()) // &quot;0 0/15 8-17 ? * MON-FRI&quot;&#xA;    .Build();">Copy</button></figure><h2 id="api-methods">Methods<a class="heading-anchor" href="#api-methods"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#attime"><code>AtTime(TimeOnly)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the second, minute and hour fields to one time of day, so the expression fires once a day — or once on each day the day-of-week or day-of-month field selects.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#build"><code>Build()</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpression/">CronExpression</a></code></td>
+      <td>Build a validated <a href="/docs/4.x/api/quartz.cronexpression/"><code>CronExpression</code></a> from the configured fields.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#create"><code>Create()</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Create a new CronExpressionBuilder with all fields unconfigured (&quot;0 * * ? * *&quot;: once a minute).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#every"><code>Every(TimeSpan)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the expression to fire every <code>interval</code>, counted on the clock: every ten minutes is :00, :10, :20 and so on past each hour, whenever the trigger started.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#onlastdayofmonth"><code>OnLastDayOfMonth()</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-month field to the last day of the month (&quot;L&quot;). Cannot be combined with configuring the day-of-week field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#onlastdayofweek"><code>OnLastDayOfWeek()</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-week field to the last day of the cron week (&quot;L&quot;), which is Saturday. Cannot be combined with configuring the day-of-month field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#onlastdayofweekofmonth"><code>OnLastDayOfWeekOfMonth(DayOfWeek)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-week field to the last occurrence of the given day in the month, e.g. &quot;FRIL&quot; for the last Friday. Cannot be combined with configuring the day-of-month field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#onnearestweekdayofmonth"><code>OnNearestWeekdayOfMonth(int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-month field to the weekday (Monday-Friday) nearest to the given day, e.g. &quot;15W&quot;. Cannot be combined with configuring the day-of-week field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#onnthdayofweekofmonth"><code>OnNthDayOfWeekOfMonth(DayOfWeek, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-week field to the nth occurrence of the given day in the month, e.g. &quot;FRI#3&quot; for the third Friday. Cannot be combined with configuring the day-of-month field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#onweekdays"><code>OnWeekdays()</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-week field to weekdays (&quot;MON-FRI&quot;). Cannot be combined with configuring the day-of-month field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#tostring"><code>ToString()</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Returns the cron expression string composed from the configured fields, with the unconfigured ones rendered as <a href="/docs/4.x/api/quartz.cronexpressionbuilder/#build"><code>CronExpressionBuilder.Build</code></a> lists.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdayofmonth"><code>WithDayOfMonth(int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-month field to a single value. Cannot be combined with configuring the day-of-week field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdayofmonthincrements"><code>WithDayOfMonthIncrements(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-month field to an incremental list of values, e.g. &quot;1/5&quot; (every 5 days starting on the 1st). Cannot be combined with configuring the day-of-week field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdayofmonthrange"><code>WithDayOfMonthRange(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-month field to a range of values, e.g. &quot;20-25&quot;. The range may wrap around, e.g. &quot;28-3&quot;. Cannot be combined with configuring the day-of-week field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdayofweekincrements"><code>WithDayOfWeekIncrements(DayOfWeek, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-week field to every <code>increment</code>th day starting from the given day, emitted as an explicit list of day names, e.g. Monday with increment 2 produces &quot;MON,WED,FRI&quot;. Cannot be combined with configuring the day-of-month field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdayofweekrange"><code>WithDayOfWeekRange(DayOfWeek, DayOfWeek)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-week field to a range of days, e.g. &quot;MON-FRI&quot;. The range may wrap around, e.g. &quot;FRI-MON&quot;. Cannot be combined with configuring the day-of-month field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdaysofmonth-system.int32--"><code>WithDaysOfMonth(int[])</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-month field to a list of values, e.g. &quot;1,15&quot;. The values are emitted in the given order. Cannot be combined with configuring the day-of-week field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdaysofmonth-system.readonlyspan-system.int32-"><code>WithDaysOfMonth(ReadOnlySpan&lt;int&gt;)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-month field to a list of values, e.g. &quot;1,15&quot;. The values are emitted in the given order. Cannot be combined with configuring the day-of-week field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdaysofweek-system.dayofweek--"><code>WithDaysOfWeek(DayOfWeek[])</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-week field to the given days, e.g. &quot;MON,THU,FRI&quot;. The values are emitted in the given order. Cannot be combined with configuring the day-of-month field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdaysofweek-system.readonlyspan-system.dayofweek-"><code>WithDaysOfWeek(ReadOnlySpan&lt;DayOfWeek&gt;)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the day-of-week field to the given days, e.g. &quot;MON,THU,FRI&quot;. The values are emitted in the given order. Cannot be combined with configuring the day-of-month field.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withhour"><code>WithHour(int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the hour field to a single value.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withhourincrements"><code>WithHourIncrements(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the hour field to an incremental list of values, e.g. &quot;0/6&quot; (every 6 hours starting at hour 0).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withhourrange"><code>WithHourRange(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the hour field to a range of values, e.g. &quot;8-17&quot;. The range may wrap around, e.g. &quot;22-2&quot;.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withhours-system.int32--"><code>WithHours(int[])</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the hour field to a list of values, e.g. &quot;8,12,16&quot;. The values are emitted in the given order.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withhours-system.readonlyspan-system.int32-"><code>WithHours(ReadOnlySpan&lt;int&gt;)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the hour field to a list of values, e.g. &quot;8,12,16&quot;. The values are emitted in the given order.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withminute"><code>WithMinute(int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the minute field to a single value.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withminuteincrements"><code>WithMinuteIncrements(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the minute field to an incremental list of values, e.g. &quot;0/15&quot; (every 15 minutes starting at minute 0).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withminuterange"><code>WithMinuteRange(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the minute field to a range of values, e.g. &quot;20-30&quot;. The range may wrap around, e.g. &quot;55-5&quot;.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withminutes-system.int32--"><code>WithMinutes(int[])</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the minute field to a list of values, e.g. &quot;0,30&quot;. The values are emitted in the given order.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withminutes-system.readonlyspan-system.int32-"><code>WithMinutes(ReadOnlySpan&lt;int&gt;)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the minute field to a list of values, e.g. &quot;0,30&quot;. The values are emitted in the given order.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withmonth"><code>WithMonth(int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the month field to a single value.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withmonthincrements"><code>WithMonthIncrements(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the month field to an incremental list of values, e.g. &quot;3/4&quot; (every 4 months starting in March).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withmonthrange"><code>WithMonthRange(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the month field to a range of values, e.g. &quot;2-8&quot;. The range may wrap around, e.g. &quot;11-2&quot;.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withmonths-system.int32--"><code>WithMonths(int[])</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the month field to a list of values, e.g. &quot;3,6,9,12&quot;. The values are emitted in the given order.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withmonths-system.readonlyspan-system.int32-"><code>WithMonths(ReadOnlySpan&lt;int&gt;)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the month field to a list of values, e.g. &quot;3,6,9,12&quot;. The values are emitted in the given order.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withsecond"><code>WithSecond(int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the second field to a single value.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withsecondincrements"><code>WithSecondIncrements(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the second field to an incremental list of values, e.g. &quot;0/15&quot; (every 15 seconds starting at second 0).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withsecondrange"><code>WithSecondRange(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the second field to a range of values, e.g. &quot;20-30&quot;. The range may wrap around, e.g. &quot;55-5&quot;. <code>WithSecondRange(0, 59)</code> is every second, which an unconfigured second is not.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withseconds-system.int32--"><code>WithSeconds(int[])</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the second field to a list of values, e.g. &quot;0,30&quot;. The values are emitted in the given order.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withseconds-system.readonlyspan-system.int32-"><code>WithSeconds(ReadOnlySpan&lt;int&gt;)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the second field to a list of values, e.g. &quot;0,30&quot;. The values are emitted in the given order.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withyear"><code>WithYear(int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the year field to a single value.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withyearincrements"><code>WithYearIncrements(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the year field to an incremental list of values, e.g. &quot;2030/2&quot; (every second year starting in 2030).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withyearrange"><code>WithYearRange(int, int)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the year field to a range of values, e.g. &quot;2030-2035&quot;. Unlike the other fields, the year range cannot wrap around.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withyears-system.int32--"><code>WithYears(int[])</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the year field to a list of values, e.g. &quot;2030,2032&quot;. The values are emitted in the given order.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withyears-system.readonlyspan-system.int32-"><code>WithYears(ReadOnlySpan&lt;int&gt;)</code></a></td>
+      <td><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code></td>
+      <td>Set the year field to a list of values, e.g. &quot;2030,2032&quot;. The values are emitted in the given order.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="attime">AtTime(TimeOnly)<a class="heading-anchor" href="#attime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L289" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the second, minute and hour fields to one time of day, so the expression fires once a day — or once on each day the day-of-week or day-of-month field selects.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">AtTime</span>(<a href="https://learn.microsoft.com/dotnet/api/system.timeonly">TimeOnly</a> time)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>time</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.timeonly">TimeOnly</a></code></td><td></td><td>the time of day to fire at.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+<p class="api-label">Remarks</p>
+<div><p>This is the whole of a &quot;daily at 09:30&quot; schedule: <code>AtTime(new TimeOnly(9, 30))</code> is &quot;0 30 9 ? * *&quot;. Add <a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withdaysofweek-system.readonlyspan-system.dayofweek-"><code>CronExpressionBuilder.WithDaysOfWeek</code></a>, <a href="/docs/4.x/api/quartz.cronexpressionbuilder/#onweekdays"><code>CronExpressionBuilder.OnWeekdays</code></a> or a day-of-month method for the days it applies to.</p><p>Cron resolves to a whole second, so any sub-second part of <code>time</code> is ignored.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="build">Build()<a class="heading-anchor" href="#build"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L706" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Build a validated <a href="/docs/4.x/api/quartz.cronexpression/"><code>CronExpression</code></a> from the configured fields.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpression/">CronExpression</a> <span class="api-name">Build</span>()</code></pre>
+
+
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpression/">CronExpression</a></code> <div>the new CronExpression</div></div>
+<table class="api-table">
+  <caption>Exceptions</caption>
+  <thead data-search-ignore><tr><th>Type</th><th>Condition</th></tr></thead>
+  <tbody>
+    <tr><td><code><a href="https://learn.microsoft.com/dotnet/api/system.formatexception">FormatException</a></code></td><td>if the composed expression fails final validation</td></tr>
+  </tbody>
+</table>
+
+<p class="api-label">Remarks</p>
+<div><p>A field that was never configured renders as:</p><table><thead><tr><th>Field</th><th>Unconfigured</th></tr></thead><tbody><tr><td>Second</td><td>&#39;0&#39;. Before 4.7 it was &#39;*&#39;; <code>WithSecondRange(0, 59)</code> is every second</td></tr><tr><td>Minute, hour, month</td><td>&#39;*&#39;</td></tr><tr><td>Day-of-month</td><td>&#39;?&#39;</td></tr><tr><td>Day-of-week</td><td>&#39;*&#39;, or &#39;?&#39; when day-of-month is configured</td></tr><tr><td>Year</td><td>left out, which is every year</td></tr></tbody></table></div>
+</section>
+
+<section class="api-member">
+<h3 id="create">Create()<a class="heading-anchor" href="#create"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L98" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Create a new CronExpressionBuilder with all fields unconfigured (&quot;0 * * ? * *&quot;: once a minute).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">Create</span>()</code></pre>
+
+
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the new CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="every">Every(TimeSpan)<a class="heading-anchor" href="#every"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L333" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the expression to fire every <code>interval</code>, counted on the clock: every ten minutes is :00, :10, :20 and so on past each hour, whenever the trigger started.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">Every</span>(<a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a> interval)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>interval</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></code></td><td></td><td>how often to fire.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+<table class="api-table">
+  <caption>Exceptions</caption>
+  <thead data-search-ignore><tr><th>Type</th><th>Condition</th></tr></thead>
+  <tbody>
+    <tr><td><code><a href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></code></td><td><code>interval</code> is not a whole number of seconds or minutes that divides 60, or of hours that divides 24.</td></tr>
+    <tr><td><code><a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></code></td><td>a field the interval writes is already configured.</td></tr>
+  </tbody>
+</table>
+
+<p class="api-label">Remarks</p>
+<div><p>The interval has to divide the next unit up evenly, so that every minute, hour or day starts on the same offsets: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20 or 30 seconds or minutes, or 1, 2, 3, 4, 6, 8 or 12 hours. Any other interval has no cron form that fires evenly; use <code>WithSimpleSchedule(interval)</code>, which counts it from the trigger&#39;s start time instead.</p><p>It writes the interval&#39;s own field and every smaller one: <code>Every(TimeSpan.FromMinutes(10))</code> is &quot;0 0/10 * ? * *&quot; and <code>Every(TimeSpan.FromHours(6))</code> is &quot;0 0 0/6 ? * *&quot;. The fields it leaves alone still say when the interval runs — add <a href="/docs/4.x/api/quartz.cronexpressionbuilder/#withhourrange"><code>CronExpressionBuilder.WithHourRange</code></a> for working hours or <a href="/docs/4.x/api/quartz.cronexpressionbuilder/#onweekdays"><code>CronExpressionBuilder.OnWeekdays</code></a> for weekdays. It cannot be combined with <a href="/docs/4.x/api/quartz.cronexpressionbuilder/#attime"><code>CronExpressionBuilder.AtTime</code></a>, or with a value of your own for a field it writes.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="onlastdayofmonth">OnLastDayOfMonth()<a class="heading-anchor" href="#onlastdayofmonth"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L436" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-month field to the last day of the month (&quot;L&quot;). Cannot be combined with configuring the day-of-week field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">OnLastDayOfMonth</span>()</code></pre>
+
+
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="onlastdayofweek">OnLastDayOfWeek()<a class="heading-anchor" href="#onlastdayofweek"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L611" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-week field to the last day of the cron week (&quot;L&quot;), which is Saturday. Cannot be combined with configuring the day-of-month field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">OnLastDayOfWeek</span>()</code></pre>
+
+
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="onlastdayofweekofmonth">OnLastDayOfWeekOfMonth(DayOfWeek)<a class="heading-anchor" href="#onlastdayofweekofmonth"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L601" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-week field to the last occurrence of the given day in the month, e.g. &quot;FRIL&quot; for the last Friday. Cannot be combined with configuring the day-of-month field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">OnLastDayOfWeekOfMonth</span>(<a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a> dayOfWeek)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>dayOfWeek</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a></code></td><td></td><td>the day of the week</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="onnearestweekdayofmonth">OnNearestWeekdayOfMonth(int)<a class="heading-anchor" href="#onnearestweekdayofmonth"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L448" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-month field to the weekday (Monday-Friday) nearest to the given day, e.g. &quot;15W&quot;. Cannot be combined with configuring the day-of-week field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">OnNearestWeekdayOfMonth</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> day)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>day</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the day of month to fire nearest to (1-31)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="onnthdayofweekofmonth">OnNthDayOfWeekOfMonth(DayOfWeek, int)<a class="heading-anchor" href="#onnthdayofweekofmonth"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L588" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-week field to the nth occurrence of the given day in the month, e.g. &quot;FRI#3&quot; for the third Friday. Cannot be combined with configuring the day-of-month field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">OnNthDayOfWeekOfMonth</span>(<a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a> dayOfWeek, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> nth)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>dayOfWeek</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a></code></td><td></td><td>the day of the week</td></tr>
+    <tr><td><code>nth</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the occurrence of the day within the month (1-5)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="onweekdays">OnWeekdays()<a class="heading-anchor" href="#onweekdays"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L621" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-week field to weekdays (&quot;MON-FRI&quot;). Cannot be combined with configuring the day-of-month field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">OnWeekdays</span>()</code></pre>
+
+
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="tostring">ToString()<a class="heading-anchor" href="#tostring"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L715" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Returns the cron expression string composed from the configured fields, with the unconfigured ones rendered as <a href="/docs/4.x/api/quartz.cronexpressionbuilder/#build"><code>CronExpressionBuilder.Build</code></a> lists.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">override</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ToString</span>()</code></pre>
+
+
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withdayofmonth">WithDayOfMonth(int)<a class="heading-anchor" href="#withdayofmonth"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L377" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-month field to a single value. Cannot be combined with configuring the day-of-week field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithDayOfMonth</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> day)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>day</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the day of month to fire on (1-31)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withdayofmonthincrements">WithDayOfMonthIncrements(int, int)<a class="heading-anchor" href="#withdayofmonthincrements"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L424" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-month field to an incremental list of values, e.g. &quot;1/5&quot; (every 5 days starting on the 1st). Cannot be combined with configuring the day-of-week field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithDayOfMonthIncrements</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> increment)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the day of month to start at (1-31)</td></tr>
+    <tr><td><code>increment</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the number of days between values (1-31)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withdayofmonthrange">WithDayOfMonthRange(int, int)<a class="heading-anchor" href="#withdayofmonthrange"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L409" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-month field to a range of values, e.g. &quot;20-25&quot;. The range may wrap around, e.g. &quot;28-3&quot;. Cannot be combined with configuring the day-of-week field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithDayOfMonthRange</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> end)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the first day of the range (1-31)</td></tr>
+    <tr><td><code>end</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the last day of the range (1-31)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withdayofweekincrements">WithDayOfWeekIncrements(DayOfWeek, int)<a class="heading-anchor" href="#withdayofweekincrements"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L565" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-week field to every <code>increment</code>th day starting from the given day, emitted as an explicit list of day names, e.g. Monday with increment 2 produces &quot;MON,WED,FRI&quot;. Cannot be combined with configuring the day-of-month field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithDayOfWeekIncrements</span>(<a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> increment)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a></code></td><td></td><td>the day of the week to start at</td></tr>
+    <tr><td><code>increment</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the number of days between values (1-7)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+<p class="api-label">Remarks</p>
+<div>The list stops at Saturday and does not wrap around, matching the semantics of a numeric cron day-of-week increment.</div>
+</section>
+
+<section class="api-member">
+<h3 id="withdayofweekrange">WithDayOfWeekRange(DayOfWeek, DayOfWeek)<a class="heading-anchor" href="#withdayofweekrange"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L547" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-week field to a range of days, e.g. &quot;MON-FRI&quot;. The range may wrap around, e.g. &quot;FRI-MON&quot;. Cannot be combined with configuring the day-of-month field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithDayOfWeekRange</span>(<a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a> end)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a></code></td><td></td><td>the first day of the range</td></tr>
+    <tr><td><code>end</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a></code></td><td></td><td>the last day of the range</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withdaysofmonth-system.int32--">WithDaysOfMonth(int[])<a class="heading-anchor" href="#withdaysofmonth-system.int32--"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L396" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-month field to a list of values, e.g. &quot;1,15&quot;. The values are emitted in the given order. Cannot be combined with configuring the day-of-week field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithDaysOfMonth</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[] days)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>days</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</code></td><td></td><td>the days of month to fire on (each 1-31)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withdaysofmonth-system.readonlyspan-system.int32-">WithDaysOfMonth(ReadOnlySpan&lt;int&gt;)<a class="heading-anchor" href="#withdaysofmonth-system.readonlyspan-system.int32-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L390" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-month field to a list of values, e.g. &quot;1,15&quot;. The values are emitted in the given order. Cannot be combined with configuring the day-of-week field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithDaysOfMonth</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt; days)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>days</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</code></td><td></td><td>the days of month to fire on (each 1-31)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withdaysofweek-system.dayofweek--">WithDaysOfWeek(DayOfWeek[])<a class="heading-anchor" href="#withdaysofweek-system.dayofweek--"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L534" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-week field to the given days, e.g. &quot;MON,THU,FRI&quot;. The values are emitted in the given order. Cannot be combined with configuring the day-of-month field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithDaysOfWeek</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a>[] daysOfWeek)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>daysOfWeek</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a>[]</code></td><td></td><td>the days of the week to fire on</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withdaysofweek-system.readonlyspan-system.dayofweek-">WithDaysOfWeek(ReadOnlySpan&lt;DayOfWeek&gt;)<a class="heading-anchor" href="#withdaysofweek-system.readonlyspan-system.dayofweek-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L517" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the day-of-week field to the given days, e.g. &quot;MON,THU,FRI&quot;. The values are emitted in the given order. Cannot be combined with configuring the day-of-month field.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithDaysOfWeek</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a>&gt; daysOfWeek)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>daysOfWeek</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.dayofweek">DayOfWeek</a>&gt;</code></td><td></td><td>the days of the week to fire on</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withhour">WithHour(int)<a class="heading-anchor" href="#withhour"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L221" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the hour field to a single value.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithHour</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> hour)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>hour</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the hour to fire on (0-23)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withhourincrements">WithHourIncrements(int, int)<a class="heading-anchor" href="#withhourincrements"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L265" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the hour field to an incremental list of values, e.g. &quot;0/6&quot; (every 6 hours starting at hour 0).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithHourIncrements</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> increment)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the hour to start at (0-23)</td></tr>
+    <tr><td><code>increment</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the number of hours between values (1-23)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withhourrange">WithHourRange(int, int)<a class="heading-anchor" href="#withhourrange"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L251" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the hour field to a range of values, e.g. &quot;8-17&quot;. The range may wrap around, e.g. &quot;22-2&quot;.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithHourRange</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> end)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the first hour of the range (0-23)</td></tr>
+    <tr><td><code>end</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the last hour of the range (0-23)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withhours-system.int32--">WithHours(int[])<a class="heading-anchor" href="#withhours-system.int32--"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L239" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the hour field to a list of values, e.g. &quot;8,12,16&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithHours</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[] hours)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>hours</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</code></td><td></td><td>the hours to fire on (each 0-23)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withhours-system.readonlyspan-system.int32-">WithHours(ReadOnlySpan&lt;int&gt;)<a class="heading-anchor" href="#withhours-system.readonlyspan-system.int32-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L233" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the hour field to a list of values, e.g. &quot;8,12,16&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithHours</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt; hours)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>hours</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</code></td><td></td><td>the hours to fire on (each 0-23)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withminute">WithMinute(int)<a class="heading-anchor" href="#withminute"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L165" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the minute field to a single value.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMinute</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> minute)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>minute</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the minute to fire on (0-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withminuteincrements">WithMinuteIncrements(int, int)<a class="heading-anchor" href="#withminuteincrements"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L209" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the minute field to an incremental list of values, e.g. &quot;0/15&quot; (every 15 minutes starting at minute 0).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMinuteIncrements</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> increment)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the minute to start at (0-59)</td></tr>
+    <tr><td><code>increment</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the number of minutes between values (1-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withminuterange">WithMinuteRange(int, int)<a class="heading-anchor" href="#withminuterange"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L195" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the minute field to a range of values, e.g. &quot;20-30&quot;. The range may wrap around, e.g. &quot;55-5&quot;.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMinuteRange</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> end)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the first minute of the range (0-59)</td></tr>
+    <tr><td><code>end</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the last minute of the range (0-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withminutes-system.int32--">WithMinutes(int[])<a class="heading-anchor" href="#withminutes-system.int32--"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L183" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the minute field to a list of values, e.g. &quot;0,30&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMinutes</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[] minutes)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>minutes</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</code></td><td></td><td>the minutes to fire on (each 0-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withminutes-system.readonlyspan-system.int32-">WithMinutes(ReadOnlySpan&lt;int&gt;)<a class="heading-anchor" href="#withminutes-system.readonlyspan-system.int32-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L177" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the minute field to a list of values, e.g. &quot;0,30&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMinutes</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt; minutes)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>minutes</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</code></td><td></td><td>the minutes to fire on (each 0-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withmonth">WithMonth(int)<a class="heading-anchor" href="#withmonth"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L459" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the month field to a single value.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMonth</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> month)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>month</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the month to fire on (1-12)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withmonthincrements">WithMonthIncrements(int, int)<a class="heading-anchor" href="#withmonthincrements"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L503" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the month field to an incremental list of values, e.g. &quot;3/4&quot; (every 4 months starting in March).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMonthIncrements</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> increment)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the month to start at (1-12)</td></tr>
+    <tr><td><code>increment</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the number of months between values (1-12)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withmonthrange">WithMonthRange(int, int)<a class="heading-anchor" href="#withmonthrange"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L489" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the month field to a range of values, e.g. &quot;2-8&quot;. The range may wrap around, e.g. &quot;11-2&quot;.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMonthRange</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> end)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the first month of the range (1-12)</td></tr>
+    <tr><td><code>end</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the last month of the range (1-12)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withmonths-system.int32--">WithMonths(int[])<a class="heading-anchor" href="#withmonths-system.int32--"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L477" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the month field to a list of values, e.g. &quot;3,6,9,12&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMonths</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[] months)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>months</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</code></td><td></td><td>the months to fire on (each 1-12)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withmonths-system.readonlyspan-system.int32-">WithMonths(ReadOnlySpan&lt;int&gt;)<a class="heading-anchor" href="#withmonths-system.readonlyspan-system.int32-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L471" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the month field to a list of values, e.g. &quot;3,6,9,12&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithMonths</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt; months)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>months</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</code></td><td></td><td>the months to fire on (each 1-12)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withsecond">WithSecond(int)<a class="heading-anchor" href="#withsecond"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L108" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the second field to a single value.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithSecond</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> second)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>second</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the second to fire on (0-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withsecondincrements">WithSecondIncrements(int, int)<a class="heading-anchor" href="#withsecondincrements"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L153" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the second field to an incremental list of values, e.g. &quot;0/15&quot; (every 15 seconds starting at second 0).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithSecondIncrements</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> increment)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the second to start at (0-59)</td></tr>
+    <tr><td><code>increment</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the number of seconds between values (1-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withsecondrange">WithSecondRange(int, int)<a class="heading-anchor" href="#withsecondrange"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L139" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the second field to a range of values, e.g. &quot;20-30&quot;. The range may wrap around, e.g. &quot;55-5&quot;. <code>WithSecondRange(0, 59)</code> is every second, which an unconfigured second is not.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithSecondRange</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> end)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the first second of the range (0-59)</td></tr>
+    <tr><td><code>end</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the last second of the range (0-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withseconds-system.int32--">WithSeconds(int[])<a class="heading-anchor" href="#withseconds-system.int32--"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L126" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the second field to a list of values, e.g. &quot;0,30&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithSeconds</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[] seconds)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>seconds</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</code></td><td></td><td>the seconds to fire on (each 0-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withseconds-system.readonlyspan-system.int32-">WithSeconds(ReadOnlySpan&lt;int&gt;)<a class="heading-anchor" href="#withseconds-system.readonlyspan-system.int32-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L120" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the second field to a list of values, e.g. &quot;0,30&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithSeconds</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt; seconds)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>seconds</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</code></td><td></td><td>the seconds to fire on (each 0-59)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withyear">WithYear(int)<a class="heading-anchor" href="#withyear"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L631" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the year field to a single value.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithYear</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> year)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>year</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the year to fire on (1970 to circa 100 years from now)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withyearincrements">WithYearIncrements(int, int)<a class="heading-anchor" href="#withyearincrements"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L680" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the year field to an incremental list of values, e.g. &quot;2030/2&quot; (every second year starting in 2030).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithYearIncrements</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> increment)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the year to start at</td></tr>
+    <tr><td><code>increment</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the number of years between values (&gt;= 1)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withyearrange">WithYearRange(int, int)<a class="heading-anchor" href="#withyearrange"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L661" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the year field to a range of values, e.g. &quot;2030-2035&quot;. Unlike the other fields, the year range cannot wrap around.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithYearRange</span>(<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> start, <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> end)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>start</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the first year of the range</td></tr>
+    <tr><td><code>end</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td><td></td><td>the last year of the range</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withyears-system.int32--">WithYears(int[])<a class="heading-anchor" href="#withyears-system.int32--"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L649" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the year field to a list of values, e.g. &quot;2030,2032&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithYears</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[] years)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>years</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</code></td><td></td><td>the years to fire on (each 1970 to circa 100 years from now)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="withyears-system.readonlyspan-system.int32-">WithYears(ReadOnlySpan&lt;int&gt;)<a class="heading-anchor" href="#withyears-system.readonlyspan-system.int32-"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/CronExpressionBuilder.cs#L643" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Set the year field to a list of values, e.g. &quot;2030,2032&quot;. The values are emitted in the given order.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a> <span class="api-name">WithYears</span>(<span class="api-keyword">params</span> <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt; years)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>years</code></td><td><code>params <a href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</code></td><td></td><td>the years to fire on (each 1970 to circa 100 years from now)</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></code> <div>the updated CronExpressionBuilder</div></div>
+
+</section>
+
+
+<h2 id="api-see-also">See also<a class="heading-anchor" href="#api-see-also"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul><li><a href="/docs/4.x/api/quartz.cronexpression/">CronExpression</a></li><li><a href="/docs/4.x/api/quartz.cronschedulebuilder/">CronScheduleBuilder</a></li></ul>
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-remarks">Remarks</a></li><li><a href="#api-methods">Methods</a><ul><li><a href="#attime">AtTime(TimeOnly)</a></li><li><a href="#build">Build()</a></li><li><a href="#create">Create()</a></li><li><a href="#every">Every(TimeSpan)</a></li><li><a href="#onlastdayofmonth">OnLastDayOfMonth()</a></li><li><a href="#onlastdayofweek">OnLastDayOfWeek()</a></li><li><a href="#onlastdayofweekofmonth">OnLastDayOfWeekOfMonth(DayOfWeek)</a></li><li><a href="#onnearestweekdayofmonth">OnNearestWeekdayOfMonth(int)</a></li><li><a href="#onnthdayofweekofmonth">OnNthDayOfWeekOfMonth(DayOfWeek, int)</a></li><li><a href="#onweekdays">OnWeekdays()</a></li><li><a href="#tostring">ToString()</a></li><li><a href="#withdayofmonth">WithDayOfMonth(int)</a></li><li><a href="#withdayofmonthincrements">WithDayOfMonthIncrements(int, int)</a></li><li><a href="#withdayofmonthrange">WithDayOfMonthRange(int, int)</a></li><li><a href="#withdayofweekincrements">WithDayOfWeekIncrements(DayOfWeek, int)</a></li><li><a href="#withdayofweekrange">WithDayOfWeekRange(DayOfWeek, DayOfWeek)</a></li><li><a href="#withdaysofmonth-system.int32--">WithDaysOfMonth(int[])</a></li><li><a href="#withdaysofmonth-system.readonlyspan-system.int32-">WithDaysOfMonth(ReadOnlySpan&lt;int&gt;)</a></li><li><a href="#withdaysofweek-system.dayofweek--">WithDaysOfWeek(DayOfWeek[])</a></li><li><a href="#withdaysofweek-system.readonlyspan-system.dayofweek-">WithDaysOfWeek(ReadOnlySpan&lt;DayOfWeek&gt;)</a></li><li><a href="#withhour">WithHour(int)</a></li><li><a href="#withhourincrements">WithHourIncrements(int, int)</a></li><li><a href="#withhourrange">WithHourRange(int, int)</a></li><li><a href="#withhours-system.int32--">WithHours(int[])</a></li><li><a href="#withhours-system.readonlyspan-system.int32-">WithHours(ReadOnlySpan&lt;int&gt;)</a></li><li><a href="#withminute">WithMinute(int)</a></li><li><a href="#withminuteincrements">WithMinuteIncrements(int, int)</a></li><li><a href="#withminuterange">WithMinuteRange(int, int)</a></li><li><a href="#withminutes-system.int32--">WithMinutes(int[])</a></li><li><a href="#withminutes-system.readonlyspan-system.int32-">WithMinutes(ReadOnlySpan&lt;int&gt;)</a></li><li><a href="#withmonth">WithMonth(int)</a></li><li><a href="#withmonthincrements">WithMonthIncrements(int, int)</a></li><li><a href="#withmonthrange">WithMonthRange(int, int)</a></li><li><a href="#withmonths-system.int32--">WithMonths(int[])</a></li><li><a href="#withmonths-system.readonlyspan-system.int32-">WithMonths(ReadOnlySpan&lt;int&gt;)</a></li><li><a href="#withsecond">WithSecond(int)</a></li><li><a href="#withsecondincrements">WithSecondIncrements(int, int)</a></li><li><a href="#withsecondrange">WithSecondRange(int, int)</a></li><li><a href="#withseconds-system.int32--">WithSeconds(int[])</a></li><li><a href="#withseconds-system.readonlyspan-system.int32-">WithSeconds(ReadOnlySpan&lt;int&gt;)</a></li><li><a href="#withyear">WithYear(int)</a></li><li><a href="#withyearincrements">WithYearIncrements(int, int)</a></li><li><a href="#withyearrange">WithYearRange(int, int)</a></li><li><a href="#withyears-system.int32--">WithYears(int[])</a></li><li><a href="#withyears-system.readonlyspan-system.int32-">WithYears(ReadOnlySpan&lt;int&gt;)</a></li></ul></li><li><a href="#api-see-also">See also</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

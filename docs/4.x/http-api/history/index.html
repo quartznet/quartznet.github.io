@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read execution history | Quartz.NET</title>
+  <meta name="description" content="List runs, find failing jobs, count runs over time and read the log of a running job over HTTP.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/http-api/history/">
+
+
+  <meta property="og:title" content="Read execution history">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="List runs, find failing jobs, count runs over time and read the log of a running job over HTTP.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/http-api/history/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/" aria-current="page">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>HTTP API and MCP</li>
+    <li><span aria-current="page">Read execution history</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Read execution history</h1>
+        
+<p class="lede">List runs, find failing jobs, count runs over time and read the log of a running job over HTTP.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#list-runs">List runs</a></li><li><a href="#filter-runs">Filter runs</a></li><li><a href="#find-failing-jobs">Find failing jobs</a></li><li><a href="#jobs-that-need-attention">Jobs that need attention</a></li><li><a href="#count-and-time-runs">Count and time runs</a></li><li><a href="#misfires">Misfires</a></li><li><a href="#the-log-of-a-running-job">The log of a running job</a></li><li><a href="#when-history-is-not-there">When history is not there</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p><code>AddQuartzHttpApi()</code> turns on a history in memory: the last 2000 runs of each scheduler on this node, for 24 hours, and lost on a restart. Add <code>UseExecutionHistory()</code> to keep it in the database for the whole cluster. <a href="/docs/4.x/operations/history/">Execution history</a> shows how.</p>
+<p><code>$API</code> and <code>$TOKEN</code> are those of <a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a>.</p>
+<h2 id="list-runs">List runs<a class="heading-anchor" href="#list-runs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<figure class="code code-terminal" data-language="shell"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">curl</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">-H</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Authorization: Bearer </span><span style="--0:#24292E;--1:#E1E4E8">$TOKEN</span><span style="--0:#032F62;--1:#9ECBFF">&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;</span><span style="--0:#24292E;--1:#E1E4E8">$API</span><span style="--0:#032F62;--1:#9ECBFF">/history/executions?results=Failed&amp;take=20&quot;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="curl -H &quot;Authorization: Bearer $TOKEN&quot; &quot;$API/history/executions?results=Failed&amp;take=20&quot;">Copy</button></figure>
+<figure class="code code-code" data-language="jsonc"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;items&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: [</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;entryId&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;8412&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;jobGroup&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;reports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;jobName&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly-report&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;triggerGroup&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;reports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;triggerName&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly-report&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;schedulerInstanceId&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;node-1&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;firedAtUtc&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;2026-10-05T00:00:00.02+00:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;duration&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:00:04.1200000&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;result&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Failed&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;exceptionType&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;System.TimeoutException&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;exceptionMessage&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;The report server did not answer.&quot;</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#616972;--1:#99A0A6">// … and more</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">],</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;hasMore&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">false</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;totalCount&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">null</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;items&quot;: [&#xA;    {&#xA;      &quot;entryId&quot;: &quot;8412&quot;,&#xA;      &quot;jobGroup&quot;: &quot;reports&quot;,&#xA;      &quot;jobName&quot;: &quot;nightly-report&quot;,&#xA;      &quot;triggerGroup&quot;: &quot;reports&quot;,&#xA;      &quot;triggerName&quot;: &quot;nightly-report&quot;,&#xA;      &quot;schedulerInstanceId&quot;: &quot;node-1&quot;,&#xA;      &quot;firedAtUtc&quot;: &quot;2026-10-05T00:00:00.02&#x2B;00:00&quot;,&#xA;      &quot;duration&quot;: &quot;00:00:04.1200000&quot;,&#xA;      &quot;result&quot;: &quot;Failed&quot;,&#xA;      &quot;exceptionType&quot;: &quot;System.TimeoutException&quot;,&#xA;      &quot;exceptionMessage&quot;: &quot;The report server did not answer.&quot;&#xA;      // … and more&#xA;    }&#xA;  ],&#xA;  &quot;hasMore&quot;: false,&#xA;  &quot;totalCount&quot;: null&#xA;}">Copy</button></figure>
+<p>The newest run comes first, in <a href="/docs/4.x/http-api/conventions/#paging">pages</a>. Other useful members:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>summary</code>, <code>metrics</code></td>
+<td>What the job <a href="/docs/4.x/jobs/results/">reported</a></td>
+</tr>
+<tr>
+<td><code>retryAttempt</code>, <code>retryScheduled</code></td>
+<td>Which retry this was, and whether another follows</td>
+</tr>
+<tr>
+<td><code>dueTimeUtc</code>, <code>startDelay</code></td>
+<td>When it should have started, and how late it was</td>
+</tr>
+<tr>
+<td><code>origin</code>, <code>requestedBy</code></td>
+<td>Why it ran, and who asked</td>
+</tr>
+<tr>
+<td><code>itemCount</code>, <code>failedItemCount</code></td>
+<td>How many items it handled</td>
+</tr>
+</tbody>
+</table>
+<p><code>GET …/history/executions/{entryId}</code> adds the <code>log</code>, the <code>input</code> and the <code>items</code> of one run.</p>
+<h2 id="filter-runs">Filter runs<a class="heading-anchor" href="#filter-runs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jobContains</code>, <code>triggerContains</code></td>
+<td>Names that contain a text</td>
+</tr>
+<tr>
+<td><code>jobGroup</code> with <code>jobName</code></td>
+<td>One job (4.4 and later)</td>
+</tr>
+<tr>
+<td><code>triggerGroup</code> with <code>triggerName</code></td>
+<td>One trigger (4.6 and later)</td>
+</tr>
+<tr>
+<td><code>fireInstanceId</code></td>
+<td>One run (4.6 and later)</td>
+</tr>
+<tr>
+<td><code>results</code></td>
+<td><code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, <code>Skipped</code>. Several with commas (4.4 and later)</td>
+</tr>
+<tr>
+<td><code>failedFinally=true</code></td>
+<td>Failures with no retry to come</td>
+</tr>
+<tr>
+<td><code>failedItems=true</code></td>
+<td>Runs with a failed item (4.10 and later)</td>
+</tr>
+<tr>
+<td><code>exceptionType</code></td>
+<td>One type of exception (4.9 and later)</td>
+</tr>
+<tr>
+<td><code>firedFrom</code>, <code>firedBefore</code></td>
+<td>A period (4.4 and later)</td>
+</tr>
+<tr>
+<td><code>origin</code></td>
+<td><code>Schedule</code>, <code>Manual</code> or <code>Backfill</code> (4.9 and later)</td>
+</tr>
+<tr>
+<td><code>includeBackfills=true</code></td>
+<td>With <code>triggerGroup</code> and <code>triggerName</code>: also the backfills of that trigger (4.9 and later)</td>
+</tr>
+<tr>
+<td><code>schedulerInstanceId</code></td>
+<td>One node</td>
+</tr>
+</tbody>
+</table>
+<p>Send both halves of a key. One without the other is a <code>400</code>.</p>
+<h2 id="find-failing-jobs">Find failing jobs<a class="heading-anchor" href="#find-failing-jobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>GET …/history/job-status?failing=true</code> has one row for each job whose last run failed with no retry to come (4.4 and later):</p>
+<figure class="code code-code" data-language="jsonc"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;job&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: { </span><span style="--0:#005CC5;--1:#79B8FF">&quot;name&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;nightly-report&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">&quot;group&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;reports&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;lastResult&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Failed&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;lastFiredAtUtc&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;2026-10-05T00:00:00.02+00:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;lastSucceededAtUtc&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;2026-10-02T00:00:00.01+00:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;lastFailureMessage&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;The report server did not answer.&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;consecutiveFailures&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;runCount&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">214</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;failureCount&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">5</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#616972;--1:#99A0A6">// … and more</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;job&quot;: { &quot;name&quot;: &quot;nightly-report&quot;, &quot;group&quot;: &quot;reports&quot; },&#xA;  &quot;lastResult&quot;: &quot;Failed&quot;,&#xA;  &quot;lastFiredAtUtc&quot;: &quot;2026-10-05T00:00:00.02&#x2B;00:00&quot;,&#xA;  &quot;lastSucceededAtUtc&quot;: &quot;2026-10-02T00:00:00.01&#x2B;00:00&quot;,&#xA;  &quot;lastFailureMessage&quot;: &quot;The report server did not answer.&quot;,&#xA;  &quot;consecutiveFailures&quot;: 3,&#xA;  &quot;runCount&quot;: 214,&#xA;  &quot;failureCount&quot;: 5&#xA;  // … and more&#xA;}">Copy</button></figure>
+<ul>
+<li><code>…/history/job-status/{group}/{name}</code> reads one job. <code>404</code> means that it has no recorded run.</li>
+<li><code>POST …/history/job-status/fetch</code> with <code>{ &quot;jobs&quot;: [ … ] }</code> reads up to 1000.</li>
+<li><code>…/history/trigger-status</code> answers the same for triggers (4.9 and later). It takes <code>{ &quot;triggers&quot;: [ … ] }</code>.</li>
+</ul>
+<h2 id="jobs-that-need-attention">Jobs that need attention<a class="heading-anchor" href="#jobs-that-need-attention"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>GET …/jobs/health</code> lists only the jobs with a problem, the worst first (4.10 and later). Each has a <code>status</code> and its <code>reasons</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>kind</code> of a reason</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Failing</code></td>
+<td>The last runs failed</td>
+</tr>
+<tr>
+<td><code>TriggerInError</code></td>
+<td>A trigger is in the error state and does not fire</td>
+</tr>
+<tr>
+<td><code>NoSuccessWithin</code></td>
+<td>No success in the time you set for the job</td>
+</tr>
+</tbody>
+</table>
+<p><code>POST …/jobs/health/fetch</code> with <code>{ &quot;jobs&quot;: [ … ], &quot;includeHealthy&quot;: true }</code> checks up to 1000 jobs you name. <a href="/docs/4.x/operations/job-health/">Job health</a> shows how to set the rules.</p>
+<h2 id="count-and-time-runs">Count and time runs<a class="heading-anchor" href="#count-and-time-runs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>GET …/history/statistics?firedFrom=2026-10-01T00:00:00Z&amp;bucket=1.00:00:00</code> answers one bucket per day (4.4 and later). Each has <code>startUtc</code>, <code>runCount</code>, a count for each result, and <code>p50Duration</code>, <code>p95Duration</code> and <code>maxDuration</code>.</p>
+<ul>
+<li><code>bucket</code> is one hour by default and at least one minute.</li>
+<li><code>jobGroup</code> alone counts a whole group. Add <code>jobName</code> for one job.</li>
+<li>A bucket without runs is left out. Draw it as zero.</li>
+</ul>
+<h2 id="misfires">Misfires<a class="heading-anchor" href="#misfires"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>GET …/history/misfires</code> lists fire times that were missed, or skipped because the last run was still going. Add <code>?reasons=Vetoed</code> to see the runs a listener vetoed.</p>
+<p><code>GET …/history/misfires/count?since=2026-10-05T00:00:00Z</code> counts the missed ones only. <code>since</code> is required.</p>
+<h2 id="the-log-of-a-running-job">The log of a running job<a class="heading-anchor" href="#the-log-of-a-running-job"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>GET …/jobs/fire-instances/{fireInstanceId}/log</code> reads what a job has logged so far (4.9 and later). Turn on <code>UseExecutionLogCapture()</code> first. The id comes from <code>…/jobs/fire-instances</code>.</p>
+<figure class="code code-code" data-language="json"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;status&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Running&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;schedulerInstanceId&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;node-1&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;entries&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: [</span><span style="--0:#032F62;--1:#9ECBFF">&quot;Read 400 rows&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Read 800 rows&quot;</span><span style="--0:#24292E;--1:#E1E4E8">],</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;next&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;missed&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;hasMore&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">false</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;status&quot;: &quot;Running&quot;,&#xA;  &quot;schedulerInstanceId&quot;: &quot;node-1&quot;,&#xA;  &quot;entries&quot;: [&quot;Read 400 rows&quot;, &quot;Read 800 rows&quot;],&#xA;  &quot;next&quot;: 2,&#xA;  &quot;missed&quot;: 0,&#xA;  &quot;hasMore&quot;: false&#xA;}">Copy</button></figure>
+<p>To follow the log, send <code>next</code> back as <code>?after=2</code>. If <code>hasMore</code> is <code>true</code>, ask again at once. <code>missed</code> counts lines that were dropped before you read them. One answer has up to 500 lines (<code>take</code>, at most 1000) and 64 KB.</p>
+<table>
+<thead>
+<tr>
+<th><code>status</code></th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Running</code></td>
+<td>Ask again for more</td>
+</tr>
+<tr>
+<td><code>NotCaptured</code></td>
+<td>The job runs, but its log is not captured</td>
+</tr>
+<tr>
+<td><code>NotRunning</code></td>
+<td>The run ended. Read the log from the history</td>
+</tr>
+<tr>
+<td><code>Unreachable</code></td>
+<td>The job runs on another node. Ask the node in <code>schedulerInstanceId</code></td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="A log can hold secrets" class="aside aside--caution"><p class="aside__title" aria-hidden="true">A log can hold secrets</p>
+<div class="aside__content">
+<p>Everyone who may read the scheduler can read the logs and inputs of its jobs.</p>
+</div>
+</aside>
+<h2 id="when-history-is-not-there">When history is not there<a class="heading-anchor" href="#when-history-is-not-there"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A history store of your own may not support statuses, statistics or a newer filter. Those requests then answer <code>501</code>.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a>: hear about runs as they happen</li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a>: what is kept, and for how long</li>
+<li><a href="/docs/4.x/http-api/routes/#history">Routes</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/http-api/jobs-and-triggers/"><span>Previous</span> Change jobs and triggers</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/http-api/events/"><span>Next</span> Event stream</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#list-runs">List runs</a></li><li><a href="#filter-runs">Filter runs</a></li><li><a href="#find-failing-jobs">Find failing jobs</a></li><li><a href="#jobs-that-need-attention">Jobs that need attention</a></li><li><a href="#count-and-time-runs">Count and time runs</a></li><li><a href="#misfires">Misfires</a></li><li><a href="#the-log-of-a-running-job">The log of a running job</a></li><li><a href="#when-history-is-not-there">When history is not there</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write a job store | Quartz.NET</title>
+  <meta name="description" content="Keep jobs and triggers in a system of your own, or add behavior to a built-in store.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/extend/job-store/">
+
+
+  <meta property="og:title" content="Write a job store">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Keep jobs and triggers in a system of your own, or add behavior to a built-in store.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/extend/job-store/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/" aria-current="page">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Extend</li>
+    <li><span aria-current="page">Write a job store</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Write a job store</h1>
+        
+<p class="lede">Keep jobs and triggers in a system of your own, or add behavior to a built-in store.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#decorate-a-store">Decorate a store</a><ul><li><a href="#narrow">Narrow what a server picks up</a></li></ul></li><li><a href="#implement-ijobstore">Implement IJobStore</a></li><li><a href="#lifecycle">Start and stop</a></li><li><a href="#firing">The path of a run</a></li><li><a href="#state">Report the state of a trigger</a></li><li><a href="#signal">Tell the scheduler what happened</a></li><li><a href="#queries">Answer queries</a></li><li><a href="#rebuild">Create jobs and triggers again</a></li><li><a href="#optional">Members worth replacing</a></li><li><a href="#test">Test it</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>You rarely need a whole store. Look here first:</p>
+<table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add logging, metrics, rules or test failures</td>
+<td><a href="#decorate-a-store">Decorate a store</a></td>
+</tr>
+<tr>
+<td>Use a relational database that Quartz has no support for</td>
+<td><a href="/docs/4.x/extend/database/">Write a driver delegate</a></td>
+</tr>
+<tr>
+<td>Use your own transactions with the database store</td>
+<td><a href="/docs/4.x/stores/transactions/">Enlist them</a></td>
+</tr>
+<tr>
+<td>Decide which database errors are worth a retry</td>
+<td>Set <code>AdoJobStoreOptions.IsTransient</code></td>
+</tr>
+<tr>
+<td>Keep jobs in a document database, a key-value store or a service</td>
+<td><a href="#implement-ijobstore">Implement <code>IJobStore</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="decorate-a-store">Decorate a store<a class="heading-anchor" href="#decorate-a-store"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Derive from <code>DelegatingJobStore</code> and override what you need. This one measures how long the store takes to find work:</p>
+<!-- snippet: sample_extend_job_store_decorator -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MeteredJobStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IJobStore</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">inner</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">IMeterFactory</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">meters</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#6F42C1;--1:#B392F0">DelegatingJobStore</span><span style="--0:#24292E;--1:#E1E4E8">(inner)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Histogram</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#BF3441;--1:#F97583">double</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">duration</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> meters</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;MyApp.Quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">CreateHistogram</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#BF3441;--1:#F97583">double</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;myapp.quartz.acquire.duration&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;s&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">override</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">TriggerAcquisitionResult</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">AcquireNextTriggersAndFireDue</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">TriggerAcquisitionRequest</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">request</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">long</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">start</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> Stopwatch.</span><span style="--0:#6F42C1;--1:#B392F0">GetTimestamp</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">try</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> InnerJobStore.</span><span style="--0:#6F42C1;--1:#B392F0">AcquireNextTriggersAndFireDue</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">request, cancellationToken);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">finally</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">duration.</span><span style="--0:#6F42C1;--1:#B392F0">Record</span><span style="--0:#24292E;--1:#E1E4E8">(Stopwatch.</span><span style="--0:#6F42C1;--1:#B392F0">GetElapsedTime</span><span style="--0:#24292E;--1:#E1E4E8">(start).TotalSeconds);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed class MeteredJobStore(IJobStore inner, IMeterFactory meters)&#xA;    : DelegatingJobStore(inner)&#xA;{&#xA;    private readonly Histogram&lt;double&gt; duration = meters&#xA;        .Create(&quot;MyApp.Quartz&quot;)&#xA;        .CreateHistogram&lt;double&gt;(&quot;myapp.quartz.acquire.duration&quot;, &quot;s&quot;);&#xA;&#xA;    public override async ValueTask&lt;TriggerAcquisitionResult&gt; AcquireNextTriggersAndFireDue(&#xA;        TriggerAcquisitionRequest request,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        long start = Stopwatch.GetTimestamp();&#xA;        try&#xA;        {&#xA;            return await InnerJobStore.AcquireNextTriggersAndFireDue(&#xA;                request, cancellationToken);&#xA;        }&#xA;        finally&#xA;        {&#xA;            duration.Record(Stopwatch.GetElapsedTime(start).TotalSeconds);&#xA;        }&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<!-- snippet: sample_extend_job_store_register_decorator -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UseJobStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">services</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MeteredJobStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">ActivatorUtilities.</span><span style="--0:#6F42C1;--1:#B392F0">CreateInstance</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">RAMJobStore</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(services),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">services.</span><span style="--0:#6F42C1;--1:#B392F0">GetRequiredService</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IMeterFactory</span><span style="--0:#24292E;--1:#E1E4E8">&gt;())));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UseJobStore(services =&gt; new MeteredJobStore(&#xA;    ActivatorUtilities.CreateInstance&lt;RAMJobStore&gt;(services),&#xA;    services.GetRequiredService&lt;IMeterFactory&gt;())));">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>InnerJobStore</code> is the store you wrap. The built-in database stores are internal, so you can wrap only <code>RAMJobStore</code> or a store of your own this way.</p>
+<aside aria-label="AcquireNextTriggersAndFireDue is not forwarded" class="aside aside--caution"><p class="aside__title" aria-hidden="true">AcquireNextTriggersAndFireDue is not forwarded</p>
+<div class="aside__content">
+<p>All members go to the inner store, except this one. It calls your own <code>AcquireNextTriggers</code>, so an override of that always works, but every round then costs a second step in the store. Forward it yourself, as the sample does, to keep the single step.</p>
+</div>
+</aside>
+<h3 id="narrow">Narrow what a server picks up<a class="heading-anchor" href="#narrow"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>The request is a record. Change it before you pass it on, for example to keep heavy reports away during maintenance:</p>
+<!-- snippet: sample_extend_job_store_exclude -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MaintenanceJobStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IJobStore</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">inner</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">IMaintenanceWindow</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">window</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#6F42C1;--1:#B392F0">DelegatingJobStore</span><span style="--0:#24292E;--1:#E1E4E8">(inner)</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#616972;--1:#99A0A6">// &quot;Namespace.TypeName, AssemblyName&quot;, as the store keeps it</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">reports</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">JobType</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">typeof</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">ReportingJob</span><span style="--0:#24292E;--1:#E1E4E8">)).FullName;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">override</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">TriggerAcquisitionResult</span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span style="--0:#6F42C1;--1:#B392F0">AcquireNextTriggersAndFireDue</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">TriggerAcquisitionRequest</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">request</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (window.IsOpen)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">request </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> request </span><span style="--0:#BF3441;--1:#F97583">with</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">ExcludedJobTypeNames </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> [</span><span style="--0:#BF3441;--1:#F97583">..</span><span style="--0:#24292E;--1:#E1E4E8"> request.ExcludedJobTypeNames </span><span style="--0:#BF3441;--1:#F97583">??</span><span style="--0:#24292E;--1:#E1E4E8"> [], reports]</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">};</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> InnerJobStore.</span><span style="--0:#6F42C1;--1:#B392F0">AcquireNextTriggersAndFireDue</span><span style="--0:#24292E;--1:#E1E4E8">(request, cancellationToken);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed class MaintenanceJobStore(IJobStore inner, IMaintenanceWindow window)&#xA;    : DelegatingJobStore(inner)&#xA;{&#xA;    // &quot;Namespace.TypeName, AssemblyName&quot;, as the store keeps it&#xA;    private static readonly string reports = new JobType(typeof(ReportingJob)).FullName;&#xA;&#xA;    public override ValueTask&lt;TriggerAcquisitionResult&gt; AcquireNextTriggersAndFireDue(&#xA;        TriggerAcquisitionRequest request,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        if (window.IsOpen)&#xA;        {&#xA;            request = request with&#xA;            {&#xA;                ExcludedJobTypeNames = [.. request.ExcludedJobTypeNames ?? [], reports]&#xA;            };&#xA;        }&#xA;&#xA;        return InnerJobStore.AcquireNextTriggersAndFireDue(request, cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<ul>
+<li><strong>The rule is asked every round</strong>, so it can change while the app runs.</li>
+<li><strong>Use <code>JobType.FullName</code>.</strong> <code>Type.FullName</code> lacks the assembly and never matches. The comparison is exact, so rows that an older Quartz wrote in another spelling do not match either.</li>
+<li><strong>At most 1000 types</strong> can be excluded.</li>
+<li><strong><code>MaxCount</code> may only go down.</strong> A higher number makes the store pick up triggers and give them back.</li>
+</ul>
+<h2 id="implement-ijobstore">Implement IJobStore<a class="heading-anchor" href="#implement-ijobstore"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Register the store <em>instead of</em> <code>UseInMemoryStore</code> or <code>UsePersistentStore</code>. The first one wins:</p>
+<!-- snippet: sample_extend_job_store_register -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UseJobStore</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">DocumentJobStore</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">DocumentStoreOptions</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> options.Collection </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;schedules&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UseJobStore&lt;DocumentJobStore, DocumentStoreOptions&gt;(&#xA;    options =&gt; options.Collection = &quot;schedules&quot;));">Copy</button></figure>
+<!-- endSnippet -->
+<p>The container creates it, once for each scheduler. In the constructor, ask for what you need:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IOptions&lt;DocumentStoreOptions&gt;</code></td>
+<td>The settings from <code>UseJobStore</code>. In a trimmed app, the class needs a public constructor without parameters</td>
+</tr>
+<tr>
+<td><code>ISchedulerSignaler</code></td>
+<td>Telling the scheduler <a href="#signal">what happened</a></td>
+</tr>
+<tr>
+<td><code>TimeProvider</code></td>
+<td>The time. Never read the clock yourself</td>
+</tr>
+<tr>
+<td><code>ITypeLoader</code></td>
+<td>Turning a stored type name into a type</td>
+</tr>
+</tbody>
+</table>
+<p>The members without a default implementation are required. The defaults of the others work, and the next sections say which are worth replacing.</p>
+<h2 id="lifecycle">Start and stop<a class="heading-anchor" href="#lifecycle"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Called</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Initialize</code></td>
+<td>Once, before the plugins. Gives you the name of the scheduler and the id of this server</td>
+</tr>
+<tr>
+<td><code>SchedulerStarted</code></td>
+<td>On the first start. Again on the next start if it threw</td>
+</tr>
+<tr>
+<td><code>SchedulerPaused</code></td>
+<td>On standby, and when a shutdown begins</td>
+</tr>
+<tr>
+<td><code>SchedulerResumed</code></td>
+<td>On a start after standby</td>
+</tr>
+<tr>
+<td><code>Shutdown</code></td>
+<td>Once, always</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Keep the instance id with each run</strong>, so that you can tell which server runs what.</li>
+<li><strong>If <code>SchedulerStarted</code> throws, release what it set up</strong>, such as a timer (4.10.1 and later).</li>
+<li><strong>Pass its token on.</strong> A shutdown cancels it and waits for the method to return.</li>
+</ul>
+<h2 id="firing">The path of a run<a class="heading-anchor" href="#firing"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<figure class="diagram"><div tabindex="0" style="overflow-x:auto"><svg id="diagram-38f3ce0c" aria-labelledby="diagram-38f3ce0c-title" width="938.11" height="206.6" viewBox="0 0 938.11 206.6" role="img" font-family="Helvetica, Arial, sans-serif"><style>:where(.diagram){margin:1.5rem 0}:where(.diagram figcaption){text-align:center}#diagram-38f3ce0c{fill:#000;stroke:none;stroke-width:1;display:block;width:100%;max-width:938.11px;height:auto;margin:0 auto;min-width:562px;--c0:#333333;--c1:#e8e8e8;--c2:0.8;--c3:#333333;--c4:#ececff;--c5:#9370db;}@media(max-width:640px){#diagram-38f3ce0c{min-width:703px}}@media(prefers-color-scheme:dark){:root:not([data-theme]) #diagram-38f3ce0c{--c0:#d3d3d3;--c1:#474949;--c2:initial;--c3:#cccccc;--c4:#1f2020;--c5:#cccccc;}}:root[data-theme=dark] #diagram-38f3ce0c{--c0:#d3d3d3;--c1:#474949;--c2:initial;--c3:#cccccc;--c4:#1f2020;--c5:#cccccc;}</style>
+<title id="diagram-38f3ce0c-title">The calls to a job store for one run</title>
+<g class="diagram" transform="translate(8 -12.52)">
+<g class="clusters">
+</g>
+<g class="edges">
+<g class="edge solid">
+<path d="M192.63,73.12 L209.95,66.62 C227.27,60.12 261.91,47.12 307.11,40.62 C352.31,34.12 408.07,34.12 456.85,34.12 C505.63,34.12 547.44,34.12 577.95,43.06 C608.46,52 627.68,69.89 637.29,78.83 L646.9,87.77" fill="none" stroke="var(--c0)" class="edge-path"/>
+<path d="M652.76,93.22 L649.63,84.84 L644.18,90.7 Z" fill="var(--c0)" class="marker"/>
+</g>
+<g class="edge solid">
+<path d="M174.32,131.52 L194.69,141.52 C215.06,151.52 255.8,171.52 292.43,181.52 C329.07,191.52 361.59,191.52 377.85,191.52 L394.11,191.52" fill="none" stroke="var(--c0)" class="edge-path"/>
+<path d="M402.11,191.52 L394.11,187.52 L394.11,195.52 Z" fill="var(--c0)" class="marker"/>
+</g>
+<g class="edge solid">
+<path d="M229.66,102.32 L240.81,102.32 C251.96,102.32 274.25,102.32 295.21,102.32 C316.17,102.32 335.8,102.32 345.61,102.32 L355.42,102.32" fill="none" stroke="var(--c0)" class="edge-path"/>
+<path d="M363.42,102.32 L355.42,98.32 L355.42,106.32 Z" fill="var(--c0)" class="marker"/>
+</g>
+<g class="edge solid">
+<path d="M525.55,191.52 L536.17,191.52 C546.78,191.52 568.01,191.52 588.24,182.58 C608.46,173.64 627.68,155.75 637.29,146.81 L646.9,137.87" fill="none" stroke="var(--c0)" class="edge-path"/>
+<path d="M652.76,132.42 L644.18,134.94 L649.63,140.8 Z" fill="var(--c0)" class="marker"/>
+</g>
+<g class="edge solid">
+<path d="M733.41,112.82 L737.57,112.82 C741.74,112.82 750.07,112.82 757.07,112.82 C764.07,112.82 769.74,112.82 772.57,112.82 L775.41,112.82" fill="none" stroke="var(--c0)" class="edge-path"/>
+<path d="M783.41,112.82 L775.41,108.82 L775.41,116.82 Z" fill="var(--c0)" class="marker"/>
+</g>
+</g>
+<g class="edge-labels">
+<g class="edge-label">
+<rect x="429.71" y="20.52" width="68.24" height="27.2" fill="var(--c1)" fill-opacity="var(--c2)"/>
+<text x="463.83" y="38.21" text-anchor="middle" font-size="16" fill="var(--c3)">due now</text>
+</g>
+<g class="edge-label">
+<rect x="259.63" y="177.92" width="73.82" height="27.2" fill="var(--c1)" fill-opacity="var(--c2)"/>
+<text x="296.54" y="195.61" text-anchor="middle" font-size="16" fill="var(--c3)">due soon</text>
+</g>
+<g class="edge-label">
+<rect x="254.66" y="88.72" width="83.76" height="27.2" fill="var(--c1)" fill-opacity="var(--c2)"/>
+<text x="296.54" y="106.41" text-anchor="middle" font-size="16" fill="var(--c3)">given back</text>
+</g>
+</g>
+<g class="nodes">
+<g class="node" data-id="A">
+<g transform="translate(114.83 102.32)">
+<path d="M-114.83,-29.2 L114.83,-29.2 L114.83,29.2 L-114.83,29.2 Z" fill="var(--c4)" stroke="var(--c5)"/>
+</g>
+<text x="114.83" y="96.81" text-anchor="middle" font-size="16" fill="var(--c3)">AcquireNextTriggersAndFire</text>
+<text x="114.83" y="116.01" text-anchor="middle" font-size="16" fill="var(--c3)">Due</text>
+</g>
+<g class="node" data-id="R">
+<g transform="translate(673.82 112.82)">
+<path d="M-59.58,-19.6 L59.58,-19.6 L59.58,19.6 L-59.58,19.6 Z" fill="var(--c4)" stroke="var(--c5)"/>
+</g>
+<text x="673.82" y="116.91" text-anchor="middle" font-size="16" fill="var(--c3)">The job runs</text>
+</g>
+<g class="node" data-id="F">
+<g transform="translate(463.83 191.52)">
+<path d="M-61.72,-19.6 L61.72,-19.6 L61.72,19.6 L-61.72,19.6 Z" fill="var(--c4)" stroke="var(--c5)"/>
+</g>
+<text x="463.83" y="195.61" text-anchor="middle" font-size="16" fill="var(--c3)">TriggersFired</text>
+</g>
+<g class="node" data-id="L">
+<g transform="translate(463.83 102.32)">
+<path d="M-100.41,-19.6 L100.41,-19.6 L100.41,19.6 L-100.41,19.6 Z" fill="var(--c4)" stroke="var(--c5)"/>
+</g>
+<text x="463.83" y="106.41" text-anchor="middle" font-size="16" fill="var(--c3)">ReleaseAcquiredTrigger</text>
+</g>
+<g class="node" data-id="C">
+<g transform="translate(852.76 112.82)">
+<path d="M-69.35,-19.6 L69.35,-19.6 L69.35,19.6 L-69.35,19.6 Z" fill="var(--c4)" stroke="var(--c5)"/>
+</g>
+<text x="852.76" y="116.91" text-anchor="middle" font-size="16" fill="var(--c3)">FiringComplete</text>
+</g>
+</g>
+</g>
+</svg>
+</div><pre class="mermaid" hidden>flowchart LR
+    accTitle: The calls to a job store for one run
+    A[AcquireNextTriggersAndFireDue] --&gt;|due now| R[The job runs]
+    A --&gt;|due soon| F[TriggersFired]
+    A --&gt;|given back| L[ReleaseAcquiredTrigger]
+    F --&gt; R
+    R --&gt; C[FiringComplete]
+</pre></figure>
+<ol>
+<li><strong><code>AcquireNextTriggersAndFireDue</code></strong> reserves the next triggers for this server. The default calls <code>AcquireNextTriggers</code> and returns all of them as <code>Pending</code>. Replace it if you can reserve and fire in one step: return the fired ones in <code>Due</code> and <code>Fired</code>, in the same order.</li>
+<li><strong><code>TriggersFired</code></strong> is called for the pending ones when their time has come. Return one result for each trigger, <em>in the same order</em>. Use <code>TriggerFiredResult.NotFired</code> if it should no longer run, and <code>Failed(exception)</code> if you could not process it.</li>
+<li><strong><code>FiringComplete</code></strong> is called at the end, even if the job never ran. Here you release the other triggers of a job with <code>[DisallowConcurrentExecution]</code>. The default calls <code>TriggeredJobComplete</code>, which does not learn how the job ended. If you support <a href="/docs/4.x/triggers/continuations/">continuations</a>, replace it.</li>
+</ol>
+<p>After <code>TriggersFired</code>, never call <code>ReleaseAcquiredTrigger</code>. It is only for triggers that did not fire.</p>
+<p><code>AcquireNextTriggers</code> must respect the whole request:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NoLaterThan</code>, <code>TimeWindow</code></td>
+<td>Return no trigger that is due later than both together</td>
+</tr>
+<tr>
+<td><code>MaxCount</code></td>
+<td>Return no more than this</td>
+</tr>
+<tr>
+<td><code>ExecutionLimits</code></td>
+<td>Respect <a href="/docs/4.x/jobs/execution-groups/">the limits</a> of each group. Limits for the cluster arrive as configured: subtract what the cluster already runs</td>
+</tr>
+<tr>
+<td><code>ExcludedJobTypeNames</code></td>
+<td>Skip these jobs before you count</td>
+</tr>
+<tr>
+<td><code>ServedExecutionGroups</code>, <code>RefusedExecutionGroups</code></td>
+<td>Return only, or never, triggers of these groups (4.6 and later)</td>
+</tr>
+</tbody>
+</table>
+<p>If acquiring fails again and again, the scheduler asks <code>GetAcquireRetryDelay</code> how long to wait. Return 20 milliseconds to 10 minutes.</p>
+<h2 id="state">Report the state of a trigger<a class="heading-anchor" href="#state"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Store a <code>StoredTriggerState</code>, and let Quartz turn it into the state that users see:</p>
+<!-- snippet: sample_extend_job_store_state -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">TriggerState</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">state</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TriggerStateResolver.</span><span style="--0:#6F42C1;--1:#B392F0">Resolve</span><span style="--0:#24292E;--1:#E1E4E8">(stored, isExecuting);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="TriggerState state = TriggerStateResolver.Resolve(stored, isExecuting);">Copy</button></figure>
+<!-- endSnippet -->
+<p>If several apply, the first of these is reported: <code>None</code>, <code>Error</code>, <code>Paused</code>, <code>Awaiting</code>, <code>Executing</code>, <code>Blocked</code>, <code>Complete</code>, <code>Normal</code>. <code>None</code> means that the trigger does not exist. To store the state as text, use <code>StoredTriggerStates.ToStoredValue</code> and <code>FromStoredValue</code>.</p>
+<h2 id="signal">Tell the scheduler what happened<a class="heading-anchor" href="#signal"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Call <code>ISchedulerSignaler</code> when:</p>
+<ul>
+<li>a trigger misfired, was skipped, went to the <code>Error</code> state or will never fire again</li>
+<li>you deleted a job because its last trigger is gone</li>
+<li>the schedule changed, so the scheduler must look again: <code>SignalSchedulingChange</code></li>
+<li>something failed in the background: <code>NotifySchedulerListenersError</code></li>
+</ul>
+<p>Do it after you have released your locks. Otherwise a listener that calls the scheduler can block your store.</p>
+<h2 id="queries">Answer queries<a class="heading-anchor" href="#queries"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong>Sort by group, then by name</strong>, comparing characters by value (<code>StringComparer.Ordinal</code>). For runs, the fire instance id comes third.</li>
+<li><strong><code>HasMore</code> must be exact.</strong> Read one row more than <code>Take</code>.</li>
+<li><strong>Fill <code>TotalCount</code> only when asked.</strong> With <code>Take = 0</code>, return only the count.</li>
+<li><strong>Do not load job data for a list.</strong></li>
+<li><strong><code>FireInstance.JobKey</code> is <code>null</code></strong> while a trigger is only reserved.</li>
+<li><strong><code>QueryClusterNodes</code> returns this server first</strong>, and marks only this one with <code>IsCurrentNode</code>. A store without a cluster returns only this one, as <code>Alive</code> and without check-in times. A cluster also lists its dead servers, and decides about them as its failover does.</li>
+</ul>
+<h2 id="rebuild">Create jobs and triggers again<a class="heading-anchor" href="#rebuild"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Build jobs with <code>JobBuilder</code>. Create triggers with the classes in <code>Quartz.Impl.Triggers</code>, such as <code>CronTriggerImpl</code>. A <a href="/docs/4.x/extend/trigger-type/">trigger class of your own</a> needs a serializer.</p>
+<h2 id="optional">Members worth replacing<a class="heading-anchor" href="#optional"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The defaults are correct, but slower or with gaps:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>The default</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PauseJobs</code>, <code>ResumeTriggers</code>, <code>DeleteJobs</code> and others for many keys</td>
+<td>One call for each key</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td><code>StoreTrigger</code> with a <code>TriggerConflict</code></td>
+<td>Looks, then stores. Another server can act in between</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td><code>SupportsStoringPaused</code></td>
+<td><code>false</code>: stores the trigger, then pauses it. It can run in between</td>
+<td>4.4</td>
+</tr>
+<tr>
+<td><code>PauseTriggerWith</code>, <code>GetTriggerPause</code> and the others with <code>PauseDetails</code> or <code>PauseInfo</code></td>
+<td>Pauses, but drops the <a href="/docs/4.x/triggers/pause/">reason</a></td>
+<td>4.3</td>
+</tr>
+<tr>
+<td><code>ReplaceTriggerWith</code></td>
+<td>Replaces, then pauses again. It can run in between, and the pause gets a new date</td>
+<td>4.11</td>
+</tr>
+<tr>
+<td><code>UpdateFireInstanceProgress</code></td>
+<td>Drops the <a href="/docs/4.x/jobs/progress/">progress</a> of jobs</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td><code>RequestInterrupt</code>, <code>GetInterruptRequests</code></td>
+<td>Cannot stop a job on another server</td>
+<td>4.6</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Paused triggers:</strong> if you return <code>true</code> for <code>SupportsStoringPaused</code>, store the trigger, its paused state and the reason in one operation.</li>
+<li><strong>Interrupts:</strong> <code>RequestInterrupt</code> is called only if <code>Clustered</code> is <code>true</code>. The scheduler does not ask a store of your own for <code>GetInterruptRequests</code>. To stop jobs on another server, you must deliver the request yourself.</li>
+</ul>
+<p><code>Clustered</code> and <code>SupportsPersistence</code> state facts about your store. They are not settings.</p>
+<h2 id="test">Test it<a class="heading-anchor" href="#test"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li>Run a real scheduler on your store and check the results through <code>IScheduler</code>. Only this tests the order of the calls.</li>
+<li>Test sorting, <code>HasMore</code> and <code>Take = 0</code> on the store alone.</li>
+<li>Wrap your store in a <code>DelegatingJobStore</code> that throws, to test failures.</li>
+</ul>
+<p><a href="/docs/4.x/jobs/testing/">Test jobs and schedules</a> shows how to control the time.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/extend/plugins/"><span>Previous</span> Write a plugin</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/extend/history-store/"><span>Next</span> Write a history store</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#decorate-a-store">Decorate a store</a><ul><li><a href="#narrow">Narrow what a server picks up</a></li></ul></li><li><a href="#implement-ijobstore">Implement IJobStore</a></li><li><a href="#lifecycle">Start and stop</a></li><li><a href="#firing">The path of a run</a></li><li><a href="#state">Report the state of a trigger</a></li><li><a href="#signal">Tell the scheduler what happened</a></li><li><a href="#queries">Answer queries</a></li><li><a href="#rebuild">Create jobs and triggers again</a></li><li><a href="#optional">Members worth replacing</a></li><li><a href="#test">Test it</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

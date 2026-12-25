@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuartzInstrumentation.Instruments class | Quartz.NET</title>
+  <meta name="description" content="The names of the instruments a scheduler publishes on QuartzInstrumentation.MeterName.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/">
+
+
+  <meta property="og:title" content="QuartzInstrumentation.Instruments class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="The names of the instruments a scheduler publishes on QuartzInstrumentation.MeterName.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a>
+          <ul><li><a href="/docs/4.x/api/quartz.diagnostics.activitytags/">ActivityTags</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.logprovider/">LogProvider</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.operationname/">OperationName</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.operationname.job/">OperationName.Job</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/">OperationName.JobStore</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation/">QuartzInstrumentation</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/" aria-current="page">QuartzInstrumentation.Instruments</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz.diagnostics/">Quartz.Diagnostics</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation/">QuartzInstrumentation</a>
+</nav>
+<h1 id="quartzinstrumentationinstruments-class">QuartzInstrumentation.Instruments class<a class="heading-anchor" href="#quartzinstrumentationinstruments-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">The names of the instruments a scheduler publishes on <a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation/#metername"><code>QuartzInstrumentation.MeterName</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">class</span> <span class="api-name">Instruments</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.Diagnostics</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>QuartzInstrumentation.Instruments</code></dd>
+</dl>
+
+
+
+<h2 id="api-remarks">Remarks<a class="heading-anchor" href="#api-remarks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The metric counterpart of <a href="/docs/4.x/api/quartz.diagnostics.operationname/"><code>OperationName</code></a>, and here for the same reason: a dashboard, an alert rule or a metrics view matches on these strings, so they are a contract and a rename of one is a breaking change for everybody watching. They were literals inside the meter, which left an integrator copying them out of the documentation and unable to hold a dashboard to them.</p><p>The meter builds its instruments from these constants, and a test asserts that every instrument it creates is named by one and every one of these names an instrument, so the two cannot drift. What each instrument measures, in what unit and under which tags, is in the <a href="https://www.quartz-scheduler.net/docs/4.x/operations/telemetry/">OpenTelemetry integration</a> page.</p><h2 id="api-fields">Fields<a class="heading-anchor" href="#api-fields"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#clustercheckinduration"><code>ClusterCheckinDuration</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.cluster.checkin.duration&quot;</code></td>
+      <td>How long a cluster check-in took — a histogram, seconds.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#clusterrecoverytrigger"><code>ClusterRecoveryTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.cluster.recovery.trigger&quot;</code></td>
+      <td>Fired triggers recovered from a failed cluster node — a counter, <code>{trigger}</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#jobexecutionactive"><code>JobExecutionActive</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.job.execution.active&quot;</code></td>
+      <td>Jobs running right now — an up-down counter, <code>{job}</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#jobexecutionduration"><code>JobExecutionDuration</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.job.execution.duration&quot;</code></td>
+      <td>How long a job took — a histogram, seconds. Its count is the number of executions and its <code>error.type</code> subset the number of failures.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#jobexecutionstartdelay"><code>JobExecutionStartDelay</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.job.execution.start_delay&quot;</code></td>
+      <td>How late a firing&#39;s job started against the time its attempt was due — a histogram, seconds, never negative.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#jobstorelockwaitduration"><code>JobStoreLockWaitDuration</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.jobstore.lock.wait.duration&quot;</code></td>
+      <td>How long a job store lock took to acquire — a histogram, seconds, tagged by lock.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#jobstoreoperationduration"><code>JobStoreOperationDuration</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.jobstore.operation.duration&quot;</code></td>
+      <td>How long one round trip to the job store took — a histogram, seconds, tagged by operation.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#triggeracquired"><code>TriggerAcquired</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.acquired&quot;</code></td>
+      <td>Triggers acquired for firing — a counter, <code>{trigger}</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#triggeracquisitionduration"><code>TriggerAcquisitionDuration</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.acquisition.duration&quot;</code></td>
+      <td>How long one round of the scheduling loop&#39;s acquisition took — a histogram, seconds.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#triggerdue"><code>TriggerDue</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.due&quot;</code></td>
+      <td>Waiting triggers whose fire time has passed — a gauge, <code>{trigger}</code>, from the ADO.NET store. Aggregate across nodes with <code>max</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#triggerdueage"><code>TriggerDueAge</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.due.age&quot;</code></td>
+      <td>Time since the earliest fire time among those triggers — a gauge, seconds, from the ADO.NET store. Aggregate across nodes with <code>max</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#triggermisfire"><code>TriggerMisfire</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.misfire&quot;</code></td>
+      <td>Trigger misfires the scheduler was notified of — a counter, <code>{trigger}</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#triggerretriesexhausted"><code>TriggerRetriesExhausted</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.retries_exhausted&quot;</code></td>
+      <td>Failed occurrences whose retries ran out — a counter, <code>{trigger}</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/#triggerretry"><code>TriggerRetry</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;quartz.trigger.retry&quot;</code></td>
+      <td>Retries the scheduler scheduled after a job failed — a counter, <code>{trigger}</code>.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="clustercheckinduration">ClusterCheckinDuration<a class="heading-anchor" href="#clustercheckinduration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">How long a cluster check-in took — a histogram, seconds.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ClusterCheckinDuration</span> = <span class="api-literal">&quot;quartz.cluster.checkin.duration&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="clusterrecoverytrigger">ClusterRecoveryTrigger<a class="heading-anchor" href="#clusterrecoverytrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Fired triggers recovered from a failed cluster node — a counter, <code>{trigger}</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ClusterRecoveryTrigger</span> = <span class="api-literal">&quot;quartz.cluster.recovery.trigger&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobexecutionactive">JobExecutionActive<a class="heading-anchor" href="#jobexecutionactive"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Jobs running right now — an up-down counter, <code>{job}</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobExecutionActive</span> = <span class="api-literal">&quot;quartz.job.execution.active&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobexecutionduration">JobExecutionDuration<a class="heading-anchor" href="#jobexecutionduration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">How long a job took — a histogram, seconds. Its count is the number of executions and its <code>error.type</code> subset the number of failures.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobExecutionDuration</span> = <span class="api-literal">&quot;quartz.job.execution.duration&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobexecutionstartdelay">JobExecutionStartDelay<a class="heading-anchor" href="#jobexecutionstartdelay"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">How late a firing&#39;s job started against the time its attempt was due — a histogram, seconds, never negative.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobExecutionStartDelay</span> = <span class="api-literal">&quot;quartz.job.execution.start_delay&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobstorelockwaitduration">JobStoreLockWaitDuration<a class="heading-anchor" href="#jobstorelockwaitduration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">How long a job store lock took to acquire — a histogram, seconds, tagged by lock.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobStoreLockWaitDuration</span> = <span class="api-literal">&quot;quartz.jobstore.lock.wait.duration&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobstoreoperationduration">JobStoreOperationDuration<a class="heading-anchor" href="#jobstoreoperationduration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">How long one round trip to the job store took — a histogram, seconds, tagged by operation.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobStoreOperationDuration</span> = <span class="api-literal">&quot;quartz.jobstore.operation.duration&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggeracquired">TriggerAcquired<a class="heading-anchor" href="#triggeracquired"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Triggers acquired for firing — a counter, <code>{trigger}</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerAcquired</span> = <span class="api-literal">&quot;quartz.trigger.acquired&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggeracquisitionduration">TriggerAcquisitionDuration<a class="heading-anchor" href="#triggeracquisitionduration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">How long one round of the scheduling loop&#39;s acquisition took — a histogram, seconds.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerAcquisitionDuration</span> = <span class="api-literal">&quot;quartz.trigger.acquisition.duration&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggerdue">TriggerDue<a class="heading-anchor" href="#triggerdue"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Waiting triggers whose fire time has passed — a gauge, <code>{trigger}</code>, from the ADO.NET store. Aggregate across nodes with <code>max</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerDue</span> = <span class="api-literal">&quot;quartz.trigger.due&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggerdueage">TriggerDueAge<a class="heading-anchor" href="#triggerdueage"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Time since the earliest fire time among those triggers — a gauge, seconds, from the ADO.NET store. Aggregate across nodes with <code>max</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerDueAge</span> = <span class="api-literal">&quot;quartz.trigger.due.age&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggermisfire">TriggerMisfire<a class="heading-anchor" href="#triggermisfire"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Trigger misfires the scheduler was notified of — a counter, <code>{trigger}</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerMisfire</span> = <span class="api-literal">&quot;quartz.trigger.misfire&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggerretriesexhausted">TriggerRetriesExhausted<a class="heading-anchor" href="#triggerretriesexhausted"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Failed occurrences whose retries ran out — a counter, <code>{trigger}</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerRetriesExhausted</span> = <span class="api-literal">&quot;quartz.trigger.retries_exhausted&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggerretry">TriggerRetry<a class="heading-anchor" href="#triggerretry"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Retries the scheduler scheduled after a job failed — a counter, <code>{trigger}</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerRetry</span> = <span class="api-literal">&quot;quartz.trigger.retry&quot;</span></code></pre>
+
+
+
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-remarks">Remarks</a></li><li><a href="#api-fields">Fields</a><ul><li><a href="#clustercheckinduration">ClusterCheckinDuration</a></li><li><a href="#clusterrecoverytrigger">ClusterRecoveryTrigger</a></li><li><a href="#jobexecutionactive">JobExecutionActive</a></li><li><a href="#jobexecutionduration">JobExecutionDuration</a></li><li><a href="#jobexecutionstartdelay">JobExecutionStartDelay</a></li><li><a href="#jobstorelockwaitduration">JobStoreLockWaitDuration</a></li><li><a href="#jobstoreoperationduration">JobStoreOperationDuration</a></li><li><a href="#triggeracquired">TriggerAcquired</a></li><li><a href="#triggeracquisitionduration">TriggerAcquisitionDuration</a></li><li><a href="#triggerdue">TriggerDue</a></li><li><a href="#triggerdueage">TriggerDueAge</a></li><li><a href="#triggermisfire">TriggerMisfire</a></li><li><a href="#triggerretriesexhausted">TriggerRetriesExhausted</a></li><li><a href="#triggerretry">TriggerRetry</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

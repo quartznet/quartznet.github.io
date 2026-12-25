@@ -1,0 +1,215 @@
+# Quartz.NET
+
+> Quartz.NET is an open source job scheduler for .NET: cron, calendar and interval schedules, retries, misfire handling, job stores in memory or in a database, clustering, a dashboard, and an HTTP API.
+
+Which version to read: Quartz.NET 4.x for .NET 10 and later. Quartz.NET 3.x, which is maintained too, for .NET Framework 4.6.2 and later, .NET 8 and 9, and .NET Standard 2.0, or when the project references a 3.x package. The two differ, and much code on the web is for 3.x. In 4.x:
+
+- `IJob.Execute(IJobExecutionContext context, CancellationToken cancellationToken)` returns `ValueTask`.
+- Dependency injection and hosting are in the `Quartz` package: `builder.AddQuartz(…)` and `builder.AddQuartzHostedService(…)` on the application builder. `Quartz.Extensions.DependencyInjection` and `Quartz.Extensions.Hosting` are not needed.
+- There is no `StdSchedulerFactory` to configure with properties. Without a host, use `QuartzSchedulerBuilder`.
+
+Every address below is Markdown. The same address without `index.html.md` is the web page.
+
+## Start
+
+- [Quartz.NET 4.x](https://www.quartz-scheduler.net/docs/4.x/index.html.md): Guides and reference for Quartz.NET 4, the job scheduler for .NET 10 and later.
+- [Quick start](https://www.quartz-scheduler.net/docs/4.x/quick-start/index.html.md): Run your first scheduled job in a .NET app, then keep its schedule in a database.
+- [Jobs, triggers and the scheduler](https://www.quartz-scheduler.net/docs/4.x/concepts/index.html.md): The four parts of Quartz.NET, and what happens when a job runs.
+- [Compare Quartz.NET with other schedulers](https://www.quartz-scheduler.net/docs/4.x/comparison/index.html.md): When Quartz.NET fits, when Hangfire, TickerQ, Wolverine or Coravel fits better, and how they differ point by point.
+- [Coming from Hangfire](https://www.quartz-scheduler.net/docs/4.x/from-hangfire/index.html.md): What each Hangfire call becomes in Quartz.NET 4, and the differences to check before you move a job.
+- [Coming from TickerQ](https://www.quartz-scheduler.net/docs/4.x/from-tickerq/index.html.md): What TickerQ functions, tickers and settings become in Quartz.NET 4, and the differences to check.
+- [FAQ](https://www.quartz-scheduler.net/docs/4.x/faq/index.html.md): Short answers to common questions about Quartz.NET 4, with links to the pages that explain more.
+
+## Jobs
+
+- [Write a job](https://www.quartz-scheduler.net/docs/4.x/jobs/index.html.md): Write a job class, give it services, and decide what happens when it fails or overlaps.
+- [Job data](https://www.quartz-scheduler.net/docs/4.x/jobs/data/index.html.md): Give a job typed input, named values or a memory of its last run.
+- [Run a job on a schedule: three ways](https://www.quartz-scheduler.net/docs/4.x/jobs/recurring/index.html.md): Declare a recurring job with attributes, fluent code or a lambda, and choose between them.
+- [Run a job once](https://www.quartz-scheduler.net/docs/4.x/jobs/run-once/index.html.md): Run a job now or later with its own input, then cancel, replace or wait for the run.
+- [Declare jobs with attributes](https://www.quartz-scheduler.net/docs/4.x/jobs/attributes/index.html.md): Put a job's name, schedule and behavior on its class, and register all of them with one call.
+- [Delegate jobs](https://www.quartz-scheduler.net/docs/4.x/jobs/delegates/index.html.md): Write a short job as a lambda whose parameters are the services it needs.
+- [Retry failed jobs](https://www.quartz-scheduler.net/docs/4.x/jobs/retries/index.html.md): Run a job again after it fails, with growing waits and an alert when it gives up.
+- [Recovery and duplicate runs](https://www.quartz-scheduler.net/docs/4.x/jobs/idempotency/index.html.md): Decide what happens to a run when a server crashes, and make a job safe to repeat.
+- [Stop a running job](https://www.quartz-scheduler.net/docs/4.x/jobs/stop/index.html.md): Ask a job to stop, on whichever server it runs.
+- [Job timeouts](https://www.quartz-scheduler.net/docs/4.x/jobs/timeouts/index.html.md): Stop jobs that run too long, and treat them as failed.
+- [Limit concurrent jobs](https://www.quartz-scheduler.net/docs/4.x/jobs/execution-groups/index.html.md): Cap how many jobs of one kind run at once, per server, per cluster or per tenant.
+- [Report a job's result](https://www.quartz-scheduler.net/docs/4.x/jobs/results/index.html.md): Record what a run achieved, with a summary, numbers and a result for each item.
+- [Progress and execution logs](https://www.quartz-scheduler.net/docs/4.x/jobs/progress/index.html.md): Show how far a running job is, and keep what it logged with its history.
+- [Job middleware](https://www.quartz-scheduler.net/docs/4.x/jobs/middleware/index.html.md): Run your own code around every job, for log scopes, feature flags or translated exceptions.
+- [Listeners](https://www.quartz-scheduler.net/docs/4.x/jobs/listeners/index.html.md): Get told when a job runs, a trigger misfires or the scheduler has a problem.
+- [Rename or move a job class](https://www.quartz-scheduler.net/docs/4.x/jobs/rename/index.html.md): Change a job's class name, namespace or assembly without breaking the jobs in the database.
+- [Test jobs and schedules](https://www.quartz-scheduler.net/docs/4.x/jobs/testing/index.html.md): Test a job without a scheduler, a schedule without waiting, and the rest with a scheduler in memory.
+
+## Triggers
+
+- [Triggers](https://www.quartz-scheduler.net/docs/4.x/triggers/index.html.md): Choose the kind of trigger for a schedule, and set what every trigger has in common.
+- [Simple triggers](https://www.quartz-scheduler.net/docs/4.x/triggers/simple/index.html.md): Run a job at a fixed interval, a number of times, or once.
+- [Cron triggers](https://www.quartz-scheduler.net/docs/4.x/triggers/cron/index.html.md): Run a job at set times with a cron expression, such as every weekday at 7:00.
+- [Calendar-interval and daily triggers](https://www.quartz-scheduler.net/docs/4.x/triggers/intervals/index.html.md): Run a job every few days, weeks or months, or at an interval inside a daily window.
+- [Recurrence rules (RRULE)](https://www.quartz-scheduler.net/docs/4.x/triggers/recurrence/index.html.md): Schedules that cron cannot say, such as every other Monday, written as iCalendar rules.
+- [Exclude dates with calendars](https://www.quartz-scheduler.net/docs/4.x/triggers/calendars/index.html.md): Skip holidays, weekends or hours of the day without changing the schedule of a trigger.
+- [Time zones and daylight saving](https://www.quartz-scheduler.net/docs/4.x/triggers/time-zones/index.html.md): Say which zone a schedule is in, and know what happens when the clocks change.
+- [Misfires](https://www.quartz-scheduler.net/docs/4.x/triggers/misfires/index.html.md): What happens to a run that was missed because the scheduler was down or busy, and how to change it.
+- [Overlap policies](https://www.quartz-scheduler.net/docs/4.x/triggers/overlap/index.html.md): Decide what a trigger does when its last run has not finished.
+- [Continuations](https://www.quartz-scheduler.net/docs/4.x/triggers/continuations/index.html.md): Run a job after another one has finished, depending on how it ended.
+- [Reschedule and edit triggers](https://www.quartz-scheduler.net/docs/4.x/triggers/reschedule/index.html.md): Change when a stored job runs, or change a trigger's settings without touching its schedule.
+- [Pause and resume](https://www.quartz-scheduler.net/docs/4.x/triggers/pause/index.html.md): Stop a trigger, a job or a whole group for a while, and record why.
+- [Backfill past fire times](https://www.quartz-scheduler.net/docs/4.x/triggers/backfill/index.html.md): Run a job again for each time its trigger had in a past period.
+- [List jobs, triggers and firings](https://www.quartz-scheduler.net/docs/4.x/triggers/query/index.html.md): Page through what is scheduled, count it, and see what is running in the whole cluster.
+
+## Configuration
+
+- [Configure a scheduler](https://www.quartz-scheduler.net/docs/4.x/configuration/index.html.md): Choose the name, the pool size, the job store and the jobs of a scheduler in one call.
+- [Run under a host](https://www.quartz-scheduler.net/docs/4.x/configuration/hosting/index.html.md): Start and stop a scheduler with a worker service or a web app.
+- [Run without a host](https://www.quartz-scheduler.net/docs/4.x/configuration/without-a-host/index.html.md): Build, start and dispose a scheduler in a console app, a tool or a test.
+- [Configure from appsettings.json](https://www.quartz-scheduler.net/docs/4.x/configuration/json/index.html.md): Set scheduler options in appsettings.json or environment variables, without a rebuild.
+- [Schedule from JSON and XML files](https://www.quartz-scheduler.net/docs/4.x/configuration/schedule-files/index.html.md): Declare jobs and triggers in appsettings.json or in a file of their own, and change them without a rebuild.
+- [What a restart changes](https://www.quartz-scheduler.net/docs/4.x/configuration/restarts/index.html.md): How a changed schedule, a renamed job or an edit in the dashboard ends up in the database when your app starts.
+- [Several schedulers in one process](https://www.quartz-scheduler.net/docs/4.x/configuration/several-schedulers/index.html.md): Give parts of an app their own job store, pool and settings, each under a name.
+- [A process that only schedules](https://www.quartz-scheduler.net/docs/4.x/configuration/schedule-only/index.html.md): Let an admin site or an API change the schedule that other processes run.
+- [Control the clock](https://www.quartz-scheduler.net/docs/4.x/configuration/time-provider/index.html.md): Give a scheduler a TimeProvider, and move its time forward in a test.
+- [Publish trimmed or native AOT](https://www.quartz-scheduler.net/docs/4.x/configuration/native-aot/index.html.md): What to change in your app so that Quartz.NET works after PublishTrimmed or PublishAot.
+
+## Job stores
+
+- [Choose a job store](https://www.quartz-scheduler.net/docs/4.x/stores/index.html.md): Keep jobs and triggers in memory or in a database.
+- [Set up a database store](https://www.quartz-scheduler.net/docs/4.x/stores/database/index.html.md): Keep jobs, triggers and history in your database, in four steps.
+- [Database drivers and connections](https://www.quartz-scheduler.net/docs/4.x/stores/drivers/index.html.md): Choose a driver and say where the store gets its connections.
+- [Schedule in your own transaction](https://www.quartz-scheduler.net/docs/4.x/stores/transactions/index.html.md): Save your data and schedule the job that uses it in one transaction.
+- [Job data serialization](https://www.quartz-scheduler.net/docs/4.x/stores/serialization/index.html.md): How the database store writes job data, and what you can put in it.
+- [Tables and indexes](https://www.quartz-scheduler.net/docs/4.x/stores/schema/index.html.md): What each Quartz table holds, how to read a trigger's row, and the database settings that matter.
+- [EF Core migrations](https://www.quartz-scheduler.net/docs/4.x/stores/ef-core/index.html.md): Create and upgrade the Quartz tables with the migrations of your own DbContext.
+- [Weasel schema management](https://www.quartz-scheduler.net/docs/4.x/stores/weasel/index.html.md): Let Weasel, the schema tool of Marten and Wolverine, create and upgrade the Quartz tables.
+- [Redis locks](https://www.quartz-scheduler.net/docs/4.x/stores/redis-locks/index.html.md): Let a cluster take its locks in Redis instead of the database.
+
+## Tenants
+
+- [Choose a tenancy model](https://www.quartz-scheduler.net/docs/4.x/tenancy/index.html.md): Four ways to run the jobs of many customers, and how to pick one.
+- [A scheduler per tenant](https://www.quartz-scheduler.net/docs/4.x/tenancy/schedulers/index.html.md): Give each tenant its own store, threads, listeners and access rules in one app.
+- [A group per tenant](https://www.quartz-scheduler.net/docs/4.x/tenancy/groups/index.html.md): Run all tenants on one scheduler, with the tenant's id as the trigger group.
+- [Add tenants at run time](https://www.quartz-scheduler.net/docs/4.x/tenancy/runtime/index.html.md): Add, remove and restart a tenant's scheduler while the app keeps running.
+
+## Operations
+
+- [Before you go live](https://www.quartz-scheduler.net/docs/4.x/operations/index.html.md): A checklist for the settings, schema, alerts and rehearsals of a production scheduler.
+- [Secure the dashboard, HTTP API and MCP](https://www.quartz-scheduler.net/docs/4.x/operations/security/index.html.md): Decide who may see your schedulers, what they may do there, and what is recorded.
+- [Clustering](https://www.quartz-scheduler.net/docs/4.x/operations/clustering/index.html.md): Run one schedule on several servers that share a database.
+- [Node ids in containers](https://www.quartz-scheduler.net/docs/4.x/operations/node-ids/index.html.md): Give each node a unique id, and one that survives a restart when you need it.
+- [Check-in and failover](https://www.quartz-scheduler.net/docs/4.x/operations/failover/index.html.md): How a cluster finds a dead node and takes over its work, and how to avoid false alarms.
+- [Cluster-wide concurrency limits](https://www.quartz-scheduler.net/docs/4.x/operations/cluster-limits/index.html.md): Limit how many jobs of a kind run at once, counted over all nodes.
+- [Route work to nodes](https://www.quartz-scheduler.net/docs/4.x/operations/routing/index.html.md): Choose which nodes run which jobs, for example the ones that need a GPU.
+- [Preferred nodes](https://www.quartz-scheduler.net/docs/4.x/operations/node-affinity/index.html.md): Keep a trigger on one node of the cluster, and let another take over when that node is down.
+- [Run under an external leader](https://www.quartz-scheduler.net/docs/4.x/operations/leader-election/index.html.md): Let an existing leader election decide which process runs the scheduler.
+- [Rolling updates](https://www.quartz-scheduler.net/docs/4.x/operations/rolling-updates/index.html.md): Deploy a new version to a cluster, one node at a time, without stopping the schedule.
+- [Health checks and probes](https://www.quartz-scheduler.net/docs/4.x/operations/health/index.html.md): Report whether a scheduler can fire, and take a node out of rotation when it cannot.
+- [Traces, metrics and logs](https://www.quartz-scheduler.net/docs/4.x/operations/telemetry/index.html.md): Send what Quartz does to OpenTelemetry, and know which numbers to watch.
+- [Execution history](https://www.quartz-scheduler.net/docs/4.x/operations/history/index.html.md): Keep a record of every run, read it from code, and decide how long it stays.
+- [Jobs that need attention](https://www.quartz-scheduler.net/docs/4.x/operations/job-health/index.html.md): Say how often a job must succeed, and find the jobs that fail or have stopped.
+- [When a start fails or waits](https://www.quartz-scheduler.net/docs/4.x/operations/startup/index.html.md): Decide what your app does when a scheduler cannot start, and start one yourself when you need to.
+- [Shutdown](https://www.quartz-scheduler.net/docs/4.x/operations/shutdown/index.html.md): Let running jobs finish when your app stops, or stop them in a controlled way.
+- [Backup and restore](https://www.quartz-scheduler.net/docs/4.x/operations/backup/index.html.md): Back up the Quartz tables with your own, and know what a restore brings back.
+- [Size the pools](https://www.quartz-scheduler.net/docs/4.x/operations/sizing/index.html.md): Choose how many jobs run at once, and how many database connections that takes.
+- [Lock-free firing](https://www.quartz-scheduler.net/docs/4.x/operations/locking/index.html.md): How the nodes of a cluster fire side by side, and what makes them take turns.
+- [Performance figures](https://www.quartz-scheduler.net/docs/4.x/operations/performance/index.html.md): What one firing costs, what limits the rate, and which settings change it.
+- [Nothing is firing](https://www.quartz-scheduler.net/docs/4.x/operations/diagnose/index.html.md): Find out why a job does not run, by what you see.
+- [A lock held by a dead connection](https://www.quartz-scheduler.net/docs/4.x/operations/stale-locks/index.html.md): Free a cluster that stopped firing because the database still holds the lock of a node that is gone.
+- [Database timeouts and retries](https://www.quartz-scheduler.net/docs/4.x/operations/timeouts/index.html.md): Limit how long Quartz waits for its database, and know what it retries by itself.
+
+## Dashboard
+
+- [Set up the dashboard](https://www.quartz-scheduler.net/docs/4.x/dashboard/index.html.md): Add the Quartz.NET dashboard to an ASP.NET Core app and decide who may open it.
+- [Dashboard pages](https://www.quartz-scheduler.net/docs/4.x/dashboard/pages/index.html.md): What each page of the dashboard shows, how to filter lists, and how to act on several triggers at once.
+- [Find out what is wrong](https://www.quartz-scheduler.net/docs/4.x/dashboard/triage/index.html.md): Use the dashboard to find failing jobs, explain why a trigger does not run, and watch or stop a running job.
+- [Change triggers and calendars](https://www.quartz-scheduler.net/docs/4.x/dashboard/edit/index.html.md): Reschedule, edit, add and backfill triggers in the dashboard, edit calendars, and know which changes last.
+- [History, timeline and action log](https://www.quartz-scheduler.net/docs/4.x/dashboard/history/index.html.md): Look up past runs, see what runs next, follow live events, and find out who changed what.
+- [Schedulers in other processes](https://www.quartz-scheduler.net/docs/4.x/dashboard/remote/index.html.md): Show and control the schedulers of other apps in one dashboard, over their HTTP API.
+- [Attach to a database](https://www.quartz-scheduler.net/docs/4.x/dashboard/database/index.html.md): Show every scheduler in a database, without any change to the apps that run them.
+- [Connect workers with the agent](https://www.quartz-scheduler.net/docs/4.x/dashboard/agent/index.html.md): Show a scheduler on a dashboard elsewhere, over one connection that the worker opens itself.
+- [Dashboard as a container](https://www.quartz-scheduler.net/docs/4.x/dashboard/host/index.html.md): Run the dashboard on its own, from a container image or a .NET tool, with settings only.
+- [Put it in your application](https://www.quartz-scheduler.net/docs/4.x/dashboard/embed/index.html.md): Make the dashboard part of your admin app, with a way back, or inside your own Blazor layout.
+
+## HTTP API and MCP
+
+- [Set up the HTTP API](https://www.quartz-scheduler.net/docs/4.x/http-api/index.html.md): Read and control your schedulers from scripts, other services and other languages over HTTP.
+- [Routes](https://www.quartz-scheduler.net/docs/4.x/http-api/routes/index.html.md): Every endpoint of the HTTP API, with its method, its path and what it does.
+- [Names, paging and errors](https://www.quartz-scheduler.net/docs/4.x/http-api/conventions/index.html.md): What the requests and answers of the HTTP API have in common.
+- [Change jobs and triggers](https://www.quartz-scheduler.net/docs/4.x/http-api/jobs-and-triggers/index.html.md): Schedule, run, pause, edit and backfill over the HTTP API, with the body of each request.
+- [Read execution history](https://www.quartz-scheduler.net/docs/4.x/http-api/history/index.html.md): List runs, find failing jobs, count runs over time and read the log of a running job over HTTP.
+- [Event stream](https://www.quartz-scheduler.net/docs/4.x/http-api/events/index.html.md): Follow runs, pauses and errors live over server-sent events.
+- [Reach other processes with ?target=](https://www.quartz-scheduler.net/docs/4.x/http-api/targets/index.html.md): Use the HTTP API of one host to control schedulers that run in other processes.
+- [.NET client](https://www.quartz-scheduler.net/docs/4.x/http-api/client/index.html.md): Control a scheduler in another process through the same IScheduler interface.
+- [MCP endpoint](https://www.quartz-scheduler.net/docs/4.x/mcp/index.html.md): Let an AI agent look into your schedulers and, if you allow it, act on them.
+
+## Integrations
+
+- [Aspire](https://www.quartz-scheduler.net/docs/4.x/integrations/aspire/index.html.md): Give a scheduler its database, health check and telemetry from an Aspire AppHost.
+- [Aspire client settings](https://www.quartz-scheduler.net/docs/4.x/integrations/aspire/settings/index.html.md): Every setting of AddQuartzPersistentStore, and how it finds your database.
+- [Aspire hosting for the dashboard](https://www.quartz-scheduler.net/docs/4.x/integrations/aspire/dashboard/index.html.md): Run the Quartz dashboard as a resource of your Aspire AppHost.
+- [Wolverine](https://www.quartz-scheduler.net/docs/4.x/integrations/wolverine/index.html.md): Publish messages on a schedule, schedule jobs from handlers, and share one transaction.
+- [Ready-made jobs](https://www.quartz-scheduler.net/docs/4.x/integrations/quartz-jobs/index.html.md): Run a command, watch a folder or a file, or send mail on a schedule with the jobs of the Quartz.Jobs package.
+- [Plugins](https://www.quartz-scheduler.net/docs/4.x/integrations/plugins/index.html.md): Log every run of a job, or load schedules from a file, with the Quartz.Plugins package.
+- [Community packages](https://www.quartz-scheduler.net/docs/4.x/integrations/community/index.html.md): Open-source packages by other authors that work with Quartz.NET, and which of them support version 4.
+
+## Reference
+
+- [](https://www.quartz-scheduler.net/docs/4.x/api/index.html.md): 
+- [Packages](https://www.quartz-scheduler.net/docs/4.x/reference/packages/index.html.md): Every NuGet package of Quartz.NET 4, what it adds, and where to read about it.
+- [Configuration options](https://www.quartz-scheduler.net/docs/4.x/reference/configuration/index.html.md): Every scheduler option with its name, default and allowed values.
+- [Database store options](https://www.quartz-scheduler.net/docs/4.x/reference/configuration/database/index.html.md): Options of the database store, its connection and its cluster, with defaults and allowed values.
+- [quartz.* property keys](https://www.quartz-scheduler.net/docs/4.x/reference/property-keys/index.html.md): Which typed option each flat quartz.* key sets, for configuration that comes from Quartz.NET 3.x.
+- [Cron expressions](https://www.quartz-scheduler.net/docs/4.x/reference/cron/index.html.md): Every field, character and rule of a Quartz.NET cron expression.
+- [Unix, Spring and other cron dialects](https://www.quartz-scheduler.net/docs/4.x/reference/cron-dialects/index.html.md): Use a cron expression from a crontab, Kubernetes, Spring, Cronos or NCrontab in Quartz.NET.
+- [Compiler diagnostics (QZ)](https://www.quartz-scheduler.net/docs/4.x/reference/diagnostics/index.html.md): What each QZ error, warning and hint from the compiler means, and how to fix it.
+- [Log events](https://www.quartz-scheduler.net/docs/4.x/reference/log-events/index.html.md): Every log message of Quartz.NET with its event id, level, source and text.
+
+## Extend
+
+- [Extension points](https://www.quartz-scheduler.net/docs/4.x/extend/index.html.md): Find the smallest extension point for what you want to add to Quartz.
+- [Use Quartz inside a library](https://www.quartz-scheduler.net/docs/4.x/extend/libraries/index.html.md): Schedule work from a package without taking over the scheduler of the app that uses it.
+- [Write a plugin](https://www.quartz-scheduler.net/docs/4.x/extend/plugins/index.html.md): Run your own code when a scheduler is built, started and shut down.
+- [Write a job store](https://www.quartz-scheduler.net/docs/4.x/extend/job-store/index.html.md): Keep jobs and triggers in a system of your own, or add behavior to a built-in store.
+- [Write a history store](https://www.quartz-scheduler.net/docs/4.x/extend/history-store/index.html.md): Keep the record of past runs in a system of your own, such as a log or audit service.
+- [Support another database](https://www.quartz-scheduler.net/docs/4.x/extend/database/index.html.md): Teach the database store the SQL of a database that Quartz has no support for.
+- [Store a custom trigger type](https://www.quartz-scheduler.net/docs/4.x/extend/trigger-type/index.html.md): Give a trigger class of your own its columns in the database.
+- [Write a lock handler](https://www.quartz-scheduler.net/docs/4.x/extend/lock-handler/index.html.md): Let the servers of a cluster take turns with a lock outside the Quartz tables.
+
+## Upgrade
+
+- [Upgrade to Quartz.NET 4](https://www.quartz-scheduler.net/docs/4.x/upgrade/index.html.md): The steps from a running 3.x application to 4.x, what stops you, and where each compile error is explained.
+- [Packages and target framework](https://www.quartz-scheduler.net/docs/4.x/upgrade/packages/index.html.md): Which package references to remove, which to replace, and which target framework 4.x needs.
+- [Upgrade a 3.x database](https://www.quartz-scheduler.net/docs/4.x/upgrade/database/index.html.md): The scripts to run before 4.x can start on a database that 3.x has used, and what to check afterwards.
+- [Behavior that changes silently](https://www.quartz-scheduler.net/docs/4.x/upgrade/behavior/index.html.md): Code and configuration that still compile on 4.x but do something else than on 3.x.
+- [Cron and daylight saving time](https://www.quartz-scheduler.net/docs/4.x/upgrade/cron/index.html.md): Cron expressions that 4.x refuses or reads differently, the query that finds them, and the new behavior when clocks change.
+- [Configuration and hosting](https://www.quartz-scheduler.net/docs/4.x/upgrade/configuration/index.html.md): How the code and settings that build a scheduler change from 3.x to 4.x.
+- [Jobs, job data and job factories](https://www.quartz-scheduler.net/docs/4.x/upgrade/jobs/index.html.md): How job classes, job data, job builders and job factories change from 3.x to 4.x.
+- [Triggers, schedules and time](https://www.quartz-scheduler.net/docs/4.x/upgrade/schedules/index.html.md): How triggers, schedule builders, calendars, time zones and the clock change from 3.x to 4.x.
+- [Scheduler calls and queries](https://www.quartz-scheduler.net/docs/4.x/upgrade/scheduler/index.html.md): How the methods of IScheduler, its states, listings and matchers change from 3.x to 4.x.
+- [Listeners, plugins and middleware](https://www.quartz-scheduler.net/docs/4.x/upgrade/listeners/index.html.md): How listeners and plugins change from 3.x to 4.x, and what replaces two of the plugins.
+- [Custom stores, delegates and lock handlers](https://www.quartz-scheduler.net/docs/4.x/upgrade/job-stores/index.html.md): What to change in your own job store, database delegate, lock handler, connection provider or thread pool.
+- [HTTP API and dashboard](https://www.quartz-scheduler.net/docs/4.x/upgrade/http-api/index.html.md): What changes for the 3.x dashboard, Quartz.AspNetCore and remoting when you upgrade to 4.x.
+- [Serialization and trimming](https://www.quartz-scheduler.net/docs/4.x/upgrade/serialization/index.html.md): How the JSON serializers, custom serializers and trimming support changed from 3.x to 4.x.
+- [Logging, metrics and traces](https://www.quartz-scheduler.net/docs/4.x/upgrade/telemetry/index.html.md): How to move your logging setup, OpenTelemetry setup and alerts from 3.x to 4.x.
+- [Upgrade an F# project](https://www.quartz-scheduler.net/docs/4.x/upgrade/fsharp/index.html.md): The four compiler errors an F# project gets with Quartz 4.x, and how to fix each one.
+- [Convert binary job data](https://www.quartz-scheduler.net/docs/4.x/upgrade/binary-job-data/index.html.md): Convert job data and calendars that 3.x stored with BinaryFormatter to JSON, before you move to 4.x.
+- [Run 3.x and 4.x side by side](https://www.quartz-scheduler.net/docs/4.x/upgrade/rolling-from-3x/index.html.md): How to replace the servers of a 3.x cluster one by one, and what to avoid until the last one is gone.
+- [Find a 3.x name](https://www.quartz-scheduler.net/docs/4.x/upgrade/names/index.html.md): Every public 3.x name that is gone, renamed or moved in 4.x, in alphabetical order, with what to write instead.
+- [Upgrade between 4.x releases](https://www.quartz-scheduler.net/docs/4.x/upgrade/releases/index.html.md): Which 4.x releases have a database migration, and what to check in each.
+- [Upgrade to 4.11](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.11/index.html.md): What to check when you upgrade from Quartz.NET 4.10 to 4.11, and what is new.
+- [Upgrade to 4.10](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.10/index.html.md): What to check when you upgrade from Quartz.NET 4.9 to 4.10, and what is new.
+- [Upgrade to 4.9](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.9/index.html.md): The database migration from Quartz.NET 4.8 to 4.9, what to check, and what is new.
+- [Upgrade to 4.8](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.8/index.html.md): What to check when you upgrade from Quartz.NET 4.7 to 4.8, and what is new.
+- [Upgrade to 4.7](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.7/index.html.md): The database migration from Quartz.NET 4.6 to 4.7, what to check, and what is new.
+- [Upgrade to 4.6](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.6/index.html.md): The database migration from Quartz.NET 4.5 to 4.6, what to check, and what is new.
+- [Upgrade to 4.5](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.5/index.html.md): What to check when you upgrade from Quartz.NET 4.4 to 4.5, and what is new.
+- [Upgrade to 4.4](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.4/index.html.md): What to check when you upgrade from Quartz.NET 4.3 to 4.4, and what is new.
+- [Upgrade to 4.3](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.3/index.html.md): The database migration from Quartz.NET 4.2 to 4.3, what to check, and what is new.
+- [Upgrade to 4.2](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.2/index.html.md): The database migration from Quartz.NET 4.1 to 4.2, what to check, and what is new.
+- [Upgrade to 4.1](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.1/index.html.md): What to check when you upgrade from Quartz.NET 4.0 to 4.1, and what is new.
+- [Database schema changes](https://www.quartz-scheduler.net/docs/4.x/upgrade/schema/index.html.md): Which migration scripts to run on an existing Quartz database, in which order, and how.
+- [Upgrade a 3.x schema](https://www.quartz-scheduler.net/docs/4.x/upgrade/schema/from-3x/index.html.md): The two 4.0 scripts, when to run each, and what the 3.x migrations have to do with them.
+- [Schema changes in 4.x releases](https://www.quartz-scheduler.net/docs/4.x/upgrade/schema/4x-releases/index.html.md): The migration scripts of each 4.x release, which are mandatory, and what to wait for until every server is updated.
+
+## Optional
+
+- [Documentation of 3.x](https://www.quartz-scheduler.net/docs/3.x/index.html.md): the previous version, still maintained
+- [API reference of 4.x](https://www.quartz-scheduler.net/docs/4.x/api/): every public type (HTML)

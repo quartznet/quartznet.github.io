@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2: Jobs And Triggers | Quartz.NET</title>
+  <meta name="description" content="Open-source job scheduling for .NET.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/concepts/">
+
+
+  <meta property="og:title" content="Lesson 2: Jobs And Triggers">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Open-source job scheduling for .NET.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>1.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/concepts/" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/tutorial/jobs-and-triggers/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/jobs-and-triggers/" data-same-page>2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/jobs-and-triggers/" aria-current="true" data-same-page>1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details><summary>Tutorial</summary><ul>
+<li><a href="/docs/1.x/tutorial/">Overview</a></li>
+<li><a href="/docs/1.x/tutorial/using-quartz/">Lesson 1: Using Quartz</a></li>
+<li><a href="/docs/1.x/tutorial/jobs-and-triggers/" aria-current="page">Lesson 2: Jobs And Triggers</a></li>
+<li><a href="/docs/1.x/tutorial/more-about-jobs/">Lesson 3: More About Jobs &amp; JobDetails</a></li>
+<li><a href="/docs/1.x/tutorial/more-about-triggers/">Lesson 4: More About Triggers</a></li>
+<li><a href="/docs/1.x/tutorial/simpletriggers/">Lesson 5: SimpleTrigger</a></li>
+<li><a href="/docs/1.x/tutorial/crontriggers/">Lesson 6: CronTrigger</a></li>
+<li><a href="/docs/1.x/tutorial/trigger-and-job-listeners/">Lesson 7: TriggerListeners and JobListeners</a></li>
+<li><a href="/docs/1.x/tutorial/scheduler-listeners/">Lesson 8: SchedulerListeners</a></li>
+<li><a href="/docs/1.x/tutorial/job-stores/">Lesson 9: JobStores</a></li>
+<li><a href="/docs/1.x/tutorial/configuration-resource-usage-and-scheduler-factory/">Lesson 10: Configuration, Resource Usage and SchedulerFactory</a></li>
+<li><a href="/docs/1.x/tutorial/advanced-enterprise-features/">Lesson 11: Advanced (Enterprise) Features</a></li>
+<li><a href="/docs/1.x/tutorial/miscellaneous-features/">Lesson 12: Miscellaneous Features of Quartz</a></li>
+</ul>
+</details></li>
+<li><a href="https://docs.quartz-scheduler.net/apidoc/1.0/html">API Documentation</a></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+<aside class="version-banner version-banner--unmaintained" data-search-ignore>
+  <strong>1.x is no longer maintained.</strong> <a href="/docs/4.x/concepts/">See this page in 4.x</a>
+</aside>
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li><a href="/docs/1.x/tutorial/">Tutorial</a></li>
+    <li><span aria-current="page">Lesson 2: Jobs And Triggers</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Lesson 2: Jobs And Triggers</h1>
+        
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#why-jobs-and-triggers">Why Jobs AND Triggers?</a></li><li><a href="#identifiers">Identifiers</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>As mentioned previously, you can make .NET component executable by the scheduler simply by making it
+implement the IJob interface. Here is the interface:</p>
+<p><strong>IJob Interface</strong></p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">namespace</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">IJob</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">void</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">JobExecutionContext</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">context</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="    namespace Quartz&#xA;    {&#xA;        public interface IJob&#xA;        {&#xA;            void Execute(JobExecutionContext context);&#xA;        }&#xA;    }">Copy</button></figure>
+<p>In case you couldn't guess, when the job's trigger fires (more on that in a moment), the Execute(..) method
+is invoked by the scheduler. The JobExecutionContext object that is passed to this method provides
+the job instance with information about its &quot;run-time&quot; environment - a handle to the IScheduler that executed it,
+a handle to the Trigger that triggered the execution, the job's JobDetail object, and a few other items.</p>
+<p>The JobDetail object is created by the Quartz.NET client (your program) at the time the Job is added
+to the scheduler. It contains various property settings for the Job, as well as a JobDataMap, which can be used
+to store state information for a given instance of your job class.</p>
+<p>Trigger objects are used to trigger the execution (or 'firing') of jobs. When you wish to schedule a job,
+you instantiate a trigger and 'tune' its properties to provide the scheduling you wish to have.
+Triggers may also have a JobDataMap associated with them - this is useful to passing parameters to a Job
+that are specific to the firings of the trigger. Quartz.NET ships with a handful of different trigger types,
+but the most commonly used types are SimpleTrigger and CronTrigger.</p>
+<p>SimpleTrigger is handy if you need 'one-shot' execution (just single execution of a job at a given moment in time),
+or if you need to fire a job at a given time, and have it repeat N times, with a delay of T between executions.
+CronTrigger is useful if you wish to have triggering based on calendar-like schedules - such as &quot;every Friday,
+at noon&quot; or &quot;at 10:15 on the 10th day of every month.&quot;</p>
+<h2 id="why-jobs-and-triggers">Why Jobs AND Triggers?<a class="heading-anchor" href="#why-jobs-and-triggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Many job schedulers do not have separate notions of jobs and triggers. Some define a 'job' as simply an
+execution time (or schedule) along with some small job identifier. Others are much like the union
+of Quartz.NET's job and trigger objects. While developing Quartz for Java, Quartz team decided that it made sense to create
+a separation between the schedule and the work to be performed on that schedule. This has (in our opinion)
+many benefits.</p>
+<p>For example, jobs can be created and stored in the job scheduler independent of a trigger, and many triggers
+can be associated with the same job. Another benefit of this loose-coupling is the ability to configure jobs
+that remain in the scheduler after their associated triggers have expired, so that that it can be rescheduled
+later, without having to re-define it. It also allows you to modify or replace a trigger without having to
+re-define its associated job.</p>
+<h2 id="identifiers">Identifiers<a class="heading-anchor" href="#identifiers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Jobs and Triggers are given identifying names as they are registered with the Quartz.NET scheduler.
+Jobs and triggers can also be placed into 'groups' which can be useful for organizing your jobs and triggers
+into categories for later maintenance. The name of a job or trigger must be unique within its group - or in other
+words, the true identifier of a job or trigger is its name + group. If you leave the group of the
+Job or Trigger 'null', it is equivalent to having specified SchedulerConstants.DefaultGroup.</p>
+<p>You now have a general idea about what Jobs and Triggers are, you can learn more about them in
+<a href="/docs/1.x/tutorial/more-about-jobs/">Lesson 3: More About Jobs &amp; JobDetails</a> and <a href="/docs/1.x/tutorial/more-about-triggers/">Lesson 4: More About Triggers</a></p>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/1.x/tutorial/using-quartz/"><span>Previous</span> Lesson 1: Using Quartz</a>
+  <a class="pager__next" rel="next" href="/docs/1.x/tutorial/more-about-jobs/"><span>Next</span> Lesson 3: More About Jobs &amp; JobDetails</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#why-jobs-and-triggers">Why Jobs AND Triggers?</a></li><li><a href="#identifiers">Identifiers</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/1.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

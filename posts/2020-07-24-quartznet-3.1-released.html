@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quartz.NET 3.1 Released | Quartz.NET</title>
+  <meta name="description" content="Open-source job scheduling for .NET.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/posts/2020-07-24-quartznet-3.1-released.html">
+
+
+  <meta property="og:title" content="Quartz.NET 3.1 Released">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Open-source job scheduling for .NET.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar sidebar--menu-only" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+
+      <div>
+        <h1>Quartz.NET 3.1 Released</h1>
+        
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#new-integrations">New Integrations</a><ul><li><a href="#support-for-aspnet-core-dependency-injection-and-hosted-services">Support for ASP.NET Core Dependency Injection and Hosted Services</a></li><li><a href="#opentelemetry-integration">OpenTelemetry Integration</a></li></ul></li><li><a href="#database">Database</a><ul><li><a href="#better-indexes-for-sql-server-and-smarter-parametrized-queries">Better Indexes for SQL Server and smarter parametrized queries</a></li><li><a href="#bug-fix-for-cluster-locking">Bug fix for cluster locking</a></li><li><a href="#microsoftdatasqlclient-as-sql-server-connection-library">Microsoft.Data.SqlClient as SQL Server connection library</a></li><li><a href="#upgrade-mysqlconnector-to-10-namespace-has-changed">Upgrade MySqlConnector to 1.0 (namespace has changed)</a></li></ul></li><li><a href="#known-issues">Known Issues</a></li><li><a href="#github-issues">GitHub Issues</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>This release concentrates on performance and bringing support for standard integrations.
+Quartz 3.1 supports <code>netstandard2.0</code> and <code>net461</code> targets (for integrations they may be different).</p>
+<h2 id="new-integrations">New Integrations<a class="heading-anchor" href="#new-integrations"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<h3 id="support-for-aspnet-core-dependency-injection-and-hosted-services">Support for ASP.NET Core Dependency Injection and Hosted Services<a class="heading-anchor" href="#support-for-aspnet-core-dependency-injection-and-hosted-services"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>New NuGet packages <a href="/docs/3.x/packages/aspnet-core-integration/">ASP.NET Core Integration</a> and <a href="/docs/3.x/packages/microsoft-di-integration/">Quartz.Extensions.DependencyInjection</a>
+finally bring built-in support for integrating Quartz.NET with reliable manner with the Microsoft DI container and hosted services infrastructure.</p>
+<p>The best resource the see the new DI integration in progress is to head to <a href="https://github.com/quartznet/quartznet/tree/master/src/Quartz.Examples.AspNetCore">the example ASP.NET Core application</a>.</p>
+<p>I would like to thank both <a href="https://github.com/fglaeser">Facundo Glaeser</a> and <a href="https://github.com/zlzforever">Lewis Zou</a> for working with the new integration packages and their logistics.</p>
+<h3 id="opentelemetry-integration">OpenTelemetry Integration<a class="heading-anchor" href="#opentelemetry-integration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>New experimental NuGet package <a href="/docs/3.x/packages/opentelemetry-integration/">Quartz.OpenTelemetry.Instrumentation</a> brings support for emerging OpenTelemetry standard.</p>
+<p>First version of integration is able transmit job execution (<code>Started</code>, <code>Ended</code>, <code>Exception</code>) information to exporters. With this infrastructure is should also be easier to implement job history
+using battle-tested log backends for storing data. <a href="https://github.com/quartznet/quartznet/tree/master/src/Quartz.Examples.AspNetCore">The example ASP.NET Core application</a> integrates
+with Jaeger and transmits this data.</p>
+<h2 id="database">Database<a class="heading-anchor" href="#database"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<h3 id="better-indexes-for-sql-server-and-smarter-parametrized-queries">Better Indexes for SQL Server and smarter parametrized queries<a class="heading-anchor" href="#better-indexes-for-sql-server-and-smarter-parametrized-queries"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>A big change on the persistent store side is that now SQL queries use parametrized scheduler name, which allows database server to reuse query plans and use indexes more optimally.
+This will help especially clusters which have large number of nodes. The SQL server indexes were also revisited and their amount reduced by using smarter covering indexes.</p>
+<p>See the <a href="https://github.com/quartznet/quartznet/blob/42af207fa815789936e8e4ce5ebd4516a23d7c72/database/tables/tables_sqlServer.sql#L349-L388">updated create index definition</a> for more details.</p>
+<aside aria-label="Tip" class="aside aside--tip"><p class="aside__title" aria-hidden="true">Tip</p>
+<div class="aside__content">
+<p>You need to re-run the index script to take advantage of changes, this will drop old indexes and rebuild/create new ones, it can be time-consuming!</p>
+</div>
+</aside>
+<h3 id="bug-fix-for-cluster-locking">Bug fix for cluster locking<a class="heading-anchor" href="#bug-fix-for-cluster-locking"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>There is also a very important bug fix present for lock handling on retries. There was a possibility for a deadlock in cluster's database lock handling in some situations.</p>
+<h3 id="microsoftdatasqlclient-as-sql-server-connection-library">Microsoft.Data.SqlClient as SQL Server connection library<a class="heading-anchor" href="#microsoftdatasqlclient-as-sql-server-connection-library"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>Quartz now uses <a href="https://www.nuget.org/packages/Microsoft.Data.SqlClient/">Microsoft.Data.SqlClient</a> as the connection library for SQL Server as it's the one going to get new features.
+It is dependency for Quartz library (for now) so you shouldn't need to do any manual install steps.</p>
+<h3 id="upgrade-mysqlconnector-to-10-namespace-has-changed">Upgrade MySqlConnector to 1.0 (namespace has changed)<a class="heading-anchor" href="#upgrade-mysqlconnector-to-10-namespace-has-changed"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>You need to use the latest <a href="https://www.nuget.org/packages/MySqlConnector/">MySqlConnector 1.0.0</a> in order to use with default Quartz configuration.
+As the namespace for library has changed it's not backwards compatible.
+If you need to use the old version, you should manually register DB provider with the old details.</p>
+<h2 id="known-issues">Known Issues<a class="heading-anchor" href="#known-issues"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>No known issues. Documentation might require additions and community contributions are welcomed. Edits should be easy now with the new publishing framework.</p>
+<h2 id="github-issues">GitHub Issues<a class="heading-anchor" href="#github-issues"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><strong>BREAKING CHANGES</strong></p>
+<ul>
+<li>minimum supported .NET Full Framework is now 4.6.1</li>
+<li>changed SQL commands format in <code>Quartz.Impl.AdoJobStore.JobStoreSupport</code> (see also <a href="https://github.com/quartznet/quartznet/pull/818">#818</a>). Affected are only schedulers that use customized configurations of SQL commands in <code>Quartz.Impl.AdoJobStore.JobStoreSupport</code>, e.g. <code>SelectWithLockSQL</code>. Migration example:</li>
+</ul>
+<figure class="code code-code" data-language="xml"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">&lt;!-- Quartz &lt;=3.0.7 --&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">item</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">key</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;quartz.jobStore.selectWithLockSQL&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;SELECT * FROM {0}LOCKS WITH (UPDLOCK,ROWLOCK) WHERE SCHED_NAME = {1} AND LOCK_NAME = @lockName&lt;/</span><span style="--0:#1E7734;--1:#85E89D">item</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">&lt;!-- Quartz &gt;=3.1.0 --&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#1E7734;--1:#85E89D">item</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">key</span><span style="--0:#24292E;--1:#E1E4E8">=</span><span style="--0:#032F62;--1:#9ECBFF">&quot;quartz.jobStore.selectWithLockSQL&quot;</span><span style="--0:#24292E;--1:#E1E4E8">&gt;SELECT * FROM {0}LOCKS WITH (UPDLOCK,ROWLOCK) WHERE SCHED_NAME = @schedulerName AND LOCK_NAME = @lockName&lt;/</span><span style="--0:#1E7734;--1:#85E89D">item</span><span style="--0:#24292E;--1:#E1E4E8">&gt;</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="&lt;!-- Quartz &lt;=3.0.7 --&gt;&#xA;&lt;item key=&quot;quartz.jobStore.selectWithLockSQL&quot;&gt;SELECT * FROM {0}LOCKS WITH (UPDLOCK,ROWLOCK) WHERE SCHED_NAME = {1} AND LOCK_NAME = @lockName&lt;/item&gt;&#xA;&lt;!-- Quartz &gt;=3.1.0 --&gt;&#xA;&lt;item key=&quot;quartz.jobStore.selectWithLockSQL&quot;&gt;SELECT * FROM {0}LOCKS WITH (UPDLOCK,ROWLOCK) WHERE SCHED_NAME = @schedulerName AND LOCK_NAME = @lockName&lt;/item&gt;">Copy</button></figure>
+<p><strong>NEW FEATURE</strong></p>
+<ul>
+<li>Microsoft DI integration via package Quartz.Extensions.DependencyInjection (also allows bridging to Microsoft Logging)</li>
+<li>DI configuration now supports adding scheduler, job and trigger listeners (#877)</li>
+<li>DI configuration now processes appsettings.json section &quot;Quartz&quot; looking for key value pairs (#877)</li>
+<li>Add diagnostics source and OpenTelemetry support (#901)</li>
+<li>Use Microsoft.Data.SqlClient as SQL Server connection library (#839)</li>
+<li>ASP.NET Core / Hosting integration and health checks via revisited NuGet package Quartz.AspNetCore (thank you zlzforever for contributing the work)</li>
+<li>Introduced a config parameter <code>ClusterCheckinMisfireThreshold</code> (#692)</li>
+<li>Giving meaningful names to examples folders (#701)</li>
+<li>Added search patterns/sub directory search to directory scanner job (#411, #708)</li>
+<li>Fluent interface for scheduler configuration (#791)</li>
+<li>Support every nth week in cron expression (#790)</li>
+<li>Enable SQLite job store provider for NetStandard (#802)</li>
+<li>Add configurable params for StdRowLockSemaphore for Failure obtaining db row lock</li>
+<li>SchedName added to queries as sql parameter (#818)</li>
+<li>Server, example and test projects upgraded to user .NET Core 3.1</li>
+<li>Nullable reference type annotations have been enabled</li>
+<li>Symbols are now provided as a separate NuGet symbol package (snupkg)</li>
+<li>SQL Server indexes have been fine-tuned, redundancies were removed and you can follow the current scripts to update to latest version of them</li>
+<li>Upgrade MySqlConnector to 1.0 (namespace has changed) (#890)</li>
+<li>Support Microsoft.Extensions.Logging.Abstractions (#756)</li>
+<li>Support Microsoft.Data.SQLite with full framework (#893)</li>
+<li>Support custom calendar JSON serialization (#697)</li>
+<li>DI configuration now supports adding scheduler, job and trigger listeners (#877)</li>
+<li>DI configuration now processes appsettings.json section &quot;Quartz&quot; looking for key value pairs (#877)</li>
+<li>Use Microsoft.Data.SqlClient as SQL Server connection library (#839)</li>
+</ul>
+<p><strong>FIXES</strong></p>
+<ul>
+<li>Allow binary serialization for DirectoryScanJob data (#658)</li>
+<li>LibLog - Fixed NLog + Log4net callsite. Added support for NLog structured logging. Optimized Log4net-logger (#705)</li>
+<li>Upgrade LibLog to latest version (#749)</li>
+<li>RAMJobStore performance improvements (#718, #719, #720)</li>
+<li>General performance improvements (#725, #723, #727)</li>
+<li>GetTimeBefore() and GetFinalFireTime() should throw NotImplementedException instead of returning null (#731)</li>
+<li>Switch to official TimeZoneConverter NuGet package (#739)</li>
+<li>Remove invalid TimeSpanParseRule.Days (#782)</li>
+<li>Update tables_sqlServer.sql to follow current SQL syntax and structures (#787)</li>
+<li>Fix China Standard Time mapping in TimeZoneUtil.cs (#765)</li>
+<li>Release BLOCKED triggers in ReleaseAcquiredTrigger (#741 #800)</li>
+<li>DailyTimeIntervalTrigger failed to set endingDailyAfterCount = 1</li>
+<li>CronTrigger: cover all valid misfire policies, and provide a sensible default and logging when seeing an invalid one</li>
+<li>Remove internal dependencies from examples (#742)</li>
+<li>Properly assign MaxConcurrency in CreateVolatileScheduler (#726)</li>
+<li>Fix potential scheduler deadlock caused by changed lock request id inside ExecuteInNonManagedTXLock (#794)</li>
+<li>Ensure NuGet.exe is part of produced zip to ensure build works (#881)</li>
+<li>JobDataMap with enum values persisted as JSON can now be set back to job members via PropertySettingJobFactory (#770)</li>
+<li>Ensure GetScheduleBuilder for triggers respects IgnoreMisfirePolicy (#750)</li>
+<li>Remove cron expression validation from XML schema and rely on CronExpression itself (#729)</li>
+</ul>
+<p><a href="/download/">See the download and installation instructions</a>.</p>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#new-integrations">New Integrations</a><ul><li><a href="#support-for-aspnet-core-dependency-injection-and-hosted-services">Support for ASP.NET Core Dependency Injection and Hosted Services</a></li><li><a href="#opentelemetry-integration">OpenTelemetry Integration</a></li></ul></li><li><a href="#database">Database</a><ul><li><a href="#better-indexes-for-sql-server-and-smarter-parametrized-queries">Better Indexes for SQL Server and smarter parametrized queries</a></li><li><a href="#bug-fix-for-cluster-locking">Bug fix for cluster locking</a></li><li><a href="#microsoftdatasqlclient-as-sql-server-connection-library">Microsoft.Data.SqlClient as SQL Server connection library</a></li><li><a href="#upgrade-mysqlconnector-to-10-namespace-has-changed">Upgrade MySqlConnector to 1.0 (namespace has changed)</a></li></ul></li><li><a href="#known-issues">Known Issues</a></li><li><a href="#github-issues">GitHub Issues</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/site/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

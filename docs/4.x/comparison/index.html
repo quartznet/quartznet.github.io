@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Quartz.NET with other schedulers | Quartz.NET</title>
+  <meta name="description" content="When Quartz.NET fits, when Hangfire, TickerQ, Wolverine or Coravel fits better, and how they differ point by point.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/comparison/">
+
+
+  <meta property="og:title" content="Compare Quartz.NET with other schedulers">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="When Quartz.NET fits, when Hangfire, TickerQ, Wolverine or Coravel fits better, and how they differ point by point.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/comparison/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/" aria-current="page">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Start</li>
+    <li><span aria-current="page">Compare with others</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Compare Quartz.NET with other schedulers</h1>
+        
+<p class="lede">When Quartz.NET fits, when Hangfire, TickerQ, Wolverine or Coravel fits better, and how they differ point by point.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#when-quartznet-fits">When Quartz.NET fits</a></li><li><a href="#when-something-else-fits-better">When something else fits better</a></li><li><a href="#main">Quartz.NET, Hangfire and TickerQ</a><ul><li><a href="#jobs-and-schedules">Jobs and schedules</a></li><li><a href="#cron">Cron and time zones</a></li><li><a href="#misfires">Missed runs</a></li><li><a href="#servers">Several servers</a></li><li><a href="#limits">Limits and overlap</a></li><li><a href="#retries">Retries</a></li><li><a href="#chains">Follow-up jobs</a></li><li><a href="#storage">Storage</a></li><li><a href="#operations">Operations</a></li><li><a href="#license">Platform and license</a></li></ul></li><li><a href="#others">Wolverine and Coravel</a></li><li><a href="#what-quartznet-asks-of-you">What Quartz.NET asks of you</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>All five libraries run background work inside your .NET app. Start with what you need most.</p>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schedules with time zones, holidays and rules for missed runs</td>
+<td>Quartz.NET</td>
+</tr>
+<tr>
+<td>Each run on one of several servers, with limits counted over all of them</td>
+<td>Quartz.NET</td>
+</tr>
+<tr>
+<td>A queue of jobs, with a list of failed ones to retry by hand</td>
+<td>Hangfire</td>
+</tr>
+<tr>
+<td>.NET Framework</td>
+<td>Hangfire, or <a href="/docs/3.x/">Quartz.NET 3</a></td>
+</tr>
+<tr>
+<td>Workflows where one job waits for several others</td>
+<td>TickerQ, or Hangfire with its commercial batches</td>
+</tr>
+<tr>
+<td>A message sent on a schedule in an app that already uses Wolverine</td>
+<td>Wolverine</td>
+</tr>
+<tr>
+<td>A few simple tasks on one server, with nothing to store</td>
+<td>Coravel, or a <code>PeriodicTimer</code></td>
+</tr>
+</tbody>
+</table>
+<p>The facts below were checked in December 2026 against each project's documentation and source: Hangfire 1.8.25, TickerQ 10.6.1, Wolverine 7.4.3 and Coravel 6.0.2. If something has changed, please <a href="https://github.com/quartznet/quartznet/issues">open an issue</a>.</p>
+<h2 id="when-quartznet-fits">When Quartz.NET fits<a class="heading-anchor" href="#when-quartznet-fits"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong>The schedule matters.</strong> Cron with seconds, intervals, calendar rules, dates to leave out, and a choice per trigger of what happens after downtime.</li>
+<li><strong>Several servers share the work.</strong> The database decides which server runs a trigger. A limit such as &quot;two reports at a time&quot; can hold for all servers together.</li>
+<li><strong>Schedules change while the app runs.</strong> They are rows in your database, and you can change them from code, over HTTP or in the dashboard.</li>
+<li><strong>You want everything under one license.</strong> Dashboard, clustering, HTTP API and all database stores are Apache-2.0.</li>
+</ul>
+<h2 id="when-something-else-fits-better">When something else fits better<a class="heading-anchor" href="#when-something-else-fits-better"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong>You want a work queue first.</strong> Hangfire keeps a record for each job with its state, and retries by default. In Quartz you turn retries and history on.</li>
+<li><strong>Your jobs form a graph.</strong> A Quartz <a href="/docs/4.x/triggers/continuations/">continuation</a> follows one parent. It cannot wait for several.</li>
+<li><strong>You already have a message bus.</strong> A second scheduler with tables of its own is rarely worth it for &quot;send this message every weekday&quot;. See <a href="/docs/4.x/integrations/wolverine/">Wolverine</a> for using the two together.</li>
+<li><strong>You need very little.</strong> A database store means a driver, a connection string and tables. For one task at a fixed interval, that is too much.</li>
+<li><strong>You run many thousands of tiny one-time jobs.</strong> Each one costs several database writes. A queue does this better.</li>
+</ul>
+<h2 id="main">Quartz.NET, Hangfire and TickerQ<a class="heading-anchor" href="#main"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<h3 id="jobs-and-schedules">Jobs and schedules<a class="heading-anchor" href="#jobs-and-schedules"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A job is</td>
+<td>A class, or a lambda</td>
+<td>A method call, stored</td>
+<td>A function or a class</td>
+</tr>
+<tr>
+<td>Schedules</td>
+<td>Cron, intervals, daily times, RRULE, once</td>
+<td>Cron, delayed, at once</td>
+<td>Cron, once</td>
+</tr>
+<tr>
+<td>Schedules come from</td>
+<td>Attributes, code, a file or configuration</td>
+<td>Code</td>
+<td>Code or configuration</td>
+</tr>
+<tr>
+<td>Wrong cron expression</td>
+<td>Fails the build, if it is a constant</td>
+<td>Fails when the code runs</td>
+<td>Fails when the code runs</td>
+</tr>
+<tr>
+<td>Dates to leave out</td>
+<td><a href="/docs/4.x/triggers/calendars/">Six kinds of calendar</a></td>
+<td>No</td>
+<td><a href="https://tickerq.net/docs/guides/schedule-policies/business-calendars">Business calendars</a></td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Per trigger</td>
+<td><a href="https://github.com/HangfireIO/Hangfire/issues/2109">No</a>, queues instead</td>
+<td>Per function</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cron">Cron and time zones<a class="heading-anchor" href="#cron"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fields</td>
+<td>6 or 7, or 5 in the Unix form</td>
+<td>5 or 6</td>
+<td>5 or 6</td>
+</tr>
+<tr>
+<td><code>L</code>, <code>W</code>, <code>#</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Shortest interval</td>
+<td>No fixed limit</td>
+<td><a href="https://docs.hangfire.io/en/latest/background-methods/performing-recurrent-tasks.html">One minute</a> by design</td>
+<td>About a second</td>
+</tr>
+<tr>
+<td>Default time zone</td>
+<td>The server's</td>
+<td>UTC</td>
+<td>The server's</td>
+</tr>
+<tr>
+<td>Own time zone</td>
+<td>Per trigger</td>
+<td>Per job</td>
+<td><a href="https://tickerq.net/docs/guides/scheduling/cron-ticker">Per schedule</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="misfires">Missed runs<a class="heading-anchor" href="#misfires"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>By default</td>
+<td>One run to catch up</td>
+<td>One run to catch up</td>
+<td><a href="https://tickerq.net/docs/guides/schedule-policies/late-starts">Skipped</a>, unless already created</td>
+</tr>
+<tr>
+<td>Skip them</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Run all of them</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Past dates on demand</td>
+<td><a href="/docs/4.x/triggers/backfill/">Backfill</a></td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="servers">Several servers<a class="heading-anchor" href="#servers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who runs a job</td>
+<td>The server that claims its trigger</td>
+<td>The server that takes it from the queue</td>
+<td>The server that claims its row</td>
+</tr>
+<tr>
+<td>A server crashes</td>
+<td>Runs again if the job asks for it</td>
+<td>Runs again</td>
+<td><a href="https://tickerq.net/docs/guides/reliability">Runs again</a>, can be turned off</td>
+</tr>
+<tr>
+<td>Send work to certain servers</td>
+<td><a href="/docs/4.x/operations/routing/">Execution groups</a>, preferred server</td>
+<td><a href="https://docs.hangfire.io/en/latest/background-processing/configuring-queues.html">Queues</a></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>None of them promises that a job runs exactly once. Write jobs so that <a href="/docs/4.x/jobs/idempotency/">a second run does no harm</a>.</p>
+<h3 id="limits">Limits and overlap<a class="heading-anchor" href="#limits"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jobs at once per server</td>
+<td>10</td>
+<td>5 per processor, at most 20</td>
+<td>One per processor</td>
+</tr>
+<tr>
+<td>Limit for a kind of work</td>
+<td>Per server or <a href="/docs/4.x/operations/cluster-limits/">over all servers</a></td>
+<td><a href="https://docs.hangfire.io/en/latest/background-processing/throttling.html">Commercial add-on</a></td>
+<td>Per server</td>
+</tr>
+<tr>
+<td>No overlap of one job</td>
+<td>Over all servers</td>
+<td>Over all servers</td>
+<td><a href="https://tickerq.net/docs/guides/cron-overlap">Per server</a></td>
+</tr>
+<tr>
+<td>The run that would overlap</td>
+<td>Waits, is skipped, or replaces the current one</td>
+<td>Holds a worker, fails after a time-out</td>
+<td>Is skipped or waits</td>
+</tr>
+</tbody>
+</table>
+<h3 id="retries">Retries<a class="heading-anchor" href="#retries"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>By default</td>
+<td>None</td>
+<td><a href="https://docs.hangfire.io/en/latest/background-processing/dealing-with-exceptions.html">Ten attempts</a></td>
+<td><a href="https://tickerq.net/docs/guides/progress-retries-testing">None</a></td>
+</tr>
+<tr>
+<td>The wait is kept in</td>
+<td>The store</td>
+<td>The store</td>
+<td>The process</td>
+</tr>
+<tr>
+<td>Set per</td>
+<td>Trigger, job or scheduler</td>
+<td>Job or app</td>
+<td>Job</td>
+</tr>
+<tr>
+<td>After the last attempt</td>
+<td>Goes on with its schedule, or pauses</td>
+<td>Stays in the failed list</td>
+<td>Is marked as failed</td>
+</tr>
+<tr>
+<td>Time limit per run</td>
+<td><a href="/docs/4.x/jobs/timeouts/">Yes</a></td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="chains">Follow-up jobs<a class="heading-anchor" href="#chains"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run B after A</td>
+<td><a href="/docs/4.x/triggers/continuations/">Yes</a></td>
+<td>Yes</td>
+<td><a href="https://tickerq.net/docs/guides/job-chaining">Yes</a></td>
+</tr>
+<tr>
+<td>Depending on the outcome</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Wait for several jobs</td>
+<td>No</td>
+<td><a href="https://docs.hangfire.io/en/latest/background-methods/using-batches.html">Commercial batches</a></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="storage">Storage<a class="heading-anchor" href="#storage"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In memory</td>
+<td>Default</td>
+<td>Separate package</td>
+<td>Default</td>
+</tr>
+<tr>
+<td>SQL databases</td>
+<td>SQL Server, PostgreSQL, MySQL, Oracle, SQLite, Firebird</td>
+<td>SQL Server; others from the community</td>
+<td>Through <a href="https://tickerq.net/docs/entity-framework">EF Core</a></td>
+</tr>
+<tr>
+<td>Redis</td>
+<td><a href="/docs/4.x/stores/redis-locks/">For locks only</a></td>
+<td><a href="https://docs.hangfire.io/en/latest/configuration/using-redis.html">Commercial add-on</a></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>MongoDB</td>
+<td><a href="/docs/4.x/integrations/community/">Community, for 3.x only</a></td>
+<td>Community</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>In one transaction with your data</td>
+<td><a href="/docs/4.x/stores/transactions/">Yes</a></td>
+<td>With SQL Server, on Windows</td>
+<td><a href="https://tickerq.net/docs/entity-framework/transactional-scheduling">Yes</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="operations">Operations<a class="heading-anchor" href="#operations"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td><a href="/docs/4.x/dashboard/">Yes</a></td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Dashboard without access rules</td>
+<td>The app does not start</td>
+<td><a href="https://docs.hangfire.io/en/latest/configuration/using-dashboard.html">Local requests only</a></td>
+<td><a href="https://tickerq.net/docs/dashboard/authentication">The app does not start</a></td>
+</tr>
+<tr>
+<td>HTTP API for your tools</td>
+<td><a href="/docs/4.x/http-api/">Yes</a></td>
+<td>No</td>
+<td>That of the dashboard</td>
+</tr>
+<tr>
+<td>Traces and metrics</td>
+<td><a href="/docs/4.x/operations/telemetry/">Built in</a></td>
+<td>Traces from the community</td>
+<td><a href="https://tickerq.net/docs/opentelemetry">Separate package</a></td>
+</tr>
+<tr>
+<td>Health check</td>
+<td><a href="/docs/4.x/operations/health/">Built in</a></td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>.NET Aspire</td>
+<td><a href="/docs/4.x/integrations/aspire/">Yes</a></td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Hangfire's dashboard has a page for each state of a job, which is handy for working through failures. Quartz's shows the cluster, the schedules and past runs.</p>
+<h3 id="license">Platform and license<a class="heading-anchor" href="#license"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quartz.NET 4</th>
+<th>Hangfire 1.8</th>
+<th>TickerQ 10.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frameworks</td>
+<td>.NET 10 and later</td>
+<td>.NET Framework 4.5.1 and later, .NET Standard 1.3 and 2.0</td>
+<td>.NET 8 to 11</td>
+</tr>
+<tr>
+<td>Native AOT</td>
+<td><a href="/docs/4.x/configuration/native-aot/">Yes</a></td>
+<td><a href="https://github.com/HangfireIO/Hangfire/issues/2478">No</a></td>
+<td><a href="https://tickerq.net/docs/guides/native-aot">Yes</a>, without EF Core and MongoDB</td>
+</tr>
+<tr>
+<td>License</td>
+<td>Apache-2.0</td>
+<td><a href="https://github.com/HangfireIO/Hangfire/blob/v1.8.25/LICENSE.md">LGPL v3 or commercial</a></td>
+<td><a href="https://github.com/Arcenox-co/TickerQ/blob/v10.6.1/LICENSE.md">Commercial, source available</a></td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="TickerQ changed its license" class="aside aside--note"><p class="aside__title" aria-hidden="true">TickerQ changed its license</p>
+<div class="aside__content">
+<p>Since version 10.5 (8.5, 9.5 and 11.5 for the other .NET versions), jobs run only with a license certificate. Some users qualify for a free one. Version 10.4 and earlier stay under MIT or Apache-2.0, and <a href="https://tickerq.net/docs/legacy">their documentation</a> is kept. They lack some of what this page lists, such as business calendars, and their dashboard is open by default.</p>
+</div>
+</aside>
+<h2 id="others">Wolverine and Coravel<a class="heading-anchor" href="#others"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><a href="https://wolverinefx.net/guide/messaging/recurring.html">Wolverine</a> is a message bus that can also send a message on a schedule. <a href="https://docs.coravel.net/Scheduler/">Coravel</a> is a small set of helpers that includes an in-memory scheduler.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Wolverine 7.4</th>
+<th>Coravel 6.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A job is</td>
+<td>A message and its handler</td>
+<td>A class or a lambda</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>Cron with 5 or 6 fields, in code</td>
+<td>Methods such as <code>EveryTenMinutes()</code>, or cron with 5 fields</td>
+</tr>
+<tr>
+<td>Default time zone</td>
+<td>UTC</td>
+<td>UTC</td>
+</tr>
+<tr>
+<td>Several servers</td>
+<td>One of them sends the message</td>
+<td>Every server runs every job</td>
+</tr>
+<tr>
+<td>Missed runs</td>
+<td>Skipped</td>
+<td>Skipped</td>
+</tr>
+<tr>
+<td>No overlap</td>
+<td><code>SkipWhileRunning()</code></td>
+<td><code>PreventOverlapping</code>, per server</td>
+</tr>
+<tr>
+<td>Retries</td>
+<td>Those of the message</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Change a schedule at run time</td>
+<td>Pause, resume, run now</td>
+<td>Add and remove, in memory</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>None included</td>
+<td>None</td>
+</tr>
+<tr>
+<td>License</td>
+<td>MIT</td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-quartznet-asks-of-you">What Quartz.NET asks of you<a class="heading-anchor" href="#what-quartznet-asks-of-you"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong>Turn on what others have on.</strong> Retries need a <a href="/docs/4.x/jobs/retries/">policy</a>, and running again after a crash needs <code>RequestRecovery()</code>.</li>
+<li><strong>Set up the database.</strong> Quartz creates its tables only if you <a href="/docs/4.x/stores/schema/">ask for it</a>.</li>
+<li><strong>Learn its cron.</strong> It has a field for seconds, and Sunday is <code>1</code>. <a href="/docs/4.x/reference/cron-dialects/">Other dialects</a> can be read too.</li>
+<li><strong>Set a time zone.</strong> The default is that of the server.</li>
+</ul>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/concepts/"><span>Previous</span> Jobs, triggers and the scheduler</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/from-hangfire/"><span>Next</span> Coming from Hangfire</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#when-quartznet-fits">When Quartz.NET fits</a></li><li><a href="#when-something-else-fits-better">When something else fits better</a></li><li><a href="#main">Quartz.NET, Hangfire and TickerQ</a><ul><li><a href="#jobs-and-schedules">Jobs and schedules</a></li><li><a href="#cron">Cron and time zones</a></li><li><a href="#misfires">Missed runs</a></li><li><a href="#servers">Several servers</a></li><li><a href="#limits">Limits and overlap</a></li><li><a href="#retries">Retries</a></li><li><a href="#chains">Follow-up jobs</a></li><li><a href="#storage">Storage</a></li><li><a href="#operations">Operations</a></li><li><a href="#license">Platform and license</a></li></ul></li><li><a href="#others">Wolverine and Coravel</a></li><li><a href="#what-quartznet-asks-of-you">What Quartz.NET asks of you</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

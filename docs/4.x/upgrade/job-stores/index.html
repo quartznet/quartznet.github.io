@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom stores, delegates and lock handlers | Quartz.NET</title>
+  <meta name="description" content="What to change in your own job store, database delegate, lock handler, connection provider or thread pool.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/upgrade/job-stores/">
+
+
+  <meta property="og:title" content="Custom stores, delegates and lock handlers">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="What to change in your own job store, database delegate, lock handler, connection provider or thread pool.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/upgrade/job-stores/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/migration-guide/">3.x</a></li>
+    <li><a href="/docs/2.x/migration-guide/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/" aria-current="page">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Upgrade</li>
+    <li>From 3.x</li>
+    <li><span aria-current="page">Custom stores, delegates and lock handlers</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Custom stores, delegates and lock handlers</h1>
+        
+<p class="lede">What to change in your own job store, database delegate, lock handler, connection provider or thread pool.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#subclasses-of-a-shipped-store">Subclasses of a shipped store</a></li><li><a href="#your-own-job-store">Your own job store</a></li><li><a href="#database-delegates">Database delegates</a><ul><li><a href="#limit-the-number-of-rows">Limit the number of rows</a></li><li><a href="#methods-of-stdadodelegate">Methods of StdAdoDelegate</a></li><li><a href="#members-of-idriverdelegate">Members of IDriverDelegate</a></li></ul></li><li><a href="#trigger-persistence-delegates">Trigger persistence delegates</a></li><li><a href="#lock-handlers">Lock handlers</a></li><li><a href="#connections">Connections</a></li><li><a href="#other-parts">Other parts</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>You need this page only if you wrote one of these parts yourself. If you only configure the shipped ones, see <a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a> and <a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a>.</p>
+<table>
+<thead>
+<tr>
+<th>You have a</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class that derives from <code>JobStoreSupport</code>, <code>JobStoreTX</code>, <code>JobStoreCMT</code> or <code>RAMJobStore</code></td>
+<td><a href="#subclasses-of-a-shipped-store">Subclasses of a shipped store</a></td>
+</tr>
+<tr>
+<td><code>IJobStore</code></td>
+<td><a href="#your-own-job-store">Your own job store</a></td>
+</tr>
+<tr>
+<td><code>IDriverDelegate</code>, or a class that derives from <code>StdAdoDelegate</code></td>
+<td><a href="#database-delegates">Database delegates</a></td>
+</tr>
+<tr>
+<td><code>ITriggerPersistenceDelegate</code></td>
+<td><a href="#trigger-persistence-delegates">Trigger persistence delegates</a></td>
+</tr>
+<tr>
+<td><code>ISemaphore</code></td>
+<td><a href="#lock-handlers">Lock handlers</a></td>
+</tr>
+<tr>
+<td><code>IDbProvider</code>, or code that uses <code>DBConnectionManager</code></td>
+<td><a href="#connections">Connections</a></td>
+</tr>
+<tr>
+<td><code>IThreadPool</code>, <code>IObjectSerializer</code>, <code>ITypeLoadHelper</code></td>
+<td><a href="#other-parts">Other parts</a></td>
+</tr>
+</tbody>
+</table>
+<p>Two rules hold for all of them:</p>
+<ul>
+<li>The interfaces moved from <code>Quartz.Spi</code> to <code>Quartz.Extensibility</code>, and the shipped classes from <code>Quartz.Simpl</code> to <code>Quartz.Impl</code>.</li>
+<li>Every method returns <code>ValueTask</code>, and ends with a <code>CancellationToken</code>.</li>
+</ul>
+<h2 id="subclasses-of-a-shipped-store">Subclasses of a shipped store<a class="heading-anchor" href="#subclasses-of-a-shipped-store"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The database stores are internal, and <code>RAMJobStore</code> is sealed. You choose a store with a method now:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JobStoreTX</code></td>
+<td><code>UsePersistentStore(…)</code></td>
+</tr>
+<tr>
+<td><code>JobStoreCMT</code></td>
+<td><code>UsePersistentStore(store =&gt; store.UseAmbientTransactions())</code></td>
+</tr>
+<tr>
+<td><code>JobStoreCMT.OpenConnection</code></td>
+<td><code>store.ConfigureStore(options =&gt; options.OpenConnection = true)</code></td>
+</tr>
+<tr>
+<td>Properties you set on the store</td>
+<td><code>store.ConfigureStore(options =&gt; …)</code></td>
+</tr>
+<tr>
+<td><code>RAMJobStore.MisfireThreshold</code></td>
+<td><code>UseInMemoryStore(options =&gt; …)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>quartz.jobStore.type</code> still accepts <code>JobStoreTX</code> and <code>JobStoreCMT</code>, and logs a warning.</p>
+<p>What to do with an override:</p>
+<table>
+<thead>
+<tr>
+<th>It did this</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logging, metrics, tenant routing</td>
+<td>Derive from <a href="/docs/4.x/api/quartz.impl.delegatingjobstore/"><code>DelegatingJobStore</code></a></td>
+</tr>
+<tr>
+<td>Limited which triggers are picked up</td>
+<td>The same, and change the request</td>
+</tr>
+<tr>
+<td>Retried one more database error</td>
+<td>Set <code>AdoJobStoreOptions.IsTransient</code></td>
+</tr>
+<tr>
+<td>Supported another database</td>
+<td>Write a <a href="/docs/4.x/extend/database/">database delegate</a></td>
+</tr>
+<tr>
+<td>Changed how transactions work</td>
+<td>Write your own <code>IJobStore</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>DelegatingJobStore</code> wraps a store and forwards every call, so you override only what you change:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#982934;--1:#FA96A1">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">TenantJobStore</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#613AA9;--1:#C0A5F3">RAMJobStore</span></span>
+<span class="line ins"><span style="--0:#633BAC;--1:#C2A8F3">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">TenantJobStore</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#633BAC;--1:#C2A8F3">DelegatingJobStore</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">TenantJobStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">ILoggerFactory</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">loggerFactory</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">ISchedulerSignaler</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">signaler</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">TimeProvider</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">timeProvider</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line del"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#004FA9;--1:#79B8FF">base</span><span style="--0:#24292E;--1:#E1E4E8">(loggerFactory, signaler, timeProvider)</span></span>
+<span class="line ins"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#0051AC;--1:#79B8FF">base</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#9B2A35;--1:#FB99A3">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">RAMJobStore</span><span style="--0:#24292E;--1:#E1E4E8">(loggerFactory, signaler, timeProvider))</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">override</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">List</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IOperableTrigger</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt; </span><span style="--0:#6F42C1;--1:#B392F0">AcquireNextTriggers</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">TriggerAcquisitionRequest</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">request</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">base</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">AcquireNextTriggers</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">request </span><span style="--0:#BF3441;--1:#F97583">with</span><span style="--0:#24292E;--1:#E1E4E8"> { MaxCount </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public class TenantJobStore : RAMJobStore&#xA;public sealed class TenantJobStore : DelegatingJobStore&#xA;{&#xA;    public TenantJobStore(&#xA;        ILoggerFactory loggerFactory,&#xA;        ISchedulerSignaler signaler,&#xA;        TimeProvider timeProvider)&#xA;        : base(loggerFactory, signaler, timeProvider)&#xA;        : base(new RAMJobStore(loggerFactory, signaler, timeProvider))&#xA;    {&#xA;    }&#xA;&#xA;    public override ValueTask&lt;List&lt;IOperableTrigger&gt;&gt; AcquireNextTriggers(&#xA;        TriggerAcquisitionRequest request,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        return base.AcquireNextTriggers(&#xA;            request with { MaxCount = 1 },&#xA;            cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<p>In a wrapper of your own, declare the interface members that have a default implementation too. If you leave one out, the default runs on the wrapper and not on the store inside.</p>
+<h2 id="your-own-job-store">Your own job store<a class="heading-anchor" href="#your-own-job-store"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>IJobStore</code> uses the same verbs as <code>IScheduler</code>, and takes options where 3.x took booleans.</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Initialize(loadHelper, signaler)</code></td>
+<td><code>Initialize(SchedulerIdentity)</code>. Get the rest in the constructor</td>
+</tr>
+<tr>
+<td><code>InstanceId</code>, <code>InstanceName</code>, <code>ThreadPoolSize</code> setters</td>
+<td>Gone. Use <code>SchedulerIdentity</code></td>
+</tr>
+<tr>
+<td><code>StoreJobAndTrigger</code></td>
+<td><code>ScheduleJob</code></td>
+</tr>
+<tr>
+<td><code>StoreJobsAndTriggers(…, replace)</code></td>
+<td><code>ScheduleJobs(…, ScheduleJobOptions?)</code></td>
+</tr>
+<tr>
+<td><code>StoreJob(job, replaceExisting)</code></td>
+<td><code>AddJob(job, AddJobOptions?)</code></td>
+</tr>
+<tr>
+<td><code>StoreTrigger(trigger, replaceExisting)</code></td>
+<td><code>AddTrigger(trigger, AddTriggerOptions?)</code></td>
+</tr>
+<tr>
+<td><code>StoreCalendar(name, calendar, replace, update)</code></td>
+<td><code>AddCalendar(name, calendar, AddCalendarOptions?)</code></td>
+</tr>
+<tr>
+<td><code>RetrieveJob</code>, <code>RetrieveTrigger</code>, <code>RetrieveCalendar</code></td>
+<td><code>GetJob</code>, <code>GetTrigger</code>, <code>GetCalendar</code></td>
+</tr>
+<tr>
+<td><code>RemoveJob</code>, <code>RemoveTrigger</code>, <code>RemoveCalendar</code></td>
+<td><code>DeleteJob</code>, <code>DeleteTrigger</code>, <code>DeleteCalendar</code></td>
+</tr>
+<tr>
+<td><code>RemoveJobs</code>, <code>RemoveTriggers</code></td>
+<td><code>DeleteJobs</code>, <code>DeleteTriggers</code>. They return the keys they deleted</td>
+</tr>
+<tr>
+<td><code>CheckExists</code>, <code>CalendarExists</code></td>
+<td><code>Exists</code></td>
+</tr>
+<tr>
+<td><code>ClearAllSchedulingData</code></td>
+<td><code>Clear</code></td>
+</tr>
+<tr>
+<td><code>GetJobKeys</code>, <code>GetJobGroupNames</code>, <code>IsJobGroupPaused</code></td>
+<td><code>QueryJobs</code>, <code>QueryJobGroups</code></td>
+</tr>
+<tr>
+<td><code>GetTriggerKeys</code>, <code>GetTriggerGroupNames</code>, <code>GetPausedTriggerGroups</code>, <code>IsTriggerGroupPaused</code></td>
+<td><code>QueryTriggers</code>, <code>QueryTriggerGroups</code></td>
+</tr>
+<tr>
+<td><code>GetCalendarNames</code></td>
+<td><code>QueryCalendarNames</code></td>
+</tr>
+<tr>
+<td><code>GetNumberOfJobs</code>, <code>GetNumberOfTriggers</code>, <code>GetNumberOfCalendars</code></td>
+<td>The same queries, with <code>Take = 0</code> and <code>IncludeTotalCount = true</code></td>
+</tr>
+<tr>
+<td><code>PauseJobs</code>, <code>ResumeJobs</code></td>
+<td><code>PauseJobGroups</code>, <code>ResumeJobGroups</code></td>
+</tr>
+<tr>
+<td><code>PauseTriggers</code>, <code>ResumeTriggers</code></td>
+<td><code>PauseTriggerGroups</code>, <code>ResumeTriggerGroups</code></td>
+</tr>
+<tr>
+<td><code>AcquireNextTriggers(noLaterThan, maxCount, timeWindow)</code></td>
+<td><code>AcquireNextTriggers(TriggerAcquisitionRequest)</code></td>
+</tr>
+<tr>
+<td><code>EstimatedTimeToReleaseAndAcquireTrigger</code>, a <code>long</code> in milliseconds</td>
+<td>A <code>TimeSpan</code></td>
+</tr>
+<tr>
+<td><code>new TriggerFiredResult(…)</code></td>
+<td><code>TriggerFiredResult.Fired(bundle)</code>, <code>.NotFired</code> or <code>.Failed(exception)</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>New and required:</strong> <code>GetJobs</code>, <code>GetTriggers</code>, <code>QueryFireInstances</code>, <code>QueryClusterNodes</code>, <code>UpdateTriggerDetails</code> and <code>GetAcquireRetryDelay</code>.</li>
+<li><strong>New with a default:</strong> the other new members. They do what the name says, but slower, or say that the store does not support it. Override what your store can do better.</li>
+<li><strong>Return values:</strong> <code>PauseTrigger</code>, <code>PauseJob</code>, <code>ResumeTrigger</code>, <code>ResumeJob</code> and <code>ResetTriggerFromErrorState</code> return <code>true</code> when they found something to change.</li>
+<li><strong>Listeners:</strong> a store that implements <code>IJobListener</code> gets no events by itself. Register it with <code>AddJobListener</code>.</li>
+<li><strong>After a run has started,</strong> end it with <code>TriggeredJobComplete</code>, never with <code>ReleaseAcquiredTrigger</code>.</li>
+</ul>
+<p>To keep triggers and report their state like the shipped stores, use <code>StoredTriggerState</code> and <code>TriggerStateResolver.Resolve</code>. For the whole contract, see <a href="/docs/4.x/extend/job-store/">Write a job store</a>.</p>
+<h2 id="database-delegates">Database delegates<a class="heading-anchor" href="#database-delegates"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>If you derive from <code>StdAdoDelegate</code>, you inherit most new members. The compiler shows what is left.</p>
+<h3 id="limit-the-number-of-rows">Limit the number of rows<a class="heading-anchor" href="#limit-the-number-of-rows"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>3.x had four statements to pick up triggers, and each had a method to override. Now you say once where the database wants its limit:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#982934;--1:#FA96A1">protected</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">override</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">GetSelectNextTriggerToAcquireSql</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#982934;--1:#FA96A1">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">maxCount</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line del"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#982934;--1:#FA96A1">return</span><span style="--0:#24292E;--1:#E1E4E8"> SqlSelectNextTriggerToAcquire </span><span style="--0:#982934;--1:#FA96A1">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot; LIMIT &quot;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">+</span><span style="--0:#24292E;--1:#E1E4E8"> maxCount;</span></span>
+<span class="line del"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line ins"><span style="--0:#9B2A35;--1:#FB99A3">protected</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">override</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">SqlRowLimit</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">GetRowLimit</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#9B2A35;--1:#FB99A3">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">count</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#9B2A35;--1:#FB99A3">return</span><span style="--0:#24292E;--1:#E1E4E8"> SqlRowLimit.</span><span style="--0:#633BAC;--1:#C2A8F3">AtStatementEnd</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;LIMIT&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, count);</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="protected override string GetSelectNextTriggerToAcquireSql(int maxCount)&#xA;{&#xA;    return SqlSelectNextTriggerToAcquire &#x2B; &quot; LIMIT &quot; &#x2B; maxCount;&#xA;}&#xA;protected override SqlRowLimit GetRowLimit(int count)&#xA;{&#xA;    return SqlRowLimit.AtStatementEnd(&quot;LIMIT&quot;, count);&#xA;}">Copy</button></figure>
+<table>
+<thead>
+<tr>
+<th><code>SqlRowLimit</code></th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AtStatementEnd(&quot;LIMIT&quot;, count)</code></td>
+<td>PostgreSQL, MySQL, SQLite</td>
+</tr>
+<tr>
+<td><code>AtStatementEnd(&quot;ROWS&quot;, count)</code></td>
+<td>Firebird</td>
+</tr>
+<tr>
+<td><code>InProjection(&quot;TOP&quot;, count)</code></td>
+<td>SQL Server</td>
+</tr>
+<tr>
+<td><code>InEnclosingSelect(&quot;rownum&quot;, count)</code></td>
+<td>Oracle</td>
+</tr>
+<tr>
+<td><code>Unlimited</code></td>
+<td>The default: no limit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="methods-of-stdadodelegate">Methods of StdAdoDelegate<a class="heading-anchor" href="#methods-of-stdadodelegate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetSelectNextTriggerToAcquireSql(int)</code></td>
+<td>Takes a <code>TriggerAcquisitionSqlShape</code>. Override it only for more than a limit</td>
+</tr>
+<tr>
+<td><code>GetSelectNextTriggerToAcquireWithExecutionGroupSql</code>, <code>…WithPreferredNodeSql</code>, <code>…WithPreferredNodeOnlySql</code></td>
+<td>Gone. Delete the overrides</td>
+</tr>
+<tr>
+<td><code>GetSelectNextMisfiredTriggersInStateToAcquireSql</code></td>
+<td><code>GetSelectMisfiredTriggersToRecoverSql</code></td>
+</tr>
+<tr>
+<td><code>Supports…Column</code>, <code>Has…Column</code>, <code>VerifyTriggersTableReachable</code></td>
+<td>Gone. The columns are <a href="/docs/4.x/upgrade/schema/from-3x/">required</a></td>
+</tr>
+<tr>
+<td><code>ReadBytesFromBlob(IDataReader, …)</code></td>
+<td>Takes a <code>DbDataReader</code></td>
+</tr>
+<tr>
+<td><code>ToSqlLikeClause&lt;T&gt;(GroupMatcher&lt;T&gt;)</code></td>
+<td>Override <code>ToSqlLikeClause(StringOperator, string)</code></td>
+</tr>
+<tr>
+<td>Date and time conversions</td>
+<td>No longer virtual. The boolean ones are</td>
+</tr>
+<tr>
+<td>Constants of the base class</td>
+<td><code>AdoConstants.…</code>, a static class. <code>StdAdoConstants</code> is internal</td>
+</tr>
+</tbody>
+</table>
+<p>If your statement to pick up triggers does not leave out <code>ExcludedJobTypeNames</code>, return <code>false</code> from <code>FiltersAcquisitionJobTypeExclusions</code>. The store then does it for you.</p>
+<h3 id="members-of-idriverdelegate">Members of IDriverDelegate<a class="heading-anchor" href="#members-of-idriverdelegate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DelegateInitializationArgs</code></td>
+<td><code>DriverDelegateContext</code>. <code>InstanceName</code> is <code>SchedulerName</code></td>
+</tr>
+<tr>
+<td>Trigger states as strings</td>
+<td><code>StoredTriggerState</code></td>
+</tr>
+<tr>
+<td><code>oldState1</code>, <code>oldState2</code>, <code>oldState3</code></td>
+<td>One collection. It must not be empty</td>
+</tr>
+<tr>
+<td><code>instanceName</code> parameters</td>
+<td><code>instanceId</code></td>
+</tr>
+<tr>
+<td><code>SelectTriggerStatus</code>, <code>TriggerStatus</code></td>
+<td><code>SelectTriggerHeader</code>, <code>StoredTriggerHeader</code></td>
+</tr>
+<tr>
+<td><code>SelectTriggerToAcquire</code></td>
+<td><code>SelectTriggersToAcquire(TriggerAcquisitionCriteria)</code></td>
+</tr>
+<tr>
+<td><code>SelectTriggersInGroup</code></td>
+<td><code>SelectTriggerKeysInGroup</code></td>
+</tr>
+<tr>
+<td><code>SelectJobsInGroup</code></td>
+<td><code>SelectJobKeysInGroup</code></td>
+</tr>
+<tr>
+<td><code>SelectTriggerNamesForJob</code></td>
+<td><code>SelectTriggerKeysForJob</code></td>
+</tr>
+<tr>
+<td><code>SelectNumTriggersForJob</code></td>
+<td><code>CountTriggersForJob</code></td>
+</tr>
+<tr>
+<td><code>SelectCalendars</code></td>
+<td><code>SelectCalendarNames</code></td>
+</tr>
+<tr>
+<td><code>SelectTriggerGroups(conn, matcher)</code></td>
+<td><code>SelectTriggerGroupNames(conn, matcher)</code></td>
+</tr>
+<tr>
+<td><code>DeleteFiredTriggers(conn, instanceId)</code></td>
+<td><code>DeleteFiredTriggers(conn, FiredTriggerQuery)</code></td>
+</tr>
+<tr>
+<td><code>DeletePausedTriggerGroup(conn, groupName)</code></td>
+<td>Takes a <code>GroupMatcher&lt;TriggerKey&gt;</code></td>
+</tr>
+<tr>
+<td><code>UpdateFiredTrigger</code></td>
+<td><code>ApplyTriggerFired(TriggerFiredUpdate)</code></td>
+</tr>
+<tr>
+<td><code>UpdateTriggerPreferredNode</code></td>
+<td><code>UpdateTriggerPreferredNodeConditional</code>, with a <code>PreferredNodeTransition</code></td>
+</tr>
+<tr>
+<td><code>IsJobCurrentlyExecuting(jobName, jobGroup)</code></td>
+<td>Takes a <code>JobKey</code></td>
+</tr>
+<tr>
+<td><code>IsTriggerCurrentlyExecuting(name, group)</code></td>
+<td>Takes a <code>TriggerKey</code>. The state is read with <code>SelectTriggerStateWithExecuting</code></td>
+</tr>
+<tr>
+<td><code>SelectJobForTrigger(…, loadJobType = true)</code></td>
+<td>You must pass <code>loadJobType</code></td>
+</tr>
+<tr>
+<td><code>TriggerAcquireResult.TriggerName</code>, <code>.TriggerGroup</code></td>
+<td><code>.TriggerKey</code></td>
+</tr>
+<tr>
+<td><code>new SchedulerStateRecord { … }</code></td>
+<td><code>new SchedulerStateRecord(id, timestamp, interval)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>AdoConstants.StatePausedBlocked</code> is <code>StoredTriggerState.PausedBlocked</code>, and so on for the others. The database holds the same text as before. Convert with <code>StoredTriggerStates.ToStoredValue</code> and <code>FromStoredValue</code>.</p>
+<ul>
+<li><strong><code>ApplyTriggerFired</code> replaces several statements.</strong> The store writes with it when a job starts. If you overrode <code>UpdateTrigger</code> or <code>TriggerExists</code> for that moment, move the change here.</li>
+<li><strong><code>ValidateSchema</code> and <code>CreateSchema</code></strong> are part of the interface. Without <code>StdAdoDelegate</code>, write both. A <code>ValidateSchema</code> that returns <code>0</code> checks nothing.</li>
+</ul>
+<p>For the steps to write one from the start, see <a href="/docs/4.x/extend/database/">Support another database</a>.</p>
+<h2 id="trigger-persistence-delegates">Trigger persistence delegates<a class="heading-anchor" href="#trigger-persistence-delegates"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Initialize(tablePrefix, schedulerName, dbAccessor)</code></td>
+<td><code>Initialize(TriggerPersistenceDelegateContext)</code></td>
+</tr>
+<tr>
+<td><code>SimplePropertiesTriggerPersistenceDelegateSupport</code></td>
+<td><code>SimplePropertiesTriggerPersistenceDelegateBase</code></td>
+</tr>
+<tr>
+<td>Properties set on <code>SimplePropertiesTriggerProperties</code></td>
+<td>An object initializer: the type is a record</td>
+</tr>
+<tr>
+<td><code>quartz.jobStore.driverDelegateInitString</code></td>
+<td>Still read. In code: <code>store.UseTriggerPersistenceDelegate&lt;T&gt;()</code></td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a>.</p>
+<h2 id="lock-handlers">Lock handlers<a class="heading-anchor" href="#lock-handlers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ISemaphore</code></td>
+<td><code>ILockHandler</code></td>
+</tr>
+<tr>
+<td><code>ObtainLock(…, string lockName, …)</code></td>
+<td><code>AcquireLock(…, SchedulerLock lockKind, …)</code></td>
+</tr>
+<tr>
+<td><code>ReleaseLock(…, string lockName, …)</code></td>
+<td><code>ReleaseLock(…, SchedulerLock lockKind, …)</code></td>
+</tr>
+<tr>
+<td><code>ITablePrefixAware</code></td>
+<td><code>Initialize(LockHandlerContext)</code></td>
+</tr>
+<tr>
+<td><code>DBSemaphore</code></td>
+<td><code>DbLockHandler</code></td>
+</tr>
+<tr>
+<td><code>StdRowLockSemaphore</code></td>
+<td><code>SelectForUpdateLockHandler</code></td>
+</tr>
+<tr>
+<td><code>PostgreSQLRowLockSemaphore</code></td>
+<td><code>PostgreSqlSelectForUpdateLockHandler</code></td>
+</tr>
+<tr>
+<td><code>UpdateLockRowSemaphore</code></td>
+<td><code>UpdateRowLockHandler</code></td>
+</tr>
+<tr>
+<td><code>UpdateLockRowSemaphoreMOT</code></td>
+<td><code>SqlServerMemoryOptimizedUpdateRowLockHandler</code></td>
+</tr>
+<tr>
+<td><code>SimpleSemaphore</code></td>
+<td>Internal. It is the default for a single server</td>
+</tr>
+<tr>
+<td><code>RedisSemaphore</code></td>
+<td><code>RedisLockHandler</code>: call <a href="/docs/4.x/stores/redis-locks/"><code>UseRedisLockHandler</code></a></td>
+</tr>
+<tr>
+<td><code>DBSemaphore.Sql</code></td>
+<td><code>LockSql</code>. Pass it and <code>InsertSql</code> to the constructor</td>
+</tr>
+<tr>
+<td><code>MaxRetry</code>, <code>RetryPeriod</code> setters</td>
+<td>Only in an object initializer</td>
+</tr>
+</tbody>
+</table>
+<p><code>quartz.jobStore.lockHandler.type</code> still accepts the old names, and logs a warning. The names of the locks in the database did not change.</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#982934;--1:#FA96A1">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">ConsulSemaphore</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#613AA9;--1:#C0A5F3">ISemaphore</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#613AA9;--1:#C0A5F3">ITablePrefixAware</span></span>
+<span class="line ins"><span style="--0:#633BAC;--1:#C2A8F3">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">ConsulLockHandler</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#633BAC;--1:#C2A8F3">ILockHandler</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#982934;--1:#FA96A1">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">TablePrefix</span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span style="--0:#982934;--1:#FA96A1">get</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#982934;--1:#FA96A1">set</span><span style="--0:#24292E;--1:#E1E4E8">; } </span><span style="--0:#982934;--1:#FA96A1">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#982934;--1:#FA96A1">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">string</span><span style="--0:#24292E;--1:#E1E4E8">? </span><span style="--0:#613AA9;--1:#C0A5F3">SchedName</span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span style="--0:#982934;--1:#FA96A1">get</span><span style="--0:#24292E;--1:#E1E4E8">; </span><span style="--0:#982934;--1:#FA96A1">set</span><span style="--0:#24292E;--1:#E1E4E8">; }</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#9B2A35;--1:#FB99A3">private</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">schedulerName</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;&quot;</span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line ins"></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#9B2A35;--1:#FB99A3">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">void</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">Initialize</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#633BAC;--1:#C2A8F3">LockHandlerContext</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">context</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line ins"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">schedulerName </span><span style="--0:#9B2A35;--1:#FB99A3">=</span><span style="--0:#24292E;--1:#E1E4E8"> context.SchedulerName;</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed class ConsulSemaphore : ISemaphore, ITablePrefixAware&#xA;public sealed class ConsulLockHandler : ILockHandler&#xA;{&#xA;    public string TablePrefix { get; set; } = &quot;&quot;;&#xA;    public string? SchedName { get; set; }&#xA;    private string schedulerName = &quot;&quot;;&#xA;&#xA;    public void Initialize(LockHandlerContext context)&#xA;    {&#xA;        schedulerName = context.SchedulerName;&#xA;    }">Copy</button></figure>
+<aside aria-label="Throw when the wait is canceled" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Throw when the wait is canceled</p>
+<div class="aside__content">
+<p><code>AcquireLock</code> returns <code>false</code> only when the caller has the lock already. If your handler returns <code>false</code> after a cancellation, the store works without a lock. Let the <code>OperationCanceledException</code> through, and throw a <code>LockException</code> when you cannot get the lock.</p>
+</div>
+</aside>
+<ul>
+<li><code>Shutdown</code> is new, and has a default. Close there what the handler opened.</li>
+<li>These keys are refused, because the handler gets the values from the store: <code>quartz.jobStore.lockHandler.tablePrefix</code>, <code>.schedName</code> and <code>.schedulerName</code>.</li>
+</ul>
+<p>See <a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a>.</p>
+<h2 id="connections">Connections<a class="heading-anchor" href="#connections"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>There is no connection manager. The container holds one <code>IDbProvider</code> for each scheduler.</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DBConnectionManager.Instance.AddConnectionProvider(name, provider)</code></td>
+<td><code>store.UseConnectionProvider&lt;T&gt;()</code> or <code>store.UseConnectionProvider(_ =&gt; provider)</code></td>
+</tr>
+<tr>
+<td><code>GetDbProvider(name)</code></td>
+<td>Resolve <code>IDbProvider</code>. For a named scheduler, the key is its name</td>
+</tr>
+<tr>
+<td><code>GetConnection(name)</code></td>
+<td><code>provider.CreateConnection()</code></td>
+</tr>
+<tr>
+<td><code>GetDbMetadata(name)</code></td>
+<td><code>provider.Metadata</code></td>
+</tr>
+<tr>
+<td><code>Shutdown(name)</code></td>
+<td><code>provider.Shutdown()</code></td>
+</tr>
+<tr>
+<td><code>IDbProvider.Initialize()</code>, <code>ConnectionString</code> setter</td>
+<td>Gone. Use the constructor</td>
+</tr>
+<tr>
+<td><code>DbProvider.RegisterDbMetadata</code></td>
+<td><a href="/docs/4.x/stores/drivers/"><code>UseGenericDatabase</code></a></td>
+</tr>
+</tbody>
+</table>
+<p><code>ConnectionAndTransactionHolder</code> has a public constructor with an <code>ownsResources</code> parameter. Pass <code>false</code> for a connection you borrowed, and the holder leaves it open. <code>Commit</code> and <code>Rollback</code> are internal.</p>
+<h2 id="other-parts">Other parts<a class="heading-anchor" href="#other-parts"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IThreadPool.RunInThread(Func&lt;Task&gt;)</code></td>
+<td><code>TryRun(Func&lt;ValueTask&gt;, CancellationToken)</code></td>
+</tr>
+<tr>
+<td><code>IThreadPool.BlockForAvailableThreads()</code></td>
+<td><code>WaitForAvailableThreads(CancellationToken)</code></td>
+</tr>
+<tr>
+<td><code>IThreadPool.InstanceId</code>, <code>InstanceName</code> setters</td>
+<td>Gone</td>
+</tr>
+<tr>
+<td><code>TaskSchedulingThreadPool.ThreadCount</code></td>
+<td><code>MaxConcurrency</code></td>
+</tr>
+<tr>
+<td><code>IObjectSerializer.DeSerialize</code></td>
+<td><code>Deserialize</code></td>
+</tr>
+<tr>
+<td><code>IObjectSerializer.Initialize()</code></td>
+<td>Gone. Use the constructor</td>
+</tr>
+<tr>
+<td><code>ITypeLoadHelper</code></td>
+<td><code>ITypeLoader</code></td>
+</tr>
+<tr>
+<td><code>ISchedulerSignaler.NotifySchedulerListenersError(message, exception)</code></td>
+<td>Takes a <code>SchedulerErrorContext</code></td>
+</tr>
+<tr>
+<td><code>new TriggerFiredBundle(…)</code></td>
+<td>An object initializer: the type is a record</td>
+</tr>
+<tr>
+<td><code>IInstanceIdGenerator.GenerateInstanceId</code>, a <code>Task&lt;string?&gt;</code></td>
+<td>A <code>ValueTask&lt;string&gt;</code>, never null</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/upgrade/listeners/"><span>Previous</span> Listeners, plugins and middleware</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/upgrade/http-api/"><span>Next</span> HTTP API and dashboard</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#subclasses-of-a-shipped-store">Subclasses of a shipped store</a></li><li><a href="#your-own-job-store">Your own job store</a></li><li><a href="#database-delegates">Database delegates</a><ul><li><a href="#limit-the-number-of-rows">Limit the number of rows</a></li><li><a href="#methods-of-stdadodelegate">Methods of StdAdoDelegate</a></li><li><a href="#members-of-idriverdelegate">Members of IDriverDelegate</a></li></ul></li><li><a href="#trigger-persistence-delegates">Trigger persistence delegates</a></li><li><a href="#lock-handlers">Lock handlers</a></li><li><a href="#connections">Connections</a></li><li><a href="#other-parts">Other parts</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,2259 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdoConstants class | Quartz.NET</title>
+  <meta name="description" content="The table, column and state names of the standard Quartz database schema, for IDriverDelegate and ITriggerPersistenceDelegate implementations that read and write it.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.impl.adojobstore.adoconstants/">
+
+
+  <meta property="og:title" content="AdoConstants class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="The table, column and state names of the standard Quartz database schema, for IDriverDelegate and ITriggerPersistenceDelegate implementations that read and write it.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a>
+          <ul><li><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/" aria-current="page">AdoConstants</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.awaitingcontinuation/">AwaitingContinuation</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.calendarintervaltriggerpersistencedelegate/">CalendarIntervalTriggerPersistenceDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.connectionandtransactionholder/">ConnectionAndTransactionHolder</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.crontriggerpersistencedelegate/">CronTriggerPersistenceDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.dailytimeintervaltriggerpersistencedelegate/">DailyTimeIntervalTriggerPersistenceDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.dblockhandler/">DbLockHandler</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.driverdelegatecontext/">DriverDelegateContext</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.executiongroupclauseshape/">ExecutionGroupClauseShape</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.firebirddelegate/">FirebirdDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.firedtriggerquery/">FiredTriggerQuery</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.firedtriggerrecord/">FiredTriggerRecord</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.idbaccessor/">IDbAccessor</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.idriverdelegate/">IDriverDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.ilockhandler/">ILockHandler</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.itriggerpersistencedelegate/">ITriggerPersistenceDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.invalidconfigurationexception/">InvalidConfigurationException</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.lockexception/">LockException</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.lockhandlercontext/">LockHandlerContext</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.misfiredtriggerbatch/">MisfiredTriggerBatch</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.misfiredtriggerupdate/">MisfiredTriggerUpdate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.mysqldelegate/">MySQLDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.nosuchdelegateexception/">NoSuchDelegateException</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.oracledelegate/">OracleDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.postgresqldelegate/">PostgreSQLDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.postgresqlselectforupdatelockhandler/">PostgreSqlSelectForUpdateLockHandler</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.preferrednodetransition/">PreferredNodeTransition</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.recurrencetriggerpersistencedelegate/">RecurrenceTriggerPersistenceDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.sqlitedelegate/">SQLiteDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.schedulerlock/">SchedulerLock</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.schedulerstaterecord/">SchedulerStateRecord</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.selectforupdatelockhandler/">SelectForUpdateLockHandler</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.simplepropertiestriggerpersistencedelegatebase/">SimplePropertiesTriggerPersistenceDelegateBase</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.simplepropertiestriggerproperties/">SimplePropertiesTriggerProperties</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.simpletriggerpersistencedelegate/">SimpleTriggerPersistenceDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.sqlrowlimit/">SqlRowLimit</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.sqlserverdelegate/">SqlServerDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.sqlservermemoryoptimizedupdaterowlockhandler/">SqlServerMemoryOptimizedUpdateRowLockHandler</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.sqlstatement/">SqlStatement</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.sqlstatementparameter/">SqlStatementParameter</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.stdadodelegate/">StdAdoDelegate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.storedtriggerheader/">StoredTriggerHeader</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.storedtriggerstates/">StoredTriggerStates</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.triggeracquireresult/">TriggerAcquireResult</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.triggeracquisitioncriteria/">TriggerAcquisitionCriteria</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.triggeracquisitionsqlshape/">TriggerAcquisitionSqlShape</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.triggerclaim/">TriggerClaim</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.triggerexecutionstate/">TriggerExecutionState</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.triggerfiredupdate/">TriggerFiredUpdate</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.triggerpersistencedelegatecontext/">TriggerPersistenceDelegateContext</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.triggerpropertybundle/">TriggerPropertyBundle</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.triggerstatetransition/">TriggerStateTransition</a></li><li><a href="/docs/4.x/api/quartz.impl.adojobstore.updaterowlockhandler/">UpdateRowLockHandler</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.Impl.AdoJobStore</a>
+</nav>
+<h1 id="adoconstants-class">AdoConstants class<a class="heading-anchor" href="#adoconstants-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">The table, column and state names of the standard Quartz database schema, for <a href="/docs/4.x/api/quartz.impl.adojobstore.idriverdelegate/"><code>IDriverDelegate</code></a> and <a href="/docs/4.x/api/quartz.impl.adojobstore.itriggerpersistencedelegate/"><code>ITriggerPersistenceDelegate</code></a> implementations that read and write it.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">class</span> <span class="api-name">AdoConstants</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.Impl.AdoJobStore</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>AdoConstants</code></dd>
+  <dt>Source</dt><dd><a href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz/Impl/AdoJobStore/AdoConstants.cs">View source</a></dd>
+</dl>
+
+
+
+<h2 id="api-remarks">Remarks<a class="heading-anchor" href="#api-remarks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+These used to be inherited: a delegate declared <code>: AdoConstants</code> and referred to the names unqualified. Inheritance is not how a constant container is consumed — it burns the single base class of every type that wants to name a column — so this is a static class now, named explicitly at the use site.<h2 id="api-fields">Fields<a class="heading-anchor" href="#api-fields"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#allgroupspaused"><code>AllGroupsPaused</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;_$_ALL_GROUPS_PAUSED_$_&quot;</code></td>
+      <td>The group name a store records in the paused-groups table to mean that every group is paused, including the ones added next.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnblob"><code>ColumnBlob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;BLOB_DATA&quot;</code></td>
+      <td>The <code>BLOB_DATA</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableblobtriggers"><code>AdoConstants.TableBlobTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columncalendar"><code>ColumnCalendar</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CALENDAR&quot;</code></td>
+      <td>The <code>CALENDAR</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablecalendars"><code>AdoConstants.TableCalendars</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columncalendarname"><code>ColumnCalendarName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CALENDAR_NAME&quot;</code></td>
+      <td>The <code>CALENDAR_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablecalendars"><code>AdoConstants.TableCalendars</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columncheckininterval"><code>ColumnCheckinInterval</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CHECKIN_INTERVAL&quot;</code></td>
+      <td>The <code>CHECKIN_INTERVAL</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableschedulerstate"><code>AdoConstants.TableSchedulerState</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnconsecutivefailures"><code>ColumnConsecutiveFailures</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CONSECUTIVE_FAILURES&quot;</code></td>
+      <td>The <code>CONSECUTIVE_FAILURES</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: how many runs in a row have failed.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columncontinuationcondition"><code>ColumnContinuationCondition</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CONTINUATION_CONDITION&quot;</code></td>
+      <td>The <code>CONTINUATION_CONDITION</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the integer of the <a href="/docs/4.x/api/quartz.continuationcondition/"><code>ContinuationCondition</code></a> flags that release the wait.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columncontinuestriggergroup"><code>ColumnContinuesTriggerGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CONTINUES_TRIGGER_GROUP&quot;</code></td>
+      <td>The <code>CONTINUES_TRIGGER_GROUP</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the group of the trigger whose firing this one waits for.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columncontinuestriggername"><code>ColumnContinuesTriggerName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CONTINUES_TRIGGER_NAME&quot;</code></td>
+      <td>The <code>CONTINUES_TRIGGER_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the name of the trigger whose firing this one waits for.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columncronexpression"><code>ColumnCronExpression</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CRON_EXPRESSION&quot;</code></td>
+      <td>The <code>CRON_EXPRESSION</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablecrontriggers"><code>AdoConstants.TableCronTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columndescription"><code>ColumnDescription</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;DESCRIPTION&quot;</code></td>
+      <td>The <code>DESCRIPTION</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnduetime"><code>ColumnDueTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;DUE_TIME&quot;</code></td>
+      <td>The <code>DUE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: when the run was due, the occurrence it serves, in UTC ticks, as the table&#39;s <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfiredtime"><code>AdoConstants.ColumnFiredTime</code></a> holds when it fired.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnendtime"><code>ColumnEndTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;END_TIME&quot;</code></td>
+      <td>The <code>END_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnentryid"><code>ColumnEntryId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;ENTRY_ID&quot;</code></td>
+      <td>The <code>ENTRY_ID</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnentrystate"><code>ColumnEntryState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;STATE&quot;</code></td>
+      <td>The <code>STATE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnerrormessage"><code>ColumnErrorMessage</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;ERROR_MESSAGE&quot;</code></td>
+      <td>The <code>ERROR_MESSAGE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnexceptiontype"><code>ColumnExceptionType</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;EXCEPTION_TYPE&quot;</code></td>
+      <td>The <code>EXCEPTION_TYPE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the full name of the type of what the job threw.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnexecutiongroup"><code>ColumnExecutionGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;EXECUTION_GROUP&quot;</code></td>
+      <td>The <code>EXECUTION_GROUP</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnexecutionlog"><code>ColumnExecutionLog</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;EXECUTION_LOG&quot;</code></td>
+      <td>The <code>EXECUTION_LOG</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the log lines the job wrote while it ran, when the scheduler captures them.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfaileditemcount"><code>ColumnFailedItemCount</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;FAILED_ITEM_COUNT&quot;</code></td>
+      <td>The <code>FAILED_ITEM_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: how many of a run&#39;s items failed, which the &quot;with failed items&quot; filter reads.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfailurecount"><code>ColumnFailureCount</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;FAILURE_COUNT&quot;</code></td>
+      <td>The <code>FAILURE_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: how many of them failed.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfireinstanceid"><code>ColumnFireInstanceId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;FIRE_INSTANCE_ID&quot;</code></td>
+      <td>The <code>FIRE_INSTANCE_ID</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the firing&#39;s id, which links the row to its span and log scope.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfiredtime"><code>ColumnFiredTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;FIRED_TIME&quot;</code></td>
+      <td>The <code>FIRED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfirstfiredtime"><code>ColumnFirstFiredTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;FIRST_FIRED_TIME&quot;</code></td>
+      <td>The <code>FIRST_FIRED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: when the job first fired.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfixeddelay"><code>ColumnFixedDelay</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;FIXED_DELAY&quot;</code></td>
+      <td>The <code>FIXED_DELAY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: whether a simple trigger measures its interval from the previous run&#39;s completion (<a href="/docs/4.x/api/quartz.isimpletrigger/#measureintervalfromcompletion"><code>ISimpleTrigger.MeasureIntervalFromCompletion</code></a>), where <code>null</code> is a fixed rate (#4140).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columninstancename"><code>ColumnInstanceName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;INSTANCE_NAME&quot;</code></td>
+      <td>The <code>INSTANCE_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columninterruptrequestedtime"><code>ColumnInterruptRequestedTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;INTERRUPT_REQUESTED_TIME&quot;</code></td>
+      <td>The <code>INTERRUPT_REQUESTED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>: when an interrupt of the firing was requested from another node, in ticks, and <code>NULL</code> while nobody has asked. The node running the firing reads it at every check-in (#4071).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnisdurable"><code>ColumnIsDurable</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;IS_DURABLE&quot;</code></td>
+      <td>The <code>IS_DURABLE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnisnonconcurrent"><code>ColumnIsNonConcurrent</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;IS_NONCONCURRENT&quot;</code></td>
+      <td>The <code>IS_NONCONCURRENT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnisupdatedata"><code>ColumnIsUpdateData</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;IS_UPDATE_DATA&quot;</code></td>
+      <td>The <code>IS_UPDATE_DATA</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnitemcount"><code>ColumnItemCount</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;ITEM_COUNT&quot;</code></td>
+      <td>The <code>ITEM_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: how many items a run reported.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnitems"><code>ColumnItems</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;ITEMS&quot;</code></td>
+      <td>The <code>ITEMS</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the items a run reported, as a JSON array of at most <a href="/docs/4.x/api/quartz.jobrunreport/#maxitemslength"><code>JobRunReport.MaxItemsLength</code></a>, failed ones first.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnjobclass"><code>ColumnJobClass</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;JOB_CLASS_NAME&quot;</code></td>
+      <td>The <code>JOB_CLASS_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnjobdatamap"><code>ColumnJobDataMap</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;JOB_DATA&quot;</code></td>
+      <td>The <code>JOB_DATA</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnjobgroup"><code>ColumnJobGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;JOB_GROUP&quot;</code></td>
+      <td>The <code>JOB_GROUP</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnjobinput"><code>ColumnJobInput</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;JOB_INPUT&quot;</code></td>
+      <td>The <code>JOB_INPUT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the run&#39;s input, the string the scheduler stored under <a href="/docs/4.x/api/quartz.schedulerconstants/#jobinput"><code>SchedulerConstants.JobInput</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnjobinputtoolarge"><code>ColumnJobInputTooLarge</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;JOB_INPUT_TOO_LARGE&quot;</code></td>
+      <td>The <code>JOB_INPUT_TOO_LARGE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: whether the run&#39;s input was over <a href="/docs/4.x/api/quartz.executionhistoryoptions/#maxinputbytes"><code>ExecutionHistoryOptions.MaxInputBytes</code></a>, and so not kept.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnjobname"><code>ColumnJobName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;JOB_NAME&quot;</code></td>
+      <td>The <code>JOB_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastcheckintime"><code>ColumnLastCheckinTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_CHECKIN_TIME&quot;</code></td>
+      <td>The <code>LAST_CHECKIN_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableschedulerstate"><code>AdoConstants.TableSchedulerState</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastentryid"><code>ColumnLastEntryId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_ENTRY_ID&quot;</code></td>
+      <td>The <code>LAST_ENTRY_ID</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: the last run&#39;s history row.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastfailuremessage"><code>ColumnLastFailureMessage</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_FAILURE_MESSAGE&quot;</code></td>
+      <td>The <code>LAST_FAILURE_MESSAGE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: what the last failed run said, as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnerrormessage"><code>AdoConstants.ColumnErrorMessage</code></a> holds it.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastfailuretime"><code>ColumnLastFailureTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_FAILURE_TIME&quot;</code></td>
+      <td>The <code>LAST_FAILURE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: when a run last failed.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastfiredtime"><code>ColumnLastFiredTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_FIRED_TIME&quot;</code></td>
+      <td>The <code>LAST_FIRED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: when the last run fired.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastinstancename"><code>ColumnLastInstanceName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_INSTANCE_NAME&quot;</code></td>
+      <td>The <code>LAST_INSTANCE_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: the node that ran it.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastresult"><code>ColumnLastResult</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_RESULT&quot;</code></td>
+      <td>The <code>LAST_RESULT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: the last run&#39;s result, as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnresult"><code>AdoConstants.ColumnResult</code></a> holds it.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastruntime"><code>ColumnLastRunTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_RUN_TIME&quot;</code></td>
+      <td>The <code>LAST_RUN_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: how long the last run took, in ticks, as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnruntime"><code>AdoConstants.ColumnRunTime</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastsuccesstime"><code>ColumnLastSuccessTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_SUCCESS_TIME&quot;</code></td>
+      <td>The <code>LAST_SUCCESS_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: when a run last succeeded.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlastsummary"><code>ColumnLastSummary</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LAST_SUMMARY&quot;</code></td>
+      <td>The <code>LAST_SUMMARY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: the last run&#39;s <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnsummary"><code>AdoConstants.ColumnSummary</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnlockname"><code>ColumnLockName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LOCK_NAME&quot;</code></td>
+      <td>The <code>LOCK_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablelocks"><code>AdoConstants.TableLocks</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnmanual"><code>ColumnManual</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;MANUAL&quot;</code></td>
+      <td>The <code>MANUAL</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: whether <code>TriggerJob</code> fired the run.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnmetrics"><code>ColumnMetrics</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;METRICS&quot;</code></td>
+      <td>The <code>METRICS</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the values the run reported, as JSON.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnmisfireinstruction"><code>ColumnMisfireInstruction</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;MISFIRE_INSTR&quot;</code></td>
+      <td>The <code>MISFIRE_INSTR</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnmisfireoriginalfiretime"><code>ColumnMisfireOriginalFireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;MISFIRE_ORIG_FIRE_TIME&quot;</code></td>
+      <td>The <code>MISFIRE_ORIG_FIRE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnmisfirereason"><code>ColumnMisfireReason</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;REASON&quot;</code></td>
+      <td>The <code>REASON</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablemisfirehistory"><code>AdoConstants.TableMisfireHistory</code></a>: the integer of the <code>MisfireReason</code> the firing was missed for, where <code>null</code> is <code>MisfireReason.Missed</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnmisfirethreshold"><code>ColumnMisfireThreshold</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;MISFIRE_THRESHOLD&quot;</code></td>
+      <td>The <code>MISFIRE_THRESHOLD</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the trigger&#39;s own <a href="/docs/4.x/api/quartz.itrigger/#misfirethreshold"><code>ITrigger.MisfireThreshold</code></a> in milliseconds, where <code>null</code> is the store&#39;s (#4070).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnmisfiretime"><code>ColumnMisfireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;MISFIRE_TIME&quot;</code></td>
+      <td>The <code>MISFIRE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablemisfirehistory"><code>AdoConstants.TableMisfireHistory</code></a>: when the misfire was noticed, which is not a firing and so is not <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfiredtime"><code>AdoConstants.ColumnFiredTime</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnnextfiretime"><code>ColumnNextFireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;NEXT_FIRE_TIME&quot;</code></td>
+      <td>The <code>NEXT_FIRE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnoccurrencetime"><code>ColumnOccurrenceTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;OCCURRENCE_TIME&quot;</code></td>
+      <td>The <code>OCCURRENCE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>: the occurrence the firing serves, in ticks like <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnscheduledtime"><code>AdoConstants.ColumnScheduledTime</code></a>, and <code>NULL</code> on a row a node older than 4.9 wrote, which reads as the time the attempt was due (#4272).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnorigin"><code>ColumnOrigin</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;ORIGIN&quot;</code></td>
+      <td>The <code>ORIGIN</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the integer of the run&#39;s <code>FiringOrigin</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnoverlappolicy"><code>ColumnOverlapPolicy</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;OVERLAP_POLICY&quot;</code></td>
+      <td>The <code>OVERLAP_POLICY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the integer of the trigger&#39;s <code>OverlapPolicy</code>, where <code>null</code> is <code>OverlapPolicy.Default</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnpausereason"><code>ColumnPauseReason</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PAUSE_REASON&quot;</code></td>
+      <td>The <code>PAUSE_REASON</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>, <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedtriggers"><code>AdoConstants.TablePausedTriggers</code></a> and <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedjobs"><code>AdoConstants.TablePausedJobs</code></a>: why the row was paused, cut to 250 characters.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnpausedat"><code>ColumnPausedAt</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PAUSED_AT&quot;</code></td>
+      <td>The <code>PAUSED_AT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>, <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedtriggers"><code>AdoConstants.TablePausedTriggers</code></a> and <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedjobs"><code>AdoConstants.TablePausedJobs</code></a>: when the pause was made, in ticks. <code>null</code> on a row a 4.2 node paused.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnpausedby"><code>ColumnPausedBy</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PAUSED_BY&quot;</code></td>
+      <td>The <code>PAUSED_BY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>, <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedtriggers"><code>AdoConstants.TablePausedTriggers</code></a> and <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedjobs"><code>AdoConstants.TablePausedJobs</code></a>: who asked for the pause, cut to 200 characters.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnpreferrednode"><code>ColumnPreferredNode</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PREFERRED_NODE&quot;</code></td>
+      <td>The <code>PREFERRED_NODE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnpreferrednodeauto"><code>ColumnPreferredNodeAuto</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PREFERRED_NODE_AUTO&quot;</code></td>
+      <td>The <code>PREFERRED_NODE_AUTO</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnpreviousfiretime"><code>ColumnPreviousFireTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PREV_FIRE_TIME&quot;</code></td>
+      <td>The <code>PREV_FIRE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnpriority"><code>ColumnPriority</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PRIORITY&quot;</code></td>
+      <td>The <code>PRIORITY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnprogress"><code>ColumnProgress</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PROGRESS&quot;</code></td>
+      <td>The <code>PROGRESS</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>: the percentage a running job last reported through <code>IJobExecutionContext.ReportProgress</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnprogressmessage"><code>ColumnProgressMessage</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PROGRESS_MESSAGE&quot;</code></td>
+      <td>The <code>PROGRESS_MESSAGE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>: the message a running job last reported beside its percentage.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnquartzversion"><code>ColumnQuartzVersion</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;QUARTZ_VERSION&quot;</code></td>
+      <td>The <code>QUARTZ_VERSION</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableschedulerstate"><code>AdoConstants.TableSchedulerState</code></a>: the Quartz version the node runs, as major.minor.patch, stamped at every check-in since 4.6 and <code>NULL</code> on a row an older node wrote (#4067).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnrepeatcount"><code>ColumnRepeatCount</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;REPEAT_COUNT&quot;</code></td>
+      <td>The <code>REPEAT_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablesimpletriggers"><code>AdoConstants.TableSimpleTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnrepeatinterval"><code>ColumnRepeatInterval</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;REPEAT_INTERVAL&quot;</code></td>
+      <td>The <code>REPEAT_INTERVAL</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablesimpletriggers"><code>AdoConstants.TableSimpleTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnrequestedby"><code>ColumnRequestedBy</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;REQUESTED_BY&quot;</code></td>
+      <td>The <code>REQUESTED_BY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: who asked for a manual or backfill run, cut to <a href="/docs/4.x/api/quartz.triggerjoboptions/#maxrequestedbylength"><code>TriggerJobOptions.MaxRequestedByLength</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnrequestsrecovery"><code>ColumnRequestsRecovery</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;REQUESTS_RECOVERY&quot;</code></td>
+      <td>The <code>REQUESTS_RECOVERY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnresult"><code>ColumnResult</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;RESULT&quot;</code></td>
+      <td>The <code>RESULT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the integer of the run&#39;s <code>JobRunResult</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnretryattempt"><code>ColumnRetryAttempt</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;RETRY_ATTEMPT&quot;</code></td>
+      <td>The <code>RETRY_ATTEMPT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnretrypolicy"><code>ColumnRetryPolicy</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;RETRY_POLICY&quot;</code></td>
+      <td>The <code>RETRY_POLICY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnretryscheduled"><code>ColumnRetryScheduled</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;RETRY_SCHEDULED&quot;</code></td>
+      <td>The <code>RETRY_SCHEDULED</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: whether the trigger answered this failure with another attempt, so the occurrence was not finished.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnruncount"><code>ColumnRunCount</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;RUN_COUNT&quot;</code></td>
+      <td>The <code>RUN_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: how many runs the rollup counted.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnruntime"><code>ColumnRunTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;RUN_TIME&quot;</code></td>
+      <td>The <code>RUN_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>, in ticks.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnscheduledtime"><code>ColumnScheduledTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;SCHED_TIME&quot;</code></td>
+      <td>The <code>SCHED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnschedulername"><code>ColumnSchedulerName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;SCHED_NAME&quot;</code></td>
+      <td>The <code>SCHED_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnstartdelay"><code>ColumnStartDelay</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;START_DELAY&quot;</code></td>
+      <td>The <code>START_DELAY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: how late the run&#39;s job started, in ticks, as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnruntime"><code>AdoConstants.ColumnRunTime</code></a> holds its duration.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnstarttime"><code>ColumnStartTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;START_TIME&quot;</code></td>
+      <td>The <code>START_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnsucceeded"><code>ColumnSucceeded</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;SUCCEEDED&quot;</code></td>
+      <td>The <code>SUCCEEDED</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnsummary"><code>ColumnSummary</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;SUMMARY&quot;</code></td>
+      <td>The <code>SUMMARY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the one line the run reported, cut as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnerrormessage"><code>AdoConstants.ColumnErrorMessage</code></a> is.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columntimezoneid"><code>ColumnTimeZoneId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;TIME_ZONE_ID&quot;</code></td>
+      <td>The <code>TIME_ZONE_ID</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableblobtriggers"><code>AdoConstants.TableBlobTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columntimestriggered"><code>ColumnTimesTriggered</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;TIMES_TRIGGERED&quot;</code></td>
+      <td>The <code>TIMES_TRIGGERED</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablesimpletriggers"><code>AdoConstants.TableSimpleTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columntriggergroup"><code>ColumnTriggerGroup</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;TRIGGER_GROUP&quot;</code></td>
+      <td>The <code>TRIGGER_GROUP</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columntriggername"><code>ColumnTriggerName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;TRIGGER_NAME&quot;</code></td>
+      <td>The <code>TRIGGER_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columntriggerstate"><code>ColumnTriggerState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;TRIGGER_STATE&quot;</code></td>
+      <td>The <code>TRIGGER_STATE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columntriggertype"><code>ColumnTriggerType</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;TRIGGER_TYPE&quot;</code></td>
+      <td>The <code>TRIGGER_TYPE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#defaulttableprefix"><code>DefaultTablePrefix</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;QRTZ_&quot;</code></td>
+      <td>The table prefix a store uses when the configuration names none.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#parameterpageskip"><code>ParameterPageSkip</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;pageSkip&quot;</code></td>
+      <td>The name of the parameter carrying how many rows a page skips.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#parameterpagetake"><code>ParameterPageTake</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;pageTake&quot;</code></td>
+      <td>The name of the parameter carrying how many rows a page reads.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#stateacquired"><code>StateAcquired</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;ACQUIRED&quot;</code></td>
+      <td>The stored state of a trigger acquired by a node, which will fire it.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#stateawaiting"><code>StateAwaiting</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;AWAITING&quot;</code></td>
+      <td>The stored state of a trigger waiting for another trigger&#39;s firing to end.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#stateblocked"><code>StateBlocked</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;BLOCKED&quot;</code></td>
+      <td>The stored state of a trigger held back because another firing of its non-concurrent job is running.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#statecomplete"><code>StateComplete</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;COMPLETE&quot;</code></td>
+      <td>The stored state of a trigger finished and will not fire again.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#statedeleted"><code>StateDeleted</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;DELETED&quot;</code></td>
+      <td>The stored state of a trigger deleted, which is a transient marker rather than a resting state.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#stateerror"><code>StateError</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;ERROR&quot;</code></td>
+      <td>The stored state of a trigger in error, and will not fire until it is reset.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#stateexecuting"><code>StateExecuting</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;EXECUTING&quot;</code></td>
+      <td>The stored state of a trigger firing now.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#statepaused"><code>StatePaused</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PAUSED&quot;</code></td>
+      <td>The stored state of a trigger paused.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#statepausedblocked"><code>StatePausedBlocked</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PAUSED_BLOCKED&quot;</code></td>
+      <td>The stored state of a trigger paused and blocked at once, so resuming it leaves it blocked.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#statewaiting"><code>StateWaiting</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;WAITING&quot;</code></td>
+      <td>The stored state of a trigger waiting for its next fire time.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableblobtriggers"><code>TableBlobTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;BLOB_TRIGGERS&quot;</code></td>
+      <td>The <code>BLOB_TRIGGERS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablecalendars"><code>TableCalendars</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CALENDARS&quot;</code></td>
+      <td>The <code>CALENDARS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablecrontriggers"><code>TableCronTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CRON_TRIGGERS&quot;</code></td>
+      <td>The <code>CRON_TRIGGERS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>TableExecutionHistory</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;EXECUTION_HISTORY&quot;</code></td>
+      <td>The <code>EXECUTION_HISTORY</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>TableFiredTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;FIRED_TRIGGERS&quot;</code></td>
+      <td>The <code>FIRED_TRIGGERS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>TableJobDetails</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;JOB_DETAILS&quot;</code></td>
+      <td>The <code>JOB_DETAILS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>TableJobStatus</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;JOB_STATUS&quot;</code></td>
+      <td>The <code>JOB_STATUS</code> table, without the table prefix: one row per job, rolled up from <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a> as each row is written.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablelocks"><code>TableLocks</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;LOCKS&quot;</code></td>
+      <td>The <code>LOCKS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablemisfirehistory"><code>TableMisfireHistory</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;MISFIRE_HISTORY&quot;</code></td>
+      <td>The <code>MISFIRE_HISTORY</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedjobs"><code>TablePausedJobs</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PAUSED_JOB_GRPS&quot;</code></td>
+      <td>The <code>PAUSED_JOB_GRPS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedtriggers"><code>TablePausedTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;PAUSED_TRIGGER_GRPS&quot;</code></td>
+      <td>The <code>PAUSED_TRIGGER_GRPS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableschedulerstate"><code>TableSchedulerState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;SCHEDULER_STATE&quot;</code></td>
+      <td>The <code>SCHEDULER_STATE</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablesimplepropertiestriggers"><code>TableSimplePropertiesTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;SIMPROP_TRIGGERS&quot;</code></td>
+      <td>The <code>SIMPROP_TRIGGERS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablesimpletriggers"><code>TableSimpleTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;SIMPLE_TRIGGERS&quot;</code></td>
+      <td>The <code>SIMPLE_TRIGGERS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggerstatus"><code>TableTriggerStatus</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;TRIGGER_STATUS&quot;</code></td>
+      <td>The <code>TRIGGER_STATUS</code> table, without the table prefix: one row per trigger, rolled up as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a> is, from the firings of that trigger&#39;s own key.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>TableTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;TRIGGERS&quot;</code></td>
+      <td>The <code>TRIGGERS</code> table, without the table prefix.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#triggertypeblob"><code>TriggerTypeBlob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;BLOB&quot;</code></td>
+      <td>A general blob Trigger type.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#triggertypecalendarinterval"><code>TriggerTypeCalendarInterval</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CAL_INT&quot;</code></td>
+      <td>Calendar Interval Trigger type.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#triggertypecron"><code>TriggerTypeCron</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;CRON&quot;</code></td>
+      <td>Cron Trigger type.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#triggertypedailytimeinterval"><code>TriggerTypeDailyTimeInterval</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;DAILY_I&quot;</code></td>
+      <td>Daily Time Interval Trigger type.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#triggertyperecurrence"><code>TriggerTypeRecurrence</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;RECUR&quot;</code></td>
+      <td>Recurrence (RRULE) Trigger type.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#triggertypesimple"><code>TriggerTypeSimple</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;SIMPLE&quot;</code></td>
+      <td>Simple Trigger type.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="allgroupspaused">AllGroupsPaused<a class="heading-anchor" href="#allgroupspaused"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The group name a store records in the paused-groups table to mean that every group is paused, including the ones added next.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">AllGroupsPaused</span> = <span class="api-literal">&quot;_$_ALL_GROUPS_PAUSED_$_&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnblob">ColumnBlob<a class="heading-anchor" href="#columnblob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>BLOB_DATA</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableblobtriggers"><code>AdoConstants.TableBlobTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnBlob</span> = <span class="api-literal">&quot;BLOB_DATA&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columncalendar">ColumnCalendar<a class="heading-anchor" href="#columncalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CALENDAR</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablecalendars"><code>AdoConstants.TableCalendars</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnCalendar</span> = <span class="api-literal">&quot;CALENDAR&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columncalendarname">ColumnCalendarName<a class="heading-anchor" href="#columncalendarname"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CALENDAR_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablecalendars"><code>AdoConstants.TableCalendars</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnCalendarName</span> = <span class="api-literal">&quot;CALENDAR_NAME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columncheckininterval">ColumnCheckinInterval<a class="heading-anchor" href="#columncheckininterval"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CHECKIN_INTERVAL</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableschedulerstate"><code>AdoConstants.TableSchedulerState</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnCheckinInterval</span> = <span class="api-literal">&quot;CHECKIN_INTERVAL&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnconsecutivefailures">ColumnConsecutiveFailures<a class="heading-anchor" href="#columnconsecutivefailures"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CONSECUTIVE_FAILURES</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: how many runs in a row have failed.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnConsecutiveFailures</span> = <span class="api-literal">&quot;CONSECUTIVE_FAILURES&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columncontinuationcondition">ColumnContinuationCondition<a class="heading-anchor" href="#columncontinuationcondition"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CONTINUATION_CONDITION</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the integer of the <a href="/docs/4.x/api/quartz.continuationcondition/"><code>ContinuationCondition</code></a> flags that release the wait.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnContinuationCondition</span> = <span class="api-literal">&quot;CONTINUATION_CONDITION&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columncontinuestriggergroup">ColumnContinuesTriggerGroup<a class="heading-anchor" href="#columncontinuestriggergroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CONTINUES_TRIGGER_GROUP</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the group of the trigger whose firing this one waits for.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnContinuesTriggerGroup</span> = <span class="api-literal">&quot;CONTINUES_TRIGGER_GROUP&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columncontinuestriggername">ColumnContinuesTriggerName<a class="heading-anchor" href="#columncontinuestriggername"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CONTINUES_TRIGGER_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the name of the trigger whose firing this one waits for.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnContinuesTriggerName</span> = <span class="api-literal">&quot;CONTINUES_TRIGGER_NAME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columncronexpression">ColumnCronExpression<a class="heading-anchor" href="#columncronexpression"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CRON_EXPRESSION</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablecrontriggers"><code>AdoConstants.TableCronTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnCronExpression</span> = <span class="api-literal">&quot;CRON_EXPRESSION&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columndescription">ColumnDescription<a class="heading-anchor" href="#columndescription"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>DESCRIPTION</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnDescription</span> = <span class="api-literal">&quot;DESCRIPTION&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnduetime">ColumnDueTime<a class="heading-anchor" href="#columnduetime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>DUE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: when the run was due, the occurrence it serves, in UTC ticks, as the table&#39;s <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfiredtime"><code>AdoConstants.ColumnFiredTime</code></a> holds when it fired.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnDueTime</span> = <span class="api-literal">&quot;DUE_TIME&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.9 migration. <code>null</code> on a row a 4.8 node wrote.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnendtime">ColumnEndTime<a class="heading-anchor" href="#columnendtime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>END_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnEndTime</span> = <span class="api-literal">&quot;END_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnentryid">ColumnEntryId<a class="heading-anchor" href="#columnentryid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>ENTRY_ID</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnEntryId</span> = <span class="api-literal">&quot;ENTRY_ID&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnentrystate">ColumnEntryState<a class="heading-anchor" href="#columnentrystate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>STATE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnEntryState</span> = <span class="api-literal">&quot;STATE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnerrormessage">ColumnErrorMessage<a class="heading-anchor" href="#columnerrormessage"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>ERROR_MESSAGE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnErrorMessage</span> = <span class="api-literal">&quot;ERROR_MESSAGE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnexceptiontype">ColumnExceptionType<a class="heading-anchor" href="#columnexceptiontype"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>EXCEPTION_TYPE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the full name of the type of what the job threw.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnExceptionType</span> = <span class="api-literal">&quot;EXCEPTION_TYPE&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.9 migration. <code>null</code> on a row a 4.8 node wrote, and on one whose job did not throw.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnexecutiongroup">ColumnExecutionGroup<a class="heading-anchor" href="#columnexecutiongroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>EXECUTION_GROUP</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnExecutionGroup</span> = <span class="api-literal">&quot;EXECUTION_GROUP&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnexecutionlog">ColumnExecutionLog<a class="heading-anchor" href="#columnexecutionlog"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>EXECUTION_LOG</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the log lines the job wrote while it ran, when the scheduler captures them.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnExecutionLog</span> = <span class="api-literal">&quot;EXECUTION_LOG&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.3 migration, and never read by the history listing: only <code>IExecutionHistoryStore.GetExecution</code> selects it.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnfaileditemcount">ColumnFailedItemCount<a class="heading-anchor" href="#columnfaileditemcount"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>FAILED_ITEM_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: how many of a run&#39;s items failed, which the &quot;with failed items&quot; filter reads.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnFailedItemCount</span> = <span class="api-literal">&quot;FAILED_ITEM_COUNT&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.10 migration. <code>null</code> as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnitems"><code>AdoConstants.ColumnItems</code></a> is.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnfailurecount">ColumnFailureCount<a class="heading-anchor" href="#columnfailurecount"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>FAILURE_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: how many of them failed.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnFailureCount</span> = <span class="api-literal">&quot;FAILURE_COUNT&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnfireinstanceid">ColumnFireInstanceId<a class="heading-anchor" href="#columnfireinstanceid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>FIRE_INSTANCE_ID</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the firing&#39;s id, which links the row to its span and log scope.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnFireInstanceId</span> = <span class="api-literal">&quot;FIRE_INSTANCE_ID&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.4 migration. Neither unique nor indexed: a fire instance id is not durable across a restart.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnfiredtime">ColumnFiredTime<a class="heading-anchor" href="#columnfiredtime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>FIRED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnFiredTime</span> = <span class="api-literal">&quot;FIRED_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnfirstfiredtime">ColumnFirstFiredTime<a class="heading-anchor" href="#columnfirstfiredtime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>FIRST_FIRED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: when the job first fired.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnFirstFiredTime</span> = <span class="api-literal">&quot;FIRST_FIRED_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnfixeddelay">ColumnFixedDelay<a class="heading-anchor" href="#columnfixeddelay"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>FIXED_DELAY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: whether a simple trigger measures its interval from the previous run&#39;s completion (<a href="/docs/4.x/api/quartz.isimpletrigger/#measureintervalfromcompletion"><code>ISimpleTrigger.MeasureIntervalFromCompletion</code></a>), where <code>null</code> is a fixed rate (#4140).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnFixedDelay</span> = <span class="api-literal">&quot;FIXED_DELAY&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columninstancename">ColumnInstanceName<a class="heading-anchor" href="#columninstancename"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>INSTANCE_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnInstanceName</span> = <span class="api-literal">&quot;INSTANCE_NAME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columninterruptrequestedtime">ColumnInterruptRequestedTime<a class="heading-anchor" href="#columninterruptrequestedtime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>INTERRUPT_REQUESTED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>: when an interrupt of the firing was requested from another node, in ticks, and <code>NULL</code> while nobody has asked. The node running the firing reads it at every check-in (#4071).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnInterruptRequestedTime</span> = <span class="api-literal">&quot;INTERRUPT_REQUESTED_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnisdurable">ColumnIsDurable<a class="heading-anchor" href="#columnisdurable"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>IS_DURABLE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnIsDurable</span> = <span class="api-literal">&quot;IS_DURABLE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnisnonconcurrent">ColumnIsNonConcurrent<a class="heading-anchor" href="#columnisnonconcurrent"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>IS_NONCONCURRENT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnIsNonConcurrent</span> = <span class="api-literal">&quot;IS_NONCONCURRENT&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnisupdatedata">ColumnIsUpdateData<a class="heading-anchor" href="#columnisupdatedata"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>IS_UPDATE_DATA</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnIsUpdateData</span> = <span class="api-literal">&quot;IS_UPDATE_DATA&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnitemcount">ColumnItemCount<a class="heading-anchor" href="#columnitemcount"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>ITEM_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: how many items a run reported.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnItemCount</span> = <span class="api-literal">&quot;ITEM_COUNT&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.10 migration. <code>null</code> as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnitems"><code>AdoConstants.ColumnItems</code></a> is.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnitems">ColumnItems<a class="heading-anchor" href="#columnitems"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>ITEMS</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the items a run reported, as a JSON array of at most <a href="/docs/4.x/api/quartz.jobrunreport/#maxitemslength"><code>JobRunReport.MaxItemsLength</code></a>, failed ones first.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnItems</span> = <span class="api-literal">&quot;ITEMS&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.10 migration, and read only by the single-entry read. <code>null</code> on a run that reported no items and on a row a 4.9 node wrote.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnjobclass">ColumnJobClass<a class="heading-anchor" href="#columnjobclass"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>JOB_CLASS_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnJobClass</span> = <span class="api-literal">&quot;JOB_CLASS_NAME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnjobdatamap">ColumnJobDataMap<a class="heading-anchor" href="#columnjobdatamap"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>JOB_DATA</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnJobDataMap</span> = <span class="api-literal">&quot;JOB_DATA&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnjobgroup">ColumnJobGroup<a class="heading-anchor" href="#columnjobgroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>JOB_GROUP</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnJobGroup</span> = <span class="api-literal">&quot;JOB_GROUP&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnjobinput">ColumnJobInput<a class="heading-anchor" href="#columnjobinput"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>JOB_INPUT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the run&#39;s input, the string the scheduler stored under <a href="/docs/4.x/api/quartz.schedulerconstants/#jobinput"><code>SchedulerConstants.JobInput</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnJobInput</span> = <span class="api-literal">&quot;JOB_INPUT&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.4 migration, and written only with <a href="/docs/4.x/api/quartz.executionhistoryoptions/#recordinput"><code>ExecutionHistoryOptions.RecordInput</code></a>. Never read by the history listing: only <code>IExecutionHistoryStore.GetExecution</code> selects it.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnjobinputtoolarge">ColumnJobInputTooLarge<a class="heading-anchor" href="#columnjobinputtoolarge"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>JOB_INPUT_TOO_LARGE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: whether the run&#39;s input was over <a href="/docs/4.x/api/quartz.executionhistoryoptions/#maxinputbytes"><code>ExecutionHistoryOptions.MaxInputBytes</code></a>, and so not kept.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnJobInputTooLarge</span> = <span class="api-literal">&quot;JOB_INPUT_TOO_LARGE&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.4 migration, nullable as every 4.x migration&#39;s column is.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnjobname">ColumnJobName<a class="heading-anchor" href="#columnjobname"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>JOB_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnJobName</span> = <span class="api-literal">&quot;JOB_NAME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastcheckintime">ColumnLastCheckinTime<a class="heading-anchor" href="#columnlastcheckintime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_CHECKIN_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableschedulerstate"><code>AdoConstants.TableSchedulerState</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastCheckinTime</span> = <span class="api-literal">&quot;LAST_CHECKIN_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastentryid">ColumnLastEntryId<a class="heading-anchor" href="#columnlastentryid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_ENTRY_ID</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: the last run&#39;s history row.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastEntryId</span> = <span class="api-literal">&quot;LAST_ENTRY_ID&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastfailuremessage">ColumnLastFailureMessage<a class="heading-anchor" href="#columnlastfailuremessage"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_FAILURE_MESSAGE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: what the last failed run said, as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnerrormessage"><code>AdoConstants.ColumnErrorMessage</code></a> holds it.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastFailureMessage</span> = <span class="api-literal">&quot;LAST_FAILURE_MESSAGE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastfailuretime">ColumnLastFailureTime<a class="heading-anchor" href="#columnlastfailuretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_FAILURE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: when a run last failed.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastFailureTime</span> = <span class="api-literal">&quot;LAST_FAILURE_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastfiredtime">ColumnLastFiredTime<a class="heading-anchor" href="#columnlastfiredtime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_FIRED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: when the last run fired.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastFiredTime</span> = <span class="api-literal">&quot;LAST_FIRED_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastinstancename">ColumnLastInstanceName<a class="heading-anchor" href="#columnlastinstancename"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_INSTANCE_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: the node that ran it.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastInstanceName</span> = <span class="api-literal">&quot;LAST_INSTANCE_NAME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastresult">ColumnLastResult<a class="heading-anchor" href="#columnlastresult"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_RESULT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: the last run&#39;s result, as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnresult"><code>AdoConstants.ColumnResult</code></a> holds it.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastResult</span> = <span class="api-literal">&quot;LAST_RESULT&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastruntime">ColumnLastRunTime<a class="heading-anchor" href="#columnlastruntime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_RUN_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: how long the last run took, in ticks, as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnruntime"><code>AdoConstants.ColumnRunTime</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastRunTime</span> = <span class="api-literal">&quot;LAST_RUN_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastsuccesstime">ColumnLastSuccessTime<a class="heading-anchor" href="#columnlastsuccesstime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_SUCCESS_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: when a run last succeeded.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastSuccessTime</span> = <span class="api-literal">&quot;LAST_SUCCESS_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlastsummary">ColumnLastSummary<a class="heading-anchor" href="#columnlastsummary"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LAST_SUMMARY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: the last run&#39;s <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnsummary"><code>AdoConstants.ColumnSummary</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLastSummary</span> = <span class="api-literal">&quot;LAST_SUMMARY&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnlockname">ColumnLockName<a class="heading-anchor" href="#columnlockname"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LOCK_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablelocks"><code>AdoConstants.TableLocks</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnLockName</span> = <span class="api-literal">&quot;LOCK_NAME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnmanual">ColumnManual<a class="heading-anchor" href="#columnmanual"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>MANUAL</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: whether <code>TriggerJob</code> fired the run.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnManual</span> = <span class="api-literal">&quot;MANUAL&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.4 migration, nullable as every 4.x migration&#39;s column is.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnmetrics">ColumnMetrics<a class="heading-anchor" href="#columnmetrics"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>METRICS</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the values the run reported, as JSON.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnMetrics</span> = <span class="api-literal">&quot;METRICS&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.4 migration.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnmisfireinstruction">ColumnMisfireInstruction<a class="heading-anchor" href="#columnmisfireinstruction"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>MISFIRE_INSTR</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnMisfireInstruction</span> = <span class="api-literal">&quot;MISFIRE_INSTR&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnmisfireoriginalfiretime">ColumnMisfireOriginalFireTime<a class="heading-anchor" href="#columnmisfireoriginalfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>MISFIRE_ORIG_FIRE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnMisfireOriginalFireTime</span> = <span class="api-literal">&quot;MISFIRE_ORIG_FIRE_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnmisfirereason">ColumnMisfireReason<a class="heading-anchor" href="#columnmisfirereason"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>REASON</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablemisfirehistory"><code>AdoConstants.TableMisfireHistory</code></a>: the integer of the <code>MisfireReason</code> the firing was missed for, where <code>null</code> is <code>MisfireReason.Missed</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnMisfireReason</span> = <span class="api-literal">&quot;REASON&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.3 migration.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnmisfirethreshold">ColumnMisfireThreshold<a class="heading-anchor" href="#columnmisfirethreshold"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>MISFIRE_THRESHOLD</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the trigger&#39;s own <a href="/docs/4.x/api/quartz.itrigger/#misfirethreshold"><code>ITrigger.MisfireThreshold</code></a> in milliseconds, where <code>null</code> is the store&#39;s (#4070).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnMisfireThreshold</span> = <span class="api-literal">&quot;MISFIRE_THRESHOLD&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnmisfiretime">ColumnMisfireTime<a class="heading-anchor" href="#columnmisfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>MISFIRE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablemisfirehistory"><code>AdoConstants.TableMisfireHistory</code></a>: when the misfire was noticed, which is not a firing and so is not <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnfiredtime"><code>AdoConstants.ColumnFiredTime</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnMisfireTime</span> = <span class="api-literal">&quot;MISFIRE_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnnextfiretime">ColumnNextFireTime<a class="heading-anchor" href="#columnnextfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>NEXT_FIRE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnNextFireTime</span> = <span class="api-literal">&quot;NEXT_FIRE_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnoccurrencetime">ColumnOccurrenceTime<a class="heading-anchor" href="#columnoccurrencetime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>OCCURRENCE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>: the occurrence the firing serves, in ticks like <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnscheduledtime"><code>AdoConstants.ColumnScheduledTime</code></a>, and <code>NULL</code> on a row a node older than 4.9 wrote, which reads as the time the attempt was due (#4272).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnOccurrenceTime</span> = <span class="api-literal">&quot;OCCURRENCE_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnorigin">ColumnOrigin<a class="heading-anchor" href="#columnorigin"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>ORIGIN</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the integer of the run&#39;s <code>FiringOrigin</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnOrigin</span> = <span class="api-literal">&quot;ORIGIN&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.9 migration. <code>null</code> on a row a 4.8 node wrote.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnoverlappolicy">ColumnOverlapPolicy<a class="heading-anchor" href="#columnoverlappolicy"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>OVERLAP_POLICY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>: the integer of the trigger&#39;s <code>OverlapPolicy</code>, where <code>null</code> is <code>OverlapPolicy.Default</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnOverlapPolicy</span> = <span class="api-literal">&quot;OVERLAP_POLICY&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnpausereason">ColumnPauseReason<a class="heading-anchor" href="#columnpausereason"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PAUSE_REASON</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>, <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedtriggers"><code>AdoConstants.TablePausedTriggers</code></a> and <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedjobs"><code>AdoConstants.TablePausedJobs</code></a>: why the row was paused, cut to 250 characters.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnPauseReason</span> = <span class="api-literal">&quot;PAUSE_REASON&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnpausedat">ColumnPausedAt<a class="heading-anchor" href="#columnpausedat"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PAUSED_AT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>, <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedtriggers"><code>AdoConstants.TablePausedTriggers</code></a> and <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedjobs"><code>AdoConstants.TablePausedJobs</code></a>: when the pause was made, in ticks. <code>null</code> on a row a 4.2 node paused.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnPausedAt</span> = <span class="api-literal">&quot;PAUSED_AT&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnpausedby">ColumnPausedBy<a class="heading-anchor" href="#columnpausedby"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PAUSED_BY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>, <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedtriggers"><code>AdoConstants.TablePausedTriggers</code></a> and <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablepausedjobs"><code>AdoConstants.TablePausedJobs</code></a>: who asked for the pause, cut to 200 characters.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnPausedBy</span> = <span class="api-literal">&quot;PAUSED_BY&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnpreferrednode">ColumnPreferredNode<a class="heading-anchor" href="#columnpreferrednode"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PREFERRED_NODE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnPreferredNode</span> = <span class="api-literal">&quot;PREFERRED_NODE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnpreferrednodeauto">ColumnPreferredNodeAuto<a class="heading-anchor" href="#columnpreferrednodeauto"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PREFERRED_NODE_AUTO</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnPreferredNodeAuto</span> = <span class="api-literal">&quot;PREFERRED_NODE_AUTO&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnpreviousfiretime">ColumnPreviousFireTime<a class="heading-anchor" href="#columnpreviousfiretime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PREV_FIRE_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnPreviousFireTime</span> = <span class="api-literal">&quot;PREV_FIRE_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnpriority">ColumnPriority<a class="heading-anchor" href="#columnpriority"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PRIORITY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnPriority</span> = <span class="api-literal">&quot;PRIORITY&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnprogress">ColumnProgress<a class="heading-anchor" href="#columnprogress"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PROGRESS</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>: the percentage a running job last reported through <code>IJobExecutionContext.ReportProgress</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnProgress</span> = <span class="api-literal">&quot;PROGRESS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnprogressmessage">ColumnProgressMessage<a class="heading-anchor" href="#columnprogressmessage"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PROGRESS_MESSAGE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>: the message a running job last reported beside its percentage.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnProgressMessage</span> = <span class="api-literal">&quot;PROGRESS_MESSAGE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnquartzversion">ColumnQuartzVersion<a class="heading-anchor" href="#columnquartzversion"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>QUARTZ_VERSION</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableschedulerstate"><code>AdoConstants.TableSchedulerState</code></a>: the Quartz version the node runs, as major.minor.patch, stamped at every check-in since 4.6 and <code>NULL</code> on a row an older node wrote (#4067).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnQuartzVersion</span> = <span class="api-literal">&quot;QUARTZ_VERSION&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnrepeatcount">ColumnRepeatCount<a class="heading-anchor" href="#columnrepeatcount"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>REPEAT_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablesimpletriggers"><code>AdoConstants.TableSimpleTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnRepeatCount</span> = <span class="api-literal">&quot;REPEAT_COUNT&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnrepeatinterval">ColumnRepeatInterval<a class="heading-anchor" href="#columnrepeatinterval"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>REPEAT_INTERVAL</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablesimpletriggers"><code>AdoConstants.TableSimpleTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnRepeatInterval</span> = <span class="api-literal">&quot;REPEAT_INTERVAL&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnrequestedby">ColumnRequestedBy<a class="heading-anchor" href="#columnrequestedby"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>REQUESTED_BY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: who asked for a manual or backfill run, cut to <a href="/docs/4.x/api/quartz.triggerjoboptions/#maxrequestedbylength"><code>TriggerJobOptions.MaxRequestedByLength</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnRequestedBy</span> = <span class="api-literal">&quot;REQUESTED_BY&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.10 migration. <code>null</code> on a scheduled run, on a manual or backfill run nobody named, and on a row a 4.9 node wrote.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnrequestsrecovery">ColumnRequestsRecovery<a class="heading-anchor" href="#columnrequestsrecovery"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>REQUESTS_RECOVERY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnRequestsRecovery</span> = <span class="api-literal">&quot;REQUESTS_RECOVERY&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnresult">ColumnResult<a class="heading-anchor" href="#columnresult"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>RESULT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the integer of the run&#39;s <code>JobRunResult</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnResult</span> = <span class="api-literal">&quot;RESULT&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.4 migration. <code>null</code> on a row a 4.3 node wrote, whose outcome is <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnsucceeded"><code>AdoConstants.ColumnSucceeded</code></a>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnretryattempt">ColumnRetryAttempt<a class="heading-anchor" href="#columnretryattempt"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>RETRY_ATTEMPT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnRetryAttempt</span> = <span class="api-literal">&quot;RETRY_ATTEMPT&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnretrypolicy">ColumnRetryPolicy<a class="heading-anchor" href="#columnretrypolicy"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>RETRY_POLICY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnRetryPolicy</span> = <span class="api-literal">&quot;RETRY_POLICY&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnretryscheduled">ColumnRetryScheduled<a class="heading-anchor" href="#columnretryscheduled"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>RETRY_SCHEDULED</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: whether the trigger answered this failure with another attempt, so the occurrence was not finished.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnRetryScheduled</span> = <span class="api-literal">&quot;RETRY_SCHEDULED&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Beside <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnretryattempt"><code>AdoConstants.ColumnRetryAttempt</code></a>, which this table reuses from <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a> for the attempt the row is of. The two together are what lets a history page tell &quot;failed, retrying&quot; from &quot;failed, and that was the last word&quot; without reconstructing the occurrence from its rows.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnruncount">ColumnRunCount<a class="heading-anchor" href="#columnruncount"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>RUN_COUNT</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>: how many runs the rollup counted.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnRunCount</span> = <span class="api-literal">&quot;RUN_COUNT&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnruntime">ColumnRunTime<a class="heading-anchor" href="#columnruntime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>RUN_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>, in ticks.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnRunTime</span> = <span class="api-literal">&quot;RUN_TIME&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Ticks rather than the whole milliseconds every other duration here is kept as: a job&#39;s run time is whatever the clock measured, and <a href="/docs/4.x/api/quartz.impl.adojobstore.idbaccessor/#getdbtimespanvalue"><code>IDbAccessor.GetDbTimeSpanValue</code></a> refuses a value that would not survive that round trip.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnscheduledtime">ColumnScheduledTime<a class="heading-anchor" href="#columnscheduledtime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>SCHED_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablefiredtriggers"><code>AdoConstants.TableFiredTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnScheduledTime</span> = <span class="api-literal">&quot;SCHED_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnschedulername">ColumnSchedulerName<a class="heading-anchor" href="#columnschedulername"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>SCHED_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobdetails"><code>AdoConstants.TableJobDetails</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnSchedulerName</span> = <span class="api-literal">&quot;SCHED_NAME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnstartdelay">ColumnStartDelay<a class="heading-anchor" href="#columnstartdelay"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>START_DELAY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: how late the run&#39;s job started, in ticks, as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnruntime"><code>AdoConstants.ColumnRunTime</code></a> holds its duration.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnStartDelay</span> = <span class="api-literal">&quot;START_DELAY&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.9 migration. <code>null</code> on a row a 4.8 node wrote.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columnstarttime">ColumnStartTime<a class="heading-anchor" href="#columnstarttime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>START_TIME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnStartTime</span> = <span class="api-literal">&quot;START_TIME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnsucceeded">ColumnSucceeded<a class="heading-anchor" href="#columnsucceeded"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>SUCCEEDED</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnSucceeded</span> = <span class="api-literal">&quot;SUCCEEDED&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columnsummary">ColumnSummary<a class="heading-anchor" href="#columnsummary"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>SUMMARY</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a>: the one line the run reported, cut as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columnerrormessage"><code>AdoConstants.ColumnErrorMessage</code></a> is.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnSummary</span> = <span class="api-literal">&quot;SUMMARY&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Added by the optional 4.4 migration.</div>
+</section>
+
+<section class="api-member">
+<h3 id="columntimezoneid">ColumnTimeZoneId<a class="heading-anchor" href="#columntimezoneid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>TIME_ZONE_ID</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableblobtriggers"><code>AdoConstants.TableBlobTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnTimeZoneId</span> = <span class="api-literal">&quot;TIME_ZONE_ID&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columntimestriggered">ColumnTimesTriggered<a class="heading-anchor" href="#columntimestriggered"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>TIMES_TRIGGERED</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablesimpletriggers"><code>AdoConstants.TableSimpleTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnTimesTriggered</span> = <span class="api-literal">&quot;TIMES_TRIGGERED&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columntriggergroup">ColumnTriggerGroup<a class="heading-anchor" href="#columntriggergroup"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>TRIGGER_GROUP</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnTriggerGroup</span> = <span class="api-literal">&quot;TRIGGER_GROUP&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columntriggername">ColumnTriggerName<a class="heading-anchor" href="#columntriggername"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>TRIGGER_NAME</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnTriggerName</span> = <span class="api-literal">&quot;TRIGGER_NAME&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columntriggerstate">ColumnTriggerState<a class="heading-anchor" href="#columntriggerstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>TRIGGER_STATE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnTriggerState</span> = <span class="api-literal">&quot;TRIGGER_STATE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="columntriggertype">ColumnTriggerType<a class="heading-anchor" href="#columntriggertype"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>TRIGGER_TYPE</code> column of <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tabletriggers"><code>AdoConstants.TableTriggers</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ColumnTriggerType</span> = <span class="api-literal">&quot;TRIGGER_TYPE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="defaulttableprefix">DefaultTablePrefix<a class="heading-anchor" href="#defaulttableprefix"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The table prefix a store uses when the configuration names none.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">DefaultTablePrefix</span> = <span class="api-literal">&quot;QRTZ_&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="parameterpageskip">ParameterPageSkip<a class="heading-anchor" href="#parameterpageskip"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The name of the parameter carrying how many rows a page skips.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ParameterPageSkip</span> = <span class="api-literal">&quot;pageSkip&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p><a href="/docs/4.x/api/quartz.impl.adojobstore.stdadodelegate/#applypaging"><code>StdAdoDelegate.ApplyPaging</code></a> splices these two names into the statement and <a href="/docs/4.x/api/quartz.impl.adojobstore.stdadodelegate/#addpagingparameters"><code>StdAdoDelegate.AddPagingParameters</code></a> binds them, and a delegate that overrides one of those members has to spell the same names in the other — so they are a contract between two assemblies, not one delegate&#39;s private detail. They are here rather than only on the internal list Quartz&#39;s own statements use, because this class is where the names a delegate must agree with already live.</p><p>The value is the bare name; the statement carries it prefixed, as <code>&quot;@&quot; + ParameterPageSkip</code>.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="parameterpagetake">ParameterPageTake<a class="heading-anchor" href="#parameterpagetake"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The name of the parameter carrying how many rows a page reads.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ParameterPageTake</span> = <span class="api-literal">&quot;pageTake&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>The other half of the pair <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#parameterpageskip"><code>AdoConstants.ParameterPageSkip</code></a> describes. It is absent from the statement altogether when the caller asked for an unbounded page.</div>
+</section>
+
+<section class="api-member">
+<h3 id="stateacquired">StateAcquired<a class="heading-anchor" href="#stateacquired"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger acquired by a node, which will fire it.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StateAcquired</span> = <span class="api-literal">&quot;ACQUIRED&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="stateawaiting">StateAwaiting<a class="heading-anchor" href="#stateawaiting"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger waiting for another trigger&#39;s firing to end.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StateAwaiting</span> = <span class="api-literal">&quot;AWAITING&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>No statement of the acquisition, misfire or cluster-recovery paths names it, which is what makes an awaiting row invisible to a 4.1 node in a mixed cluster: those paths select WAITING, and recovery touches ACQUIRED and BLOCKED. An unrecognised state string reads as <a href="/docs/4.x/api/quartz.extensibility.storedtriggerstate/#waiting"><code>StoredTriggerState.Waiting</code></a> on such a node, so it merely <em>reports</em> the trigger as normal. What it cannot do is settle one.</div>
+</section>
+
+<section class="api-member">
+<h3 id="stateblocked">StateBlocked<a class="heading-anchor" href="#stateblocked"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger held back because another firing of its non-concurrent job is running.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StateBlocked</span> = <span class="api-literal">&quot;BLOCKED&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="statecomplete">StateComplete<a class="heading-anchor" href="#statecomplete"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger finished and will not fire again.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StateComplete</span> = <span class="api-literal">&quot;COMPLETE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="statedeleted">StateDeleted<a class="heading-anchor" href="#statedeleted"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger deleted, which is a transient marker rather than a resting state.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StateDeleted</span> = <span class="api-literal">&quot;DELETED&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="stateerror">StateError<a class="heading-anchor" href="#stateerror"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger in error, and will not fire until it is reset.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StateError</span> = <span class="api-literal">&quot;ERROR&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="stateexecuting">StateExecuting<a class="heading-anchor" href="#stateexecuting"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger firing now.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StateExecuting</span> = <span class="api-literal">&quot;EXECUTING&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="statepaused">StatePaused<a class="heading-anchor" href="#statepaused"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger paused.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StatePaused</span> = <span class="api-literal">&quot;PAUSED&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="statepausedblocked">StatePausedBlocked<a class="heading-anchor" href="#statepausedblocked"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger paused and blocked at once, so resuming it leaves it blocked.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StatePausedBlocked</span> = <span class="api-literal">&quot;PAUSED_BLOCKED&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="statewaiting">StateWaiting<a class="heading-anchor" href="#statewaiting"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The stored state of a trigger waiting for its next fire time.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StateWaiting</span> = <span class="api-literal">&quot;WAITING&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tableblobtriggers">TableBlobTriggers<a class="heading-anchor" href="#tableblobtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>BLOB_TRIGGERS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableBlobTriggers</span> = <span class="api-literal">&quot;BLOB_TRIGGERS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablecalendars">TableCalendars<a class="heading-anchor" href="#tablecalendars"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CALENDARS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableCalendars</span> = <span class="api-literal">&quot;CALENDARS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablecrontriggers">TableCronTriggers<a class="heading-anchor" href="#tablecrontriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>CRON_TRIGGERS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableCronTriggers</span> = <span class="api-literal">&quot;CRON_TRIGGERS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tableexecutionhistory">TableExecutionHistory<a class="heading-anchor" href="#tableexecutionhistory"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>EXECUTION_HISTORY</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableExecutionHistory</span> = <span class="api-literal">&quot;EXECUTION_HISTORY&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablefiredtriggers">TableFiredTriggers<a class="heading-anchor" href="#tablefiredtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>FIRED_TRIGGERS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableFiredTriggers</span> = <span class="api-literal">&quot;FIRED_TRIGGERS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablejobdetails">TableJobDetails<a class="heading-anchor" href="#tablejobdetails"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>JOB_DETAILS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableJobDetails</span> = <span class="api-literal">&quot;JOB_DETAILS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablejobstatus">TableJobStatus<a class="heading-anchor" href="#tablejobstatus"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>JOB_STATUS</code> table, without the table prefix: one row per job, rolled up from <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tableexecutionhistory"><code>AdoConstants.TableExecutionHistory</code></a> as each row is written.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableJobStatus</span> = <span class="api-literal">&quot;JOB_STATUS&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Created by the optional 4.4 migration, and read and written only by a store keeping its execution history in the database.</div>
+</section>
+
+<section class="api-member">
+<h3 id="tablelocks">TableLocks<a class="heading-anchor" href="#tablelocks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>LOCKS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableLocks</span> = <span class="api-literal">&quot;LOCKS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablemisfirehistory">TableMisfireHistory<a class="heading-anchor" href="#tablemisfirehistory"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>MISFIRE_HISTORY</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableMisfireHistory</span> = <span class="api-literal">&quot;MISFIRE_HISTORY&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablepausedjobs">TablePausedJobs<a class="heading-anchor" href="#tablepausedjobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PAUSED_JOB_GRPS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TablePausedJobs</span> = <span class="api-literal">&quot;PAUSED_JOB_GRPS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablepausedtriggers">TablePausedTriggers<a class="heading-anchor" href="#tablepausedtriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>PAUSED_TRIGGER_GRPS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TablePausedTriggers</span> = <span class="api-literal">&quot;PAUSED_TRIGGER_GRPS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tableschedulerstate">TableSchedulerState<a class="heading-anchor" href="#tableschedulerstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>SCHEDULER_STATE</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableSchedulerState</span> = <span class="api-literal">&quot;SCHEDULER_STATE&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablesimplepropertiestriggers">TableSimplePropertiesTriggers<a class="heading-anchor" href="#tablesimplepropertiestriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>SIMPROP_TRIGGERS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableSimplePropertiesTriggers</span> = <span class="api-literal">&quot;SIMPROP_TRIGGERS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tablesimpletriggers">TableSimpleTriggers<a class="heading-anchor" href="#tablesimpletriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>SIMPLE_TRIGGERS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableSimpleTriggers</span> = <span class="api-literal">&quot;SIMPLE_TRIGGERS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="tabletriggerstatus">TableTriggerStatus<a class="heading-anchor" href="#tabletriggerstatus"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>TRIGGER_STATUS</code> table, without the table prefix: one row per trigger, rolled up as <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a> is, from the firings of that trigger&#39;s own key.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableTriggerStatus</span> = <span class="api-literal">&quot;TRIGGER_STATUS&quot;</span></code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Created by the optional 4.9 migration, and read and written only by a store keeping its execution history in the database. Its columns are <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#tablejobstatus"><code>AdoConstants.TableJobStatus</code></a>&#39;s, keyed by <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columntriggergroup"><code>AdoConstants.ColumnTriggerGroup</code></a> and <a href="/docs/4.x/api/quartz.impl.adojobstore.adoconstants/#columntriggername"><code>AdoConstants.ColumnTriggerName</code></a>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="tabletriggers">TableTriggers<a class="heading-anchor" href="#tabletriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The <code>TRIGGERS</code> table, without the table prefix.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TableTriggers</span> = <span class="api-literal">&quot;TRIGGERS&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggertypeblob">TriggerTypeBlob<a class="heading-anchor" href="#triggertypeblob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">A general blob Trigger type.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerTypeBlob</span> = <span class="api-literal">&quot;BLOB&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggertypecalendarinterval">TriggerTypeCalendarInterval<a class="heading-anchor" href="#triggertypecalendarinterval"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Calendar Interval Trigger type.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerTypeCalendarInterval</span> = <span class="api-literal">&quot;CAL_INT&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggertypecron">TriggerTypeCron<a class="heading-anchor" href="#triggertypecron"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Cron Trigger type.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerTypeCron</span> = <span class="api-literal">&quot;CRON&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggertypedailytimeinterval">TriggerTypeDailyTimeInterval<a class="heading-anchor" href="#triggertypedailytimeinterval"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Daily Time Interval Trigger type.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerTypeDailyTimeInterval</span> = <span class="api-literal">&quot;DAILY_I&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggertyperecurrence">TriggerTypeRecurrence<a class="heading-anchor" href="#triggertyperecurrence"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Recurrence (RRULE) Trigger type.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerTypeRecurrence</span> = <span class="api-literal">&quot;RECUR&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggertypesimple">TriggerTypeSimple<a class="heading-anchor" href="#triggertypesimple"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Simple Trigger type.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggerTypeSimple</span> = <span class="api-literal">&quot;SIMPLE&quot;</span></code></pre>
+
+
+
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-remarks">Remarks</a></li><li><a href="#api-fields">Fields</a><ul><li><a href="#allgroupspaused">AllGroupsPaused</a></li><li><a href="#columnblob">ColumnBlob</a></li><li><a href="#columncalendar">ColumnCalendar</a></li><li><a href="#columncalendarname">ColumnCalendarName</a></li><li><a href="#columncheckininterval">ColumnCheckinInterval</a></li><li><a href="#columnconsecutivefailures">ColumnConsecutiveFailures</a></li><li><a href="#columncontinuationcondition">ColumnContinuationCondition</a></li><li><a href="#columncontinuestriggergroup">ColumnContinuesTriggerGroup</a></li><li><a href="#columncontinuestriggername">ColumnContinuesTriggerName</a></li><li><a href="#columncronexpression">ColumnCronExpression</a></li><li><a href="#columndescription">ColumnDescription</a></li><li><a href="#columnduetime">ColumnDueTime</a></li><li><a href="#columnendtime">ColumnEndTime</a></li><li><a href="#columnentryid">ColumnEntryId</a></li><li><a href="#columnentrystate">ColumnEntryState</a></li><li><a href="#columnerrormessage">ColumnErrorMessage</a></li><li><a href="#columnexceptiontype">ColumnExceptionType</a></li><li><a href="#columnexecutiongroup">ColumnExecutionGroup</a></li><li><a href="#columnexecutionlog">ColumnExecutionLog</a></li><li><a href="#columnfaileditemcount">ColumnFailedItemCount</a></li><li><a href="#columnfailurecount">ColumnFailureCount</a></li><li><a href="#columnfireinstanceid">ColumnFireInstanceId</a></li><li><a href="#columnfiredtime">ColumnFiredTime</a></li><li><a href="#columnfirstfiredtime">ColumnFirstFiredTime</a></li><li><a href="#columnfixeddelay">ColumnFixedDelay</a></li><li><a href="#columninstancename">ColumnInstanceName</a></li><li><a href="#columninterruptrequestedtime">ColumnInterruptRequestedTime</a></li><li><a href="#columnisdurable">ColumnIsDurable</a></li><li><a href="#columnisnonconcurrent">ColumnIsNonConcurrent</a></li><li><a href="#columnisupdatedata">ColumnIsUpdateData</a></li><li><a href="#columnitemcount">ColumnItemCount</a></li><li><a href="#columnitems">ColumnItems</a></li><li><a href="#columnjobclass">ColumnJobClass</a></li><li><a href="#columnjobdatamap">ColumnJobDataMap</a></li><li><a href="#columnjobgroup">ColumnJobGroup</a></li><li><a href="#columnjobinput">ColumnJobInput</a></li><li><a href="#columnjobinputtoolarge">ColumnJobInputTooLarge</a></li><li><a href="#columnjobname">ColumnJobName</a></li><li><a href="#columnlastcheckintime">ColumnLastCheckinTime</a></li><li><a href="#columnlastentryid">ColumnLastEntryId</a></li><li><a href="#columnlastfailuremessage">ColumnLastFailureMessage</a></li><li><a href="#columnlastfailuretime">ColumnLastFailureTime</a></li><li><a href="#columnlastfiredtime">ColumnLastFiredTime</a></li><li><a href="#columnlastinstancename">ColumnLastInstanceName</a></li><li><a href="#columnlastresult">ColumnLastResult</a></li><li><a href="#columnlastruntime">ColumnLastRunTime</a></li><li><a href="#columnlastsuccesstime">ColumnLastSuccessTime</a></li><li><a href="#columnlastsummary">ColumnLastSummary</a></li><li><a href="#columnlockname">ColumnLockName</a></li><li><a href="#columnmanual">ColumnManual</a></li><li><a href="#columnmetrics">ColumnMetrics</a></li><li><a href="#columnmisfireinstruction">ColumnMisfireInstruction</a></li><li><a href="#columnmisfireoriginalfiretime">ColumnMisfireOriginalFireTime</a></li><li><a href="#columnmisfirereason">ColumnMisfireReason</a></li><li><a href="#columnmisfirethreshold">ColumnMisfireThreshold</a></li><li><a href="#columnmisfiretime">ColumnMisfireTime</a></li><li><a href="#columnnextfiretime">ColumnNextFireTime</a></li><li><a href="#columnoccurrencetime">ColumnOccurrenceTime</a></li><li><a href="#columnorigin">ColumnOrigin</a></li><li><a href="#columnoverlappolicy">ColumnOverlapPolicy</a></li><li><a href="#columnpausereason">ColumnPauseReason</a></li><li><a href="#columnpausedat">ColumnPausedAt</a></li><li><a href="#columnpausedby">ColumnPausedBy</a></li><li><a href="#columnpreferrednode">ColumnPreferredNode</a></li><li><a href="#columnpreferrednodeauto">ColumnPreferredNodeAuto</a></li><li><a href="#columnpreviousfiretime">ColumnPreviousFireTime</a></li><li><a href="#columnpriority">ColumnPriority</a></li><li><a href="#columnprogress">ColumnProgress</a></li><li><a href="#columnprogressmessage">ColumnProgressMessage</a></li><li><a href="#columnquartzversion">ColumnQuartzVersion</a></li><li><a href="#columnrepeatcount">ColumnRepeatCount</a></li><li><a href="#columnrepeatinterval">ColumnRepeatInterval</a></li><li><a href="#columnrequestedby">ColumnRequestedBy</a></li><li><a href="#columnrequestsrecovery">ColumnRequestsRecovery</a></li><li><a href="#columnresult">ColumnResult</a></li><li><a href="#columnretryattempt">ColumnRetryAttempt</a></li><li><a href="#columnretrypolicy">ColumnRetryPolicy</a></li><li><a href="#columnretryscheduled">ColumnRetryScheduled</a></li><li><a href="#columnruncount">ColumnRunCount</a></li><li><a href="#columnruntime">ColumnRunTime</a></li><li><a href="#columnscheduledtime">ColumnScheduledTime</a></li><li><a href="#columnschedulername">ColumnSchedulerName</a></li><li><a href="#columnstartdelay">ColumnStartDelay</a></li><li><a href="#columnstarttime">ColumnStartTime</a></li><li><a href="#columnsucceeded">ColumnSucceeded</a></li><li><a href="#columnsummary">ColumnSummary</a></li><li><a href="#columntimezoneid">ColumnTimeZoneId</a></li><li><a href="#columntimestriggered">ColumnTimesTriggered</a></li><li><a href="#columntriggergroup">ColumnTriggerGroup</a></li><li><a href="#columntriggername">ColumnTriggerName</a></li><li><a href="#columntriggerstate">ColumnTriggerState</a></li><li><a href="#columntriggertype">ColumnTriggerType</a></li><li><a href="#defaulttableprefix">DefaultTablePrefix</a></li><li><a href="#parameterpageskip">ParameterPageSkip</a></li><li><a href="#parameterpagetake">ParameterPageTake</a></li><li><a href="#stateacquired">StateAcquired</a></li><li><a href="#stateawaiting">StateAwaiting</a></li><li><a href="#stateblocked">StateBlocked</a></li><li><a href="#statecomplete">StateComplete</a></li><li><a href="#statedeleted">StateDeleted</a></li><li><a href="#stateerror">StateError</a></li><li><a href="#stateexecuting">StateExecuting</a></li><li><a href="#statepaused">StatePaused</a></li><li><a href="#statepausedblocked">StatePausedBlocked</a></li><li><a href="#statewaiting">StateWaiting</a></li><li><a href="#tableblobtriggers">TableBlobTriggers</a></li><li><a href="#tablecalendars">TableCalendars</a></li><li><a href="#tablecrontriggers">TableCronTriggers</a></li><li><a href="#tableexecutionhistory">TableExecutionHistory</a></li><li><a href="#tablefiredtriggers">TableFiredTriggers</a></li><li><a href="#tablejobdetails">TableJobDetails</a></li><li><a href="#tablejobstatus">TableJobStatus</a></li><li><a href="#tablelocks">TableLocks</a></li><li><a href="#tablemisfirehistory">TableMisfireHistory</a></li><li><a href="#tablepausedjobs">TablePausedJobs</a></li><li><a href="#tablepausedtriggers">TablePausedTriggers</a></li><li><a href="#tableschedulerstate">TableSchedulerState</a></li><li><a href="#tablesimplepropertiestriggers">TableSimplePropertiesTriggers</a></li><li><a href="#tablesimpletriggers">TableSimpleTriggers</a></li><li><a href="#tabletriggerstatus">TableTriggerStatus</a></li><li><a href="#tabletriggers">TableTriggers</a></li><li><a href="#triggertypeblob">TriggerTypeBlob</a></li><li><a href="#triggertypecalendarinterval">TriggerTypeCalendarInterval</a></li><li><a href="#triggertypecron">TriggerTypeCron</a></li><li><a href="#triggertypedailytimeinterval">TriggerTypeDailyTimeInterval</a></li><li><a href="#triggertyperecurrence">TriggerTypeRecurrence</a></li><li><a href="#triggertypesimple">TriggerTypeSimple</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

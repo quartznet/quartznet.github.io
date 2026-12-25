@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IDbAccessor interface | Quartz.NET</title>
+  <meta name="description" content="Service interface or modifying IDbCommand parameters and resultset values.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.impl.adojobstore.idbaccessor/">
+
+
+  <meta property="og:title" content="IDbAccessor interface">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Service interface or modifying IDbCommand parameters and resultset values.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>3.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.impl.adojobstore.idbaccessor/" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/" aria-current="true" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 3.x API">
+      <ul>
+        <li><a href="/docs/3.x/api/">Quartz.NET 3.x API</a></li>
+        <li><a href="/docs/3.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/3.x/api/quartz.aspnetcore/">Quartz.<wbr>AspNetCore</a></li>
+        <li><a href="/docs/3.x/api/quartz.converters/">Quartz.<wbr>Converters</a></li>
+        <li><a href="/docs/3.x/api/quartz.core/">Quartz.<wbr>Core</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components/">Quartz.<wbr>Dashboard.<wbr>Components</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.layout/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Layout</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.pages/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Pages</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.shared/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Shared</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a>
+          <ul><li><a href="/docs/3.x/api/quartz.impl.adojobstore.adoconstants/">AdoConstants</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.adojobstoreutil/">AdoJobStoreUtil</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.adoutil/">AdoUtil</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.calendarintervaltriggerpersistencedelegate/">CalendarIntervalTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.connectionandtransactionholder/">ConnectionAndTransactionHolder</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.crontriggerpersistencedelegate/">CronTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.dbsemaphore/">DBSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.dailytimeintervaltriggerpersistencedelegate/">DailyTimeIntervalTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.delegateinitializationargs/">DelegateInitializationArgs</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.firebirddelegate/">FirebirdDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.firedtriggerrecord/">FiredTriggerRecord</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/" aria-current="page">IDbAccessor</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.idriverdelegate/">IDriverDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.isemaphore/">ISemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.itableprefixaware/">ITablePrefixAware</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.itriggerpersistencedelegate/">ITriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.invalidconfigurationexception/">InvalidConfigurationException</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.jobstorecmt/">JobStoreCMT</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.jobstoresupport/">JobStoreSupport</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.jobstoretx/">JobStoreTX</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.lockexception/">LockException</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.mysqldelegate/">MySQLDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.nosuchdelegateexception/">NoSuchDelegateException</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.oracledelegate/">OracleDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.postgresqldelegate/">PostgreSQLDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.postgresqlrowlocksemaphore/">PostgreSQLRowLockSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.recovermisfiredjobsresult/">RecoverMisfiredJobsResult</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.recurrencetriggerpersistencedelegate/">RecurrenceTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.sqlitedelegate/">SQLiteDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.schedulerstaterecord/">SchedulerStateRecord</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.simplepropertiestriggerpersistencedelegatesupport/">SimplePropertiesTriggerPersistenceDelegateSupport</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.simplepropertiestriggerproperties/">SimplePropertiesTriggerProperties</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.simplesemaphore/">SimpleSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.simpletriggerpersistencedelegate/">SimpleTriggerPersistenceDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.sqlserverdelegate/">SqlServerDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadoconstants/">StdAdoConstants</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadodelegate/">StdAdoDelegate</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.stdrowlocksemaphore/">StdRowLockSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.triggeracquireresult/">TriggerAcquireResult</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.triggerpropertybundle/">TriggerPropertyBundle</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.triggerstatus/">TriggerStatus</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.updatelockrowsemaphore/">UpdateLockRowSemaphore</a></li><li><a href="/docs/3.x/api/quartz.impl.adojobstore.updatelockrowsemaphoremot/">UpdateLockRowSemaphoreMOT</a></li></ul></li>
+        <li><a href="/docs/3.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.matchers/">Quartz.<wbr>Impl.<wbr>Matchers</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.redis/">Quartz.<wbr>Impl.<wbr>Redis</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.job/">Quartz.<wbr>Job</a></li>
+        <li><a href="/docs/3.x/api/quartz.listener/">Quartz.<wbr>Listener</a></li>
+        <li><a href="/docs/3.x/api/quartz.logging/">Quartz.<wbr>Logging</a></li>
+        <li><a href="/docs/3.x/api/quartz.logging.logproviders/">Quartz.<wbr>Logging.<wbr>LogProviders</a></li>
+        <li><a href="/docs/3.x/api/quartz.opentelemetry.instrumentation/">Quartz.<wbr>OpenTelemetry.<wbr>Instrumentation</a></li>
+        <li><a href="/docs/3.x/api/quartz.opentracing/">Quartz.<wbr>OpenTracing</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.history/">Quartz.<wbr>Plugin.<wbr>History</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.interrupt/">Quartz.<wbr>Plugin.<wbr>Interrupt</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.json/">Quartz.<wbr>Plugin.<wbr>Json</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.management/">Quartz.<wbr>Plugin.<wbr>Management</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.timezoneconverter/">Quartz.<wbr>Plugin.<wbr>TimeZoneConverter</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.xml/">Quartz.<wbr>Plugin.<wbr>Xml</a></li>
+        <li><a href="/docs/3.x/api/quartz.serialization.json.triggers/">Quartz.<wbr>Serialization.<wbr>Json.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/3.x/api/quartz.simpl/">Quartz.<wbr>Simpl</a></li>
+        <li><a href="/docs/3.x/api/quartz.spi/">Quartz.<wbr>Spi</a></li>
+        <li><a href="/docs/3.x/api/quartz.triggers/">Quartz.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.util/">Quartz.<wbr>Util</a></li>
+        <li><a href="/docs/3.x/api/quartz.xml/">Quartz.<wbr>Xml</a></li>
+        <li><a href="/docs/3.x/api/quartz.xml.jobschedulingdata20/">Quartz.<wbr>Xml.<wbr>JobSchedulingData20</a></li>
+        <li><a href="/docs/3.x/api/microsoft.extensions.dependencyinjection/">Microsoft.<wbr>Extensions.<wbr>DependencyInjection</a></li>
+        <li><a href="/docs/3.x/api/opentelemetry.trace/">OpenTelemetry.<wbr>Trace</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/3.x/api/">Quartz.NET 3.x API</a> <span aria-hidden="true">/</span> <a href="/docs/3.x/api/quartz.impl.adojobstore/">Quartz.Impl.AdoJobStore</a>
+</nav>
+<h1 id="idbaccessor-interface">IDbAccessor interface<a class="heading-anchor" href="#idbaccessor-interface"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">Service interface or modifying <a href="https://learn.microsoft.com/dotnet/api/system.data.idbcommand"><code>IDbCommand</code></a> parameters and resultset values.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">interface</span> <span class="api-name">IDbAccessor</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/3.x/api/quartz.impl.adojobstore/">Quartz.Impl.AdoJobStore</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Implemented by</dt><dd><code><a href="/docs/3.x/api/quartz.impl.adojobstore.stdadodelegate/">StdAdoDelegate</a></code></dd>
+</dl>
+
+
+<h2 id="api-methods">Methods<a class="heading-anchor" href="#api-methods"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/#addcommandparameter"><code>AddCommandParameter(DbCommand, string, object?, Enum?, int?)</code></a></td>
+      <td></td>
+      <td>Adds a parameter to <a href="https://learn.microsoft.com/dotnet/api/system.data.idbcommand"><code>IDbCommand</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/#getbooleanfromdbvalue"><code>GetBooleanFromDbValue(object)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>Gets the boolean value from db presentation. Subclasses can overwrite this behaviour.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/#getdatetimefromdbvalue"><code>GetDateTimeFromDbValue(object)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?</code></td>
+      <td>Gets the date/time value from db presentation. Subclasses can overwrite this behaviour.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/#getdbbooleanvalue"><code>GetDbBooleanValue(bool)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code></td>
+      <td>Gets the db presentation for boolean value. Subclasses can overwrite this behaviour.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/#getdbdatetimevalue"><code>GetDbDateTimeValue(DateTimeOffset?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>?</code></td>
+      <td>Gets the db presentation for date/time value. Subclasses can overwrite this behaviour.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/#getdbtimespanvalue"><code>GetDbTimeSpanValue(TimeSpan?)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>?</code></td>
+      <td>Gets the db presentation for time span value. Subclasses can overwrite this behaviour.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/#gettimespanfromdbvalue"><code>GetTimeSpanFromDbValue(object)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</code></td>
+      <td>Gets the time span value from db presentation. Subclasses can overwrite this behaviour.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.impl.adojobstore.idbaccessor/#preparecommand"><code>PrepareCommand(ConnectionAndTransactionHolder, string)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.data.common.dbcommand">DbCommand</a></code></td>
+      <td>Prepares a <a href="https://learn.microsoft.com/dotnet/api/system.data.idbcommand"><code>IDbCommand</code></a> to be used to access database.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="addcommandparameter">AddCommandParameter(DbCommand, string, object?, Enum?, int?)<a class="heading-anchor" href="#addcommandparameter"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Adds a parameter to <a href="https://learn.microsoft.com/dotnet/api/system.data.idbcommand"><code>IDbCommand</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">void</span> <span class="api-name">AddCommandParameter</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.data.common.dbcommand">DbCommand</a> cmd,
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> paramName,
+    <a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>? paramValue,
+    <a href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a>? dataType = <span class="api-keyword">null</span>,
+    <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>? size = <span class="api-keyword">null</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cmd</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.data.common.dbcommand">DbCommand</a></code></td><td></td><td>Command to add parameter to</td></tr>
+    <tr><td><code>paramName</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td>Parameter&#39;s name</td></tr>
+    <tr><td><code>paramValue</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>?</code></td><td></td><td>Parameter&#39;s value</td></tr>
+    <tr><td><code>dataType</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.enum">Enum</a>?</code></td><td><code>null</code></td><td>Parameter&#39;s data type</td></tr>
+    <tr><td><code>size</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</code></td><td><code>null</code></td><td>Parameter&#39;s optional size</td></tr>
+  </tbody>
+</table>
+
+</section>
+
+<section class="api-member">
+<h3 id="getbooleanfromdbvalue">GetBooleanFromDbValue(object)<a class="heading-anchor" href="#getbooleanfromdbvalue"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Gets the boolean value from db presentation. Subclasses can overwrite this behaviour.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">GetBooleanFromDbValue</span>(<a href="https://learn.microsoft.com/dotnet/api/system.object">object</a> columnValue)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>columnValue</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code></td><td></td><td>Value to map from database.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getdatetimefromdbvalue">GetDateTimeFromDbValue(object)<a class="heading-anchor" href="#getdatetimefromdbvalue"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Gets the date/time value from db presentation. Subclasses can overwrite this behaviour.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>? <span class="api-name">GetDateTimeFromDbValue</span>(<a href="https://learn.microsoft.com/dotnet/api/system.object">object</a> columnValue)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>columnValue</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code></td><td></td><td>Value to map from database.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getdbbooleanvalue">GetDbBooleanValue(bool)<a class="heading-anchor" href="#getdbbooleanvalue"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Gets the db presentation for boolean value. Subclasses can overwrite this behaviour.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.object">object</a> <span class="api-name">GetDbBooleanValue</span>(<a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> booleanValue)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>booleanValue</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td><td></td><td>Value to map to database.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getdbdatetimevalue">GetDbDateTimeValue(DateTimeOffset?)<a class="heading-anchor" href="#getdbdatetimevalue"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Gets the db presentation for date/time value. Subclasses can overwrite this behaviour.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>? <span class="api-name">GetDbDateTimeValue</span>(<a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>? dateTimeValue)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>dateTimeValue</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?</code></td><td></td><td>Value to map to database.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>?</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="getdbtimespanvalue">GetDbTimeSpanValue(TimeSpan?)<a class="heading-anchor" href="#getdbtimespanvalue"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Gets the db presentation for time span value. Subclasses can overwrite this behaviour.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>? <span class="api-name">GetDbTimeSpanValue</span>(<a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>? timeSpanValue)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>timeSpanValue</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</code></td><td></td><td>Value to map to database.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>?</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="gettimespanfromdbvalue">GetTimeSpanFromDbValue(object)<a class="heading-anchor" href="#gettimespanfromdbvalue"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Gets the time span value from db presentation. Subclasses can overwrite this behaviour.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>? <span class="api-name">GetTimeSpanFromDbValue</span>(<a href="https://learn.microsoft.com/dotnet/api/system.object">object</a> columnValue)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>columnValue</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code></td><td></td><td>Value to map from database.</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="preparecommand">PrepareCommand(ConnectionAndTransactionHolder, string)<a class="heading-anchor" href="#preparecommand"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Prepares a <a href="https://learn.microsoft.com/dotnet/api/system.data.idbcommand"><code>IDbCommand</code></a> to be used to access database.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.data.common.dbcommand">DbCommand</a> <span class="api-name">PrepareCommand</span>(<a href="/docs/3.x/api/quartz.impl.adojobstore.connectionandtransactionholder/">ConnectionAndTransactionHolder</a> cth, <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> commandText)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>cth</code></td><td><code><a href="/docs/3.x/api/quartz.impl.adojobstore.connectionandtransactionholder/">ConnectionAndTransactionHolder</a></code></td><td></td><td>Connection and transaction pair</td></tr>
+    <tr><td><code>commandText</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td>SQL to run</td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.data.common.dbcommand">DbCommand</a></code></div>
+
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-methods">Methods</a><ul><li><a href="#addcommandparameter">AddCommandParameter(DbCommand, string, object?, Enum?, int?)</a></li><li><a href="#getbooleanfromdbvalue">GetBooleanFromDbValue(object)</a></li><li><a href="#getdatetimefromdbvalue">GetDateTimeFromDbValue(object)</a></li><li><a href="#getdbbooleanvalue">GetDbBooleanValue(bool)</a></li><li><a href="#getdbdatetimevalue">GetDbDateTimeValue(DateTimeOffset?)</a></li><li><a href="#getdbtimespanvalue">GetDbTimeSpanValue(TimeSpan?)</a></li><li><a href="#gettimespanfromdbvalue">GetTimeSpanFromDbValue(object)</a></li><li><a href="#preparecommand">PrepareCommand(ConnectionAndTransactionHolder, string)</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-3.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OperationName.JobStore class | Quartz.NET</title>
+  <meta name="description" content="The names of the spans a scheduler&#x27;s calls into its store are traced under.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.diagnostics.operationname.jobstore/">
+
+
+  <meta property="og:title" content="OperationName.JobStore class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="The names of the spans a scheduler&#x27;s calls into its store are traced under.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a>
+          <ul><li><a href="/docs/4.x/api/quartz.diagnostics.activitytags/">ActivityTags</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.logprovider/">LogProvider</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.operationname/">OperationName</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.operationname.job/">OperationName.Job</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/" aria-current="page">OperationName.JobStore</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation/">QuartzInstrumentation</a></li><li><a href="/docs/4.x/api/quartz.diagnostics.quartzinstrumentation.instruments/">QuartzInstrumentation.Instruments</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz.diagnostics/">Quartz.Diagnostics</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz.diagnostics.operationname/">OperationName</a>
+</nav>
+<h1 id="operationnamejobstore-class">OperationName.JobStore class<a class="heading-anchor" href="#operationnamejobstore-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">The names of the spans a scheduler&#39;s calls into its store are traced under.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">static</span> <span class="api-keyword">class</span> <span class="api-name">JobStore</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.Diagnostics</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>OperationName.JobStore</code></dd>
+</dl>
+
+
+
+<h2 id="api-remarks">Remarks<a class="heading-anchor" href="#api-remarks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><b>A constant exists for every store operation that changes state or drives the fire cycle, and for nothing else.</b> Reads are not traced — the <code>Get*</code> and <code>Query*</code> members and the three <code>Exists</code> overloads — because a read is one database round trip whose cost the caller&#39;s own span already covers, and a span saying &quot;the store was asked&quot; adds a frame rather than a fact. Neither are the lifecycle members <code>Initialize</code>, <code>Shutdown</code>, <code>SchedulerStarted</code>, <code>SchedulerPaused</code> and <code>SchedulerResumed</code>: each happens once, outside any request, so a span for it is a root of its own with nothing to be a child of. Nor is <code>GetAcquireRetryDelay</code>, which is advice a store gives out of its own configuration rather than an operation it performs.</p><p>The subset is therefore deliberate rather than half-finished, and it is exact in both directions — every constant here names a span <code>TracingJobStore</code> begins, and every span it begins is named here. <code>OperationNameTest</code> holds both halves, and separately holds every mutating member of <a href="/docs/4.x/api/quartz.extensibility.ijobstore/"><code>IJobStore</code></a> to having a constant, so a member added to the interface without a span fails the build rather than going quietly untraced.</p><p>These strings are the telemetry contract: dashboards, alerts and sampling rules match on them, so a rename is a breaking change for everyone watching and not a refactoring.</p><h2 id="api-fields">Fields<a class="heading-anchor" href="#api-fields"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#acquirenexttriggers"><code>AcquireNextTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.AcquireNextTriggers&quot;</code></td>
+      <td>The span covering <code>IJobStore.AcquireNextTriggers</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#addcalendar"><code>AddCalendar</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.AddCalendar&quot;</code></td>
+      <td>The span covering <code>IJobStore.AddCalendar</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#addjob"><code>AddJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.AddJob&quot;</code></td>
+      <td>The span covering <code>IJobStore.AddJob</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#addtrigger"><code>AddTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.AddTrigger&quot;</code></td>
+      <td>The span covering <code>IJobStore.AddTrigger</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#clear"><code>Clear</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.Clear&quot;</code></td>
+      <td>The span covering <code>IJobStore.Clear</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#deletecalendar"><code>DeleteCalendar</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.DeleteCalendar&quot;</code></td>
+      <td>The span covering <code>IJobStore.DeleteCalendar</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#deletejob"><code>DeleteJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.DeleteJob&quot;</code></td>
+      <td>The span covering <code>IJobStore.DeleteJob</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#deletejobs"><code>DeleteJobs</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.DeleteJobs&quot;</code></td>
+      <td>The span covering <code>IJobStore.DeleteJobs</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#deletetrigger"><code>DeleteTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.DeleteTrigger&quot;</code></td>
+      <td>The span covering <code>IJobStore.DeleteTrigger</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#deletetriggers"><code>DeleteTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.DeleteTriggers&quot;</code></td>
+      <td>The span covering <code>IJobStore.DeleteTriggers</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#pauseall"><code>PauseAll</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.PauseAll&quot;</code></td>
+      <td>The span covering <code>IJobStore.PauseAll</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#pausejob"><code>PauseJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.PauseJob&quot;</code></td>
+      <td>The span covering <code>IJobStore.PauseJob</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#pausejobgroups"><code>PauseJobGroups</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.PauseJobGroups&quot;</code></td>
+      <td>The span covering <code>IJobStore.PauseJobGroups</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#pausejobs"><code>PauseJobs</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.PauseJobs&quot;</code></td>
+      <td>The span covering <code>IJobStore.PauseJobs</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#pausetrigger"><code>PauseTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.PauseTrigger&quot;</code></td>
+      <td>The span covering <code>IJobStore.PauseTrigger</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#pausetriggergroups"><code>PauseTriggerGroups</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.PauseTriggerGroups&quot;</code></td>
+      <td>The span covering <code>IJobStore.PauseTriggerGroups</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#pausetriggers"><code>PauseTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.PauseTriggers&quot;</code></td>
+      <td>The span covering <code>IJobStore.PauseTriggers</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#releaseacquiredtrigger"><code>ReleaseAcquiredTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ReleaseAcquiredTrigger&quot;</code></td>
+      <td>The span covering <code>IJobStore.ReleaseAcquiredTrigger</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#replacetrigger"><code>ReplaceTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ReplaceTrigger&quot;</code></td>
+      <td>The span covering <code>IJobStore.ReplaceTrigger</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#requestinterrupt"><code>RequestInterrupt</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.RequestInterrupt&quot;</code></td>
+      <td>The span covering <code>IJobStore.RequestInterrupt</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#resettriggerfromerrorstate"><code>ResetTriggerFromErrorState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ResetTriggerFromErrorState&quot;</code></td>
+      <td>The span covering <code>IJobStore.ResetTriggerFromErrorState</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#resettriggersfromerrorstate"><code>ResetTriggersFromErrorState</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ResetTriggersFromErrorState&quot;</code></td>
+      <td>The span covering <code>IJobStore.ResetTriggersFromErrorState</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#resumeall"><code>ResumeAll</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ResumeAll&quot;</code></td>
+      <td>The span covering <code>IJobStore.ResumeAll</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#resumejob"><code>ResumeJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ResumeJob&quot;</code></td>
+      <td>The span covering <code>IJobStore.ResumeJob</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#resumejobgroups"><code>ResumeJobGroups</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ResumeJobGroups&quot;</code></td>
+      <td>The span covering <code>IJobStore.ResumeJobGroups</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#resumejobs"><code>ResumeJobs</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ResumeJobs&quot;</code></td>
+      <td>The span covering <code>IJobStore.ResumeJobs</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#resumetrigger"><code>ResumeTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ResumeTrigger&quot;</code></td>
+      <td>The span covering <code>IJobStore.ResumeTrigger</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#resumetriggergroups"><code>ResumeTriggerGroups</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ResumeTriggerGroups&quot;</code></td>
+      <td>The span covering <code>IJobStore.ResumeTriggerGroups</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#resumetriggers"><code>ResumeTriggers</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ResumeTriggers&quot;</code></td>
+      <td>The span covering <code>IJobStore.ResumeTriggers</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#schedulejob"><code>ScheduleJob</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ScheduleJob&quot;</code></td>
+      <td>The span covering <code>IJobStore.ScheduleJob</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#schedulejobs"><code>ScheduleJobs</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.ScheduleJobs&quot;</code></td>
+      <td>The span covering <code>IJobStore.ScheduleJobs</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#storetrigger"><code>StoreTrigger</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.StoreTrigger&quot;</code></td>
+      <td>The span covering <code>IJobStore.StoreTrigger</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#triggeredjobcomplete"><code>TriggeredJobComplete</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.TriggeredJobComplete&quot;</code></td>
+      <td>The span covering <code>IJobStore.TriggeredJobComplete</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#triggersfired"><code>TriggersFired</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.TriggersFired&quot;</code></td>
+      <td>The span covering <code>IJobStore.TriggersFired</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.diagnostics.operationname.jobstore/#updatetriggerdetails"><code>UpdateTriggerDetails</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code> = <code>&quot;Quartz.JobStore.UpdateTriggerDetails&quot;</code></td>
+      <td>The span covering <code>IJobStore.UpdateTriggerDetails</code>.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="acquirenexttriggers">AcquireNextTriggers<a class="heading-anchor" href="#acquirenexttriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.AcquireNextTriggers</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">AcquireNextTriggers</span> = <span class="api-literal">&quot;Quartz.JobStore.AcquireNextTriggers&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="addcalendar">AddCalendar<a class="heading-anchor" href="#addcalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.AddCalendar</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">AddCalendar</span> = <span class="api-literal">&quot;Quartz.JobStore.AddCalendar&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="addjob">AddJob<a class="heading-anchor" href="#addjob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.AddJob</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">AddJob</span> = <span class="api-literal">&quot;Quartz.JobStore.AddJob&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="addtrigger">AddTrigger<a class="heading-anchor" href="#addtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.AddTrigger</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">AddTrigger</span> = <span class="api-literal">&quot;Quartz.JobStore.AddTrigger&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="clear">Clear<a class="heading-anchor" href="#clear"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.Clear</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">Clear</span> = <span class="api-literal">&quot;Quartz.JobStore.Clear&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="deletecalendar">DeleteCalendar<a class="heading-anchor" href="#deletecalendar"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.DeleteCalendar</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">DeleteCalendar</span> = <span class="api-literal">&quot;Quartz.JobStore.DeleteCalendar&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="deletejob">DeleteJob<a class="heading-anchor" href="#deletejob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.DeleteJob</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">DeleteJob</span> = <span class="api-literal">&quot;Quartz.JobStore.DeleteJob&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="deletejobs">DeleteJobs<a class="heading-anchor" href="#deletejobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.DeleteJobs</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">DeleteJobs</span> = <span class="api-literal">&quot;Quartz.JobStore.DeleteJobs&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="deletetrigger">DeleteTrigger<a class="heading-anchor" href="#deletetrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.DeleteTrigger</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">DeleteTrigger</span> = <span class="api-literal">&quot;Quartz.JobStore.DeleteTrigger&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="deletetriggers">DeleteTriggers<a class="heading-anchor" href="#deletetriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.DeleteTriggers</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">DeleteTriggers</span> = <span class="api-literal">&quot;Quartz.JobStore.DeleteTriggers&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="pauseall">PauseAll<a class="heading-anchor" href="#pauseall"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.PauseAll</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">PauseAll</span> = <span class="api-literal">&quot;Quartz.JobStore.PauseAll&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="pausejob">PauseJob<a class="heading-anchor" href="#pausejob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.PauseJob</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">PauseJob</span> = <span class="api-literal">&quot;Quartz.JobStore.PauseJob&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="pausejobgroups">PauseJobGroups<a class="heading-anchor" href="#pausejobgroups"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.PauseJobGroups</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">PauseJobGroups</span> = <span class="api-literal">&quot;Quartz.JobStore.PauseJobGroups&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="pausejobs">PauseJobs<a class="heading-anchor" href="#pausejobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.PauseJobs</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">PauseJobs</span> = <span class="api-literal">&quot;Quartz.JobStore.PauseJobs&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="pausetrigger">PauseTrigger<a class="heading-anchor" href="#pausetrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.PauseTrigger</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">PauseTrigger</span> = <span class="api-literal">&quot;Quartz.JobStore.PauseTrigger&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="pausetriggergroups">PauseTriggerGroups<a class="heading-anchor" href="#pausetriggergroups"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.PauseTriggerGroups</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">PauseTriggerGroups</span> = <span class="api-literal">&quot;Quartz.JobStore.PauseTriggerGroups&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="pausetriggers">PauseTriggers<a class="heading-anchor" href="#pausetriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.PauseTriggers</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">PauseTriggers</span> = <span class="api-literal">&quot;Quartz.JobStore.PauseTriggers&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="releaseacquiredtrigger">ReleaseAcquiredTrigger<a class="heading-anchor" href="#releaseacquiredtrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ReleaseAcquiredTrigger</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ReleaseAcquiredTrigger</span> = <span class="api-literal">&quot;Quartz.JobStore.ReleaseAcquiredTrigger&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="replacetrigger">ReplaceTrigger<a class="heading-anchor" href="#replacetrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ReplaceTrigger</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ReplaceTrigger</span> = <span class="api-literal">&quot;Quartz.JobStore.ReplaceTrigger&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="requestinterrupt">RequestInterrupt<a class="heading-anchor" href="#requestinterrupt"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.RequestInterrupt</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">RequestInterrupt</span> = <span class="api-literal">&quot;Quartz.JobStore.RequestInterrupt&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="resettriggerfromerrorstate">ResetTriggerFromErrorState<a class="heading-anchor" href="#resettriggerfromerrorstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ResetTriggerFromErrorState</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ResetTriggerFromErrorState</span> = <span class="api-literal">&quot;Quartz.JobStore.ResetTriggerFromErrorState&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="resettriggersfromerrorstate">ResetTriggersFromErrorState<a class="heading-anchor" href="#resettriggersfromerrorstate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ResetTriggersFromErrorState</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ResetTriggersFromErrorState</span> = <span class="api-literal">&quot;Quartz.JobStore.ResetTriggersFromErrorState&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="resumeall">ResumeAll<a class="heading-anchor" href="#resumeall"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ResumeAll</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ResumeAll</span> = <span class="api-literal">&quot;Quartz.JobStore.ResumeAll&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="resumejob">ResumeJob<a class="heading-anchor" href="#resumejob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ResumeJob</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ResumeJob</span> = <span class="api-literal">&quot;Quartz.JobStore.ResumeJob&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="resumejobgroups">ResumeJobGroups<a class="heading-anchor" href="#resumejobgroups"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ResumeJobGroups</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ResumeJobGroups</span> = <span class="api-literal">&quot;Quartz.JobStore.ResumeJobGroups&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="resumejobs">ResumeJobs<a class="heading-anchor" href="#resumejobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ResumeJobs</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ResumeJobs</span> = <span class="api-literal">&quot;Quartz.JobStore.ResumeJobs&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="resumetrigger">ResumeTrigger<a class="heading-anchor" href="#resumetrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ResumeTrigger</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ResumeTrigger</span> = <span class="api-literal">&quot;Quartz.JobStore.ResumeTrigger&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="resumetriggergroups">ResumeTriggerGroups<a class="heading-anchor" href="#resumetriggergroups"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ResumeTriggerGroups</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ResumeTriggerGroups</span> = <span class="api-literal">&quot;Quartz.JobStore.ResumeTriggerGroups&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="resumetriggers">ResumeTriggers<a class="heading-anchor" href="#resumetriggers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ResumeTriggers</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ResumeTriggers</span> = <span class="api-literal">&quot;Quartz.JobStore.ResumeTriggers&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulejob">ScheduleJob<a class="heading-anchor" href="#schedulejob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ScheduleJob</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ScheduleJob</span> = <span class="api-literal">&quot;Quartz.JobStore.ScheduleJob&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulejobs">ScheduleJobs<a class="heading-anchor" href="#schedulejobs"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.ScheduleJobs</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">ScheduleJobs</span> = <span class="api-literal">&quot;Quartz.JobStore.ScheduleJobs&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="storetrigger">StoreTrigger<a class="heading-anchor" href="#storetrigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.StoreTrigger</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">StoreTrigger</span> = <span class="api-literal">&quot;Quartz.JobStore.StoreTrigger&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggeredjobcomplete">TriggeredJobComplete<a class="heading-anchor" href="#triggeredjobcomplete"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.TriggeredJobComplete</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggeredJobComplete</span> = <span class="api-literal">&quot;Quartz.JobStore.TriggeredJobComplete&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="triggersfired">TriggersFired<a class="heading-anchor" href="#triggersfired"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.TriggersFired</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TriggersFired</span> = <span class="api-literal">&quot;Quartz.JobStore.TriggersFired&quot;</span></code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="updatetriggerdetails">UpdateTriggerDetails<a class="heading-anchor" href="#updatetriggerdetails"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The span covering <code>IJobStore.UpdateTriggerDetails</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">const</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">UpdateTriggerDetails</span> = <span class="api-literal">&quot;Quartz.JobStore.UpdateTriggerDetails&quot;</span></code></pre>
+
+
+
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-remarks">Remarks</a></li><li><a href="#api-fields">Fields</a><ul><li><a href="#acquirenexttriggers">AcquireNextTriggers</a></li><li><a href="#addcalendar">AddCalendar</a></li><li><a href="#addjob">AddJob</a></li><li><a href="#addtrigger">AddTrigger</a></li><li><a href="#clear">Clear</a></li><li><a href="#deletecalendar">DeleteCalendar</a></li><li><a href="#deletejob">DeleteJob</a></li><li><a href="#deletejobs">DeleteJobs</a></li><li><a href="#deletetrigger">DeleteTrigger</a></li><li><a href="#deletetriggers">DeleteTriggers</a></li><li><a href="#pauseall">PauseAll</a></li><li><a href="#pausejob">PauseJob</a></li><li><a href="#pausejobgroups">PauseJobGroups</a></li><li><a href="#pausejobs">PauseJobs</a></li><li><a href="#pausetrigger">PauseTrigger</a></li><li><a href="#pausetriggergroups">PauseTriggerGroups</a></li><li><a href="#pausetriggers">PauseTriggers</a></li><li><a href="#releaseacquiredtrigger">ReleaseAcquiredTrigger</a></li><li><a href="#replacetrigger">ReplaceTrigger</a></li><li><a href="#requestinterrupt">RequestInterrupt</a></li><li><a href="#resettriggerfromerrorstate">ResetTriggerFromErrorState</a></li><li><a href="#resettriggersfromerrorstate">ResetTriggersFromErrorState</a></li><li><a href="#resumeall">ResumeAll</a></li><li><a href="#resumejob">ResumeJob</a></li><li><a href="#resumejobgroups">ResumeJobGroups</a></li><li><a href="#resumejobs">ResumeJobs</a></li><li><a href="#resumetrigger">ResumeTrigger</a></li><li><a href="#resumetriggergroups">ResumeTriggerGroups</a></li><li><a href="#resumetriggers">ResumeTriggers</a></li><li><a href="#schedulejob">ScheduleJob</a></li><li><a href="#schedulejobs">ScheduleJobs</a></li><li><a href="#storetrigger">StoreTrigger</a></li><li><a href="#triggeredjobcomplete">TriggeredJobComplete</a></li><li><a href="#triggersfired">TriggersFired</a></li><li><a href="#updatetriggerdetails">UpdateTriggerDetails</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

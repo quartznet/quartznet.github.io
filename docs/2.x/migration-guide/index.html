@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migration Guide | Quartz.NET</title>
+  <meta name="description" content="Open-source job scheduling for .NET.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/upgrade/">
+
+
+  <meta property="og:title" content="Migration Guide">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Open-source job scheduling for .NET.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>2.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/upgrade/" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/migration-guide/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/migration-guide/" aria-current="true" data-same-page>2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><a href="/docs/2.x/quick-start/">Quartz 2 Quick Start</a></li>
+<li><details><summary>Tutorial</summary><ul>
+<li><a href="/docs/2.x/tutorial/">Overview</a></li>
+<li><a href="/docs/2.x/tutorial/using-quartz/">Lesson 1: Using Quartz</a></li>
+<li><a href="/docs/2.x/tutorial/jobs-and-triggers/">Lesson 2: Jobs And Triggers</a></li>
+<li><a href="/docs/2.x/tutorial/more-about-jobs/">Lesson 3: More About Jobs &amp; JobDetails</a></li>
+<li><a href="/docs/2.x/tutorial/more-about-triggers/">Lesson 4: More About Triggers</a></li>
+<li><a href="/docs/2.x/tutorial/simpletriggers/">Lesson 5: SimpleTrigger</a></li>
+<li><a href="/docs/2.x/tutorial/crontriggers/">Lesson 6: CronTrigger</a></li>
+<li><a href="/docs/2.x/tutorial/trigger-and-job-listeners/">Lesson 7: TriggerListeners and JobListeners</a></li>
+<li><a href="/docs/2.x/tutorial/scheduler-listeners/">Lesson 8: SchedulerListeners</a></li>
+<li><a href="/docs/2.x/tutorial/job-stores/">Lesson 9: JobStores</a></li>
+<li><a href="/docs/2.x/tutorial/configuration-resource-usage-and-scheduler-factory/">Lesson 10: Configuration, Resource Usage and SchedulerFactory</a></li>
+<li><a href="/docs/2.x/tutorial/advanced-enterprise-features/">Lesson 11: Advanced (Enterprise) Features</a></li>
+<li><a href="/docs/2.x/tutorial/miscellaneous-features/">Lesson 12: Miscellaneous Features of Quartz</a></li>
+<li><a href="/docs/2.x/tutorial/crontrigger/">CronTrigger Tutorial</a></li>
+</ul>
+</details></li>
+<li><a href="/docs/2.x/configuration/">Configuration Reference</a></li>
+<li><a href="/docs/2.x/migration-guide/" aria-current="page">Migration Guide</a></li>
+<li><a href="https://docs.quartz-scheduler.net/apidoc/2.0/html">API Documentation</a></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+<aside class="version-banner version-banner--unmaintained" data-search-ignore>
+  <strong>2.x is no longer maintained.</strong> <a href="/docs/4.x/upgrade/">See this page in 4.x</a>
+</aside>
+
+      
+
+      <div>
+        <h1>Migration Guide</h1>
+        
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#upgrading-to-22-from-21">Upgrading to 2.2 from 2.1</a><ul><li><a href="#database-schema-changes">Database schema changes</a></li><li><a href="#other">Other</a></li></ul></li><li><a href="#upgrading-to-21-from-20">Upgrading to 2.1 from 2.0</a></li><li><a href="#upgrading-to-20-from-10">Upgrading to 2.0 from 1.0</a><ul><li><a href="#database-schema-changes-1">Database schema changes</a></li><li><a href="#api-changes">API Changes</a></li></ul></li><li><a href="#new-features">New Features</a></li><li><a href="#miscellaneous">Miscellaneous</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p><em>This document outlines changes needed per version upgrade basis. You need to check the steps for each version you are jumping over. You should also check <a href="https://github.com/quartznet/quartznet/releases">the release notes</a> for each version.</em></p>
+<p><strong>If you are a new user starting with the latest version, you don't need to follow this guide. Just jump right to <a href="/docs/2.x/tutorial/">the tutorial</a></strong></p>
+<h2 id="upgrading-to-22-from-21">Upgrading to 2.2 from 2.1<a class="heading-anchor" href="#upgrading-to-22-from-21"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<h3 id="database-schema-changes">Database schema changes<a class="heading-anchor" href="#database-schema-changes"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>Database schema has changed to include the scheduled time for fired triggers table. You need to run the migration script:</p>
+<p><a href="https://github.com/quartznet/quartznet/tree/main/database/migrations/2.2">database/migrations/2.2/</a> — pick the file matching your database</p>
+<p><strong>Make sure you check the scheduler name in the script - the default value of sched_name column is TestScheduler! If you have existing data the scheduler name should correspond to your existing scheduler name in Quartz configuration (quartz.scheduler.instanceName).</strong></p>
+<h3 id="other">Other<a class="heading-anchor" href="#other"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<ul>
+<li>SchedulerStarting() method was added to ISchedulerListener interface</li>
+<li>dbFailureRetryInterval parameter was removed from DirectSchedulerFactory API</li>
+</ul>
+<p>There are variations for different database server inside the script. Choose the one suiting you the best.</p>
+<h2 id="upgrading-to-21-from-20">Upgrading to 2.1 from 2.0<a class="heading-anchor" href="#upgrading-to-21-from-20"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li>NthIncludedDayTrigger was removed that was supposed to be removed in 2.0</li>
+<li>There are no Visual Studio 2008 solutions and projects anymore, you need VS2010 or later</li>
+</ul>
+<h2 id="upgrading-to-20-from-10">Upgrading to 2.0 from 1.0<a class="heading-anchor" href="#upgrading-to-20-from-10"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<h3 id="database-schema-changes-1">Database schema changes<a class="heading-anchor" href="#database-schema-changes-1"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>Database has changed since 1.0 version. You need to run the database migration script:</p>
+<p><a href="https://github.com/quartznet/quartznet/blob/main/database/migrations/2.0/schema_10_to_20_upgrade_sqlServer.sql">database/migrations/2.0/schema_10_to_20_upgrade_sqlServer.sql</a></p>
+<p>The script is made for SQL Server, but should work for others. You can adapt the script when needed for your specific database. <strong>Always test the migration on non-production server before upgrading production</strong></p>
+<h3 id="api-changes">API Changes<a class="heading-anchor" href="#api-changes"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<p>The most obvious differences with version 2.0 are the significant changes to the API.
+These changes have aimed to: modernize the API to use collections and generics, remove ambiguities and redundancies,
+hide/remove methods that should not be public to client code, improve separation of concerns, and introduce
+a Domain Specific Language (DSL) for working with the core entities (jobs and triggers).</p>
+<p>While the API changes are significant, and the usage of the &quot;new way of doing things&quot; is highly encouraged,
+there are some formulaic (search-and-replace) techniques that can be used to get 1.x code quickly working with version 2.0.
+See the migration guide for more information.</p>
+<p><strong>Outline of most significant API changes:</strong></p>
+<p>API methods that return (or take as parameters) arrays now return (or take) typed collections.
+For example, rather than GetJobGroupNames(): string[] we now have GetJobGroupNames(): IList&lt;string&gt;
+Job and Trigger identification is now based on JobKey and TriggerKey. Keys include both a name and group.
+Methods which operate on particular jobs/triggers now take keys as the parameter. For example, GetTrigger(TriggerKey key): ITrigger,
+rather than GetTrigger(string name, string group): Trigger.
+ITrigger is now an interface, rather than a class. Likewise for ISimpleTrigger, ICronTrigger, etc.
+New DSL/builder-based API for construction Jobs and Triggers:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">IJobDetail</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">job</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> JobBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SimpleJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;()</span></span>
+<span class="line"><span class="indent"> </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;job1&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;group1&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent"> </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">ITrigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TriggerBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent"> </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;trigger1&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;group1&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent"> </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">StartAt</span><span style="--0:#24292E;--1:#E1E4E8">(DateBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">FutureDate</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8">, IntervalUnit.Hour))</span></span>
+<span class="line"><span class="indent"> </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithSimpleSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">x</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> x.</span><span style="--0:#6F42C1;--1:#B392F0">RepeatHourlyForever</span><span style="--0:#24292E;--1:#E1E4E8">())</span></span>
+<span class="line"><span class="indent"> </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">ModifiedByCalendar</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;holidays&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent"> </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="IJobDetail job = JobBuilder.Create&lt;SimpleJob&gt;()&#xA; .WithIdentity(&quot;job1&quot;, &quot;group1&quot;)&#xA; .Build();&#xA;&#xA;ITrigger trigger = TriggerBuilder.Create()&#xA; .WithIdentity(&quot;trigger1&quot;, &quot;group1&quot;)&#xA; .StartAt(DateBuilder.FutureDate(2, IntervalUnit.Hour))&#xA; .WithSimpleSchedule(x =&gt; x.RepeatHourlyForever())&#xA; .ModifiedByCalendar(&quot;holidays&quot;)&#xA; .Build();">Copy</button></figure>
+<p>Methods from TriggerUtils related to easy construction of Dates have been moved to new DateBuilder class,
+that can be used with static imports to nicely create Date instances for trigger start and end times, etc.</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// build a date for 9:00 am on Halloween</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">runDate</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> DateBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">DateOf</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">9</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">31</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">10</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// build a date 2 hours in the future</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">myDate</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> DateBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">FutureDate</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8">, IntervalUnit.Hour);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// build a date for 9:00 am on Halloween&#xA;DateTimeOffset runDate = DateBuilder.DateOf(0, 0, 9, 31, 10);&#xA;&#xA;// build a date 2 hours in the future&#xA;DateTimeOffset myDate = DateBuilder.FutureDate(2, IntervalUnit.Hour);">Copy</button></figure>
+<p>The IStatefulJob interface has been deprecated in favor of new class-level attributes for IJob implementations
+(using both attributes produces equivalent to that of the old IStatefulJob interface):</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// instructs the scheduler to re-store the Job's JobDataMap contents after execution completes</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">PersistJobDataAfterExecution</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MyJob</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">IJob</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// instructs the scheduler to re-store the Job&#x27;s JobDataMap contents after execution completes&#xA;[PersistJobDataAfterExecution]&#xA;public class MyJob : IJob&#xA;{&#xA;}">Copy</button></figure>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// instructs the scheduler to block other instances of the same job (by JobKey) from executing when one already is</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">DisallowConcurrentExecution</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">MyJob</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">IJob</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// instructs the scheduler to block other instances of the same job (by JobKey) from executing when one already is&#xA;[DisallowConcurrentExecution]&#xA;public class MyJob : IJob&#xA;{&#xA;}">Copy</button></figure>
+<p><strong>Significant changes to usage of JobListener and TriggerListener</strong></p>
+<ul>
+<li>Removal of distinction between &quot;global&quot; and &quot;non-global&quot; listeners</li>
+<li>JobDetails and Triggers are no longer configured with a list of names of listeners to notify, instead listeners identify which jobs/triggers they're interested in.</li>
+<li>Listeners are now assigned a set of Matcher instances - which provide matching rules for jobs/triggers they wish to receive events for.</li>
+<li>Listeners are now managed through a ListenerManager API, rather than directly with the Scheduler API.</li>
+</ul>
+<p><strong>Other changes</strong></p>
+<ul>
+<li>The SchedulerException class and class hierarchy has been cleaned up.</li>
+<li>DateIntervalTrigger was renamed to CalendarIntervalTrigger (or more exactly the concrete class is now CalendarIntervalTriggerImpl).</li>
+<li>The notion (property) of &quot;volatility&quot; of jobs and triggers has been eliminated.</li>
+<li>New trigger misfire instruction MisfireInstruction.IgnoreMisfirePolicy lets a trigger be configured in such a way
+that it is selectively ignored from all misfire handling. In other words, it will fire as soon as it can, with no special handling -
+a great option for improving performance particularly with setups that have lots of one-shot (non-repeating) triggers.</li>
+<li>Trigger's CompareTo() method now correctly relates to its Equals() method, in that it compares the trigger's key, rather than next fire time.
+A new Comparator that sorts triggers according to fire time, priority and key was added as Trigger.TriggerTimeComparator.</li>
+</ul>
+<h2 id="new-features">New Features<a class="heading-anchor" href="#new-features"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li>Scheduler.Clear() method provides convenient (and dangerous!) way to remove all jobs, triggers and calendars from the scheduler.</li>
+<li>Scheduler.ScheduleJobs(IDictionary&lt;IJobDetail, IList&lt;ITrigger&gt;&gt; triggersAndJobs, boolean replace) method provides convenient bulk addition of jobs and triggers.</li>
+<li>Scheduler.UnscheduleJobs(IList&lt;TriggerKey&gt; triggerKeys) method provides convenient bulk unscheduling of jobs.</li>
+<li>Scheduler.DeleteJobs(IList&lt;JobKey&gt; jobKeys) method provides convenient bulk deletion of jobs (and related triggers).</li>
+<li>Scheduler.CheckExists(JobKey jobKey) and Scheduler.CheckExists(TriggerKey triggerKey) methods provides convenient way to determine uniqueness of job/trigger keys (as opposed to old have of having to retrieve the job/trigger by name and then check whether the result was null).</li>
+<li>AdoJobStore now allows one set of tables to be used by multiple distinct scheduler instances</li>
+<li>AdoJobStore is now capable of storing non-core Trigger implementations without using BLOB columns, through the use of the new TriggerPersistenceDelegate interface, which can (optionally) be implemented by implementers of custom Trigger types.</li>
+<li>Cron expressions now support the ability to specify an offset for &quot;last day of month&quot; and &quot;last weekday of month&quot; expressions. For examples: &quot;L-3&quot; (three days back from the last of the month) or &quot;L-3W&quot; (nearest weekday to the day three days back from the last day of the month).</li>
+<li>XML files containing scheduling data now have a way to specify trigger start times as offsets into the future from the time the file is processed (useful for triggers that need to begin firing some time after the application is launched/deployed).
+From schema: &lt;xs:element name=&quot;start-time-seconds-in-future&quot; type=&quot;xs:nonNegativeInteger&quot;/&gt;</li>
+<li>XML file schema now supports specifying the 'priority' property of triggers.</li>
+<li>Added DirectoryScanJob to core jobs that ship with Quartz, also added minimum age parameter to pre-existing FileScanJob.</li>
+</ul>
+<h2 id="miscellaneous">Miscellaneous<a class="heading-anchor" href="#miscellaneous"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Various performance improvements, including (but not limited to):</p>
+<ul>
+<li>Ability to batch-acquire triggers that are ready to be fired, which can provide performance improvements for very busy schedulers</li>
+<li>Methods for batch addition/removal of jobs and triggers (see &quot;New Features&quot;)</li>
+<li>Triggers have a new misfire instruction option, MisfireInstruction.IgnoreMisfirePolicy, which may be useful if you do not require misfire handling for your trigger(s), and want to take advantage of a performance gain</li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/2.x/configuration/"><span>Previous</span> Configuration Reference</a>
+  <a class="pager__next" rel="next" href="https://docs.quartz-scheduler.net/apidoc/2.0/html"><span>Next</span> API Documentation</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#upgrading-to-22-from-21">Upgrading to 2.2 from 2.1</a><ul><li><a href="#database-schema-changes">Database schema changes</a></li><li><a href="#other">Other</a></li></ul></li><li><a href="#upgrading-to-21-from-20">Upgrading to 2.1 from 2.0</a></li><li><a href="#upgrading-to-20-from-10">Upgrading to 2.0 from 1.0</a><ul><li><a href="#database-schema-changes-1">Database schema changes</a></li><li><a href="#api-changes">API Changes</a></li></ul></li><li><a href="#new-features">New Features</a></li><li><a href="#miscellaneous">Miscellaneous</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/2.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

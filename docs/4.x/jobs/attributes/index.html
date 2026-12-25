@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Declare jobs with attributes | Quartz.NET</title>
+  <meta name="description" content="Put a job&#x27;s name, schedule and behavior on its class, and register all of them with one call.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/jobs/attributes/">
+
+
+  <meta property="og:title" content="Declare jobs with attributes">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Put a job&#x27;s name, schedule and behavior on its class, and register all of them with one call.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/jobs/attributes/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/tutorial/more-about-jobs/">3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/more-about-jobs/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/more-about-jobs/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/" aria-current="page">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Jobs</li>
+    <li><span aria-current="page">Attributes</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Declare jobs with attributes</h1>
+        
+<p class="lede">Put a job&#x27;s name, schedule and behavior on its class, and register all of them with one call.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#quartzjob">[QuartzJob]</a></li><li><a href="#cron">Run at fixed times: [CronTrigger]</a></li><li><a href="#interval">Run at an interval: [SimpleTrigger]</a></li><li><a href="#trigger-properties">Properties of both triggers</a></li><li><a href="#configuration">Change a schedule in configuration</a></li><li><a href="#behavior">Retries, limits and timeouts</a></li><li><a href="#what-attributes-cannot-say">What attributes cannot say</a></li><li><a href="#several-schedulers">Several schedulers</a></li><li><a href="#other-projects">Jobs in another project</a></li><li><a href="#see-the-generated-code">See the generated code</a></li><li><a href="#remove">Remove a job</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p><code>[QuartzJob]</code> declares a job, and each trigger attribute gives it a schedule:</p>
+<!-- snippet: sample_jobs_attributes_job -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">ImportPrices.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">QuartzJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.QuartzJobAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>Declares this class as a job to register, where the job is written. The analyzer that ships inside <code>Quartz.nupkg</code> generates the <code>AddJob&lt;T&gt;</code> call for it, which <code>builder.AddDeclaredJobs()</code> runs.</p>
+<p>Nothing reads this attribute at run time. It is read by the compiler, and what reaches the scheduler is ordinary generated C# calling the same <code>AddJob&lt;T&gt;</code> and <code>AddTrigger&lt;T&gt;</code> a hand-written registration calls — so a declared job is trimmable and native-AOT clean for the reason a hand-written one is, and everything a registration can do that an attribute cannot say is still available beside it.</p>
+<p>The class has to be a concrete, non-generic, accessible IJob — IJob&lt;TInput&gt; counts, since it is one — or the generator reports <code>QZ1001</code> rather than emitting a call that would not compile. Two declarations resolving to the same key are <code>QZ1002</code>.</p>
+<p>A declared job's schedules are CronTriggerAttribute and SimpleTriggerAttribute, one per schedule. A job declaring none is registered durably, because a job with no trigger is the shape a store discards otherwise.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Name</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzJobAttribute.Name { get; init; }</span></span>
+</code></pre></figure><p>The job key's name. Defaults to the class's own name.</p>
+<p>The default is the name alone, not the namespace-qualified one: a job key is what an operator reads in a dashboard and what a scheduling file names.
+'Name' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;import-prices&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Group</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzJobAttribute.Group { get; init; }</span></span>
+</code></pre></figure><p>The job key's group. Defaults to Key&lt;T&gt;.DefaultGroup.
+'Group' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;imports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CronTrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.CronTriggerAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>A cron schedule for the job this class declares with QuartzJobAttribute. Write it as many times as the job has schedules; the generator emits one <code>AddTrigger&lt;T&gt;</code> call per attribute.</p>
+<p>The expression is read at build time with the parser that reads it at run time, so one that cannot parse is <code>QZ0001</code> rather than an exception while the host starts. <code>H</code> is resolved against the trigger's key, exactly as it is for <code>WithCronSchedule</code> — see <a href="https://www.quartz-scheduler.net/documentation/quartz-4.x/cron-expressions.html">cron expressions</a>.</p>
+<p>This attribute says nothing on a class that does not also carry QuartzJobAttribute, and the generator reports <code>QZ1003</code> rather than letting a schedule be declared and silently ignored.</p>
+<p>What it cannot say — a start or end time, a calendar, job data, a retry policy, a preferred node — is what <code>AddTrigger&lt;T&gt;</code> is for, and the two live together: a declared job can be given further triggers by hand.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 6 ? * MON-FRI&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">TimeZone</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> CronTriggerAttribute.TimeZone { get; init; }</span></span>
+</code></pre></figure><p>The time zone the schedule is read in, by the id TimeZones.FindById(string) resolves — an IANA id such as <code>&quot;Europe/Helsinki&quot;</code> or a Windows one such as <code>&quot;FLE Standard Time&quot;</code>. Defaults to the scheduler's QuartzSchedulerOptions.DefaultTimeZone, which is the local time zone unless it is set.</p>
+<p>Resolved when the registration runs rather than at build time: the build machine's zone database is not the run-time machine's, and an analyzer refusing a zone your server has would be worse than no analyzer.
+'TimeZone' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Europe/Helsinki&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CronTrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.CronTriggerAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>A cron schedule for the job this class declares with QuartzJobAttribute. Write it as many times as the job has schedules; the generator emits one <code>AddTrigger&lt;T&gt;</code> call per attribute.</p>
+<p>The expression is read at build time with the parser that reads it at run time, so one that cannot parse is <code>QZ0001</code> rather than an exception while the host starts. <code>H</code> is resolved against the trigger's key, exactly as it is for <code>WithCronSchedule</code> — see <a href="https://www.quartz-scheduler.net/documentation/quartz-4.x/cron-expressions.html">cron expressions</a>.</p>
+<p>This attribute says nothing on a class that does not also carry QuartzJobAttribute, and the generator reports <code>QZ1003</code> rather than letting a schedule be declared and silently ignored.</p>
+<p>What it cannot say — a start or end time, a calendar, job data, a retry policy, a preferred node — is what <code>AddTrigger&lt;T&gt;</code> is for, and the two live together: a declared job can be given further triggers by hand.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 12 ? * SAT&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Name</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> CronTriggerAttribute.Name { get; init; }</span></span>
+</code></pre></figure><p>The trigger key's name. Defaults to the job's name, then that name with <code>-2</code>, <code>-3</code> and so on for the second and later schedules a job declares.
+'Name' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;import-prices-saturday&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IFeed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask ImportPrices.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure><p>'feed' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Import</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[QuartzJob(Name = &quot;import-prices&quot;, Group = &quot;imports&quot;)]&#xA;[CronTrigger(&quot;0 0 6 ? * MON-FRI&quot;, TimeZone = &quot;Europe/Helsinki&quot;)]&#xA;[CronTrigger(&quot;0 0 12 ? * SAT&quot;, Name = &quot;import-prices-saturday&quot;)]&#xA;public sealed class ImportPrices(IFeed feed) : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        return feed.Import(cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p><code>AddDeclaredJobs()</code> registers every declared job of the project:</p>
+<!-- snippet: sample_jobs_attributes_register -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>Adds every job this assembly declares, and every schedule those jobs declare.</p>
+<p>Returns:
+The same builder, so that the call chains.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">());</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">options</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) QuartzHostedServiceOptions options</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">options</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) QuartzHostedServiceOptions options</span></span>
+</code></pre></figure><p>'options' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">WaitForJobsToComplete</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">bool</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzHostedServiceOptions.WaitForJobsToComplete { get; set; }</span></span>
+</code></pre></figure><p>If true the scheduler will not allow shutdown process to return until all currently executing jobs have completed.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.AddDeclaredJobs());&#xA;builder.AddQuartzHostedService(options =&gt; options.WaitForJobsToComplete = true);">Copy</button></figure>
+<!-- endSnippet -->
+<p>The compiler generates this method from your attributes, so nothing is searched for at run time, and it works with trimming and native AOT. The method exists once the project has a job with <code>[QuartzJob]</code>. A wrong cron expression or interval <a href="/docs/4.x/reference/diagnostics/">fails the build</a>.</p>
+<p>Attributes need 4.2 or later. <a href="/docs/4.x/jobs/recurring/">Run a job on a schedule</a> compares them with the other ways.</p>
+<h2 id="quartzjob"><code>[QuartzJob]</code><a class="heading-anchor" href="#quartzjob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td>The class name</td>
+<td>The name of the job</td>
+</tr>
+<tr>
+<td><code>Group</code></td>
+<td><code>DEFAULT</code></td>
+<td>The group of the job</td>
+</tr>
+<tr>
+<td><code>Description</code></td>
+<td>None</td>
+<td>A text for people</td>
+</tr>
+<tr>
+<td><code>Durable</code></td>
+<td><code>false</code></td>
+<td>Keep the job when it has no trigger. Always on for a job without a schedule</td>
+</tr>
+<tr>
+<td><code>RequestRecovery</code></td>
+<td><code>false</code></td>
+<td>Run again <a href="/docs/4.x/jobs/idempotency/#recovery">after a crash</a></td>
+</tr>
+<tr>
+<td><code>Scheduler</code></td>
+<td>All</td>
+<td>The <a href="#several-schedulers">one scheduler</a> that gets the job</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Set the name" class="aside aside--tip"><p class="aside__title" aria-hidden="true">Set the name</p>
+<div class="aside__content">
+<p>A database store recognizes the job by its name. With a <code>Name</code>, you can rename the class later and the job stays the same. See <a href="/docs/4.x/jobs/rename/">Rename or move a job class</a>.</p>
+</div>
+</aside>
+<h2 id="cron">Run at fixed times: <code>[CronTrigger]</code><a class="heading-anchor" href="#cron"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The argument is a <a href="/docs/4.x/triggers/cron/">cron expression</a> with seconds. <code>TimeZone</code> takes an IANA or Windows id. Without it, the scheduler's default time zone applies, which is the server's unless you set one.</p>
+<p>Repeat the attribute for more schedules.</p>
+<h2 id="interval">Run at an interval: <code>[SimpleTrigger]</code><a class="heading-anchor" href="#interval"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The argument is a time span (4.3 and later). This job runs when the scheduler starts, and then every ten minutes:</p>
+<!-- snippet: sample_jobs_attributes_interval -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">QuartzJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.QuartzJobAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>Declares this class as a job to register, where the job is written. The analyzer that ships inside <code>Quartz.nupkg</code> generates the <code>AddJob&lt;T&gt;</code> call for it, which <code>builder.AddDeclaredJobs()</code> runs.</p>
+<p>Nothing reads this attribute at run time. It is read by the compiler, and what reaches the scheduler is ordinary generated C# calling the same <code>AddJob&lt;T&gt;</code> and <code>AddTrigger&lt;T&gt;</code> a hand-written registration calls — so a declared job is trimmable and native-AOT clean for the reason a hand-written one is, and everything a registration can do that an attribute cannot say is still available beside it.</p>
+<p>The class has to be a concrete, non-generic, accessible IJob — IJob&lt;TInput&gt; counts, since it is one — or the generator reports <code>QZ1001</code> rather than emitting a call that would not compile. Two declarations resolving to the same key are <code>QZ1002</code>.</p>
+<p>A declared job's schedules are CronTriggerAttribute and SimpleTriggerAttribute, one per schedule. A job declaring none is registered durably, because a job with no trigger is the shape a store discards otherwise.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Name</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzJobAttribute.Name { get; init; }</span></span>
+</code></pre></figure><p>The job key's name. Defaults to the class's own name.</p>
+<p>The default is the name alone, not the namespace-qualified one: a job key is what an operator reads in a dashboard and what a scheduling file names.
+'Name' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;poll-orders&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">SimpleTrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.SimpleTriggerAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>A fixed-interval schedule for the job this class declares with QuartzJobAttribute. Write it as many times as the job has schedules, beside any CronTriggerAttribute; the generator emits one <code>AddTrigger&lt;T&gt;</code> call per attribute.</p>
+<p>The trigger starts when the scheduler is built, as any <code>AddTrigger&lt;T&gt;</code> without <code>StartAt</code> does: it fires as the scheduler starts, then once per interval.</p>
+<p>The interval is read at build time. One that is not a positive TimeSpan, and a SimpleTriggerAttribute.RepeatCount below <code>-1</code>, are <code>QZ0005</code> rather than an exception while the host starts, and the generated registration carries the interval as ticks, so nothing parses it at run time.</p>
+<p>This attribute says nothing on a class that does not also carry QuartzJobAttribute, and the generator reports <code>QZ1003</code> rather than letting a schedule be declared and silently ignored.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:10:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">PollOrders</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">PollOrders</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IFeed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask PollOrders.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure><p>'feed' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Import</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[QuartzJob(Name = &quot;poll-orders&quot;)]&#xA;[SimpleTrigger(&quot;00:10:00&quot;)]&#xA;public sealed class PollOrders(IFeed feed) : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        return feed.Import(cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<p>A day is <code>&quot;1.00:00:00&quot;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RepeatCount</code></td>
+<td><code>-1</code>, forever</td>
+<td>How often it repeats after the first run</td>
+</tr>
+<tr>
+<td><code>MeasureIntervalFromCompletion</code></td>
+<td><code>false</code></td>
+<td>Count the interval from the end of the last run (4.7 and later)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trigger-properties">Properties of both triggers<a class="heading-anchor" href="#trigger-properties"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td>The job's name, then <code>-2</code>, <code>-3</code></td>
+<td>The name of the trigger</td>
+</tr>
+<tr>
+<td><code>Group</code></td>
+<td>The job's group</td>
+<td>The group of the trigger</td>
+</tr>
+<tr>
+<td><code>ConfigurationKey</code></td>
+<td>None</td>
+<td><a href="#configuration">Where configuration can replace the schedule</a></td>
+</tr>
+<tr>
+<td><code>MisfireInstruction</code></td>
+<td>The scheduler's</td>
+<td>What to do about a <a href="/docs/4.x/triggers/misfires/">missed run</a></td>
+</tr>
+<tr>
+<td><code>MisfireThreshold</code></td>
+<td>The store's</td>
+<td>How late a run may start, such as <code>&quot;00:05:00&quot;</code> (4.6 and later)</td>
+</tr>
+<tr>
+<td><code>Priority</code></td>
+<td><code>5</code></td>
+<td>Who goes first when all workers are busy</td>
+</tr>
+<tr>
+<td><code>ExecutionGroup</code></td>
+<td>The job's</td>
+<td>The <a href="/docs/4.x/jobs/execution-groups/">group whose limit</a> applies</td>
+</tr>
+<tr>
+<td><code>Description</code></td>
+<td>None</td>
+<td>A text for people</td>
+</tr>
+</tbody>
+</table>
+<p>The generated names follow the order of the attributes. If a job has several schedules, name each one, so that adding or moving an attribute does not rename the others.</p>
+<h2 id="configuration">Change a schedule in configuration<a class="heading-anchor" href="#configuration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>ConfigurationKey</code> names a setting that replaces the schedule (4.3 and later). The value in the attribute is the default:</p>
+<!-- snippet: sample_jobs_attributes_configuration -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">QuartzJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.QuartzJobAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>Declares this class as a job to register, where the job is written. The analyzer that ships inside <code>Quartz.nupkg</code> generates the <code>AddJob&lt;T&gt;</code> call for it, which <code>builder.AddDeclaredJobs()</code> runs.</p>
+<p>Nothing reads this attribute at run time. It is read by the compiler, and what reaches the scheduler is ordinary generated C# calling the same <code>AddJob&lt;T&gt;</code> and <code>AddTrigger&lt;T&gt;</code> a hand-written registration calls — so a declared job is trimmable and native-AOT clean for the reason a hand-written one is, and everything a registration can do that an attribute cannot say is still available beside it.</p>
+<p>The class has to be a concrete, non-generic, accessible IJob — IJob&lt;TInput&gt; counts, since it is one — or the generator reports <code>QZ1001</code> rather than emitting a call that would not compile. Two declarations resolving to the same key are <code>QZ1002</code>.</p>
+<p>A declared job's schedules are CronTriggerAttribute and SimpleTriggerAttribute, one per schedule. A job declaring none is registered durably, because a job with no trigger is the shape a store discards otherwise.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Name</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzJobAttribute.Name { get; init; }</span></span>
+</code></pre></figure><p>The job key's name. Defaults to the class's own name.</p>
+<p>The default is the name alone, not the namespace-qualified one: a job key is what an operator reads in a dashboard and what a scheduling file names.
+'Name' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;import-stock&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CronTrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.CronTriggerAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>A cron schedule for the job this class declares with QuartzJobAttribute. Write it as many times as the job has schedules; the generator emits one <code>AddTrigger&lt;T&gt;</code> call per attribute.</p>
+<p>The expression is read at build time with the parser that reads it at run time, so one that cannot parse is <code>QZ0001</code> rather than an exception while the host starts. <code>H</code> is resolved against the trigger's key, exactly as it is for <code>WithCronSchedule</code> — see <a href="https://www.quartz-scheduler.net/documentation/quartz-4.x/cron-expressions.html">cron expressions</a>.</p>
+<p>This attribute says nothing on a class that does not also carry QuartzJobAttribute, and the generator reports <code>QZ1003</code> rather than letting a schedule be declared and silently ignored.</p>
+<p>What it cannot say — a start or end time, a calendar, job data, a retry policy, a preferred node — is what <code>AddTrigger&lt;T&gt;</code> is for, and the two live together: a declared job can be given further triggers by hand.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 6 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ConfigurationKey</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> CronTriggerAttribute.ConfigurationKey { get; init; }</span></span>
+</code></pre></figure><p>A configuration key whose value, when it is set, is the cron expression the trigger fires on instead of CronTriggerAttribute.CronExpression. Defaults to none: the schedule is the attribute's.</p>
+<p>Read from the container's <code>IConfiguration</code> as the scheduler is built, so <code>&quot;Jobs:Cleanup:Cron&quot;</code> is the <code>Cron</code> value of the <code>Jobs:Cleanup</code> section, or the environment variable <code>Jobs__Cleanup__Cron</code>. The constructor's expression stays required: it is checked at build time like any other, and it is the schedule wherever the key is not set or no <code>IConfiguration</code> is registered.</p>
+<p>A configured value is not checked at build time. It is parsed as the scheduler is built, so one that does not parse, an empty one included, stops the host from starting with the parser's message rather than leaving a schedule that never fires.</p>
+<p>A configured value of exactly <code>-</code> switches the trigger off: it is not scheduled, and one a persistent store already holds under its key is unscheduled as the scheduler starts.
+'ConfigurationKey' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;Jobs:ImportStock:Cron&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ImportStock</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ImportStock</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IFeed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask ImportStock.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure><p>'feed' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Import</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[QuartzJob(Name = &quot;import-stock&quot;)]&#xA;[CronTrigger(&quot;0 0 6 * * ?&quot;, ConfigurationKey = &quot;Jobs:ImportStock:Cron&quot;)]&#xA;public sealed class ImportStock(IFeed feed) : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        return feed.Import(cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<figure class="code code-code has-title" data-language="json"><figcaption class="code-title">appsettings.json</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Jobs&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;ImportStock&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Cron&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 30 5 * * ?&quot;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;Jobs&quot;: {&#xA;    &quot;ImportStock&quot;: {&#xA;      &quot;Cron&quot;: &quot;0 30 5 * * ?&quot;&#xA;    }&#xA;  }&#xA;}">Copy</button></figure>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not there</td>
+<td>The attribute's schedule applies</td>
+</tr>
+<tr>
+<td>A cron expression, or an interval for <code>[SimpleTrigger]</code></td>
+<td>Replaces it</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Switches the trigger off, and removes it from the store (4.7 and later)</td>
+</tr>
+<tr>
+<td>Anything else, or empty</td>
+<td>The app fails at startup</td>
+</tr>
+</tbody>
+</table>
+<p>The setting is read when the app starts. A job whose only trigger is switched off is not stored, unless it is durable.</p>
+<h2 id="behavior">Retries, limits and timeouts<a class="heading-anchor" href="#behavior"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>These attributes work on every job class, declared or not:</p>
+<!-- snippet: sample_jobs_attributes_behavior -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">QuartzJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.QuartzJobAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>Declares this class as a job to register, where the job is written. The analyzer that ships inside <code>Quartz.nupkg</code> generates the <code>AddJob&lt;T&gt;</code> call for it, which <code>builder.AddDeclaredJobs()</code> runs.</p>
+<p>Nothing reads this attribute at run time. It is read by the compiler, and what reaches the scheduler is ordinary generated C# calling the same <code>AddJob&lt;T&gt;</code> and <code>AddTrigger&lt;T&gt;</code> a hand-written registration calls — so a declared job is trimmable and native-AOT clean for the reason a hand-written one is, and everything a registration can do that an attribute cannot say is still available beside it.</p>
+<p>The class has to be a concrete, non-generic, accessible IJob — IJob&lt;TInput&gt; counts, since it is one — or the generator reports <code>QZ1001</code> rather than emitting a call that would not compile. Two declarations resolving to the same key are <code>QZ1002</code>.</p>
+<p>A declared job's schedules are CronTriggerAttribute and SimpleTriggerAttribute, one per schedule. A job declaring none is registered durably, because a job with no trigger is the shape a store discards otherwise.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Name</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzJobAttribute.Name { get; init; }</span></span>
+</code></pre></figure><p>The job key's name. Defaults to the class's own name.</p>
+<p>The default is the name alone, not the namespace-qualified one: a job key is what an operator reads in a dashboard and what a scheduling file names.
+'Name' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;import-customers&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">RequestRecovery</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">bool</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzJobAttribute.RequestRecovery { get; init; }</span></span>
+</code></pre></figure><p>Whether a firing interrupted by a hard shutdown is re-fired when this node — or another one — recovers.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CronTrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.CronTriggerAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>A cron schedule for the job this class declares with QuartzJobAttribute. Write it as many times as the job has schedules; the generator emits one <code>AddTrigger&lt;T&gt;</code> call per attribute.</p>
+<p>The expression is read at build time with the parser that reads it at run time, so one that cannot parse is <code>QZ0001</code> rather than an exception while the host starts. <code>H</code> is resolved against the trigger's key, exactly as it is for <code>WithCronSchedule</code> — see <a href="https://www.quartz-scheduler.net/documentation/quartz-4.x/cron-expressions.html">cron expressions</a>.</p>
+<p>This attribute says nothing on a class that does not also carry QuartzJobAttribute, and the generator reports <code>QZ1003</code> rather than letting a schedule be declared and silently ignored.</p>
+<p>What it cannot say — a start or end time, a calendar, job data, a retry policy, a preferred node — is what <code>AddTrigger&lt;T&gt;</code> is for, and the two live together: a declared job can be given further triggers by hand.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 1 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">DisallowConcurrentExecution</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.DisallowConcurrentExecutionAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>An attribute that marks a IJob class as one that must not have multiple instances executed concurrently (where instance is based-upon a IJobDetail definition - or in other words based upon a JobKey).</p>
+<p>This can be used in lieu of implementing the StatefulJob marker interface that was used prior to Quartz 2.0</p></span></span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">RetryPolicy</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.RetryPolicyAttribute (+ 4 overloads)</span></span>
+</code></pre></figure><p>How the scheduler retries a failed firing of this job when the trigger that fired it has no ITrigger.RetryPolicy of its own. Overrides the scheduler's default, which <code>UseDefaultRetryPolicy</code> sets.</p>
+<p>Declared on the job rather than stored with it, for the reason JobTimeoutAttribute is: whether a job is safe to retry is a property of its code, and an attribute travels with the type through every job store, wire format and way of scheduling. Nothing is written to a trigger's row: the policy is looked up each time a firing fails, so it covers triggers stored before it was declared. It is inherited from a base class or from an interface the job implements, and the type's own declaration wins over an interface's.</p>
+<p>The constructors are the factories of RetryPolicy, with each TimeSpan spelled as a string in its invariant form, because a TimeSpan cannot be an attribute argument:</p>
+<p><strong>Attribute</strong> –Policy
+[RetryPolicy(3, &quot;00:05:00&quot;)] –RetryPolicy.Fixed(int, TimeSpan)
+[RetryPolicy(5, &quot;00:00:30&quot;, 2, MaxDelay = &quot;00:10:00&quot;, Jitter = 0.2)] –RetryPolicy.Exponential(int, TimeSpan, double, TimeSpan?, double)
+[RetryPolicy(&quot;00:00:10&quot;, &quot;00:01:00&quot;, &quot;01:00:00&quot;)] –RetryPolicy.Explicit(params IReadOnlyList&lt;TimeSpan&gt;)
+[RetryPolicy(0)] –RetryPolicy.None: never retried, whatever the scheduler's default</p>
+<p><strong>An argument that is not a policy is refused.</strong> The attribute throws as it is read, and the scheduler reads it when the job is added or scheduled, so <code>AddJob</code> and <code>ScheduleJob</code> fail with a SchedulerException naming the job type.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:05:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">JobTimeout</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.JobTimeoutAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>How long a firing of this job may run before the scheduler signals cancellation to it. Read by the timeout middleware <code>AddJobTimeout</code> registers, and overrides that call's scheduler-wide default; a budget given to the job or its trigger with JobTimeoutExtensions overrides it in turn.</p>
+<p>Declared on the job rather than stored with it, for the reason DisallowConcurrentExecutionAttribute is: how long the work may take is a property of the code that does it, and an attribute travels with the type through every job store, every wire format and every way of scheduling — where a value written into a detail would have to be persisted, migrated and round-tripped to reach the same places. It is inherited from a base class or from an interface the job implements, so a contract can set the budget for everything that fulfils it.</p>
+<p>A budget that is data rather than code — a timeout kept beside a cron expression in an application's own table — belongs on the job or the trigger instead: <code>WithJobTimeout</code> stores it in their data, and it wins over this attribute for their firings.</p>
+<p><strong>Nothing happens without</strong> AddJobTimeout**.** The attribute is read by the timeout middleware, and a scheduler with no middleware has no timeouts. Call <code>q.AddJobTimeout()</code> to register it with no scheduler-wide default, so that only the jobs carrying this attribute are bounded, or <code>q.AddJobTimeout(TimeSpan)</code> to bound every job and let this attribute vary it.</p>
+<p><strong>A budget of zero means no timeout.</strong> <code>[JobTimeout(&quot;00:00:00&quot;)]</code> exempts a job from a scheduler-wide default — the long-running one whose whole point is to run until it is done. A negative budget is refused.</p>
+<p><strong>A job that ignores its</strong> <strong>CancellationToken</strong> <strong>cannot be stopped.</strong> The timeout signals cancellation the way an operator's IScheduler.InterruptFireInstance(string, CancellationToken) does, and nothing in .NET can abort code that declines to notice; <code>CA2016</code> is what polices forwarding the token. Such a job runs to completion and is then reported as having timed out.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:30:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ExecutionGroup</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ExecutionGroupAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>The execution group a trigger for this job counts against when it names none of its own, such as <code>[ExecutionGroup(&quot;tenant:{TenantId}&quot;)]</code>.</p>
+<p>Read by TriggerBuilder&lt;TJob&gt; for its own <code>TJob</code>, and by the one-call <code>ScheduleJob&lt;TJob, TInput&gt;</code> overloads. An explicit <code>WithExecutionGroup</code> — or OneOffJobOptions.ExecutionGroup — wins, and <code>WithExecutionGroup(null)</code> opts one trigger out. A trigger built for IJob, or built before this attribute was added, is not affected: the group is resolved once, when the trigger is built, and stored as a plain name.</p>
+<p><code>{key}</code> placeholders read the trigger's own JobDataMap when the trigger is built. <code>{{</code> and <code>}}</code> are literal braces. A placeholder with nothing behind it fails the build, naming the key.</p>
+<p>A manual firing — IScheduler.TriggerJob(JobKey, JobDataMap, CancellationToken), and so the HTTP API and the dashboard — and a <code>RunAtStartup</code> run read it too, off the job type stored with the job. Their placeholders read the job's JobDataMap overlaid by the firing's, the map the job will see. A placeholder with nothing behind it, or a type this node cannot load, does not fail the firing: it takes the group every trigger of the job shares, or none.</p>
+<p>The one-call overloads apply a name with no placeholders. A one-off trigger's job data is its input, stored whole, so a template there has nothing to read and the call throws FormatException: name the group at the call site instead, as in <code>OneOffJobOptions.ExecutionGroup = $&quot;tenant:{input.TenantId}&quot;</code>.</p>
+<p>Inherited from a base class. Unlike DisallowConcurrentExecutionAttribute it is not read from interfaces, because a group is a property of the concrete work, and two contracts could name two.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;imports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ImportCustomers</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">ImportCustomers</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IFeed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask ImportCustomers.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure><p>'feed' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Import</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[QuartzJob(Name = &quot;import-customers&quot;, RequestRecovery = true)]&#xA;[CronTrigger(&quot;0 0 1 * * ?&quot;)]&#xA;[DisallowConcurrentExecution]&#xA;[RetryPolicy(3, &quot;00:05:00&quot;)]&#xA;[JobTimeout(&quot;00:30:00&quot;)]&#xA;[ExecutionGroup(&quot;imports&quot;)]&#xA;public sealed class ImportCustomers(IFeed feed) : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        return feed.Import(cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Read more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[DisallowConcurrentExecution]</code></td>
+<td><a href="/docs/4.x/jobs/#overlap">Prevent overlapping runs</a></td>
+</tr>
+<tr>
+<td><code>[PersistJobDataAfterExecution]</code></td>
+<td><a href="/docs/4.x/jobs/data/#persist">Remember something between runs</a></td>
+</tr>
+<tr>
+<td><code>[RetryPolicy]</code></td>
+<td><a href="/docs/4.x/jobs/retries/">Retry failed jobs</a></td>
+</tr>
+<tr>
+<td><code>[JobTimeout]</code></td>
+<td><a href="/docs/4.x/jobs/timeouts/">Job timeouts</a>. It needs <code>q.AddJobTimeout()</code></td>
+</tr>
+<tr>
+<td><code>[ExecutionGroup]</code></td>
+<td><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-attributes-cannot-say">What attributes cannot say<a class="heading-anchor" href="#what-attributes-cannot-say"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Write these in code, beside <code>AddDeclaredJobs()</code>:</p>
+<ul>
+<li>a start or end time, a calendar or job data</li>
+<li>a <a href="/docs/4.x/operations/node-affinity/">preferred node</a></li>
+<li>a <a href="/docs/4.x/triggers/intervals/">calendar-interval, daily</a> or <a href="/docs/4.x/triggers/recurrence/">recurrence</a> schedule</li>
+</ul>
+<p>Point the trigger at the job with the name and group from the attribute:</p>
+<!-- snippet: sample_jobs_attributes_beside -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>Adds every job this assembly declares, and every schedule those jobs declare.</p>
+<p>Returns:
+The same builder, so that the call chains.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">AddTrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddTrigger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ImportPrices</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> configure) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a trigger for a job of a known type.</p>
+<p>Naming the job type is what lets the trigger's job data name the job's properties. The trigger still has to be pointed at a job with <code>ForJob</code>, and since that is done by key here, nothing checks that the key resolves to a ImportPrices - the type names the properties, it does not pick the job. Use <code>AddTrigger&lt;IJob&gt;</code> for a trigger whose job data names nothing.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddTrigger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ImportPrices</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> configure) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a trigger for a job of a known type.</p>
+<p>Naming the job type is what lets the trigger's job data name the job's properties. The trigger still has to be pointed at a job with <code>ForJob</code>, and since that is done by key here, nothing checks that the key resolves to a ImportPrices - the type names the properties, it does not pick the job. Use <code>AddTrigger&lt;IJob&gt;</code> for a trigger whose job data names nothing.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ImportPrices</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ImportPrices</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ImportPrices</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">ForJob</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> jobName, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> jobGroup) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the identity of the Job which should be fired by the produced Trigger - a JobKey will be produced with the given name and group.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;import-prices&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;imports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ImportPrices</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> group) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Use a TriggerKey with the given name and group to identify the Trigger.</p>
+<p>If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;import-prices-campaign&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;imports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">StartAt</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ImportPrices</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">StartAt</span><span style="--0:#24292E;--1:#E1E4E8">(DateTimeOffset startTimeUtc)</span></span>
+</code></pre></figure><p>Set the time the Trigger should start at - the trigger may or may not fire at this time - depending upon the schedule configured for the Trigger. However the Trigger will NOT fire before this time, regardless of the Trigger's schedule.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DateTimeOffset.</span><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> year, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> month, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> day, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> hour, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> minute, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> second, TimeSpan offset) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">9</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Initializes a new instance of the DateTimeOffset structure using the specified year, month, day, hour, minute, second, and offset.</p>
+<p>Exceptions:
+ArgumentException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">2027</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">6</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.TimeSpan</span></span>
+</code></pre></figure><p>Represents a time interval.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Zero</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">field</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan TimeSpan.Zero</span></span>
+</code></pre></figure><p>Represents the zero TimeSpan value. This field is read-only.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">))</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">EndAt</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ImportPrices</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">EndAt</span><span style="--0:#24292E;--1:#E1E4E8">(DateTimeOffset</span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> endTimeUtc)</span></span>
+</code></pre></figure><p>Set the time at which the Trigger will no longer fire - even if it's schedule has remaining repeats.</p>
+<p>The end time is inclusive: it is the last instant at which the trigger may fire, so a fire time that lands exactly on it is one the trigger fires.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">DateTimeOffset.</span><span style="--0:#6F42C1;--1:#B392F0">DateTimeOffset</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> year, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> month, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> day, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> hour, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> minute, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> second, TimeSpan offset) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">9</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Initializes a new instance of the DateTimeOffset structure using the specified year, month, day, hour, minute, second, and offset.</p>
+<p>Exceptions:
+ArgumentException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">2027</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">6</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">30</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">0</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.TimeSpan</span></span>
+</code></pre></figure><p>Represents a time interval.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Zero</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">field</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan TimeSpan.Zero</span></span>
+</code></pre></figure><p>Represents the zero TimeSpan value. This field is read-only.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">))</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ImportPrices</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ITriggerConfigurator</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ImportPrices</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> cronExpression, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">CronScheduleBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> configure </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the trigger to fire on a cron schedule.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 * * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt;&#xA;{&#xA;    q.AddDeclaredJobs();&#xA;&#xA;    q.AddTrigger&lt;ImportPrices&gt;(trigger =&gt; trigger&#xA;        .ForJob(&quot;import-prices&quot;, &quot;imports&quot;)&#xA;        .WithIdentity(&quot;import-prices-campaign&quot;, &quot;imports&quot;)&#xA;        .StartAt(new DateTimeOffset(2027, 6, 1, 0, 0, 0, TimeSpan.Zero))&#xA;        .EndAt(new DateTimeOffset(2027, 6, 30, 0, 0, 0, TimeSpan.Zero))&#xA;        .WithCronSchedule(&quot;0 0 * * * ?&quot;));&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<h2 id="several-schedulers">Several schedulers<a class="heading-anchor" href="#several-schedulers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Call <code>AddDeclaredJobs()</code> for each <a href="/docs/4.x/configuration/several-schedulers/">scheduler</a> that should get the jobs:</p>
+<!-- snippet: sample_jobs_attributes_scheduler -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;reporting&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobs</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>Adds every job this assembly declares, and every schedule those jobs declare.</p>
+<p>Returns:
+The same builder, so that the call chains.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">());</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(&quot;reporting&quot;, q =&gt; q.AddDeclaredJobs());">Copy</button></figure>
+<!-- endSnippet -->
+<p>If a project declares jobs for different schedulers, name the scheduler on the job. The others skip it:</p>
+<!-- snippet: sample_jobs_attributes_scheduler_job -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">QuartzJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.QuartzJobAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>Declares this class as a job to register, where the job is written. The analyzer that ships inside <code>Quartz.nupkg</code> generates the <code>AddJob&lt;T&gt;</code> call for it, which <code>builder.AddDeclaredJobs()</code> runs.</p>
+<p>Nothing reads this attribute at run time. It is read by the compiler, and what reaches the scheduler is ordinary generated C# calling the same <code>AddJob&lt;T&gt;</code> and <code>AddTrigger&lt;T&gt;</code> a hand-written registration calls — so a declared job is trimmable and native-AOT clean for the reason a hand-written one is, and everything a registration can do that an attribute cannot say is still available beside it.</p>
+<p>The class has to be a concrete, non-generic, accessible IJob — IJob&lt;TInput&gt; counts, since it is one — or the generator reports <code>QZ1001</code> rather than emitting a call that would not compile. Two declarations resolving to the same key are <code>QZ1002</code>.</p>
+<p>A declared job's schedules are CronTriggerAttribute and SimpleTriggerAttribute, one per schedule. A job declaring none is registered durably, because a job with no trigger is the shape a store discards otherwise.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Name</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzJobAttribute.Name { get; init; }</span></span>
+</code></pre></figure><p>The job key's name. Defaults to the class's own name.</p>
+<p>The default is the name alone, not the namespace-qualified one: a job key is what an operator reads in a dashboard and what a scheduling file names.
+'Name' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;build-reports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Scheduler</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> QuartzJobAttribute.Scheduler { get; init; }</span></span>
+</code></pre></figure><p>Which scheduler this job belongs to, by the name it was registered under with <code>AddQuartz(name, …)</code>. Defaults to every scheduler <code>AddDeclaredJobs()</code> is called on.</p>
+<p>The generated registration is wrapped in a check on <code>IQuartzBuilder.SchedulerName</code>, so a job naming a scheduler is skipped by every other one — the unnamed scheduler included, whose name is the empty string.
+'Scheduler' may be null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;reporting&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CronTrigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.CronTriggerAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>A cron schedule for the job this class declares with QuartzJobAttribute. Write it as many times as the job has schedules; the generator emits one <code>AddTrigger&lt;T&gt;</code> call per attribute.</p>
+<p>The expression is read at build time with the parser that reads it at run time, so one that cannot parse is <code>QZ0001</code> rather than an exception while the host starts. <code>H</code> is resolved against the trigger's key, exactly as it is for <code>WithCronSchedule</code> — see <a href="https://www.quartz-scheduler.net/documentation/quartz-4.x/cron-expressions.html">cron expressions</a>.</p>
+<p>This attribute says nothing on a class that does not also carry QuartzJobAttribute, and the generator reports <code>QZ1003</code> rather than letting a schedule be declared and silently ignored.</p>
+<p>What it cannot say — a start or end time, a calendar, job data, a retry policy, a preferred node — is what <code>AddTrigger&lt;T&gt;</code> is for, and the two live together: a declared job can be given further triggers by hand.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 5 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">BuildReports</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">BuildReports</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">IFeed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask BuildReports.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">feed</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IFeed feed</span></span>
+</code></pre></figure><p>'feed' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Import</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[QuartzJob(Name = &quot;build-reports&quot;, Scheduler = &quot;reporting&quot;)]&#xA;[CronTrigger(&quot;0 0 5 * * ?&quot;)]&#xA;public sealed class BuildReports(IFeed feed) : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        return feed.Import(cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<h2 id="other-projects">Jobs in another project<a class="heading-anchor" href="#other-projects"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><code>AddDeclaredJobs()</code> is internal and covers its own project. In a library, write a public method that calls it, and call that from the app.</p>
+<p>If the projects use <code>InternalsVisibleTo</code>, several such methods are visible at once. Call <code>AddDeclaredJobsFrom&lt;Assembly&gt;()</code> then, for example <code>AddDeclaredJobsFromAcme_Billing()</code> for <code>Acme.Billing</code> (4.3 and later).</p>
+<h2 id="see-the-generated-code">See the generated code<a class="heading-anchor" href="#see-the-generated-code"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Set <code>&lt;EmitCompilerGeneratedFiles&gt;true&lt;/EmitCompilerGeneratedFiles&gt;</code> in the project file, build, and open <code>QuartzDeclaredJobs.g.cs</code> below <code>obj/</code>.</p>
+<h2 id="remove">Remove a job<a class="heading-anchor" href="#remove"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Deleting the class or an attribute does not delete the trigger from a database store. <a href="/docs/4.x/configuration/restarts/">What a restart changes</a> shows how to clean up.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/reference/diagnostics/">Compiler diagnostics</a>: QZ1001 to QZ1005 are about these attributes</li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones and daylight saving</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/jobs/run-once/"><span>Previous</span> Run a job once</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/jobs/delegates/"><span>Next</span> Delegates</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#quartzjob">[QuartzJob]</a></li><li><a href="#cron">Run at fixed times: [CronTrigger]</a></li><li><a href="#interval">Run at an interval: [SimpleTrigger]</a></li><li><a href="#trigger-properties">Properties of both triggers</a></li><li><a href="#configuration">Change a schedule in configuration</a></li><li><a href="#behavior">Retries, limits and timeouts</a></li><li><a href="#what-attributes-cannot-say">What attributes cannot say</a></li><li><a href="#several-schedulers">Several schedulers</a></li><li><a href="#other-projects">Jobs in another project</a></li><li><a href="#see-the-generated-code">See the generated code</a></li><li><a href="#remove">Remove a job</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

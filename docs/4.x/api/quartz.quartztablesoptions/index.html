@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuartzTablesOptions class | Quartz.NET</title>
+  <meta name="description" content="What Quartz&#x27;s tables are called in an Entity Framework Core model: the table prefix and the schema, which together name what the job store&#x27;s TablePrefix names, and how long a name may be on Firebird.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.quartztablesoptions/">
+
+
+  <meta property="og:title" content="QuartzTablesOptions class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="What Quartz&#x27;s tables are called in an Entity Framework Core model: the table prefix and the schema, which together name what the job store&#x27;s TablePrefix names, and how long a name may be on Firebird.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.quartztablesoptions/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a>
+          <ul><li><a href="/docs/4.x/api/quartz.addcalendaroptions/">AddCalendarOptions</a></li><li><a href="/docs/4.x/api/quartz.addjoboptions/">AddJobOptions</a></li><li><a href="/docs/4.x/api/quartz.addtriggeroptions/">AddTriggerOptions</a></li><li><a href="/docs/4.x/api/quartz.adojobstoreoptions/">AdoJobStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.agenttokens/">AgentTokens</a></li><li><a href="/docs/4.x/api/quartz.andmatcher-1/">AndMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.attachstoreoptions/">AttachStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.backfilloptions/">BackfillOptions</a></li><li><a href="/docs/4.x/api/quartz.backfillresult/">BackfillResult</a></li><li><a href="/docs/4.x/api/quartz.calendarintervalschedulebuilder/">CalendarIntervalScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.calendarintervaltriggermisfireinstruction/">CalendarIntervalTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.calendarquery/">CalendarQuery</a></li><li><a href="/docs/4.x/api/quartz.clusternode/">ClusterNode</a></li><li><a href="/docs/4.x/api/quartz.clusternodestate/">ClusterNodeState</a></li><li><a href="/docs/4.x/api/quartz.clusterobserverextensions/">ClusterObserverExtensions</a></li><li><a href="/docs/4.x/api/quartz.clusteringoptions/">ClusteringOptions</a></li><li><a href="/docs/4.x/api/quartz.continuation/">Continuation</a></li><li><a href="/docs/4.x/api/quartz.continuationcondition/">ContinuationCondition</a></li><li><a href="/docs/4.x/api/quartz.cronexpression/">CronExpression</a></li><li><a href="/docs/4.x/api/quartz.cronexpressionbuilder/">CronExpressionBuilder</a></li><li><a href="/docs/4.x/api/quartz.cronformat/">CronFormat</a></li><li><a href="/docs/4.x/api/quartz.cronschedulebuilder/">CronScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.crontriggerattribute/">CronTriggerAttribute</a></li><li><a href="/docs/4.x/api/quartz.crontriggermisfireinstruction/">CronTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.dailytimeintervalschedulebuilder/">DailyTimeIntervalScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.dailytimeintervaltriggermisfireinstruction/">DailyTimeIntervalTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.dashboardagentconfigurationextensions/">DashboardAgentConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.dashboardagenthuboptions/">DashboardAgentHubOptions</a></li><li><a href="/docs/4.x/api/quartz.dashboardagentoptions/">DashboardAgentOptions</a></li><li><a href="/docs/4.x/api/quartz.datamapextensions/">DataMapExtensions</a></li><li><a href="/docs/4.x/api/quartz.datasourceoptions/">DataSourceOptions</a></li><li><a href="/docs/4.x/api/quartz.datasourceoptions.providers/">DataSourceOptions.Providers</a></li><li><a href="/docs/4.x/api/quartz.datebuilder/">DateBuilder</a></li><li><a href="/docs/4.x/api/quartz.defaultmisfirehandling/">DefaultMisfireHandling</a></li><li><a href="/docs/4.x/api/quartz.disallowconcurrentexecutionattribute/">DisallowConcurrentExecutionAttribute</a></li><li><a href="/docs/4.x/api/quartz.enlistmentsourcecontext/">EnlistmentSourceContext</a></li><li><a href="/docs/4.x/api/quartz.everythingmatcher-1/">EverythingMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.executiongroupattribute/">ExecutionGroupAttribute</a></li><li><a href="/docs/4.x/api/quartz.executiongroupinflight/">ExecutionGroupInFlight</a></li><li><a href="/docs/4.x/api/quartz.executiongrouplimit/">ExecutionGroupLimit</a></li><li><a href="/docs/4.x/api/quartz.executiongroupscope/">ExecutionGroupScope</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryentry/">ExecutionHistoryEntry</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryoptions/">ExecutionHistoryOptions</a></li><li><a href="/docs/4.x/api/quartz.executionhistoryquery/">ExecutionHistoryQuery</a></li><li><a href="/docs/4.x/api/quartz.executionlimitscope/">ExecutionLimitScope</a></li><li><a href="/docs/4.x/api/quartz.executionlimits/">ExecutionLimits</a></li><li><a href="/docs/4.x/api/quartz.executionlimitsbuilder/">ExecutionLimitsBuilder</a></li><li><a href="/docs/4.x/api/quartz.executionlogcaptureoptions/">ExecutionLogCaptureOptions</a></li><li><a href="/docs/4.x/api/quartz.executionoutcome/">ExecutionOutcome</a></li><li><a href="/docs/4.x/api/quartz.executionslots/">ExecutionSlots</a></li><li><a href="/docs/4.x/api/quartz.executionstatistics/">ExecutionStatistics</a></li><li><a href="/docs/4.x/api/quartz.executionstatisticsbucket/">ExecutionStatisticsBucket</a></li><li><a href="/docs/4.x/api/quartz.executionstatisticsquery/">ExecutionStatisticsQuery</a></li><li><a href="/docs/4.x/api/quartz.existingtriggerhandling/">ExistingTriggerHandling</a></li><li><a href="/docs/4.x/api/quartz.fileschedulingoptions/">FileSchedulingOptions</a></li><li><a href="/docs/4.x/api/quartz.fireinstance/">FireInstance</a></li><li><a href="/docs/4.x/api/quartz.fireinstancequery/">FireInstanceQuery</a></li><li><a href="/docs/4.x/api/quartz.fireinstancestate/">FireInstanceState</a></li><li><a href="/docs/4.x/api/quartz.firebirdweaseloptions/">FirebirdWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.firebirdweaselstorebuilderextensions/">FirebirdWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.firingcancellationcause/">FiringCancellationCause</a></li><li><a href="/docs/4.x/api/quartz.firingoccurrence/">FiringOccurrence</a></li><li><a href="/docs/4.x/api/quartz.firingorigin/">FiringOrigin</a></li><li><a href="/docs/4.x/api/quartz.firingresult/">FiringResult</a></li><li><a href="/docs/4.x/api/quartz.firingwaitstatus/">FiringWaitStatus</a></li><li><a href="/docs/4.x/api/quartz.groupmatcher-1/">GroupMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.httpclientexception/">HttpClientException</a></li><li><a href="/docs/4.x/api/quartz.httpclientoptions/">HttpClientOptions</a></li><li><a href="/docs/4.x/api/quartz.httpscheduler/">HttpScheduler</a></li><li><a href="/docs/4.x/api/quartz.icalendar/">ICalendar</a></li><li><a href="/docs/4.x/api/quartz.icalendarintervaltrigger/">ICalendarIntervalTrigger</a></li><li><a href="/docs/4.x/api/quartz.icrontrigger/">ICronTrigger</a></li><li><a href="/docs/4.x/api/quartz.idailytimeintervaltrigger/">IDailyTimeIntervalTrigger</a></li><li><a href="/docs/4.x/api/quartz.ijob/">IJob</a></li><li><a href="/docs/4.x/api/quartz.ijob-1/">IJob&lt;TInput&gt;</a></li><li><a href="/docs/4.x/api/quartz.ijobconfigurator-1/">IJobConfigurator&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.ijobdetail/">IJobDetail</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutioncontextaccessor/">IJobExecutionContextAccessor</a></li><li><a href="/docs/4.x/api/quartz.ijobexecutionmiddleware/">IJobExecutionMiddleware</a></li><li><a href="/docs/4.x/api/quartz.ijoblistener/">IJobListener</a></li><li><a href="/docs/4.x/api/quartz.ijobrunreport/">IJobRunReport</a></li><li><a href="/docs/4.x/api/quartz.ilistenermanager/">IListenerManager</a></li><li><a href="/docs/4.x/api/quartz.imatcher-1/">IMatcher&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.ioperatoractionauditor/">IOperatorActionAuditor</a></li><li><a href="/docs/4.x/api/quartz.ipersistentstorebuilder/">IPersistentStoreBuilder</a></li><li><a href="/docs/4.x/api/quartz.iquartzbuilder/">IQuartzBuilder</a></li><li><a href="/docs/4.x/api/quartz.irecurrencetrigger/">IRecurrenceTrigger</a></li><li><a href="/docs/4.x/api/quartz.ischedulebuilder/">IScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.ischeduler/">IScheduler</a></li><li><a href="/docs/4.x/api/quartz.ischedulerfactory/">ISchedulerFactory</a></li><li><a href="/docs/4.x/api/quartz.ischedulerlistener/">ISchedulerListener</a></li><li><a href="/docs/4.x/api/quartz.ischedulerregistry/">ISchedulerRegistry</a></li><li><a href="/docs/4.x/api/quartz.ischedulerruntime/">ISchedulerRuntime</a></li><li><a href="/docs/4.x/api/quartz.isimpletrigger/">ISimpleTrigger</a></li><li><a href="/docs/4.x/api/quartz.itrigger/">ITrigger</a></li><li><a href="/docs/4.x/api/quartz.itriggerconfigurator/">ITriggerConfigurator</a></li><li><a href="/docs/4.x/api/quartz.itriggerconfigurator-1/">ITriggerConfigurator&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.itriggerlistener/">ITriggerListener</a></li><li><a href="/docs/4.x/api/quartz.inmemoryjobstoreoptions/">InMemoryJobStoreOptions</a></li><li><a href="/docs/4.x/api/quartz.intervalunit/">IntervalUnit</a></li><li><a href="/docs/4.x/api/quartz.jobbuilder/">JobBuilder</a></li><li><a href="/docs/4.x/api/quartz.jobbuilder-1/">JobBuilder&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.jobdatamap/">JobDataMap</a></li><li><a href="/docs/4.x/api/quartz.jobdetailextensions/">JobDetailExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextbackfillextensions/">JobExecutionContextBackfillExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextcancellationextensions/">JobExecutionContextCancellationExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextinputextensions/">JobExecutionContextInputExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutioncontextoccurrenceextensions/">JobExecutionContextOccurrenceExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobexecutiondelegate/">JobExecutionDelegate</a></li><li><a href="/docs/4.x/api/quartz.jobexecutionexception/">JobExecutionException</a></li><li><a href="/docs/4.x/api/quartz.jobexecutionprocessexception/">JobExecutionProcessException</a></li><li><a href="/docs/4.x/api/quartz.jobfactoryoptions/">JobFactoryOptions</a></li><li><a href="/docs/4.x/api/quartz.jobgroup/">JobGroup</a></li><li><a href="/docs/4.x/api/quartz.jobgroupquery/">JobGroupQuery</a></li><li><a href="/docs/4.x/api/quartz.jobheader/">JobHeader</a></li><li><a href="/docs/4.x/api/quartz.jobhealth/">JobHealth</a></li><li><a href="/docs/4.x/api/quartz.jobhealthquery/">JobHealthQuery</a></li><li><a href="/docs/4.x/api/quartz.jobhealthreason/">JobHealthReason</a></li><li><a href="/docs/4.x/api/quartz.jobhealthreasonkind/">JobHealthReasonKind</a></li><li><a href="/docs/4.x/api/quartz.jobhistoryloggingoptions/">JobHistoryLoggingOptions</a></li><li><a href="/docs/4.x/api/quartz.jobinputbuilderextensions/">JobInputBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobinstantiationexception/">JobInstantiationException</a></li><li><a href="/docs/4.x/api/quartz.jobkey/">JobKey</a></li><li><a href="/docs/4.x/api/quartz.jobpersistenceexception/">JobPersistenceException</a></li><li><a href="/docs/4.x/api/quartz.jobquery/">JobQuery</a></li><li><a href="/docs/4.x/api/quartz.jobreportedfailureexception/">JobReportedFailureException</a></li><li><a href="/docs/4.x/api/quartz.jobrunitem/">JobRunItem</a></li><li><a href="/docs/4.x/api/quartz.jobrunreport/">JobRunReport</a></li><li><a href="/docs/4.x/api/quartz.jobrunresult/">JobRunResult</a></li><li><a href="/docs/4.x/api/quartz.jobrunstatus/">JobRunStatus</a></li><li><a href="/docs/4.x/api/quartz.jobrunstatusquery/">JobRunStatusQuery</a></li><li><a href="/docs/4.x/api/quartz.jobsuccessrequirement/">JobSuccessRequirement</a></li><li><a href="/docs/4.x/api/quartz.jobsuccessrequirementextensions/">JobSuccessRequirementExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutattribute/">JobTimeoutAttribute</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutexception/">JobTimeoutException</a></li><li><a href="/docs/4.x/api/quartz.jobtimeoutextensions/">JobTimeoutExtensions</a></li><li><a href="/docs/4.x/api/quartz.jobtype/">JobType</a></li><li><a href="/docs/4.x/api/quartz.jsonserializationexception/">JsonSerializationException</a></li><li><a href="/docs/4.x/api/quartz.key-1/">Key&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.keymatcher-1/">KeyMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.matchers/">Matchers</a></li><li><a href="/docs/4.x/api/quartz.misfirehistoryentry/">MisfireHistoryEntry</a></li><li><a href="/docs/4.x/api/quartz.misfirehistoryquery/">MisfireHistoryQuery</a></li><li><a href="/docs/4.x/api/quartz.misfirereason/">MisfireReason</a></li><li><a href="/docs/4.x/api/quartz.monthday/">MonthDay</a></li><li><a href="/docs/4.x/api/quartz.mysqlweaseloptions/">MySqlWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.mysqlweaselstorebuilderextensions/">MySqlWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.namematcher/">NameMatcher</a></li><li><a href="/docs/4.x/api/quartz.namematcher-1/">NameMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.newtonsoftjsonconfigurationextensions/">NewtonsoftJsonConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.notmatcher-1/">NotMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.objectalreadyexistsexception/">ObjectAlreadyExistsException</a></li><li><a href="/docs/4.x/api/quartz.objectdoesnotexistexception/">ObjectDoesNotExistException</a></li><li><a href="/docs/4.x/api/quartz.oneoffjoboptions/">OneOffJobOptions</a></li><li><a href="/docs/4.x/api/quartz.operatoraction/">OperatorAction</a></li><li><a href="/docs/4.x/api/quartz.operatoractiondecision/">OperatorActionDecision</a></li><li><a href="/docs/4.x/api/quartz.operatoractionoutcome/">OperatorActionOutcome</a></li><li><a href="/docs/4.x/api/quartz.operatoractionresult/">OperatorActionResult</a></li><li><a href="/docs/4.x/api/quartz.operatorchannel/">OperatorChannel</a></li><li><a href="/docs/4.x/api/quartz.ormatcher-1/">OrMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.oracleweaseloptions/">OracleWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.oracleweaselstorebuilderextensions/">OracleWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.overlappolicy/">OverlapPolicy</a></li><li><a href="/docs/4.x/api/quartz.pagedquery/">PagedQuery</a></li><li><a href="/docs/4.x/api/quartz.pagedresult-1/">PagedResult&lt;T&gt;</a></li><li><a href="/docs/4.x/api/quartz.pausedetails/">PauseDetails</a></li><li><a href="/docs/4.x/api/quartz.pauseinfo/">PauseInfo</a></li><li><a href="/docs/4.x/api/quartz.persistjobdataafterexecutionattribute/">PersistJobDataAfterExecutionAttribute</a></li><li><a href="/docs/4.x/api/quartz.persistentstorebuilderextensions/">PersistentStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.pluginconfigurationextensions/">PluginConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.postgresweaseloptions/">PostgresWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.postgresweaselstorebuilderextensions/">PostgresWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.preferrednode/">PreferredNode</a></li><li><a href="/docs/4.x/api/quartz.quartzaspnetcoreconfigurationextensions/">QuartzAspNetCoreConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzaspirehostapplicationbuilderextensions/">QuartzAspireHostApplicationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzaspiresettings/">QuartzAspireSettings</a></li><li><a href="/docs/4.x/api/quartz.quartzbuilderextensions/">QuartzBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardendpointroutebuilderextensions/">QuartzDashboardEndpointRouteBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardoptions/">QuartzDashboardOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzdashboardservicecollectionextensions/">QuartzDashboardServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhealthcheckextensions/">QuartzHealthCheckExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhealthcheckoptions/">QuartzHealthCheckOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhostapplicationbuilderextensions/">QuartzHostApplicationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzhostedservice/">QuartzHostedService</a></li><li><a href="/docs/4.x/api/quartz.quartzhostedserviceoptions/">QuartzHostedServiceOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhttpapioptions/">QuartzHttpApiOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzhttpclientservicecollectionextensions/">QuartzHttpClientServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzjobattribute/">QuartzJobAttribute</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpendpointroutebuilderextensions/">QuartzMcpEndpointRouteBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpoptions/">QuartzMcpOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzmcpservicecollectionextensions/">QuartzMcpServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmigrationbuilderextensions/">QuartzMigrationBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzmodelbuilderextensions/">QuartzModelBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartzoptions/">QuartzOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzpostgresfeatureschema/">QuartzPostgresFeatureSchema</a></li><li><a href="/docs/4.x/api/quartz.quartzschedulerbuilder/">QuartzSchedulerBuilder</a></li><li><a href="/docs/4.x/api/quartz.quartzscheduleroptions/">QuartzSchedulerOptions</a></li><li><a href="/docs/4.x/api/quartz.quartzservicecollectionextensions/">QuartzServiceCollectionExtensions</a></li><li><a href="/docs/4.x/api/quartz.quartztablesoptions/" aria-current="page">QuartzTablesOptions</a></li><li><a href="/docs/4.x/api/quartz.recurrenceschedulebuilder/">RecurrenceScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.recurrencetriggermisfireinstruction/">RecurrenceTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.redislockhandlerconfigurationextensions/">RedisLockHandlerConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.redislockhandleroptions/">RedisLockHandlerOptions</a></li><li><a href="/docs/4.x/api/quartz.requiredjoboptions/">RequiredJobOptions</a></li><li><a href="/docs/4.x/api/quartz.reschedulejoboptions/">RescheduleJobOptions</a></li><li><a href="/docs/4.x/api/quartz.retrypolicy/">RetryPolicy</a></li><li><a href="/docs/4.x/api/quartz.retrypolicyattribute/">RetryPolicyAttribute</a></li><li><a href="/docs/4.x/api/quartz.schedulejoboptions/">ScheduleJobOptions</a></li><li><a href="/docs/4.x/api/quartz.scheduleoutcome/">ScheduleOutcome</a></li><li><a href="/docs/4.x/api/quartz.scheduletriggerresult/">ScheduleTriggerResult</a></li><li><a href="/docs/4.x/api/quartz.scheduledoneoffjob/">ScheduledOneOffJob</a></li><li><a href="/docs/4.x/api/quartz.scheduleraccess/">SchedulerAccess</a></li><li><a href="/docs/4.x/api/quartz.scheduleraddoptions/">SchedulerAddOptions</a></li><li><a href="/docs/4.x/api/quartz.schedulerbackfillextensions/">SchedulerBackfillExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerconfigexception/">SchedulerConfigException</a></li><li><a href="/docs/4.x/api/quartz.schedulerconstants/">SchedulerConstants</a></li><li><a href="/docs/4.x/api/quartz.schedulercontext/">SchedulerContext</a></li><li><a href="/docs/4.x/api/quartz.schedulerenlistmentextensions/">SchedulerEnlistmentExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulererrorcontext/">SchedulerErrorContext</a></li><li><a href="/docs/4.x/api/quartz.schedulerexception/">SchedulerException</a></li><li><a href="/docs/4.x/api/quartz.schedulerexecutionhistoryextensions/">SchedulerExecutionHistoryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerfactoryextensions/">SchedulerFactoryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerfiretimesextensions/">SchedulerFireTimesExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerinstruction/">SchedulerInstruction</a></li><li><a href="/docs/4.x/api/quartz.schedulerjobextensions/">SchedulerJobExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerjobhealthextensions/">SchedulerJobHealthExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulermetadata/">SchedulerMetadata</a></li><li><a href="/docs/4.x/api/quartz.schedulernotfoundexception/">SchedulerNotFoundException</a></li><li><a href="/docs/4.x/api/quartz.schedulerorigin/">SchedulerOrigin</a></li><li><a href="/docs/4.x/api/quartz.schedulerqueryextensions/">SchedulerQueryExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerref/">SchedulerRef</a></li><li><a href="/docs/4.x/api/quartz.schedulerregistration/">SchedulerRegistration</a></li><li><a href="/docs/4.x/api/quartz.schedulerresource/">SchedulerResource</a></li><li><a href="/docs/4.x/api/quartz.schedulerrestartexception/">SchedulerRestartException</a></li><li><a href="/docs/4.x/api/quartz.schedulerrestartoptions/">SchedulerRestartOptions</a></li><li><a href="/docs/4.x/api/quartz.schedulerroles/">SchedulerRoles</a></li><li><a href="/docs/4.x/api/quartz.schedulerrolesauthorizationextensions/">SchedulerRolesAuthorizationExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulerstartfailurebehavior/">SchedulerStartFailureBehavior</a></li><li><a href="/docs/4.x/api/quartz.schedulerstatus/">SchedulerStatus</a></li><li><a href="/docs/4.x/api/quartz.schedulerwaitextensions/">SchedulerWaitExtensions</a></li><li><a href="/docs/4.x/api/quartz.schedulingdatavalidationexception/">SchedulingDataValidationException</a></li><li><a href="/docs/4.x/api/quartz.schedulingoptions/">SchedulingOptions</a></li><li><a href="/docs/4.x/api/quartz.schemaprovisioning/">SchemaProvisioning</a></li><li><a href="/docs/4.x/api/quartz.shutdownjobinterruption/">ShutdownJobInterruption</a></li><li><a href="/docs/4.x/api/quartz.simpleschedulebuilder/">SimpleScheduleBuilder</a></li><li><a href="/docs/4.x/api/quartz.simpletriggerattribute/">SimpleTriggerAttribute</a></li><li><a href="/docs/4.x/api/quartz.simpletriggermisfireinstruction/">SimpleTriggerMisfireInstruction</a></li><li><a href="/docs/4.x/api/quartz.sqlserverweaseloptions/">SqlServerWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.sqlserverweaselstorebuilderextensions/">SqlServerWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.sqliteweaseloptions/">SqliteWeaselOptions</a></li><li><a href="/docs/4.x/api/quartz.sqliteweaselstorebuilderextensions/">SqliteWeaselStoreBuilderExtensions</a></li><li><a href="/docs/4.x/api/quartz.standaloneschedulerfactory/">StandaloneSchedulerFactory</a></li><li><a href="/docs/4.x/api/quartz.stringmatcher-1/">StringMatcher&lt;TKey&gt;</a></li><li><a href="/docs/4.x/api/quartz.stringoperator/">StringOperator</a></li><li><a href="/docs/4.x/api/quartz.systemtextjsonconfigurationextensions/">SystemTextJsonConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.threadpooloptions/">ThreadPoolOptions</a></li><li><a href="/docs/4.x/api/quartz.timerange/">TimeRange</a></li><li><a href="/docs/4.x/api/quartz.timespanparserule/">TimeSpanParseRule</a></li><li><a href="/docs/4.x/api/quartz.timespanparseruleattribute/">TimeSpanParseRuleAttribute</a></li><li><a href="/docs/4.x/api/quartz.timezonepluginconfigurationextensions/">TimeZonePluginConfigurationExtensions</a></li><li><a href="/docs/4.x/api/quartz.timezones/">TimeZones</a></li><li><a href="/docs/4.x/api/quartz.triggerbuilder/">TriggerBuilder</a></li><li><a href="/docs/4.x/api/quartz.triggerbuilder-1/">TriggerBuilder&lt;TJob&gt;</a></li><li><a href="/docs/4.x/api/quartz.triggerconfiguratorextensions/">TriggerConfiguratorExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggerconflict/">TriggerConflict</a></li><li><a href="/docs/4.x/api/quartz.triggerconstants/">TriggerConstants</a></li><li><a href="/docs/4.x/api/quartz.triggerdetailsupdate/">TriggerDetailsUpdate</a></li><li><a href="/docs/4.x/api/quartz.triggerfiringoriginextensions/">TriggerFiringOriginExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggergroup/">TriggerGroup</a></li><li><a href="/docs/4.x/api/quartz.triggergroupquery/">TriggerGroupQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerheader/">TriggerHeader</a></li><li><a href="/docs/4.x/api/quartz.triggerhistoryloggingoptions/">TriggerHistoryLoggingOptions</a></li><li><a href="/docs/4.x/api/quartz.triggerjoboptions/">TriggerJobOptions</a></li><li><a href="/docs/4.x/api/quartz.triggerkey/">TriggerKey</a></li><li><a href="/docs/4.x/api/quartz.triggerquery/">TriggerQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerrunstatus/">TriggerRunStatus</a></li><li><a href="/docs/4.x/api/quartz.triggerrunstatusquery/">TriggerRunStatusQuery</a></li><li><a href="/docs/4.x/api/quartz.triggerscheduledescriptionextensions/">TriggerScheduleDescriptionExtensions</a></li><li><a href="/docs/4.x/api/quartz.triggerstate/">TriggerState</a></li><li><a href="/docs/4.x/api/quartz.typeloaderoptions/">TypeLoaderOptions</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz/">Quartz</a>
+</nav>
+<h1 id="quartztablesoptions-class">QuartzTablesOptions class<a class="heading-anchor" href="#quartztablesoptions-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">What Quartz&#39;s tables are called in an Entity Framework Core model: the table prefix and the schema, which together name what the job store&#39;s <code>TablePrefix</code> names, and how long a name may be on Firebird.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">sealed</span> <span class="api-keyword">class</span> <span class="api-name">QuartzTablesOptions</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/4.x/api/quartz/">Quartz</a></dd>
+  <dt>Assembly</dt><dd>Quartz.EntityFrameworkCore</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>QuartzTablesOptions</code></dd>
+  <dt>Source</dt><dd><a href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.EntityFrameworkCore/QuartzTablesOptions.cs">View source</a></dd>
+</dl>
+
+
+
+<h2 id="api-remarks">Remarks<a class="heading-anchor" href="#api-remarks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+A job store whose <code>TablePrefix</code> is <code>QRTZ_</code> needs nothing set here. One whose <code>TablePrefix</code> is <code>quartz.QRTZ_</code> has <a href="/docs/4.x/api/quartz.quartztablesoptions/#schema"><code>QuartzTablesOptions.Schema</code></a> <code>quartz</code> and <a href="/docs/4.x/api/quartz.quartztablesoptions/#tableprefix"><code>QuartzTablesOptions.TablePrefix</code></a> <code>QRTZ_</code>.<h2 id="api-constructors">Constructors<a class="heading-anchor" href="#api-constructors"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartztablesoptions/#ctor"><code>QuartzTablesOptions()</code></a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="ctor">QuartzTablesOptions()<a class="heading-anchor" href="#ctor"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.EntityFrameworkCore/QuartzTablesOptions.cs#L44" data-search-ignore>Source</a>
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-name">QuartzTablesOptions</span>()</code></pre>
+
+
+
+</section>
+
+<h2 id="api-properties">Properties<a class="heading-anchor" href="#api-properties"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartztablesoptions/#maxidentifierlength"><code>MaxIdentifierLength</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</code></td>
+      <td>The longest name the model may give, in bytes, or <code>null</code> for the database&#39;s own limit and, on Firebird, Firebird 3&#39;s 31; up to 63 for a database only Firebird 4 or later opens.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartztablesoptions/#schema"><code>Schema</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>?</code></td>
+      <td>The schema the tables are in, or <code>null</code> for the model&#39;s default schema, which is the connection&#39;s when the model sets none.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.quartztablesoptions/#tableprefix"><code>TablePrefix</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>What every table and index name starts with, without a schema: <code>QRTZ_</code> by default, which is the job store&#39;s.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="maxidentifierlength">MaxIdentifierLength<a class="heading-anchor" href="#maxidentifierlength"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.EntityFrameworkCore/QuartzTablesOptions.cs#L66" data-search-ignore>Source</a>
+
+
+<div class="api-summary">The longest name the model may give, in bytes, or <code>null</code> for the database&#39;s own limit and, on Firebird, Firebird 3&#39;s 31; up to 63 for a database only Firebird 4 or later opens.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>? <span class="api-name">MaxIdentifierLength</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>Firebird only: every other database has one limit, so a value here is refused there, and so is one outside 31–63. At 31 a table prefix of at most six bytes fits, because <code>IDX_&lt;prefix&gt;FT_INST_JOB_REQ_RCVRY</code> is 25 bytes longer than the prefix; at 63, one of at most 38. Firebird refuses an over-long name rather than truncating it, so the limit is never used to shorten one.</div>
+</section>
+
+<section class="api-member">
+<h3 id="schema">Schema<a class="heading-anchor" href="#schema"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.EntityFrameworkCore/QuartzTablesOptions.cs#L54" data-search-ignore>Source</a>
+
+
+<div class="api-summary">The schema the tables are in, or <code>null</code> for the model&#39;s default schema, which is the connection&#39;s when the model sets none.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a>? <span class="api-name">Schema</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>PostgreSQL and SQL Server only: on MySQL, SQLite and Firebird the tables are in the connection&#39;s database, and on Oracle in the session&#39;s schema, so a schema here is refused.</div>
+</section>
+
+<section class="api-member">
+<h3 id="tableprefix">TablePrefix<a class="heading-anchor" href="#tableprefix"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.EntityFrameworkCore/QuartzTablesOptions.cs#L44" data-search-ignore>Source</a>
+
+
+<div class="api-summary">What every table and index name starts with, without a schema: <code>QRTZ_</code> by default, which is the job store&#39;s.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">TablePrefix</span> { <span class="api-keyword">get</span>; <span class="api-keyword">set</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>The names are folded as the database folds the store&#39;s unquoted ones: to lower case on PostgreSQL, to upper case on Oracle and Firebird, so <code>QRTZ_</code> and <code>qrtz_</code> name the same tables there. A prefix that makes a name longer than the database takes is refused; on Firebird that is 31 bytes, so a prefix of at most six bytes of UTF-8, six characters of ASCII, until <a href="/docs/4.x/api/quartz.quartztablesoptions/#maxidentifierlength"><code>QuartzTablesOptions.MaxIdentifierLength</code></a> says more.</div>
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-remarks">Remarks</a></li><li><a href="#api-constructors">Constructors</a><ul><li><a href="#ctor">QuartzTablesOptions()</a></li></ul></li><li><a href="#api-properties">Properties</a><ul><li><a href="#maxidentifierlength">MaxIdentifierLength</a></li><li><a href="#schema">Schema</a></li><li><a href="#tableprefix">TablePrefix</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

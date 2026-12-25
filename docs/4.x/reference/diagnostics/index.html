@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compiler diagnostics (QZ) | Quartz.NET</title>
+  <meta name="description" content="What each QZ error, warning and hint from the compiler means, and how to fix it.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/reference/diagnostics/">
+
+
+  <meta property="og:title" content="Compiler diagnostics (QZ)">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="What each QZ error, warning and hint from the compiler means, and how to fix it.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/reference/diagnostics/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/" aria-current="page">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Reference</li>
+    <li><span aria-current="page">Diagnostics</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Compiler diagnostics (QZ)</h1>
+        
+<p class="lede">What each QZ error, warning and hint from the compiler means, and how to fix it.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#change-the-severity-or-turn-a-check-off">Change the severity or turn a check off</a></li><li><a href="#time-spans-in-attributes">Time spans in attributes</a></li><li><a href="#qz0001-invalidcronexpression">QZ0001: invalid cron expression</a></li><li><a href="#qz0002-invalidjobtimeout">QZ0002: invalid job timeout</a></li><li><a href="#qz0003-persistjobdatawithoutdisallowconcurrent">QZ0003: persistent job data and concurrent runs</a></li><li><a href="#qz0004-cancellationtokennotobserved">QZ0004: cancellation token not used</a></li><li><a href="#qz0005-invalidsimpletriggerschedule">QZ0005: invalid simple trigger</a></li><li><a href="#qz0006-invalidretrypolicydelay">QZ0006: invalid retry delay</a></li><li><a href="#qz0007-wildcardsecondsfield">QZ0007: runs every second</a></li><li><a href="#qz0008-invalidmisfirethreshold">QZ0008: invalid misfire threshold</a></li><li><a href="#qz1001-declaredjobtypenotschedulable">QZ1001: class cannot be a declared job</a></li><li><a href="#qz1002-duplicatedeclaredidentity">QZ1002: two declarations with one name</a></li><li><a href="#qz1003-crontriggerwithoutquartzjob">QZ1003: trigger without a job</a></li><li><a href="#qz1004-declaredjobsregistrationrenamed">QZ1004: registration has another name</a></li><li><a href="#qz1005-configurationkeywithoutconfiguration">QZ1005: configuration key cannot be read</a></li><li><a href="#what-is-not-checked">What is not checked</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>The <code>Quartz</code> package checks your code while it compiles (4.2 and later). You do not need to install or turn on anything.</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Severity</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#qz0001-invalidcronexpression">QZ0001</a></td>
+<td>Error</td>
+<td>A cron expression cannot be read</td>
+</tr>
+<tr>
+<td><a href="#qz0002-invalidjobtimeout">QZ0002</a></td>
+<td>Error</td>
+<td>A job timeout is not a time span</td>
+</tr>
+<tr>
+<td><a href="#qz0003-persistjobdatawithoutdisallowconcurrent">QZ0003</a></td>
+<td>Warning</td>
+<td>Runs can overwrite each other's data</td>
+</tr>
+<tr>
+<td><a href="#qz0004-cancellationtokennotobserved">QZ0004</a></td>
+<td>Info</td>
+<td>A job ignores its cancellation token</td>
+</tr>
+<tr>
+<td><a href="#qz0005-invalidsimpletriggerschedule">QZ0005</a></td>
+<td>Error</td>
+<td><code>[SimpleTrigger]</code> has a wrong interval or count</td>
+</tr>
+<tr>
+<td><a href="#qz0006-invalidretrypolicydelay">QZ0006</a></td>
+<td>Error</td>
+<td>A retry delay is not a time span</td>
+</tr>
+<tr>
+<td><a href="#qz0007-wildcardsecondsfield">QZ0007</a></td>
+<td>Warning</td>
+<td>A cron expression runs every second</td>
+</tr>
+<tr>
+<td><a href="#qz0008-invalidmisfirethreshold">QZ0008</a></td>
+<td>Error</td>
+<td>A misfire threshold is not a time span</td>
+</tr>
+<tr>
+<td><a href="#qz1001-declaredjobtypenotschedulable">QZ1001</a></td>
+<td>Error</td>
+<td><code>[QuartzJob]</code> is on a class that cannot be a job</td>
+</tr>
+<tr>
+<td><a href="#qz1002-duplicatedeclaredidentity">QZ1002</a></td>
+<td>Error</td>
+<td>Two jobs or triggers have the same name</td>
+</tr>
+<tr>
+<td><a href="#qz1003-crontriggerwithoutquartzjob">QZ1003</a></td>
+<td>Error</td>
+<td>A trigger attribute without <code>[QuartzJob]</code></td>
+</tr>
+<tr>
+<td><a href="#qz1004-declaredjobsregistrationrenamed">QZ1004</a></td>
+<td>Info</td>
+<td><code>AddDeclaredJobs()</code> adds another project's jobs</td>
+</tr>
+<tr>
+<td><a href="#qz1005-configurationkeywithoutconfiguration">QZ1005</a></td>
+<td>Error</td>
+<td>A configuration key that cannot be read</td>
+</tr>
+</tbody>
+</table>
+<p>Only values the compiler knows are checked: text in the code and constants. What comes from configuration or a variable is checked when it is used.</p>
+<h2 id="change-the-severity-or-turn-a-check-off">Change the severity or turn a check off<a class="heading-anchor" href="#change-the-severity-or-turn-a-check-off"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Use <code>.editorconfig</code>:</p>
+<figure class="code code-code has-title" data-language="ini"><figcaption class="code-title">.editorconfig</figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">[*.cs]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">dotnet_diagnostic.QZ0004.severity</span><span style="--0:#24292E;--1:#E1E4E8"> = none</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">dotnet_diagnostic.QZ0007.severity</span><span style="--0:#24292E;--1:#E1E4E8"> = error</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[*.cs]&#xA;dotnet_diagnostic.QZ0004.severity = none&#xA;dotnet_diagnostic.QZ0007.severity = error">Copy</button></figure>
+<p><code>&lt;DisableQuartzAnalyzers&gt;true&lt;/DisableQuartzAnalyzers&gt;</code> in the project file removes all checks. It also removes the generated <code>AddDeclaredJobs()</code>, so prefer <code>.editorconfig</code>.</p>
+<h2 id="time-spans-in-attributes">Time spans in attributes<a class="heading-anchor" href="#time-spans-in-attributes"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>QZ0002, QZ0005, QZ0006 and QZ0008 have the same cause. An attribute takes a time span as text, in the form <code>hours:minutes:seconds</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 seconds</td>
+<td><code>&quot;00:00:30&quot;</code></td>
+</tr>
+<tr>
+<td>10 minutes</td>
+<td><code>&quot;00:10:00&quot;</code></td>
+</tr>
+<tr>
+<td>2 days</td>
+<td><code>&quot;2.00:00:00&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>&quot;10 minutes&quot;</code> and <code>&quot;10m&quot;</code> do not work.</p>
+<!-- Not a compiled sample: the C# on this page is the code the analyzer refuses, so a project that
+     contained it would not build. -->
+<h2 id="qz0001-invalidcronexpression">QZ0001: invalid cron expression<a class="heading-anchor" href="#qz0001-invalidcronexpression"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'0 0 12 * *' is not a valid cron expression: …</p>
+</blockquote>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">AddTrigger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendReport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#6F42C1;--1:#B392F0">t</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> t.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 12 * *&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));   </span><span style="--0:#616972;--1:#99A0A6">// QZ0001</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">AddTrigger</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SendReport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#6F42C1;--1:#B392F0">t</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> t.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 12 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)); </span><span style="--0:#616972;--1:#99A0A6">// correct</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="q.AddTrigger&lt;SendReport&gt;(t =&gt; t.WithCronSchedule(&quot;0 0 12 * *&quot;));   // QZ0001&#xA;q.AddTrigger&lt;SendReport&gt;(t =&gt; t.WithCronSchedule(&quot;0 0 12 * * ?&quot;)); // correct">Copy</button></figure>
+<p>The message says what is wrong. The usual causes:</p>
+<ul>
+<li><strong>Five fields.</strong> Add the seconds, or pass <a href="/docs/4.x/reference/cron-dialects/"><code>CronFormat.Unix</code></a>.</li>
+<li><strong><code>H</code> in <code>CronExpression.Parse</code>.</strong> There is no trigger name to compute it from. Use <code>ParseWithHash</code>.</li>
+<li><strong>A form that has no meaning</strong>, such as <code>1-5W</code>. See <a href="/docs/4.x/reference/cron/#what-is-refused">What is refused</a>.</li>
+</ul>
+<p><code>TryParse</code> is checked too, because it could only return <code>false</code>.</p>
+<h2 id="qz0002-invalidjobtimeout">QZ0002: invalid job timeout<a class="heading-anchor" href="#qz0002-invalidjobtimeout"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'5 minutes' is not a TimeSpan. …</p>
+</blockquote>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">JobTimeout</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;5 minutes&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)] </span><span style="--0:#616972;--1:#99A0A6">// QZ0002</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">JobTimeout</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:05:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]  </span><span style="--0:#616972;--1:#99A0A6">// correct</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[JobTimeout(&quot;5 minutes&quot;)] // QZ0002&#xA;[JobTimeout(&quot;00:05:00&quot;)]  // correct">Copy</button></figure>
+<p>Use the <a href="#time-spans-in-attributes">time span form</a>. A negative value is refused. <code>&quot;00:00:00&quot;</code> means no timeout. See <a href="/docs/4.x/jobs/timeouts/">Limit how long a job runs</a>.</p>
+<h2 id="qz0003-persistjobdatawithoutdisallowconcurrent">QZ0003: persistent job data and concurrent runs<a class="heading-anchor" href="#qz0003-persistjobdatawithoutdisallowconcurrent"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'CountOrders' carries [PersistJobDataAfterExecution] without [DisallowConcurrentExecution], so two firings can write the same job data map and the later one wins</p>
+</blockquote>
+<p>Each run stores its job data when it ends. Two runs at once start from the same data, and one result is lost. Add the second attribute:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">PersistJobDataAfterExecution</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">DisallowConcurrentExecution</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">CountOrders</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">IJob</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[PersistJobDataAfterExecution]&#xA;[DisallowConcurrentExecution]&#xA;public sealed class CountOrders : IJob">Copy</button></figure>
+<h2 id="qz0004-cancellationtokennotobserved">QZ0004: cancellation token not used<a class="heading-anchor" href="#qz0004-cancellationtokennotobserved"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'SendReport' awaits or loops without reading its cancellation token, so shutdown and Interrupt cannot stop it</p>
+</blockquote>
+<p>Pass the token to what the job awaits, or check it in the loop:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> Task.</span><span style="--0:#6F42C1;--1:#B392F0">Delay</span><span style="--0:#24292E;--1:#E1E4E8">(TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">5</span><span style="--0:#24292E;--1:#E1E4E8">));                    </span><span style="--0:#616972;--1:#99A0A6">// QZ0004</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> Task.</span><span style="--0:#6F42C1;--1:#B392F0">Delay</span><span style="--0:#24292E;--1:#E1E4E8">(TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">5</span><span style="--0:#24292E;--1:#E1E4E8">), cancellationToken); </span><span style="--0:#616972;--1:#99A0A6">// correct</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="await Task.Delay(TimeSpan.FromMinutes(5));                    // QZ0004&#xA;await Task.Delay(TimeSpan.FromMinutes(5), cancellationToken); // correct">Copy</button></figure>
+<p>This is only a hint. A job that ends within milliseconds can ignore it. See <a href="/docs/4.x/jobs/stop/">Stop a running job</a>.</p>
+<h2 id="qz0005-invalidsimpletriggerschedule">QZ0005: invalid simple trigger<a class="heading-anchor" href="#qz0005-invalidsimpletriggerschedule"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'10 minutes' is not a TimeSpan. …</p>
+</blockquote>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">SimpleTrigger</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;10 minutes&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)] </span><span style="--0:#616972;--1:#99A0A6">// QZ0005</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">SimpleTrigger</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:10:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]   </span><span style="--0:#616972;--1:#99A0A6">// correct</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[SimpleTrigger(&quot;10 minutes&quot;)] // QZ0005&#xA;[SimpleTrigger(&quot;00:10:00&quot;)]   // correct">Copy</button></figure>
+<p>Use the <a href="#time-spans-in-attributes">time span form</a>. The interval must be longer than zero. <code>RepeatCount</code> must be 0 or more, or -1 for &quot;forever&quot;. If you lower the severity, the trigger is not created.</p>
+<h2 id="qz0006-invalidretrypolicydelay">QZ0006: invalid retry delay<a class="heading-anchor" href="#qz0006-invalidretrypolicydelay"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'5 minutes' is not a TimeSpan. …</p>
+</blockquote>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">RetryPolicy</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;5 minutes&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)] </span><span style="--0:#616972;--1:#99A0A6">// QZ0006</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">RetryPolicy</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:05:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]  </span><span style="--0:#616972;--1:#99A0A6">// correct</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[RetryPolicy(3, &quot;5 minutes&quot;)] // QZ0006&#xA;[RetryPolicy(3, &quot;00:05:00&quot;)]  // correct">Copy</button></figure>
+<p>Use the <a href="#time-spans-in-attributes">time span form</a>. This covers every delay of the attribute and <code>MaxDelay</code>. Negative values are refused. See <a href="/docs/4.x/jobs/retries/">Retry failed jobs</a>.</p>
+<h2 id="qz0007-wildcardsecondsfield">QZ0007: runs every second<a class="heading-anchor" href="#qz0007-wildcardsecondsfield"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'* */5 * ? * *' fires 60 times in each minute it matches, because its seconds field is '*'; write '0 */5 * ? * *' to fire once in each of those minutes, or '0-59' for the seconds if every second is intended</p>
+</blockquote>
+<p>The first field is the seconds. Write <code>0</code> there:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;* */5 * ? * *&quot;</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#616972;--1:#99A0A6">// QZ0007: every second of every fifth minute</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 */5 * ? * *&quot;</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#616972;--1:#99A0A6">// correct: every five minutes</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code=".WithCronSchedule(&quot;* */5 * ? * *&quot;) // QZ0007: every second of every fifth minute&#xA;.WithCronSchedule(&quot;0 */5 * ? * *&quot;) // correct: every five minutes">Copy</button></figure>
+<p>If you do want every second, write <code>0-59</code>. <code>* * * * * ?</code> is not reported. For an expression from configuration or a database, the scheduler writes <a href="/docs/4.x/reference/log-events/">log event</a> 5112 instead.</p>
+<h2 id="qz0008-invalidmisfirethreshold">QZ0008: invalid misfire threshold<a class="heading-anchor" href="#qz0008-invalidmisfirethreshold"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'5 minutes' is not a TimeSpan. …</p>
+</blockquote>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">CronTrigger</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 * * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">MisfireThreshold</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;5 minutes&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)] </span><span style="--0:#616972;--1:#99A0A6">// QZ0008</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">CronTrigger</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 * * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">MisfireThreshold</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;00:05:00&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]  </span><span style="--0:#616972;--1:#99A0A6">// correct</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[CronTrigger(&quot;0 0 * * * ?&quot;, MisfireThreshold = &quot;5 minutes&quot;)] // QZ0008&#xA;[CronTrigger(&quot;0 0 * * * ?&quot;, MisfireThreshold = &quot;00:05:00&quot;)]  // correct">Copy</button></figure>
+<p>Use the <a href="#time-spans-in-attributes">time span form</a>. The value must be longer than zero, in whole milliseconds. If you lower the severity, the trigger uses the threshold of the store. See <a href="/docs/4.x/triggers/misfires/#allow-a-run-to-be-late">Misfires</a>.</p>
+<h2 id="qz1001-declaredjobtypenotschedulable">QZ1001: class cannot be a declared job<a class="heading-anchor" href="#qz1001-declaredjobtypenotschedulable"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'SendReport' carries [QuartzJob] but …, so no registration can be generated for it</p>
+</blockquote>
+<p>The class must implement <code>IJob</code>. It cannot be abstract, generic, a <code>private</code> nested class or a <code>file</code> class. Change it, or remove <code>[QuartzJob]</code>.</p>
+<h2 id="qz1002-duplicatedeclaredidentity">QZ1002: two declarations with one name<a class="heading-anchor" href="#qz1002-duplicatedeclaredidentity"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>More than one declared job resolves to the key 'reports.send'; give one of them a different Name or Group</p>
+</blockquote>
+<p>The second would replace the first. Set <code>Name</code> or <code>Group</code> on one of the attributes. The same name in two different schedulers is fine.</p>
+<h2 id="qz1003-crontriggerwithoutquartzjob">QZ1003: trigger without a job<a class="heading-anchor" href="#qz1003-crontriggerwithoutquartzjob"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'SendReport' carries [CronTrigger] without [QuartzJob], so the schedule declares a trigger for a job that is never registered</p>
+</blockquote>
+<p>Add <code>[QuartzJob]</code> to the class:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">QuartzJob</span><span style="--0:#24292E;--1:#E1E4E8">]</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span style="--0:#6F42C1;--1:#B392F0">CronTrigger</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 7 * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SendReport</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">IJob</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[QuartzJob]&#xA;[CronTrigger(&quot;0 0 7 * * ?&quot;)]&#xA;public sealed class SendReport : IJob">Copy</button></figure>
+<h2 id="qz1004-declaredjobsregistrationrenamed">QZ1004: registration has another name<a class="heading-anchor" href="#qz1004-declaredjobsregistrationrenamed"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>AddDeclaredJobs() in this assembly resolves to 'MyApp.Jobs''s declared jobs, which are visible through InternalsVisibleTo; call AddDeclaredJobsFromMyApp_Worker() for this assembly's own</p>
+</blockquote>
+<p>Two projects declare jobs, and one can see the internals of the other. In that project, <code>AddDeclaredJobs()</code> means the other project's jobs. Call each by its full name (4.3 and later):</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobsFromMyApp_Jobs</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">q.</span><span style="--0:#6F42C1;--1:#B392F0">AddDeclaredJobsFromMyApp_Worker</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="q.AddDeclaredJobsFromMyApp_Jobs();&#xA;q.AddDeclaredJobsFromMyApp_Worker();">Copy</button></figure>
+<p>The hint stays after that. Turn it off in <code>.editorconfig</code>. See <a href="/docs/4.x/jobs/attributes/">Declare jobs with attributes</a>.</p>
+<h2 id="qz1005-configurationkeywithoutconfiguration">QZ1005: configuration key cannot be read<a class="heading-anchor" href="#qz1005-configurationkeywithoutconfiguration"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<blockquote>
+<p>'SendReport' declares a schedule read from the configuration key 'Schedules:Report', but Microsoft.Extensions.Configuration.IConfiguration is not referenced here, so the key could never be read; …</p>
+</blockquote>
+<p>Reference the package <code>Microsoft.Extensions.Configuration.Abstractions</code>, or remove <code>ConfigurationKey</code>. <code>Quartz</code> normally brings the package along, so look for an <code>ExcludeAssets</code> on its reference.</p>
+<h2 id="what-is-not-checked">What is not checked<a class="heading-anchor" href="#what-is-not-checked"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li>Recurrence rules</li>
+<li>Time zone ids, because the server can know other zones than the build machine</li>
+<li>Values from configuration</li>
+</ul>
+<p>The first two throw when the trigger is created.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/jobs/attributes/">Declare jobs with attributes</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/reference/cron-dialects/"><span>Previous</span> Cron dialects</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/reference/log-events/"><span>Next</span> Log events</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#change-the-severity-or-turn-a-check-off">Change the severity or turn a check off</a></li><li><a href="#time-spans-in-attributes">Time spans in attributes</a></li><li><a href="#qz0001-invalidcronexpression">QZ0001: invalid cron expression</a></li><li><a href="#qz0002-invalidjobtimeout">QZ0002: invalid job timeout</a></li><li><a href="#qz0003-persistjobdatawithoutdisallowconcurrent">QZ0003: persistent job data and concurrent runs</a></li><li><a href="#qz0004-cancellationtokennotobserved">QZ0004: cancellation token not used</a></li><li><a href="#qz0005-invalidsimpletriggerschedule">QZ0005: invalid simple trigger</a></li><li><a href="#qz0006-invalidretrypolicydelay">QZ0006: invalid retry delay</a></li><li><a href="#qz0007-wildcardsecondsfield">QZ0007: runs every second</a></li><li><a href="#qz0008-invalidmisfirethreshold">QZ0008: invalid misfire threshold</a></li><li><a href="#qz1001-declaredjobtypenotschedulable">QZ1001: class cannot be a declared job</a></li><li><a href="#qz1002-duplicatedeclaredidentity">QZ1002: two declarations with one name</a></li><li><a href="#qz1003-crontriggerwithoutquartzjob">QZ1003: trigger without a job</a></li><li><a href="#qz1004-declaredjobsregistrationrenamed">QZ1004: registration has another name</a></li><li><a href="#qz1005-configurationkeywithoutconfiguration">QZ1005: configuration key cannot be read</a></li><li><a href="#what-is-not-checked">What is not checked</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

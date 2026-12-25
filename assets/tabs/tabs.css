@@ -1,0 +1,87 @@
+/* Default stylesheet of the tabs of Douze's Markdown (::::tabs). Override the --douze-tabs-* variables on any ancestor. */
+
+.douze-tabs {
+  margin: var(--douze-tabs-margin, 0 0 1.25rem);
+  border: 1px solid var(--douze-tabs-border, color-mix(in srgb, currentColor 25%, transparent));
+  border-radius: var(--douze-tabs-radius, 8px);
+  background: var(--douze-tabs-background, transparent);
+}
+
+.douze-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 calc(var(--douze-tabs-padding, 1rem) / 2);
+  border-bottom: 1px solid var(--douze-tabs-border, color-mix(in srgb, currentColor 25%, transparent));
+}
+
+.douze-tabs__tab {
+  margin: 0 0 -1px;
+  padding: 0.65em 0.9em;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--douze-tabs-text, inherit);
+  font: var(--douze-tabs-font, inherit);
+  cursor: pointer;
+}
+
+.douze-tabs__tab:hover {
+  border-bottom-color: var(--douze-tabs-border, color-mix(in srgb, currentColor 25%, transparent));
+}
+
+.douze-tabs__tab[aria-selected="true"] {
+  border-bottom-color: var(--douze-tabs-accent, currentColor);
+  color: var(--douze-tabs-active, inherit);
+}
+
+.douze-tabs__tab:focus-visible,
+.douze-tabs__panel:focus-visible {
+  outline: 2px solid var(--douze-tabs-focus, currentColor);
+  outline-offset: -2px;
+}
+
+.douze-tabs__panel {
+  padding: var(--douze-tabs-padding, 1rem);
+}
+
+.douze-tabs__panel > :last-child {
+  margin-bottom: 0;
+}
+
+/* Without the script, and in print: every panel, under its label. */
+
+.douze-tabs__label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  break-after: avoid;
+}
+
+.douze-tabs:not([data-ready]) > .douze-tabs__panel + .douze-tabs__panel {
+  border-top: 1px solid var(--douze-tabs-border, color-mix(in srgb, currentColor 25%, transparent));
+}
+
+@media screen {
+  .douze-tabs[data-ready] > .douze-tabs__panel > .douze-tabs__label,
+  .douze-tabs[data-ready] > .douze-tabs__panel[hidden],
+  .has-douze-tabs .douze-tabs:not([data-ready]) > .douze-tabs__panel {
+    display: none;
+  }
+}
+
+@media print {
+  .douze-tabs > .douze-tabs__list {
+    display: none;
+  }
+
+  .douze-tabs > .douze-tabs__panel[hidden] {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  .douze-tabs__tab[aria-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

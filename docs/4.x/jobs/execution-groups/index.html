@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Limit concurrent jobs | Quartz.NET</title>
+  <meta name="description" content="Cap how many jobs of one kind run at once, per server, per cluster or per tenant.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/jobs/execution-groups/">
+
+
+  <meta property="og:title" content="Limit concurrent jobs">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Cap how many jobs of one kind run at once, per server, per cluster or per tenant.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/jobs/execution-groups/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/tutorial/execution-groups/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/more-about-jobs/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/more-about-jobs/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/" aria-current="page">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Jobs</li>
+    <li><span aria-current="page">Limit concurrent jobs</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Limit concurrent jobs</h1>
+        
+<p class="lede">Cap how many jobs of one kind run at once, per server, per cluster or per tenant.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#set-limits">Set limits</a></li><li><a href="#scope">Per server or per cluster</a></li><li><a href="#tenants">Limit each tenant</a></li><li><a href="#dynamic">Limits from a service or at run time</a></li><li><a href="#at-the-limit">What happens at the limit</a></li><li><a href="#rate">Limit starts per hour</a></li><li><a href="#names">Names</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>Put the jobs in an execution group, and give the group a limit. At most two reports now run at once, and the other jobs keep their workers:</p>
+<!-- snippet: sample_jobs_execution_groups_job -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ExecutionGroup</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ExecutionGroupAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>The execution group a trigger for this job counts against when it names none of its own, such as <code>[ExecutionGroup(&quot;tenant:{TenantId}&quot;)]</code>.</p>
+<p>Read by TriggerBuilder&lt;TJob&gt; for its own <code>TJob</code>, and by the one-call <code>ScheduleJob&lt;TJob, TInput&gt;</code> overloads. An explicit <code>WithExecutionGroup</code> — or OneOffJobOptions.ExecutionGroup — wins, and <code>WithExecutionGroup(null)</code> opts one trigger out. A trigger built for IJob, or built before this attribute was added, is not affected: the group is resolved once, when the trigger is built, and stored as a plain name.</p>
+<p><code>{key}</code> placeholders read the trigger's own JobDataMap when the trigger is built. <code>{{</code> and <code>}}</code> are literal braces. A placeholder with nothing behind it fails the build, naming the key.</p>
+<p>A manual firing — IScheduler.TriggerJob(JobKey, JobDataMap, CancellationToken), and so the HTTP API and the dashboard — and a <code>RunAtStartup</code> run read it too, off the job type stored with the job. Their placeholders read the job's JobDataMap overlaid by the firing's, the map the job will see. A placeholder with nothing behind it, or a type this node cannot load, does not fail the firing: it takes the group every trigger of the job shares, or none.</p>
+<p>The one-call overloads apply a name with no placeholders. A one-off trigger's job data is its input, stored whole, so a template there has nothing to read and the call throws FormatException: name the group at the call site instead, as in <code>OneOffJobOptions.ExecutionGroup = $&quot;tenant:{input.TenantId}&quot;</code>.</p>
+<p>Inherited from a base class. Unlike DisallowConcurrentExecutionAttribute it is not read from interfaces, because a group is a property of the concrete work, and two contracts could name two.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;reports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">BuildReport</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">BuildReport</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask BuildReport.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// ...</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">CompletedTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ValueTask ValueTask.CompletedTask { get; }</span></span>
+</code></pre></figure><p>Gets a task that has already completed successfully.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[ExecutionGroup(&quot;reports&quot;)]&#xA;public sealed class BuildReport : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        // ...&#xA;        return ValueTask.CompletedTask;&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<!-- snippet: sample_jobs_execution_groups_limits -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">UseExecutionLimits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">UseExecutionLimits</span><span style="--0:#24292E;--1:#E1E4E8">(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> configure) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Configures execution group limits, so resource-hungry jobs cannot saturate every thread. Each limit is counted on this node or across the cluster, as its ExecutionLimitScope says.</p>
+<p>The callback runs while the service collection is still being described, so a limit that has to come from a service is written with QuartzBuilderExtensions.UseExecutionLimits(IQuartzBuilder, Action&lt;IServiceProvider, ExecutionLimitsBuilder&gt;) instead.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">limits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ExecutionLimitsBuilder limits</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">limits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ExecutionLimitsBuilder limits</span></span>
+</code></pre></figure><p>'limits' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForGroup</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ForGroup</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> group, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent, [ExecutionLimitScope scope </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ExecutionLimitScope.Node])</span></span>
+</code></pre></figure><p>Set the concurrency limit for a named execution group.</p>
+<p>Returns:
+This builder for fluent chaining.</p>
+<p>Exceptions:
+ArgumentNullException
+ArgumentException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;reports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">maxConcurrent</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent</span></span>
+</code></pre></figure><p>Maximum concurrent threads (must be &gt;= 0), or <code>0</code> to forbid execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForOtherGroups</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ForOtherGroups</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent, [ExecutionLimitScope scope </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ExecutionLimitScope.Node])</span></span>
+</code></pre></figure><p>Set the default concurrency limit applied to any execution group not explicitly configured.</p>
+<p>The catch-all hands each unlisted group an allowance of its own rather than one they share, and that holds whichever scope it is declared in: <code>ForOtherGroups(1, ExecutionLimitScope.Cluster)</code> lets three unlisted tenants run one job each across the cluster, not one job between them.</p>
+<p>Returns:
+This builder for fluent chaining.</p>
+<p>Exceptions:
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">maxConcurrent</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent</span></span>
+</code></pre></figure><p>Maximum concurrent threads (must be &gt;= 0), or <code>0</code> to forbid execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">8</span><span style="--0:#24292E;--1:#E1E4E8">)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UseExecutionLimits(limits =&gt; limits&#xA;    .ForGroup(&quot;reports&quot;, maxConcurrent: 2)&#xA;    .ForOtherGroups(maxConcurrent: 8)));">Copy</button></figure>
+<!-- endSnippet -->
+<p>The attribute needs 4.3 or later. A trigger you build yourself reads it only from <code>TriggerBuilder.Create&lt;BuildReport&gt;()</code>, not from <code>TriggerBuilder.Create()</code>.</p>
+<p>To set or change the group of one trigger, use <code>WithExecutionGroup</code>:</p>
+<!-- snippet: sample_jobs_execution_groups_trigger -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">BuildReport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BuildReport</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BuildReport</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">BuildReport</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">BuildReport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BuildReport</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BuildReport</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BuildReport</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BuildReport</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BuildReport</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">BuildReport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Use a TriggerKey with the given name and default group to identify the Trigger.</p>
+<p>If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;build-yearly-report&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithExecutionGroup</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BuildReport</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">BuildReport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithExecutionGroup</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> executionGroup)</span></span>
+</code></pre></figure><p>Set the execution group for the Trigger. Execution groups allow thread limits to be configured - per node or across the cluster - so that resource-intensive jobs do not saturate all available threads.</p>
+<p>The name may carry <code>{key}</code> placeholders resolved from the trigger's job data when it is built, as TriggerBuilder&lt;TJob&gt;.WithExecutionGroup(string) describes.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;yearly-reports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">BuildReport</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">BuildReport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ITriggerConfigurator</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">BuildReport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> cronExpression, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">CronScheduleBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> configure </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the trigger to fire on a cron schedule.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0 3 1 1 ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.ScheduleJob&lt;BuildReport&gt;(trigger =&gt; trigger&#xA;    .WithIdentity(&quot;build-yearly-report&quot;)&#xA;    .WithExecutionGroup(&quot;yearly-reports&quot;)&#xA;    .WithCronSchedule(&quot;0 0 3 1 1 ?&quot;)));">Copy</button></figure>
+<!-- endSnippet -->
+<p>To stop only overlapping runs of <em>one</em> job, you need no group: use <a href="/docs/4.x/jobs/#overlap"><code>[DisallowConcurrentExecution]</code></a>. To limit all jobs together, set <code>MaxConcurrency</code> of the <a href="/docs/4.x/operations/sizing/">thread pool</a>.</p>
+<h2 id="set-limits">Set limits<a class="heading-anchor" href="#set-limits"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Key in configuration</th>
+<th>Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ForGroup(&quot;reports&quot;, 2)</code></td>
+<td><code>reports</code></td>
+<td>This group</td>
+</tr>
+<tr>
+<td><code>ForGroupsWithPrefix(&quot;tenant:&quot;, 2)</code></td>
+<td><code>tenant:*</code></td>
+<td>Each group that starts with the text, on its own (4.3 and later)</td>
+</tr>
+<tr>
+<td><code>ForOtherGroups(8)</code></td>
+<td><code>*</code></td>
+<td>Each group without a limit of its own</td>
+</tr>
+<tr>
+<td><code>ForDefaultGroup(10)</code></td>
+<td><code>_</code></td>
+<td>Triggers without a group</td>
+</tr>
+<tr>
+<td><code>Unlimited(&quot;mail&quot;)</code></td>
+<td><code>mail</code>, with the value <code>unlimited</code></td>
+<td>This group: no limit</td>
+</tr>
+</tbody>
+</table>
+<p>The most specific limit applies: the group, then the longest prefix, then the other groups. <code>0</code> means that the group never runs. A group without any limit is limited only by the thread pool.</p>
+<p>In configuration:</p>
+<figure class="code code-code has-title" data-language="json"><figcaption class="code-title">appsettings.json</figcaption><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#005CC5;--1:#79B8FF">&quot;Quartz&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;ExecutionLimit&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;reports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;*&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">8</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">},</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#005CC5;--1:#79B8FF">&quot;ClusterExecutionLimit&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: {</span></span>
+<span class="line"><span class="indent">      </span><span style="--0:#005CC5;--1:#79B8FF">&quot;tenant:*&quot;</span><span style="--0:#24292E;--1:#E1E4E8">: </span><span style="--0:#005CC5;--1:#79B8FF">2</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span class="indent">  </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="{&#xA;  &quot;Quartz&quot;: {&#xA;    &quot;ExecutionLimit&quot;: {&#xA;      &quot;reports&quot;: 2,&#xA;      &quot;*&quot;: 8&#xA;    },&#xA;    &quot;ClusterExecutionLimit&quot;: {&#xA;      &quot;tenant:*&quot;: 2&#xA;    }&#xA;  }&#xA;}">Copy</button></figure>
+<h2 id="scope">Per server or per cluster<a class="heading-anchor" href="#scope"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A limit counts on each server by default: with <code>2</code> and three servers, six reports can run. That suits a limit that protects the server's memory or CPU.</p>
+<p>To count across all servers, pass <code>ExecutionLimitScope.Cluster</code>, or use the <code>ClusterExecutionLimit</code> section. That suits a limit that protects something shared, such as a database, or a quota for a customer. <a href="/docs/4.x/operations/cluster-limits/">Cluster-wide concurrency limits</a> says what it costs.</p>
+<h2 id="tenants">Limit each tenant<a class="heading-anchor" href="#tenants"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Name the group after the tenant. The part in braces comes from the trigger's job data (4.3 and later):</p>
+<!-- snippet: sample_jobs_execution_groups_tenant_job -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">[</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ExecutionGroup</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ExecutionGroupAttribute (+ 1 overload)</span></span>
+</code></pre></figure><p>The execution group a trigger for this job counts against when it names none of its own, such as <code>[ExecutionGroup(&quot;tenant:{TenantId}&quot;)]</code>.</p>
+<p>Read by TriggerBuilder&lt;TJob&gt; for its own <code>TJob</code>, and by the one-call <code>ScheduleJob&lt;TJob, TInput&gt;</code> overloads. An explicit <code>WithExecutionGroup</code> — or OneOffJobOptions.ExecutionGroup — wins, and <code>WithExecutionGroup(null)</code> opts one trigger out. A trigger built for IJob, or built before this attribute was added, is not affected: the group is resolved once, when the trigger is built, and stored as a plain name.</p>
+<p><code>{key}</code> placeholders read the trigger's own JobDataMap when the trigger is built. <code>{{</code> and <code>}}</code> are literal braces. A placeholder with nothing behind it fails the build, naming the key.</p>
+<p>A manual firing — IScheduler.TriggerJob(JobKey, JobDataMap, CancellationToken), and so the HTTP API and the dashboard — and a <code>RunAtStartup</code> run read it too, off the job type stored with the job. Their placeholders read the job's JobDataMap overlaid by the firing's, the map the job will see. A placeholder with nothing behind it, or a type this node cannot load, does not fail the firing: it takes the group every trigger of the job shares, or none.</p>
+<p>The one-call overloads apply a name with no placeholders. A one-off trigger's job data is its input, stored whole, so a template there has nothing to read and the call throws FormatException: name the group at the call site instead, as in <code>OneOffJobOptions.ExecutionGroup = $&quot;tenant:{input.TenantId}&quot;</code>.</p>
+<p>Inherited from a base class. Unlike DisallowConcurrentExecutionAttribute it is not read from interfaces, because a group is a property of the concrete work, and two contracts could name two.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;tenant:{TenantId}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)]</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">SyncTenant</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SyncTenant</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJob</span></span>
+</code></pre></figure><p>The interface to be implemented by classes which represent a 'job' to be performed.</p>
+<p>An instance is built for each fire by the scheduler's Quartz.Extensibility.IJobFactory, which by default resolves the job from the dependency-injection container — so a job's dependencies are ordinary constructor parameters, and there need be no parameterless constructor. JobDataMap provides a mechanism for 'instance member data' that may be required by some implementations of this interface.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask SyncTenant.</span><span style="--0:#6F42C1;--1:#B392F0">Execute</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Called by the IScheduler when a ITrigger fires that is associated with the IJob.</p>
+<p>The implementation may wish to set a result object on the JobExecutionContext before this method exits. The result itself is meaningless to Quartz, but may be informative to IJobListeners or ITriggerListeners that are watching the job's execution.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The execution context.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted — either by IScheduler.Interrupt(JobKey, CancellationToken) or by the scheduler shutting down while configured to interrupt running jobs. A long-running job should pass this on to everything it awaits; a job that ignores it cannot be interrupted, and will hold up shutdown until it finishes on its own.</p>
+<p>This is the same token as IJobExecutionContext.CancellationToken, given as a parameter so that it is impossible to miss and so that the compiler can point out where it has not been forwarded.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#616972;--1:#99A0A6">// ...</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">CompletedTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ValueTask ValueTask.CompletedTask { get; }</span></span>
+</code></pre></figure><p>Gets a task that has already completed successfully.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="[ExecutionGroup(&quot;tenant:{TenantId}&quot;)]&#xA;public sealed class SyncTenant : IJob&#xA;{&#xA;    public ValueTask Execute(&#xA;        IJobExecutionContext context,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        // ...&#xA;        return ValueTask.CompletedTask;&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<!-- snippet: sample_jobs_execution_groups_tenant -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">UseExecutionLimits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">UseExecutionLimits</span><span style="--0:#24292E;--1:#E1E4E8">(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> configure) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Configures execution group limits, so resource-hungry jobs cannot saturate every thread. Each limit is counted on this node or across the cluster, as its ExecutionLimitScope says.</p>
+<p>The callback runs while the service collection is still being described, so a limit that has to come from a service is written with QuartzBuilderExtensions.UseExecutionLimits(IQuartzBuilder, Action&lt;IServiceProvider, ExecutionLimitsBuilder&gt;) instead.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">limits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ExecutionLimitsBuilder limits</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">limits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ExecutionLimitsBuilder limits</span></span>
+</code></pre></figure><p>'limits' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForGroupsWithPrefix</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ForGroupsWithPrefix</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> prefix, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent, [ExecutionLimitScope scope </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ExecutionLimitScope.Node])</span></span>
+</code></pre></figure><p>Set the concurrency limit for every execution group that starts with a prefix. Each such group gets the limit on its own: <code>ForGroupsWithPrefix(&quot;tenant:&quot;, 2)</code> lets <code>tenant:acme</code> and <code>tenant:initech</code> run two each, not two between them.</p>
+<p>This is ExecutionLimitsBuilder.ForOtherGroups(int, ExecutionLimitScope) narrowed to a family of groups, and it is decided in the same place: a group's own ExecutionLimitsBuilder.ForGroup(string, int, ExecutionLimitScope) or ExecutionLimitsBuilder.Unlimited(string) wins, then the longest prefix the group starts with, then the catch-all. A prefix equal to a named group's whole name therefore governs the other groups that start with it and not that one. Triggers with no execution group are never matched.</p>
+<p>Each group is counted on its own, and a group with nothing in flight holds no count, so a family of many tenants costs what those running at the moment cost.</p>
+<p>Returns:
+This builder for fluent chaining.</p>
+<p>Exceptions:
+ArgumentNullException
+ArgumentException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;tenant:&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitScope</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ExecutionLimitScope</span></span>
+</code></pre></figure><p>What an execution limit is counted against.</p>
+<p>The two are not alternatives to each other and one set of limits may use both. A node-scoped limit describes what this machine can stand — the reason a batch node and an API node in the same cluster declare different numbers. A cluster-scoped limit describes a quota — the reason a tenant may run eight jobs at a time no matter how many nodes are up.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Cluster</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitScope.Cluster </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span></span>
+</code></pre></figure><p>The limit is what every node sharing the job store may run between them.</p>
+<p>The count comes from the store, not from any node's memory: for the ADO.NET store it is the <code>QRTZ_FIRED_TRIGGERS</code> rows, which already hold both reservations and running executions and are already cleaned up when a node dies. That makes the ceiling fail closed — a node that cannot reach the store cannot acquire anything either — but also approximate: the default acquisition path takes no cluster lock, so two nodes can read the same remaining count and each take from it. The overshoot is bounded by the nodes acquiring at that instant, and setting <code>AcquireTriggersWithinLock</code> removes it at the cost of serializing acquisition.</p>
+<p>A store whose Quartz.Extensibility.IJobStore.Clustered is false has one node, so a cluster-scoped limit and a node-scoped one are the same number there.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForGroup</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ForGroup</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> group, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent, [ExecutionLimitScope scope </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ExecutionLimitScope.Node])</span></span>
+</code></pre></figure><p>Set the concurrency limit for a named execution group.</p>
+<p>Returns:
+This builder for fluent chaining.</p>
+<p>Exceptions:
+ArgumentNullException
+ArgumentException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;tenant:acme&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">8</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitScope</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ExecutionLimitScope</span></span>
+</code></pre></figure><p>What an execution limit is counted against.</p>
+<p>The two are not alternatives to each other and one set of limits may use both. A node-scoped limit describes what this machine can stand — the reason a batch node and an API node in the same cluster declare different numbers. A cluster-scoped limit describes a quota — the reason a tenant may run eight jobs at a time no matter how many nodes are up.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Cluster</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitScope.Cluster </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span></span>
+</code></pre></figure><p>The limit is what every node sharing the job store may run between them.</p>
+<p>The count comes from the store, not from any node's memory: for the ADO.NET store it is the <code>QRTZ_FIRED_TRIGGERS</code> rows, which already hold both reservations and running executions and are already cleaned up when a node dies. That makes the ceiling fail closed — a node that cannot reach the store cannot acquire anything either — but also approximate: the default acquisition path takes no cluster lock, so two nodes can read the same remaining count and each take from it. The overshoot is bounded by the nodes acquiring at that instant, and setting <code>AcquireTriggersWithinLock</code> removes it at the cost of serializing acquisition.</p>
+<p>A store whose Quartz.Extensibility.IJobStore.Clustered is false has one node, so a cluster-scoped limit and a node-scoped one are the same number there.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncTenant</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncTenant</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncTenant</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">SyncTenant</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncTenant</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncTenant</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncTenant</span><span style="--0:#BF3441;--1:#F97583">&gt;&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> job </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Adds a job together with the one trigger that fires it.</p>
+<p>The job takes the trigger's identity unless it is given one of its own, so a job and its only trigger can be referred to by a single name.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncTenant</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">trigger</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncTenant</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger</span></span>
+</code></pre></figure><p>'trigger' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncTenant</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncTenant</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithIdentity</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> name) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Use a TriggerKey with the given name and default group to identify the Trigger.</p>
+<p>If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;sync-acme&quot;</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">UsingJobData</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncTenant</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncTenant</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">UsingJobData</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> key, </span><span style="--0:#BF3441;--1:#F97583">object?</span><span style="--0:#24292E;--1:#E1E4E8"> value) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Add the given key-value pair to the Trigger's JobDataMap.</p>
+<p>The value is stored as given. A persistent job store can only hold what its serializer round-trips, and AdoJobStore's <code>StoreJobDataAsStrings</code> mode only strings.</p>
+<p>Returns:
+the updated TriggerBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;TenantId&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#032F62;--1:#9ECBFF">&quot;acme&quot;</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#616972;--1:#99A0A6">// the group becomes tenant:acme</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) ITriggerConfigurator</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">SyncTenant</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> ITriggerConfigurator&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncTenant</span><span style="--0:#24292E;--1:#E1E4E8">&gt;.</span><span style="--0:#6F42C1;--1:#B392F0">WithCronSchedule</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ITriggerConfigurator</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">SyncTenant</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> cronExpression, [Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">CronScheduleBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;?</span><span style="--0:#24292E;--1:#E1E4E8"> configure </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">null</span><span style="--0:#24292E;--1:#E1E4E8">]) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Set the trigger to fire on a cron schedule.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;0 0/15 * * * ?&quot;</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt;&#xA;{&#xA;    q.UseExecutionLimits(limits =&gt; limits&#xA;        .ForGroupsWithPrefix(&quot;tenant:&quot;, 2, ExecutionLimitScope.Cluster)&#xA;        .ForGroup(&quot;tenant:acme&quot;, 8, ExecutionLimitScope.Cluster));&#xA;&#xA;    q.ScheduleJob&lt;SyncTenant&gt;(trigger =&gt; trigger&#xA;        .WithIdentity(&quot;sync-acme&quot;)&#xA;        .UsingJobData(&quot;TenantId&quot;, &quot;acme&quot;) // the group becomes tenant:acme&#xA;        .WithCronSchedule(&quot;0 0/15 * * * ?&quot;));&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<p>Every tenant gets two at once, and <code>acme</code> gets eight. New tenants need no change.</p>
+<ul>
+<li>If the trigger's data has no such key, building the trigger throws <code>FormatException</code>.</li>
+<li><code>WithExecutionGroup</code> accepts the same braces. Schedule files do not.</li>
+</ul>
+<p>A job that you <a href="/docs/4.x/jobs/run-once/">run once</a> with an input has no job data to read from. Name the group in the call, or it throws <code>FormatException</code>:</p>
+<!-- snippet: sample_jobs_execution_groups_one_off -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">ExportTenant</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">TenantExport</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">export,</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.TimeSpan</span></span>
+</code></pre></figure><p>Represents a time interval.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Zero</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">field</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan TimeSpan.Zero</span></span>
+</code></pre></figure><p>Represents the zero TimeSpan value. This field is read-only.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">OneOffJobOptions</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">OneOffJobOptions.</span><span style="--0:#6F42C1;--1:#B392F0">OneOffJobOptions</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> { </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ExecutionGroup</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">string?</span><span style="--0:#24292E;--1:#E1E4E8"> OneOffJobOptions.ExecutionGroup { get; init; }</span></span>
+</code></pre></figure><p>The execution group the firing counts against, when execution limits are in use. Defaults to the job type's ExecutionGroupAttribute, when that names a group without placeholders.</p>
+<p>A name, stored as written: braces are not placeholders here. A per-tenant firing says the tenant at the call site, <code>ExecutionGroup = $&quot;tenant:{input.TenantId}&quot;</code>, which is also what a job type whose attribute has placeholders requires.
+'ExecutionGroup' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">$&quot;tenant:{</span><span style="--0:#24292E;--1:#E1E4E8">export</span><span style="--0:#032F62;--1:#9ECBFF">.</span><span style="--0:#24292E;--1:#E1E4E8">TenantId</span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8"> },</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="await scheduler.ScheduleJob&lt;ExportTenant, TenantExport&gt;(&#xA;    export,&#xA;    TimeSpan.Zero,&#xA;    new OneOffJobOptions { ExecutionGroup = $&quot;tenant:{export.TenantId}&quot; },&#xA;    cancellationToken);">Copy</button></figure>
+<!-- endSnippet -->
+<p>If your trigger groups are already one per tenant, call <code>limits.UseTriggerGroupWhenUnset()</code>. The trigger's group then counts as its execution group. <code>ForDefaultGroup</code> no longer applies, and <a href="/docs/4.x/operations/routing/">routing</a> still sees no group. <a href="/docs/4.x/tenancy/groups/">A group per tenant</a> explains that model.</p>
+<h2 id="dynamic">Limits from a service or at run time<a class="heading-anchor" href="#dynamic"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Read limits from your options or a service when the scheduler is built:</p>
+<!-- snippet: sample_jobs_execution_groups_from_services -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) QuartzHealthCheckOptions q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) QuartzHealthCheckOptions q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">UseExecutionLimits</span><span style="--0:#24292E;--1:#E1E4E8">((</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">services</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IServiceProvider services</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">limits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ExecutionLimitsBuilder limits</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">QuotaOptions</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">quotas</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) QuotaOptions quotas</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">services</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IServiceProvider services</span></span>
+</code></pre></figure><p>'services' is not null here.</p></span></span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">GetRequiredService</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IOptions</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">QuotaOptions</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> IServiceProvider.</span><span style="--0:#6F42C1;--1:#B392F0">GetRequiredService</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IOptions</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">QuotaOptions</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;()</span></span>
+</code></pre></figure><p>Get service of type IOptions&lt;QuotaOptions&gt; from the IServiceProvider.</p>
+<p>Returns:
+A service object of type IOptions&lt;QuotaOptions&gt;.</p>
+<p>Exceptions:
+InvalidOperationException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IOptions</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">extension</span><span style="--0:#24292E;--1:#E1E4E8">) IOptions</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">QuotaOptions</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> IServiceProvider.</span><span style="--0:#6F42C1;--1:#B392F0">GetRequiredService</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">IOptions</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">QuotaOptions</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;()</span></span>
+</code></pre></figure><p>Get service of type IOptions&lt;QuotaOptions&gt; from the IServiceProvider.</p>
+<p>Returns:
+A service object of type IOptions&lt;QuotaOptions&gt;.</p>
+<p>Exceptions:
+InvalidOperationException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">QuotaOptions</span><span style="--0:#24292E;--1:#E1E4E8">&gt;&gt;().Value;</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">foreach</span><span style="--0:#24292E;--1:#E1E4E8"> ((</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">tenant</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> tenant</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">limit</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> limit</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">in</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">quotas</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) QuotaOptions quotas</span></span>
+</code></pre></figure><p>'quotas' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.PerTenant)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">limits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ExecutionLimitsBuilder limits</span></span>
+</code></pre></figure><p>'limits' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForGroup</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ForGroup</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> group, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent, [ExecutionLimitScope scope </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ExecutionLimitScope.Node])</span></span>
+</code></pre></figure><p>Set the concurrency limit for a named execution group.</p>
+<p>Returns:
+This builder for fluent chaining.</p>
+<p>Exceptions:
+ArgumentNullException
+ArgumentException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">$&quot;tenant:{</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">tenant</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> tenant</span></span>
+</code></pre></figure><p>'tenant' is not null here.</p></span></span><span style="--0:#032F62;--1:#9ECBFF">}&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">limit</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> limit</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitScope</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">enum</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ExecutionLimitScope</span></span>
+</code></pre></figure><p>What an execution limit is counted against.</p>
+<p>The two are not alternatives to each other and one set of limits may use both. A node-scoped limit describes what this machine can stand — the reason a batch node and an API node in the same cluster declare different numbers. A cluster-scoped limit describes a quota — the reason a tenant may run eight jobs at a time no matter how many nodes are up.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">Cluster</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitScope.Cluster </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span></span>
+</code></pre></figure><p>The limit is what every node sharing the job store may run between them.</p>
+<p>The count comes from the store, not from any node's memory: for the ADO.NET store it is the <code>QRTZ_FIRED_TRIGGERS</code> rows, which already hold both reservations and running executions and are already cleaned up when a node dies. That makes the ceiling fail closed — a node that cannot reach the store cannot acquire anything either — but also approximate: the default acquisition path takes no cluster lock, so two nodes can read the same remaining count and each take from it. The overshoot is bounded by the nodes acquiring at that instant, and setting <code>AcquireTriggersWithinLock</code> removes it at the cost of serializing acquisition.</p>
+<p>A store whose Quartz.Extensibility.IJobStore.Clustered is false has one node, so a cluster-scoped limit and a node-scoped one are the same number there.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.AddQuartz(q =&gt; q.UseExecutionLimits((services, limits) =&gt;&#xA;{&#xA;    QuotaOptions quotas = services&#xA;        .GetRequiredService&lt;IOptions&lt;QuotaOptions&gt;&gt;().Value;&#xA;&#xA;    foreach ((string tenant, int limit) in quotas.PerTenant)&#xA;    {&#xA;        limits.ForGroup($&quot;tenant:{tenant}&quot;, limit, ExecutionLimitScope.Cluster);&#xA;    }&#xA;}));">Copy</button></figure>
+<!-- endSnippet -->
+<p>Or replace them while the scheduler runs:</p>
+<!-- snippet: sample_jobs_execution_groups_runtime -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> scheduler.</span><span style="--0:#6F42C1;--1:#B392F0">SetExecutionLimits</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.ExecutionLimitsBuilder</span></span>
+</code></pre></figure><p>Builds the ExecutionLimits a scheduler applies when it acquires triggers.</p>
+<p>The builder is mutable and the ExecutionLimits that ExecutionLimitsBuilder.Build() returns is not, so a snapshot handed to IScheduler.SetExecutionLimits(ExecutionLimits, CancellationToken) cannot change underneath the scheduler thread that reads it.</p>
+<p>IQuartzBuilder.UseExecutionLimits(Action&lt;ExecutionLimitsBuilder&gt;) hands one of these to a callback, which is the usual way to configure limits; its QuartzBuilderExtensions.UseExecutionLimits(IQuartzBuilder, Action&lt;IServiceProvider, ExecutionLimitsBuilder&gt;) sibling does the same once the container exists, for a limit that comes from a service.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Create</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>Create an ExecutionLimitsBuilder with no limits configured.</p>
+<p>Returns:
+the new ExecutionLimitsBuilder</p></span></span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForGroup</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ForGroup</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> group, </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent, [ExecutionLimitScope scope </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ExecutionLimitScope.Node])</span></span>
+</code></pre></figure><p>Set the concurrency limit for a named execution group.</p>
+<p>Returns:
+This builder for fluent chaining.</p>
+<p>Exceptions:
+ArgumentNullException
+ArgumentException
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;reports&quot;</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">4</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForOtherGroups</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ForOtherGroups</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent, [ExecutionLimitScope scope </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ExecutionLimitScope.Node])</span></span>
+</code></pre></figure><p>Set the default concurrency limit applied to any execution group not explicitly configured.</p>
+<p>The catch-all hands each unlisted group an allowance of its own rather than one they share, and that holds whichever scope it is declared in: <code>ForOtherGroups(1, ExecutionLimitScope.Cluster)</code> lets three unlisted tenants run one job each across the cluster, not one job between them.</p>
+<p>Returns:
+This builder for fluent chaining.</p>
+<p>Exceptions:
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">8</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Build</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimits ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">()</span></span>
+</code></pre></figure><p>Takes an immutable snapshot of what has been configured so far.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(),</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">cancellationToken);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="await scheduler.SetExecutionLimits(&#xA;    ExecutionLimitsBuilder.Create()&#xA;        .ForGroup(&quot;reports&quot;, 4)&#xA;        .ForOtherGroups(8)&#xA;        .Build(),&#xA;    cancellationToken);">Copy</button></figure>
+<!-- endSnippet -->
+<p>This replaces all limits of this server, until it restarts. Pass <code>null</code> to remove them.</p>
+<h2 id="at-the-limit">What happens at the limit<a class="heading-anchor" href="#at-the-limit"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A trigger at its limit is not queued. It waits in the store and fires when a place is free.</p>
+<aside aria-label="Waiting triggers can misfire" class="aside aside--caution"><p class="aside__title" aria-hidden="true">Waiting triggers can misfire</p>
+<div class="aside__content">
+<p>A trigger that waits longer than the misfire threshold, one minute with a database store, is a <a href="/docs/4.x/triggers/misfires/">misfire</a>. Its instruction then decides whether the run is late or skipped. Give the triggers of a limited group a longer threshold with <code>WithMisfireThreshold</code> (4.6 and later) if no run may be skipped.</p>
+</div>
+</aside>
+<ul>
+<li>A lower limit does not stop jobs that are running.</li>
+<li>A job you start by hand counts too. It takes the group from the job's attribute, or from the job's triggers if they all share one (4.6 and later).</li>
+</ul>
+<h2 id="rate">Limit starts per hour<a class="heading-anchor" href="#rate"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A limit caps how many jobs run at once, not how many start. For a rate, wait for a permit in <a href="/docs/4.x/jobs/middleware/">middleware</a>:</p>
+<!-- snippet: sample_jobs_execution_groups_rate_middleware -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">sealed</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">RateLimitMiddleware</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">class</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">RateLimitMiddleware</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#6F42C1;--1:#B392F0">PartitionedRateLimiter</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">limiter</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) PartitionedRateLimiter</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobExecutionContext</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> limiter</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8">) : </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionMiddleware</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionMiddleware</span></span>
+</code></pre></figure><p>Wraps every job execution a scheduler performs, so a cross-cutting concern has somewhere to live that is neither the job nor a listener.</p>
+<p>A log scope, a tenant context, a timeout, a translation of what a third-party library throws: each of these has to <em>surround</em> the call to the job, and a listener cannot. Listeners are notification-only — they are told a job is about to run and told what it did, but the job runs between the two notifications rather than inside them, so a listener cannot open an <code>await using</code> around it, cannot decline to run it, and cannot catch what it threw. Before this existed the only place to put such code was a job that wrapped another job, which is why several frameworks built on Quartz ship exactly that adapter.</p>
+<p><strong>What a middleware may do.</strong> Run code before and after <code>next</code>; not call it at all, which means the job does not run; catch what it threw and rethrow something else; and set ambient state that the job and everything it calls will read. What it may <em>not</em> do is decide what the scheduler does with the trigger afterwards, except in the way a job decides it — by throwing a JobExecutionException, whose JobExecutionException.RefireImmediately and unschedule flags are honoured exactly as they are when the job raises one itself.</p>
+<p><strong>Where it runs.</strong> Inside the execution span and the duration measurement, so what a middleware costs is part of what the firing cost, and outside the run shell's exception handling, so an exception a middleware lets out is classified as though the job had thrown it. It runs after the trigger and job listeners have been notified that the job is about to execute, which means a fire a listener vetoed never reaches the pipeline at all.</p>
+<p><strong>Order.</strong> Middleware is registered on the scheduler's builder and runs in registration order, outermost first: the first registered sees the firing before the second, and sees the result after it. The chain is composed once when the scheduler is built, so a middleware instance is shared by every firing of that scheduler and must not keep per-firing state in a field. Per-firing state belongs in an AsyncLocal&lt;T&gt;, or in the job's dependency-injection scope — which is prepared by <code>ConfigureJobScope</code> and read back through IJobExecutionContextAccessor. No <code>IServiceScope</code> is threaded through this signature, because the scope belongs to the firing rather than to any one middleware.</p>
+<p><strong>It is built once, from the container's root.</strong> The name is ASP.NET Core's, but the lifetime is a listener's: the chain is composed when the scheduler's resources are built, from the root provider, so a middleware's <em>constructor dependencies must be singletons</em>. A scoped one throws <code>Cannot resolve scoped service … from root provider</code> where scope validation is on — the Host's default in Development — and is a captive dependency living as long as the scheduler where it is not. Take <code>IServiceScopeFactory</code> and open a scope inside IJobExecutionMiddleware.Invoke(IJobExecutionContext, JobExecutionDelegate, CancellationToken), or read the firing's own scope through IJobExecutionContextAccessor.</p>
+<p><strong>A middleware added by</strong> ConfigureAllQuartzSchedulers <strong>is always inner</strong> to one a scheduler's own <code>AddQuartz</code> callback added, whichever call was written first. A library contributes to every scheduler in the container, and what a library wraps — an outbox, a unit of work — belongs inside what the application wraps, such as its tenant scope.</p>
+<p><strong>The token.</strong> Forward the one you were given. Passing a different token to <code>next</code> changes what the job's <code>Execute</code> parameter is without changing IJobExecutionContext.CancellationToken, so the two stop being the same token and a job that reads the context sees the wrong one — which is the trap in writing a timeout as a middleware.</p>
+<p><strong>Not a retry mechanism.</strong> Catching a failure and awaiting a delay before calling <code>next</code> again holds a thread-pool slot for the whole wait and loses the attempt if the process stops; a trigger's retry policy is the tool for that.</p></span></span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">async</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ValueTask</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.Tasks.ValueTask</span></span>
+</code></pre></figure><p>Provides an awaitable result of an asynchronous operation.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">Invoke</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">awaitable</span><span style="--0:#24292E;--1:#E1E4E8">) ValueTask RateLimitMiddleware.</span><span style="--0:#6F42C1;--1:#B392F0">Invoke</span><span style="--0:#24292E;--1:#E1E4E8">(IJobExecutionContext context, JobExecutionDelegate next, [CancellationToken cancellationToken </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">])</span></span>
+</code></pre></figure><p>Executes this stage of the pipeline.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The firing being executed.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">JobExecutionDelegate</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">delegate</span><span style="--0:#24292E;--1:#E1E4E8"> System.Threading.Tasks.ValueTask Quartz.JobExecutionDelegate(</span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">context</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">Threading</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+</code></pre></figure><p>The rest of the job execution pipeline, as a middleware sees it: the middleware registered after this one, ending in the job itself.</p>
+<p>The cancellation token has no default. A middleware is handed one and is expected to pass it on, so leaving it out would have to be written out rather than being what happens when nothing is said.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">next</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) JobExecutionDelegate next</span></span>
+</code></pre></figure><p>The rest of the pipeline. Await it to run the job; do not, and the job does not run.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">        </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.Threading.CancellationToken</span></span>
+</code></pre></figure><p>Propagates notification that operations should be canceled.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted. Pass it on to next and to anything else awaited here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">using</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">RateLimitLease</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">lease</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) RateLimitLease lease</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">limiter</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) PartitionedRateLimiter</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobExecutionContext</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> limiter</span></span>
+</code></pre></figure><p>'limiter' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span style="--0:#6F42C1;--1:#B392F0">AcquireAsync</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The firing being executed.
+'context' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted. Pass it on to next and to anything else awaited here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">if</span><span style="--0:#24292E;--1:#E1E4E8"> (</span><span style="--0:#BF3441;--1:#F97583">!</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">lease</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) RateLimitLease lease</span></span>
+</code></pre></figure><p>'lease' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.IsAcquired)</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#BF3441;--1:#F97583">throw</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">JobExecutionException</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">JobExecutionException.</span><span style="--0:#6F42C1;--1:#B392F0">JobExecutionException</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8"> message) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">3</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Create a JobExecutionException, with the given message.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#032F62;--1:#9ECBFF">&quot;The rate limiter's queue is full.&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="indent">        </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">next</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) JobExecutionDelegate next</span></span>
+</code></pre></figure><p>The rest of the pipeline. Await it to run the job; do not, and the job does not run.
+'next' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IJobExecutionContext context</span></span>
+</code></pre></figure><p>The firing being executed.
+'context' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">, </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">cancellationToken</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#6F42C1;--1:#B392F0">CancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">cancellationToken</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">default</span></span>
+</code></pre></figure><p>Signalled when this execution is interrupted. Pass it on to next and to anything else awaited here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public sealed class RateLimitMiddleware(&#xA;    PartitionedRateLimiter&lt;IJobExecutionContext&gt; limiter) : IJobExecutionMiddleware&#xA;{&#xA;    public async ValueTask Invoke(&#xA;        IJobExecutionContext context,&#xA;        JobExecutionDelegate next,&#xA;        CancellationToken cancellationToken = default)&#xA;    {&#xA;        using RateLimitLease lease =&#xA;            await limiter.AcquireAsync(context, 1, cancellationToken);&#xA;        if (!lease.IsAcquired)&#xA;        {&#xA;            throw new JobExecutionException(&quot;The rate limiter&#x27;s queue is full.&quot;);&#xA;        }&#xA;&#xA;        await next(context, cancellationToken);&#xA;    }&#xA;}">Copy</button></figure>
+<!-- endSnippet -->
+<!-- snippet: sample_jobs_execution_groups_rate_register -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#616972;--1:#99A0A6">// 100 starts an hour for each execution group</span></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">PartitionedRateLimiter</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">&gt; </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">limiter</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) PartitionedRateLimiter</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobExecutionContext</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> limiter</span></span>
+</code></pre></figure><p>100 starts an hour for each execution group</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">PartitionedRateLimiter.</span><span style="--0:#6F42C1;--1:#B392F0">Create</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">IJobExecutionContext</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">interface</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">Quartz</span><span style="--0:#24292E;--1:#E1E4E8">.IJobExecutionContext</span></span>
+</code></pre></figure><p>A context bundle containing handles to various environment information, that is given to a IJobExecutionContext.JobDetail instance as it is executed, and to a ITrigger instance after the execution completes.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#BF3441;--1:#F97583">string</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(parameter) </span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> context</span></span>
+</code></pre></figure><p>'context' is not nullable aware.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">RateLimitPartition.</span><span style="--0:#6F42C1;--1:#B392F0">GetSlidingWindowLimiter</span><span style="--0:#24292E;--1:#E1E4E8">(</span></span>
+<span class="line"><span class="indent">            </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">context</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(parameter) </span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> context</span></span>
+</code></pre></figure><p>'context' is not nullable aware.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.Trigger.ExecutionGroup </span><span style="--0:#BF3441;--1:#F97583">??</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;&quot;</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">            </span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">_</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(parameter) </span><span style="--0:#BF3441;--1:#F97583">?</span><span style="--0:#24292E;--1:#E1E4E8"> _</span></span>
+</code></pre></figure><p>'_' is not nullable aware.</p></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">SlidingWindowRateLimiterOptions</span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">PermitLimit </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">100</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">Window </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#BF3441;--1:#F97583">readonly</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">struct</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">System</span><span style="--0:#24292E;--1:#E1E4E8">.TimeSpan</span></span>
+</code></pre></figure><p>Represents a time interval.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">FromHours</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">TimeSpan TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromHours</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> hours) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8"> overloads)</span></span>
+</code></pre></figure><p>Initializes a new instance of the TimeSpan structure to a specified number of hours.</p>
+<p>Returns:
+Returns a TimeSpan that represents a specified number of hours.</p>
+<p>Exceptions:
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8">),</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">SegmentsPerWindow </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">6</span><span style="--0:#24292E;--1:#E1E4E8">,</span></span>
+<span class="line"><span class="indent">                </span><span style="--0:#24292E;--1:#E1E4E8">QueueLimit </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">MaxValue</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">constant</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">const</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8">.MaxValue </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">2147483647</span></span>
+</code></pre></figure><p>Represents the largest possible value of an int. This field is constant.</p></span></span></span>
+<span class="line"><span class="indent">            </span><span style="--0:#24292E;--1:#E1E4E8">}));</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">AddJobMiddleware</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">AddJobMiddleware</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8">&gt;() where </span><span style="--0:#6F42C1;--1:#B392F0">T</span><span style="--0:#24292E;--1:#E1E4E8"> : class, IJobExecutionMiddleware (+ 2 overloads)</span></span>
+</code></pre></figure><p>Adds a middleware the container builds, which wraps every job this scheduler executes.</p>
+<p>Middleware is where a cross-cutting concern lives — a log scope, a tenant context, a timeout, a translation of what a library throws. A listener cannot do any of those: it is notified before and after the job rather than around it, so it can neither wrap the call, decline to make it, nor see what it threw. See IJobExecutionMiddleware for what a middleware may and may not decide.</p>
+<p>Middleware runs in registration order, outermost first, so the first registered is the first to see a firing and the last to see its result. Each call adds a stage: registering the same type twice puts it in the chain twice, the same way registering the same job twice schedules it twice.</p>
+<p>One instance is built per scheduler and shared by every firing, so a middleware must keep no per-firing state in a field. It is registered for this scheduler alone, like its listeners and its job store, so a named scheduler's middleware wraps only its own executions.</p>
+<p>That instance is built <em>from the container's root</em>, when the scheduler's resources are, so its constructor dependencies must be singletons. A scoped one throws <code>Cannot resolve scoped service … from root provider</code> where scope validation is on — the Host's default in Development — and becomes a captive dependency living as long as the scheduler where it is not. Take <code>IServiceScopeFactory</code> and open a scope inside <code>Invoke</code> instead, or read the firing's own scope through IJobExecutionContextAccessor.</p>
+<p>A middleware registered through <code>ConfigureAllQuartzSchedulers</code> always composes <em>inside</em> one registered here, whichever call was written first: a scheduler's own callback runs before what every scheduler was told, so a library's wrapper sits within the application's.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">RateLimitMiddleware</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">limiter</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(local variable) PartitionedRateLimiter</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">IJobExecutionContext</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> limiter</span></span>
+</code></pre></figure><p>100 starts an hour for each execution group
+'limiter' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span class="indent">    </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">q</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) IQuartzBuilder q</span></span>
+</code></pre></figure><p>'q' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">UseExecutionLimits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">IQuartzBuilder IQuartzBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">UseExecutionLimits</span><span style="--0:#24292E;--1:#E1E4E8">(Action</span><span style="--0:#BF3441;--1:#F97583">&lt;</span><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder</span><span style="--0:#BF3441;--1:#F97583">&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> configure) (</span><span style="--0:#BF3441;--1:#F97583">+</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">1</span><span style="--0:#24292E;--1:#E1E4E8"> overload)</span></span>
+</code></pre></figure><p>Configures execution group limits, so resource-hungry jobs cannot saturate every thread. Each limit is counted on this node or across the cluster, as its ExecutionLimitScope says.</p>
+<p>The callback runs while the service collection is still being described, so a limit that has to come from a service is written with QuartzBuilderExtensions.UseExecutionLimits(IQuartzBuilder, Action&lt;IServiceProvider, ExecutionLimitsBuilder&gt;) instead.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">limits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ExecutionLimitsBuilder limits</span></span>
+</code></pre></figure></span></span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span class="twoslash-hover" tabindex="0"><span style="--0:#24292E;--1:#E1E4E8">limits</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">parameter</span><span style="--0:#24292E;--1:#E1E4E8">) ExecutionLimitsBuilder limits</span></span>
+</code></pre></figure><p>'limits' is not null here.</p></span></span><span style="--0:#24292E;--1:#E1E4E8">.</span><span class="twoslash-hover" tabindex="0"><span style="--0:#6F42C1;--1:#B392F0">ForOtherGroups</span><span class="twoslash-popup" role="tooltip"><figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">ExecutionLimitsBuilder ExecutionLimitsBuilder.</span><span style="--0:#6F42C1;--1:#B392F0">ForOtherGroups</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#BF3441;--1:#F97583">int</span><span style="--0:#24292E;--1:#E1E4E8"> maxConcurrent, [ExecutionLimitScope scope </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> ExecutionLimitScope.Node])</span></span>
+</code></pre></figure><p>Set the default concurrency limit applied to any execution group not explicitly configured.</p>
+<p>The catch-all hands each unlisted group an allowance of its own rather than one they share, and that holds whichever scope it is declared in: <code>ForOtherGroups(1, ExecutionLimitScope.Cluster)</code> lets three unlisted tenants run one job each across the cluster, not one job between them.</p>
+<p>Returns:
+This builder for fluent chaining.</p>
+<p>Exceptions:
+ArgumentOutOfRangeException</p></span></span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">2</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">});</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="// 100 starts an hour for each execution group&#xA;PartitionedRateLimiter&lt;IJobExecutionContext&gt; limiter =&#xA;    PartitionedRateLimiter.Create&lt;IJobExecutionContext, string&gt;(context =&gt;&#xA;        RateLimitPartition.GetSlidingWindowLimiter(&#xA;            context.Trigger.ExecutionGroup ?? &quot;&quot;,&#xA;            _ =&gt; new SlidingWindowRateLimiterOptions&#xA;            {&#xA;                PermitLimit = 100,&#xA;                Window = TimeSpan.FromHours(1),&#xA;                SegmentsPerWindow = 6,&#xA;                QueueLimit = int.MaxValue&#xA;            }));&#xA;&#xA;builder.AddQuartz(q =&gt;&#xA;{&#xA;    q.AddJobMiddleware(new RateLimitMiddleware(limiter));&#xA;    q.UseExecutionLimits(limits =&gt; limits.ForOtherGroups(2));&#xA;});">Copy</button></figure>
+<!-- endSnippet -->
+<ul>
+<li>A waiting job holds a worker. Always set an execution limit as well, or one group can block all workers.</li>
+<li>If you use <a href="/docs/4.x/jobs/timeouts/">timeouts</a>, register this first. Otherwise the wait counts as run time.</li>
+<li>The rate counts per server, and starts over when the app restarts.</li>
+</ul>
+<h2 id="names">Names<a class="heading-anchor" href="#names"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A group name cannot be <code>*</code>, <code>_</code> or <code>null</code>, and a name with a limit cannot end in <code>*</code>. An empty name means no group.</p>
+<p>To run a group only on certain servers, see <a href="/docs/4.x/operations/routing/">Route work to nodes</a>.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide concurrency limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/jobs/timeouts/"><span>Previous</span> Timeouts</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/jobs/results/"><span>Next</span> Results</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#set-limits">Set limits</a></li><li><a href="#scope">Per server or per cluster</a></li><li><a href="#tenants">Limit each tenant</a></li><li><a href="#dynamic">Limits from a service or at run time</a></li><li><a href="#at-the-limit">What happens at the limit</a></li><li><a href="#rate">Limit starts per hour</a></li><li><a href="#names">Names</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

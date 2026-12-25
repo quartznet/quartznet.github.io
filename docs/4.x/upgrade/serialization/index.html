@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serialization and trimming | Quartz.NET</title>
+  <meta name="description" content="How the JSON serializers, custom serializers and trimming support changed from 3.x to 4.x.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/upgrade/serialization/">
+
+
+  <meta property="og:title" content="Serialization and trimming">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How the JSON serializers, custom serializers and trimming support changed from 3.x to 4.x.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/upgrade/serialization/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/migration-guide/">3.x</a></li>
+    <li><a href="/docs/2.x/migration-guide/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/" aria-current="page">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Upgrade</li>
+    <li>From 3.x</li>
+    <li><span aria-current="page">Serialization and trimming</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Serialization and trimming</h1>
+        
+<p class="lede">How the JSON serializers, custom serializers and trimming support changed from 3.x to 4.x.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#choose-the-serializer">Choose the serializer</a></li><li><a href="#values-that-are-refused">Values that are refused</a></li><li><a href="#your-own-serializers">Your own serializers</a></li><li><a href="#errors-when-reading">Errors when reading</a></li><li><a href="#serializable">[Serializable]</a></li><li><a href="#trimming-and-native-aot">Trimming and native AOT</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>4.x reads the JSON that 3.x stored, so there is nothing to convert. Usually you change one line of configuration. The exception is data from the binary serializer: <a href="/docs/4.x/upgrade/binary-job-data/">convert it</a> before you upgrade.</p>
+<h2 id="choose-the-serializer">Choose the serializer<a class="heading-anchor" href="#choose-the-serializer"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UseJsonSerializer()</code></td>
+<td><code>UseNewtonsoftJsonSerializer()</code></td>
+</tr>
+<tr>
+<td><code>UseSystemTextJsonSerializer()</code></td>
+<td>The default. You can leave it out</td>
+</tr>
+<tr>
+<td><code>UseBinarySerializer()</code></td>
+<td>Gone</td>
+</tr>
+<tr>
+<td>Package <code>Quartz.Serialization.Json</code></td>
+<td><code>Quartz.Serialization.Newtonsoft</code></td>
+</tr>
+<tr>
+<td>Package <code>Quartz.Serialization.SystemTextJson</code></td>
+<td>Remove it. It is part of <code>Quartz</code></td>
+</tr>
+<tr>
+<td><code>quartz.serializer.type = json</code></td>
+<td>Means System.Text.Json now. For Newtonsoft.Json, write <code>newtonsoft</code></td>
+</tr>
+</tbody>
+</table>
+<p>The two serializers read each other's data. We recommend System.Text.Json, unless you have converters for Newtonsoft.Json.</p>
+<h2 id="values-that-are-refused">Values that are refused<a class="heading-anchor" href="#values-that-are-refused"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Both serializers now refuse a job data value they could not read back. In 3.x, you got the error only when the job ran. Allowed are:</p>
+<ul>
+<li>strings, numbers, <code>bool</code>, <code>char</code>, enums, <code>Guid</code>, and the date and time types</li>
+<li><code>Dictionary&lt;string, string&gt;</code>, if no entry is called <code>$type</code></li>
+<li>types you declare, with <code>AddJsonTypeInfoResolver</code> for System.Text.Json or <code>AddJobDataValueType&lt;T&gt;()</code> for Newtonsoft.Json</li>
+</ul>
+<p>With Newtonsoft.Json, this includes values that worked in 3.x: your own classes, collections, and a <code>JobKey</code> or <code>TriggerKey</code>. Declare them. A <code>TimeZoneInfo</code> or a nested <code>JobDataMap</code> cannot be declared. Store the ID of the time zone, or a string.</p>
+<p>See <a href="/docs/4.x/stores/serialization/">Job data serialization</a>.</p>
+<h2 id="your-own-serializers">Your own serializers<a class="heading-anchor" href="#your-own-serializers"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Serializers for calendars and triggers belong to one scheduler now. They are not static:</p>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#24292E;--1:#E1E4E8">SystemTextJsonObjectSerializer.</span><span style="--0:#613AA9;--1:#C0A5F3">AddCalendarSerializer</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#613AA9;--1:#C0A5F3">CustomCalendar</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line del"><span class="indent">    </span><span style="--0:#982934;--1:#FA96A1">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">CustomCalendarSerializer</span><span style="--0:#24292E;--1:#E1E4E8">());</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#633BAC;--1:#C2A8F3">UseSystemTextJsonSerializer</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#633BAC;--1:#C2A8F3">json</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#9B2A35;--1:#FB99A3">=&gt;</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">json.</span><span style="--0:#633BAC;--1:#C2A8F3">AddCalendarSerializer</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#633BAC;--1:#C2A8F3">CustomCalendar</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span></span>
+<span class="line ins"><span class="indent">        </span><span style="--0:#9B2A35;--1:#FB99A3">new</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">CustomCalendarSerializer</span><span style="--0:#24292E;--1:#E1E4E8">()));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="SystemTextJsonObjectSerializer.AddCalendarSerializer&lt;CustomCalendar&gt;(&#xA;    new CustomCalendarSerializer());&#xA;store.UseSystemTextJsonSerializer(json =&gt;&#xA;    json.AddCalendarSerializer&lt;CustomCalendar&gt;(&#xA;        new CustomCalendarSerializer()));">Copy</button></figure>
+<p>The HTTP API and its client belong to no scheduler. For them, register a <code>SystemTextJsonSerializerRegistry</code> with your serializers as a singleton.</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SystemTextJsonSerializerOptions</code></td>
+<td><code>SystemTextJsonSerializerRegistry</code></td>
+</tr>
+<tr>
+<td><code>NewtonsoftJsonSerializerOptions</code>, <code>JsonSerializerOptions</code></td>
+<td><code>NewtonsoftJsonSerializerRegistry</code></td>
+</tr>
+<tr>
+<td><code>RegisterTriggerConverters = true</code></td>
+<td><code>UseNewtonsoftJsonSerializer(…, registerTriggerConverters: true)</code></td>
+</tr>
+<tr>
+<td><code>JsonObjectSerializer</code></td>
+<td><code>NewtonsoftJsonObjectSerializer</code></td>
+</tr>
+<tr>
+<td><code>AddCalendarSerializer(ICalendarSerializer)</code></td>
+<td>Takes a <code>CalendarSerializer&lt;TCalendar&gt;</code> for the same calendar type</td>
+</tr>
+<tr>
+<td><code>ITriggerSerializer.TriggerTypeForJson</code></td>
+<td><code>TriggerTypeName</code></td>
+</tr>
+</tbody>
+</table>
+<p>These namespaces changed:</p>
+<table>
+<thead>
+<tr>
+<th>3.x</th>
+<th>4.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Quartz.Triggers</code></td>
+<td><code>Quartz.Serialization.SystemTextJson.Triggers</code></td>
+</tr>
+<tr>
+<td><code>Quartz.Serialization.SystemTextJson</code>, for calendars</td>
+<td><code>Quartz.Serialization.SystemTextJson.Calendars</code></td>
+</tr>
+<tr>
+<td><code>Quartz.Serialization.Json.Triggers</code></td>
+<td><code>Quartz.Serialization.Newtonsoft.Triggers</code></td>
+</tr>
+<tr>
+<td><code>Quartz.CalendarSerializer&lt;T&gt;</code>, <code>Quartz.ICalendarSerializer</code></td>
+<td><code>Quartz.Serialization.Newtonsoft.Calendars</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errors-when-reading">Errors when reading<a class="heading-anchor" href="#errors-when-reading"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>A value that cannot be read throws <code>Quartz.JsonSerializationException</code> with both serializers. With Newtonsoft.Json, 3.x could throw the exceptions of that library. Change the type in your <code>catch</code>.</p>
+<h2 id="serializable">[Serializable]<a class="heading-anchor" href="#serializable"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Only types that can be in an old binary value keep <code>[Serializable]</code>: <code>JobDataMap</code>, the keys, the calendars, <code>CronExpression</code>, and most trigger classes. Exceptions, matchers, <code>JobType</code> and <code>SchedulerContext</code> lost it.</p>
+<p>If you derive from a Quartz exception, delete your constructor with <code>SerializationInfo</code>. The constructor it calls is gone.</p>
+<h2 id="trimming-and-native-aot">Trimming and native AOT<a class="heading-anchor" href="#trimming-and-native-aot"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>3.x does not support them. 4.x works in a trimmed or native AOT app, with these conditions:</p>
+<ul>
+<li><code>Quartz.Serialization.Newtonsoft</code> and <code>Quartz.Dashboard</code> cannot be trimmed.</li>
+<li>Declare your own types in job data with <code>AddJsonTypeInfoResolver</code>.</li>
+<li>A generic method of yours that passes a job type on needs an attribute, or the build warns:</li>
+</ul>
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line del"><span style="--0:#982934;--1:#FA96A1">public</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">static</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#982934;--1:#FA96A1">void</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">Register</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#613AA9;--1:#C0A5F3">TJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#613AA9;--1:#C0A5F3">IQuartzBuilder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#613AA9;--1:#C0A5F3">q</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line ins"><span style="--0:#24292E;--1:#E1E4E8">public static void Register&lt;</span></span>
+<span class="line ins"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">[DynamicallyAccessedMembers(</span></span>
+<span class="line ins"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">DynamicallyAccessedMemberTypes.PublicConstructors</span></span>
+<span class="line ins"><span class="indent">        </span><span style="--0:#24292E;--1:#E1E4E8">| DynamicallyAccessedMemberTypes.PublicMethods)] TJob&gt;(</span><span style="--0:#633BAC;--1:#C2A8F3">IQuartzBuilder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#633BAC;--1:#C2A8F3">q</span><span style="--0:#24292E;--1:#E1E4E8">)</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">where</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">TJob</span><span style="--0:#24292E;--1:#E1E4E8"> : </span><span style="--0:#6F42C1;--1:#B392F0">IJob</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">ScheduleJob</span><span style="--0:#24292E;--1:#E1E4E8">&lt;</span><span style="--0:#6F42C1;--1:#B392F0">TJob</span><span style="--0:#24292E;--1:#E1E4E8">&gt;(</span><span style="--0:#6F42C1;--1:#B392F0">trigger</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> trigger.</span><span style="--0:#6F42C1;--1:#B392F0">StartNow</span><span style="--0:#24292E;--1:#E1E4E8">());</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="public static void Register&lt;TJob&gt;(IQuartzBuilder q)&#xA;public static void Register&lt;&#xA;    [DynamicallyAccessedMembers(&#xA;        DynamicallyAccessedMemberTypes.PublicConstructors&#xA;        | DynamicallyAccessedMemberTypes.PublicMethods)] TJob&gt;(IQuartzBuilder q)&#xA;    where TJob : IJob&#xA;    =&gt; q.ScheduleJob&lt;TJob&gt;(trigger =&gt; trigger.StartNow());">Copy</button></figure>
+<p>For the rest, see <a href="/docs/4.x/configuration/native-aot/">Publish trimmed or native AOT</a>.</p>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/stores/serialization/">Job data serialization</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/upgrade/http-api/"><span>Previous</span> HTTP API and dashboard</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/upgrade/telemetry/"><span>Next</span> Logging, metrics and traces</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#choose-the-serializer">Choose the serializer</a></li><li><a href="#values-that-are-refused">Values that are refused</a></li><li><a href="#your-own-serializers">Your own serializers</a></li><li><a href="#errors-when-reading">Errors when reading</a></li><li><a href="#serializable">[Serializable]</a></li><li><a href="#trimming-and-native-aot">Trimming and native AOT</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

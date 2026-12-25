@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quartz.Dashboard.Services namespace | Quartz.NET</title>
+  <meta name="description" content="Open-source job scheduling for .NET.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.dashboard.services/">
+
+
+  <meta property="og:title" content="Quartz.Dashboard.Services namespace">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Open-source job scheduling for .NET.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.dashboard.services/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/quartz.dashboard.services/" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/" aria-current="page">Quartz.<wbr>Dashboard.<wbr>Services</a>
+          <ul><li><a href="/docs/4.x/api/quartz.dashboard.services.addcalendarrequest/">AddCalendarRequest</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.addjobrequest/">AddJobRequest</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.clusternodedto/">ClusterNodeDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardexecutionlimit/">DashboardExecutionLimit</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardfireinstancelogquery/">DashboardFireInstanceLogQuery</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardfireinstancequery/">DashboardFireInstanceQuery</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardgroupquery/">DashboardGroupQuery</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardhistoryentry/">DashboardHistoryEntry</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardhistoryquery/">DashboardHistoryQuery</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardjobquery/">DashboardJobQuery</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardmisfireentry/">DashboardMisfireEntry</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardmisfirequery/">DashboardMisfireQuery</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardtriggerquery/">DashboardTriggerQuery</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.dashboardupcomingfiresquery/">DashboardUpcomingFiresQuery</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.executionlimitsdto/">ExecutionLimitsDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.fireinstancedto/">FireInstanceDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.fireinstancelogdto/">FireInstanceLogDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.fireinstancelogstatus/">FireInstanceLogStatus</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.idashboardhistorystore/">IDashboardHistoryStore</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.iquartzapiclient/">IQuartzApiClient</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.jobdetaildto/">JobDetailDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.jobgroupdto/">JobGroupDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.jobkeydto/">JobKeyDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.reschedulerequest/">RescheduleRequest</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.schedulejobrequest/">ScheduleJobRequest</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.schedulerdetaildto/">SchedulerDetailDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.schedulerheaderdto/">SchedulerHeaderDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.triggergroupdto/">TriggerGroupDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.triggerheaderdto/">TriggerHeaderDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.triggerkeydto/">TriggerKeyDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.upcomingfiredto/">UpcomingFireDto</a></li><li><a href="/docs/4.x/api/quartz.dashboard.services.upcomingfiresdto/">UpcomingFiresDto</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a>
+</nav>
+<h1 id="quartzdashboardservices-namespace">Quartz.Dashboard.Services namespace<a class="heading-anchor" href="#quartzdashboardservices-namespace"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+<h2 id="api-record">Records<a class="heading-anchor" href="#api-record"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table">
+  <thead data-search-ignore><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.addcalendarrequest/"><code>AddCalendarRequest</code></a></td><td>The calendar to store, and what to do about what is already there.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.addjobrequest/"><code>AddJobRequest</code></a></td><td>The job to store, and what to do about what is already there.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.clusternodedto/"><code>ClusterNodeDto</code></a></td><td>One scheduler node, as the dashboard shows it.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardfireinstancelogquery/"><code>DashboardFireInstanceLogQuery</code></a></td><td>One read of a running firing&#39;s log: the lines after the ones the reader has (#4437). Added in 4.9.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardfireinstancequery/"><code>DashboardFireInstanceQuery</code></a></td><td>One page of the firings a scheduler knows about.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardgroupquery/"><code>DashboardGroupQuery</code></a></td><td>One page of a group listing — job groups or trigger groups — optionally narrowed to the groups that are paused or to the ones that are not.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardhistoryentry/"><code>DashboardHistoryEntry</code></a></td><td></td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardhistoryquery/"><code>DashboardHistoryQuery</code></a></td><td>One page of the execution history of a scheduler, optionally narrowed by node, job, trigger, firing, fire time and result.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardjobquery/"><code>DashboardJobQuery</code></a></td><td>One page of the job listing, optionally narrowed by group name and by job name. The filters combine with AND.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardmisfireentry/"><code>DashboardMisfireEntry</code></a></td><td>One trigger that missed its scheduled firing, as the scheduler reported it.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardmisfirequery/"><code>DashboardMisfireQuery</code></a></td><td>One page of the misfires of a scheduler, optionally narrowed by node, trigger, job and reason.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardtriggerquery/"><code>DashboardTriggerQuery</code></a></td><td>One page of the trigger listing, optionally narrowed by group, name, job, calendar, state and next fire time — <a href="/docs/4.x/api/quartz.triggerquery/"><code>TriggerQuery</code></a>&#39;s filters, which combine with AND.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardupcomingfiresquery/"><code>DashboardUpcomingFiresQuery</code></a></td><td>Which fires <a href="/docs/4.x/api/quartz.dashboard.services.iquartzapiclient/#queryupcomingfires"><code>IQuartzApiClient.QueryUpcomingFires</code></a> lists: those in [<a href="/docs/4.x/api/quartz.dashboard.services.dashboardupcomingfiresquery/#from"><code>DashboardUpcomingFiresQuery.From</code></a>, <a href="/docs/4.x/api/quartz.dashboard.services.dashboardupcomingfiresquery/#to"><code>DashboardUpcomingFiresQuery.To</code></a>) of the triggers whose group contains <a href="/docs/4.x/api/quartz.dashboard.services.dashboardupcomingfiresquery/#groupcontains"><code>DashboardUpcomingFiresQuery.GroupContains</code></a>. Added in 4.9.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.executionlimitsdto/"><code>ExecutionLimitsDto</code></a></td><td>The execution limits a scheduler is running with, keyed by the spelling configuration and the HTTP API use for a group: <code>_</code> for the bucket of triggers that carry no execution group, <code>*</code> for the catch-all applied to groups with no limit of their own, and otherwise the group&#39;s name.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.fireinstancedto/"><code>FireInstanceDto</code></a></td><td>One firing, as the dashboard shows it.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.fireinstancelogdto/"><code>FireInstanceLogDto</code></a></td><td>One read of a running firing&#39;s log, as the dashboard shows it (#4437). Added in 4.9.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.jobdetaildto/"><code>JobDetailDto</code></a></td><td></td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.jobgroupdto/"><code>JobGroupDto</code></a></td><td>One job group, and whether it is paused.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.jobkeydto/"><code>JobKeyDto</code></a></td><td>A job&#39;s identity, as the pages carry it.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.reschedulerequest/"><code>RescheduleRequest</code></a></td><td>The trigger that replaces the one being rescheduled.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.schedulejobrequest/"><code>ScheduleJobRequest</code></a></td><td>A trigger to schedule, and the job it fires when that job is not already stored.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.schedulerdetaildto/"><code>SchedulerDetailDto</code></a></td><td>One scheduler and what it is made of: its identity, its state, and the settings and capabilities <a href="/docs/4.x/api/quartz.schedulermetadata/"><code>SchedulerMetadata</code></a> reports.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.schedulerheaderdto/"><code>SchedulerHeaderDto</code></a></td><td>One scheduler the container knows about, whether or not anything has built it.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.triggergroupdto/"><code>TriggerGroupDto</code></a></td><td>One trigger group, and whether it is paused.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.triggerheaderdto/"><code>TriggerHeaderDto</code></a></td><td>One row of a trigger listing: enough to show the trigger without loading it.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.triggerkeydto/"><code>TriggerKeyDto</code></a></td><td>A trigger&#39;s identity, as the pages carry it.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.upcomingfiredto/"><code>UpcomingFireDto</code></a></td><td>One fire of one trigger, with what a listing shows of the trigger. Added in 4.9.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.upcomingfiresdto/"><code>UpcomingFiresDto</code></a></td><td>Every fire of every trigger in a window, earliest first, and where the list stops early. Added in 4.9.</td></tr>
+  </tbody>
+</table>
+<h2 id="api-record-struct">Record structs<a class="heading-anchor" href="#api-record-struct"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table">
+  <thead data-search-ignore><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.dashboardexecutionlimit/"><code>DashboardExecutionLimit</code></a></td><td>One group&#39;s limit as the dashboard reads it.</td></tr>
+  </tbody>
+</table>
+<h2 id="api-interface">Interfaces<a class="heading-anchor" href="#api-interface"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table">
+  <thead data-search-ignore><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.idashboardhistorystore/"><code>IDashboardHistoryStore</code></a></td><td>Where the dashboard&#39;s execution history and misfire feed live.</td></tr>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.iquartzapiclient/"><code>IQuartzApiClient</code></a></td><td>The data source behind the dashboard&#39;s pages: either the schedulers in this process or a Quartz HTTP API somewhere else.</td></tr>
+  </tbody>
+</table>
+<h2 id="api-enum">Enums<a class="heading-anchor" href="#api-enum"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table">
+  <thead data-search-ignore><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/docs/4.x/api/quartz.dashboard.services.fireinstancelogstatus/"><code>FireInstanceLogStatus</code></a></td><td>Whether a running firing&#39;s log can be read where it was asked, and why not when it cannot (#4437). Added in 4.9.</td></tr>
+  </tbody>
+</table>
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-record">Records</a></li><li><a href="#api-record-struct">Record structs</a></li><li><a href="#api-interface">Interfaces</a></li><li><a href="#api-enum">Enums</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weasel schema management | Quartz.NET</title>
+  <meta name="description" content="Let Weasel, the schema tool of Marten and Wolverine, create and upgrade the Quartz tables.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/stores/weasel/">
+
+
+  <meta property="og:title" content="Weasel schema management">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/code.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Let Weasel, the schema tool of Marten and Wolverine, create and upgrade the Quartz tables.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/stores/weasel/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/tutorial/job-stores/">3.x</a></li>
+    <li><a href="/docs/2.x/tutorial/job-stores/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/tutorial/job-stores/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell">
+  <div class="sidebar" id="theme:menu">
+  <nav class="sidebar__main" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <nav aria-label="Documentation" data-links-ignore>
+    <ul>
+<li><details open><summary>Start</summary><ul>
+<li><a href="/docs/4.x/">Overview</a></li>
+<li><a href="/docs/4.x/quick-start/">Quick start</a></li>
+<li><a href="/docs/4.x/concepts/">Jobs, triggers and the scheduler</a></li>
+<li><a href="/docs/4.x/comparison/">Compare with others</a></li>
+<li><a href="/docs/4.x/from-hangfire/">Coming from Hangfire</a></li>
+<li><a href="/docs/4.x/from-tickerq/">Coming from TickerQ</a></li>
+<li><a href="/docs/4.x/faq/">FAQ</a></li>
+</ul>
+</details></li>
+<li><details><summary>Jobs</summary><ul>
+<li><a href="/docs/4.x/jobs/">Write a job</a></li>
+<li><a href="/docs/4.x/jobs/data/">Job data</a></li>
+<li><a href="/docs/4.x/jobs/recurring/">Run on a schedule</a></li>
+<li><a href="/docs/4.x/jobs/run-once/">Run a job once</a></li>
+<li><a href="/docs/4.x/jobs/attributes/">Attributes</a></li>
+<li><a href="/docs/4.x/jobs/delegates/">Delegates</a></li>
+<li><a href="/docs/4.x/jobs/retries/">Retries</a></li>
+<li><a href="/docs/4.x/jobs/idempotency/">Recovery and duplicate runs</a></li>
+<li><a href="/docs/4.x/jobs/stop/">Stop a running job</a></li>
+<li><a href="/docs/4.x/jobs/timeouts/">Timeouts</a></li>
+<li><a href="/docs/4.x/jobs/execution-groups/">Limit concurrent jobs</a></li>
+<li><a href="/docs/4.x/jobs/results/">Results</a></li>
+<li><a href="/docs/4.x/jobs/progress/">Progress and execution logs</a></li>
+<li><a href="/docs/4.x/jobs/middleware/">Middleware</a></li>
+<li><a href="/docs/4.x/jobs/listeners/">Listeners</a></li>
+<li><a href="/docs/4.x/jobs/rename/">Rename or move a job class</a></li>
+<li><a href="/docs/4.x/jobs/testing/">Testing</a></li>
+</ul>
+</details></li>
+<li><details><summary>Triggers</summary><ul>
+<li><a href="/docs/4.x/triggers/">Triggers</a></li>
+<li><a href="/docs/4.x/triggers/simple/">Simple triggers</a></li>
+<li><a href="/docs/4.x/triggers/cron/">Cron triggers</a></li>
+<li><a href="/docs/4.x/triggers/intervals/">Calendar-interval and daily</a></li>
+<li><a href="/docs/4.x/triggers/recurrence/">Recurrence rules</a></li>
+<li><a href="/docs/4.x/triggers/calendars/">Calendars</a></li>
+<li><a href="/docs/4.x/triggers/time-zones/">Time zones</a></li>
+<li><a href="/docs/4.x/triggers/misfires/">Misfires</a></li>
+<li><a href="/docs/4.x/triggers/overlap/">Overlap policies</a></li>
+<li><a href="/docs/4.x/triggers/continuations/">Continuations</a></li>
+<li><a href="/docs/4.x/triggers/reschedule/">Reschedule and edit</a></li>
+<li><a href="/docs/4.x/triggers/pause/">Pause and resume</a></li>
+<li><a href="/docs/4.x/triggers/backfill/">Backfill</a></li>
+<li><a href="/docs/4.x/triggers/query/">Query</a></li>
+</ul>
+</details></li>
+<li><details><summary>Configuration</summary><ul>
+<li><a href="/docs/4.x/configuration/">Configure a scheduler</a></li>
+<li><a href="/docs/4.x/configuration/hosting/">Run under a host</a></li>
+<li><a href="/docs/4.x/configuration/without-a-host/">Run without a host</a></li>
+<li><a href="/docs/4.x/configuration/json/">appsettings.json</a></li>
+<li><a href="/docs/4.x/configuration/schedule-files/">Schedule files</a></li>
+<li><a href="/docs/4.x/configuration/restarts/">What a restart changes</a></li>
+<li><a href="/docs/4.x/configuration/several-schedulers/">Several schedulers</a></li>
+<li><a href="/docs/4.x/configuration/schedule-only/">Schedule only</a></li>
+<li><a href="/docs/4.x/configuration/time-provider/">Control the clock</a></li>
+<li><a href="/docs/4.x/configuration/native-aot/">Trimmed and native AOT</a></li>
+</ul>
+</details></li>
+<li><details><summary>Job stores</summary><ul>
+<li><a href="/docs/4.x/stores/">Choose a job store</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database</a></li>
+<li><a href="/docs/4.x/stores/drivers/">Drivers and connections</a></li>
+<li><a href="/docs/4.x/stores/transactions/">Your own transaction</a></li>
+<li><a href="/docs/4.x/stores/serialization/">Serialization</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/stores/ef-core/">EF Core migrations</a></li>
+<li><a href="/docs/4.x/stores/weasel/" aria-current="page">Weasel</a></li>
+<li><a href="/docs/4.x/stores/redis-locks/">Redis locks</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tenants</summary><ul>
+<li><a href="/docs/4.x/tenancy/">Choose a model</a></li>
+<li><a href="/docs/4.x/tenancy/schedulers/">A scheduler per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/groups/">A group per tenant</a></li>
+<li><a href="/docs/4.x/tenancy/runtime/">Add at run time</a></li>
+</ul>
+</details></li>
+<li><details><summary>Operations</summary><ul>
+<li><a href="/docs/4.x/operations/">Before you go live</a></li>
+<li><a href="/docs/4.x/operations/security/">Security</a></li>
+<li><details><summary>Cluster</summary><ul>
+<li><a href="/docs/4.x/operations/clustering/">Set up a cluster</a></li>
+<li><a href="/docs/4.x/operations/node-ids/">Node ids in containers</a></li>
+<li><a href="/docs/4.x/operations/failover/">Check-in and failover</a></li>
+<li><a href="/docs/4.x/operations/cluster-limits/">Cluster-wide limits</a></li>
+<li><a href="/docs/4.x/operations/routing/">Route work to nodes</a></li>
+<li><a href="/docs/4.x/operations/node-affinity/">Preferred nodes</a></li>
+<li><a href="/docs/4.x/operations/leader-election/">External leader</a></li>
+<li><a href="/docs/4.x/operations/rolling-updates/">Rolling updates</a></li>
+</ul>
+</details></li>
+<li><details><summary>Monitor</summary><ul>
+<li><a href="/docs/4.x/operations/health/">Health checks and probes</a></li>
+<li><a href="/docs/4.x/operations/telemetry/">Traces, metrics and logs</a></li>
+<li><a href="/docs/4.x/operations/history/">Execution history</a></li>
+<li><a href="/docs/4.x/operations/job-health/">Jobs that need attention</a></li>
+</ul>
+</details></li>
+<li><details><summary>Run</summary><ul>
+<li><a href="/docs/4.x/operations/startup/">Start-up</a></li>
+<li><a href="/docs/4.x/operations/shutdown/">Shutdown</a></li>
+<li><a href="/docs/4.x/operations/backup/">Backup and restore</a></li>
+</ul>
+</details></li>
+<li><details><summary>Tune</summary><ul>
+<li><a href="/docs/4.x/operations/sizing/">Size the pools</a></li>
+<li><a href="/docs/4.x/operations/locking/">Lock-free firing</a></li>
+<li><a href="/docs/4.x/operations/performance/">Performance figures</a></li>
+</ul>
+</details></li>
+<li><details><summary>Troubleshoot</summary><ul>
+<li><a href="/docs/4.x/operations/diagnose/">Nothing is firing</a></li>
+<li><a href="/docs/4.x/operations/stale-locks/">Stale locks</a></li>
+<li><a href="/docs/4.x/operations/timeouts/">Timeouts and retries</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Dashboard</summary><ul>
+<li><a href="/docs/4.x/dashboard/">Set up the dashboard</a></li>
+<li><a href="/docs/4.x/dashboard/pages/">Pages</a></li>
+<li><a href="/docs/4.x/dashboard/triage/">Find out what is wrong</a></li>
+<li><a href="/docs/4.x/dashboard/edit/">Change triggers and calendars</a></li>
+<li><a href="/docs/4.x/dashboard/history/">History and timeline</a></li>
+<li><a href="/docs/4.x/dashboard/remote/">Remote schedulers</a></li>
+<li><a href="/docs/4.x/dashboard/database/">Attach to a database</a></li>
+<li><a href="/docs/4.x/dashboard/agent/">Agent</a></li>
+<li><a href="/docs/4.x/dashboard/host/">Container</a></li>
+<li><a href="/docs/4.x/dashboard/embed/">Embed</a></li>
+</ul>
+</details></li>
+<li><details><summary>HTTP API and MCP</summary><ul>
+<li><a href="/docs/4.x/http-api/">Set up the HTTP API</a></li>
+<li><a href="/docs/4.x/http-api/routes/">Routes</a></li>
+<li><a href="/docs/4.x/http-api/conventions/">Names, paging and errors</a></li>
+<li><a href="/docs/4.x/http-api/jobs-and-triggers/">Change jobs and triggers</a></li>
+<li><a href="/docs/4.x/http-api/history/">Read execution history</a></li>
+<li><a href="/docs/4.x/http-api/events/">Event stream</a></li>
+<li><a href="/docs/4.x/http-api/targets/">Other processes</a></li>
+<li><a href="/docs/4.x/http-api/client/">.NET client</a></li>
+<li><a href="/docs/4.x/mcp/">MCP endpoint</a></li>
+</ul>
+</details></li>
+<li><details><summary>Integrations</summary><ul>
+<li><a href="/docs/4.x/integrations/aspire/">Aspire</a></li>
+<li><a href="/docs/4.x/integrations/aspire/settings/">Aspire client settings</a></li>
+<li><a href="/docs/4.x/integrations/aspire/dashboard/">Aspire dashboard hosting</a></li>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/integrations/quartz-jobs/">Ready-made jobs</a></li>
+<li><a href="/docs/4.x/integrations/plugins/">Plugins</a></li>
+<li><a href="/docs/4.x/integrations/community/">Community packages</a></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary><ul>
+<li><a href="/docs/4.x/api/">API reference</a></li>
+<li><a href="/docs/4.x/reference/packages/">Packages</a></li>
+<li><a href="/docs/4.x/reference/configuration/">Configuration options</a></li>
+<li><a href="/docs/4.x/reference/configuration/database/">Database store options</a></li>
+<li><a href="/docs/4.x/reference/property-keys/">Property keys</a></li>
+<li><a href="/docs/4.x/reference/cron/">Cron expressions</a></li>
+<li><a href="/docs/4.x/reference/cron-dialects/">Cron dialects</a></li>
+<li><a href="/docs/4.x/reference/diagnostics/">Diagnostics</a></li>
+<li><a href="/docs/4.x/reference/log-events/">Log events</a></li>
+</ul>
+</details></li>
+<li><details><summary>Extend</summary><ul>
+<li><a href="/docs/4.x/extend/">Extension points</a></li>
+<li><a href="/docs/4.x/extend/libraries/">Quartz in a library</a></li>
+<li><a href="/docs/4.x/extend/plugins/">Write a plugin</a></li>
+<li><a href="/docs/4.x/extend/job-store/">Write a job store</a></li>
+<li><a href="/docs/4.x/extend/history-store/">Write a history store</a></li>
+<li><a href="/docs/4.x/extend/database/">Support another database</a></li>
+<li><a href="/docs/4.x/extend/trigger-type/">Store a custom trigger type</a></li>
+<li><a href="/docs/4.x/extend/lock-handler/">Write a lock handler</a></li>
+</ul>
+</details></li>
+<li><details><summary>Upgrade</summary><ul>
+<li><a href="/docs/4.x/upgrade/">Upgrade to Quartz.NET 4</a></li>
+<li><details><summary>From 3.x</summary><ul>
+<li><a href="/docs/4.x/upgrade/packages/">Packages and target framework</a></li>
+<li><a href="/docs/4.x/upgrade/database/">Upgrade a 3.x database</a></li>
+<li><a href="/docs/4.x/upgrade/behavior/">Silent changes</a></li>
+<li><a href="/docs/4.x/upgrade/cron/">Cron and daylight saving time</a></li>
+<li><a href="/docs/4.x/upgrade/configuration/">Configuration and hosting</a></li>
+<li><a href="/docs/4.x/upgrade/jobs/">Jobs, job data and job factories</a></li>
+<li><a href="/docs/4.x/upgrade/schedules/">Triggers, schedules and time</a></li>
+<li><a href="/docs/4.x/upgrade/scheduler/">Scheduler calls and queries</a></li>
+<li><a href="/docs/4.x/upgrade/listeners/">Listeners, plugins and middleware</a></li>
+<li><a href="/docs/4.x/upgrade/job-stores/">Custom stores, delegates and lock handlers</a></li>
+<li><a href="/docs/4.x/upgrade/http-api/">HTTP API and dashboard</a></li>
+<li><a href="/docs/4.x/upgrade/serialization/">Serialization and trimming</a></li>
+<li><a href="/docs/4.x/upgrade/telemetry/">Logging, metrics and traces</a></li>
+<li><a href="/docs/4.x/upgrade/fsharp/">F# projects</a></li>
+<li><a href="/docs/4.x/upgrade/binary-job-data/">Convert binary job data</a></li>
+<li><a href="/docs/4.x/upgrade/rolling-from-3x/">Side by side with 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/names/">Find a 3.x name</a></li>
+</ul>
+</details></li>
+<li><details><summary>Between 4.x releases</summary><ul>
+<li><a href="/docs/4.x/upgrade/releases/">Upgrade between 4.x releases</a></li>
+<li><a href="/docs/4.x/upgrade/4.11/">Upgrade to 4.11</a></li>
+<li><a href="/docs/4.x/upgrade/4.10/">Upgrade to 4.10</a></li>
+<li><a href="/docs/4.x/upgrade/4.9/">Upgrade to 4.9</a></li>
+<li><a href="/docs/4.x/upgrade/4.8/">Upgrade to 4.8</a></li>
+<li><a href="/docs/4.x/upgrade/4.7/">Upgrade to 4.7</a></li>
+<li><a href="/docs/4.x/upgrade/4.6/">Upgrade to 4.6</a></li>
+<li><a href="/docs/4.x/upgrade/4.5/">Upgrade to 4.5</a></li>
+<li><a href="/docs/4.x/upgrade/4.4/">Upgrade to 4.4</a></li>
+<li><a href="/docs/4.x/upgrade/4.3/">Upgrade to 4.3</a></li>
+<li><a href="/docs/4.x/upgrade/4.2/">Upgrade to 4.2</a></li>
+<li><a href="/docs/4.x/upgrade/4.1/">Upgrade to 4.1</a></li>
+</ul>
+</details></li>
+<li><details><summary>Database schema</summary><ul>
+<li><a href="/docs/4.x/upgrade/schema/">Schema changes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/from-3x/">From 3.x</a></li>
+<li><a href="/docs/4.x/upgrade/schema/4x-releases/">In 4.x releases</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+  </nav>
+  <script>(()=>{const m=document.getElementById("theme:menu"),a=m.querySelector("nav:last-of-type [aria-current=page]");for(let e=a;e;e=e.parentElement?.closest("details"))e.open=true;if(a)m.scrollTop+=a.getBoundingClientRect().top-m.getBoundingClientRect().top-m.clientHeight/2})()</script>
+</div>
+
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body>
+      
+
+      
+<nav class="breadcrumbs" aria-label="Breadcrumbs" data-search-ignore>
+  <ol>
+    <li>Job stores</li>
+    <li><span aria-current="page">Weasel</span></li>
+  </ol>
+</nav>
+
+      <div>
+        <h1>Weasel schema management</h1>
+        
+<p class="lede">Let Weasel, the schema tool of Marten and Wolverine, create and upgrade the Quartz tables.</p>
+<details class="outline-menu" data-search-ignore>
+  <summary>On this page</summary>
+  <nav aria-label="On this page"><ul><li><a href="#apply-at-deployment-instead">Apply at deployment instead</a></li><li><a href="#what-weasel-changes">What Weasel changes</a></li><li><a href="#schema-and-lock">Schema and lock</a></li><li><a href="#limits-of-each-database">Limits of each database</a></li><li><a href="#inside-a-marten-store">Inside a Marten store</a></li><li><a href="#move-to-weasel-10">Move to Weasel 10</a></li><li><a href="#move-from-weaselquartzpostgres">Move from Weasel.Quartz.Postgres</a></li><li><a href="#next">Next</a></li></ul></nav>
+</details>
+      </div>
+      <div class="prose">
+<p>If your app already uses Marten or Wolverine, <a href="https://weasel.jasperfx.net/">Weasel</a> can manage the Quartz tables too. They are created and upgraded with the same commands as your own. Without that stack, use the <a href="/docs/4.x/stores/database/">scripts or <code>ProvisionSchema()</code></a>.</p>
+<figure class="code code-terminal" data-language="shell"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">add</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">package</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">Quartz.Weasel.PostgreSQL</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet add package Quartz.Weasel.PostgreSQL">Copy</button></figure>
+<!-- snippet: sample_stores_weasel_setup -->
+<figure class="code code-code has-title" data-language="csharp"><figcaption class="code-title">Program.cs</figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">HostApplicationBuilder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">builder</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> Host.</span><span style="--0:#6F42C1;--1:#B392F0">CreateApplicationBuilder</span><span style="--0:#24292E;--1:#E1E4E8">(args);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartz</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">q</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> q.</span><span style="--0:#6F42C1;--1:#B392F0">UsePersistentStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">store</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">{</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UsePostgres</span><span style="--0:#24292E;--1:#E1E4E8">(connectionString);</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UseWeaselForPostgres</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">}));</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.</span><span style="--0:#6F42C1;--1:#B392F0">AddQuartzHostedService</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> options.WaitForJobsToComplete </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">true</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#6F42C1;--1:#B392F0">IHost</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#6F42C1;--1:#B392F0">host</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> builder.</span><span style="--0:#6F42C1;--1:#B392F0">Build</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#616972;--1:#99A0A6">// Adds the commands db-apply, db-assert, db-patch and resources</span></span>
+<span class="line"><span style="--0:#BF3441;--1:#F97583">return</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">await</span><span style="--0:#24292E;--1:#E1E4E8"> host.</span><span style="--0:#6F42C1;--1:#B392F0">RunJasperFxCommands</span><span style="--0:#24292E;--1:#E1E4E8">(args);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);&#xA;&#xA;builder.AddQuartz(q =&gt; q.UsePersistentStore(store =&gt;&#xA;{&#xA;    store.UsePostgres(connectionString);&#xA;    store.UseWeaselForPostgres();&#xA;}));&#xA;builder.AddQuartzHostedService(options =&gt; options.WaitForJobsToComplete = true);&#xA;&#xA;IHost host = builder.Build();&#xA;&#xA;// Adds the commands db-apply, db-assert, db-patch and resources&#xA;return await host.RunJasperFxCommands(args);">Copy</button></figure>
+<!-- endSnippet -->
+<p>The tables are now created and upgraded when the app starts, before any scheduler runs. Do not call <code>ProvisionSchema()</code> as well: that fails at startup.</p>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Package</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td><code>Quartz.Weasel.PostgreSQL</code></td>
+<td><code>UsePostgres</code>, <code>UseWeaselForPostgres</code></td>
+</tr>
+<tr>
+<td>SQL Server 2016 or later</td>
+<td><code>Quartz.Weasel.SqlServer</code></td>
+<td><code>UseSqlServer</code>, <code>UseWeaselForSqlServer</code></td>
+</tr>
+<tr>
+<td>MySQL 8.0 or later (4.4)</td>
+<td><code>Quartz.Weasel.MySQL</code></td>
+<td><code>UseMySqlConnector</code>, <code>UseWeaselForMySql</code></td>
+</tr>
+<tr>
+<td>Oracle (4.4)</td>
+<td><code>Quartz.Weasel.Oracle</code></td>
+<td><code>UseOracle</code>, <code>UseWeaselForOracle</code></td>
+</tr>
+<tr>
+<td>Firebird 3 to 5 (4.4)</td>
+<td><code>Quartz.Weasel.Firebird</code></td>
+<td><code>UseFirebird</code>, <code>UseWeaselForFirebird</code></td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td><code>Quartz.Weasel.SQLite</code></td>
+<td><code>UseSqlite</code>, <code>UseWeaselForSqlite</code></td>
+</tr>
+</tbody>
+</table>
+<p>The packages need Quartz 4.3 or later, and Weasel 9.39 or later or Weasel 10 (4.9 and later). Another driver for the same database, such as <code>UseMySql</code>, is refused at startup.</p>
+<h2 id="apply-at-deployment-instead">Apply at deployment instead<a class="heading-anchor" href="#apply-at-deployment-instead"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>In production, turn off the change at startup and run a command:</p>
+<!-- snippet: sample_stores_weasel_production -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddJasperFx</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.Production.ResourceAutoCreate </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> AutoCreate.None);</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.Services.AddJasperFx(options =&gt;&#xA;    options.Production.ResourceAutoCreate = AutoCreate.None);">Copy</button></figure>
+<!-- endSnippet -->
+<figure class="code code-terminal" data-language="shell"><figcaption class="code-title"></figcaption><pre><code><span class="line"><span style="--0:#6F42C1;--1:#B392F0">dotnet</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">run</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#005CC5;--1:#79B8FF">--</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">db-apply</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="dotnet run -- db-apply">Copy</button></figure>
+<p>If you forget the command, the store finds the missing table when it starts and names it.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db-apply</code></td>
+<td>Applies all changes</td>
+</tr>
+<tr>
+<td><code>db-assert</code></td>
+<td>Fails when the database differs from what Quartz needs</td>
+</tr>
+<tr>
+<td><code>db-patch &lt;file&gt;</code></td>
+<td>Writes the SQL to a file, and the way back to a <code>.drop.sql</code></td>
+</tr>
+<tr>
+<td><code>db-list</code></td>
+<td>Lists the databases, one for each scheduler</td>
+</tr>
+<tr>
+<td><code>resources setup</code>, <code>resources check</code></td>
+<td>The same as <code>db-apply</code> and <code>db-assert</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each scheduler counts as one database with its own name: <code>db-patch -d &lt;name&gt;</code> picks one. <code>resources clear</code> and <code>resources teardown</code> leave the Quartz tables alone.</p>
+<p>The setting is <code>AutoCreate</code>. A value you set with <code>UseWeaselForPostgres(weasel =&gt; …)</code> wins, then the JasperFx profile as above, then <code>CreateOrUpdate</code>.</p>
+<h2 id="what-weasel-changes">What Weasel changes<a class="heading-anchor" href="#what-weasel-changes"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>In the database</th>
+<th>Weasel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A missing table, column, index or key</td>
+<td>Creates it</td>
+</tr>
+<tr>
+<td>An index with other columns than Quartz needs</td>
+<td>Replaces it</td>
+</tr>
+<tr>
+<td>An index that only 3.x used</td>
+<td>Drops it</td>
+</tr>
+<tr>
+<td>A column, index or key you added to a Quartz table</td>
+<td>Keeps it</td>
+</tr>
+<tr>
+<td>Your own tables</td>
+<td>Does not look at them</td>
+</tr>
+<tr>
+<td>A change that would need to drop a table</td>
+<td>Refuses it</td>
+</tr>
+</tbody>
+</table>
+<p>Tables created by the scripts or by <code>ProvisionSchema()</code> are recognized, so you can switch to Weasel at any time. If applying fails, the app does not start. With <code>ResourceMigrationFailureMode</code> set to <code>ContinueOnFailures</code>, Weasel logs event 10003 and the store's own check decides.</p>
+<h2 id="schema-and-lock">Schema and lock<a class="heading-anchor" href="#schema-and-lock"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>The schema comes from the table prefix. Without one it is the usual default:</p>
+<!-- snippet: sample_stores_weasel_options -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureStore</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> options.TablePrefix </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#032F62;--1:#9ECBFF">&quot;quartz.qrtz_&quot;</span><span style="--0:#24292E;--1:#E1E4E8">);</span></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">store.</span><span style="--0:#6F42C1;--1:#B392F0">UseWeaselForPostgres</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#6F42C1;--1:#B392F0">weasel</span><span style="--0:#24292E;--1:#E1E4E8"> </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span><span style="--0:#24292E;--1:#E1E4E8"> weasel.LockTimeout </span><span style="--0:#BF3441;--1:#F97583">=</span><span style="--0:#24292E;--1:#E1E4E8"> TimeSpan.</span><span style="--0:#6F42C1;--1:#B392F0">FromMinutes</span><span style="--0:#24292E;--1:#E1E4E8">(</span><span style="--0:#005CC5;--1:#79B8FF">5</span><span style="--0:#24292E;--1:#E1E4E8">));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="store.ConfigureStore(options =&gt; options.TablePrefix = &quot;quartz.qrtz_&quot;);&#xA;store.UseWeaselForPostgres(weasel =&gt; weasel.LockTimeout = TimeSpan.FromMinutes(5));">Copy</button></figure>
+<!-- endSnippet -->
+<p>When several servers start together, they take turns:</p>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Schema from the prefix</th>
+<th>How servers take turns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td>Yes, else <code>public</code></td>
+<td>An advisory lock, <code>LockId</code></td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>Yes, else <code>dbo</code></td>
+<td>An application lock, <code>LockResource</code></td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>Yes, as the database name</td>
+<td>A user lock, <code>LockName</code>, for the whole server</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>Yes, else the session's schema</td>
+<td>No lock. A server that loses a race reads the tables again</td>
+</tr>
+<tr>
+<td>Firebird</td>
+<td>No, a dot is refused</td>
+<td>As Oracle</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td>No</td>
+<td>The file allows one writer</td>
+</tr>
+</tbody>
+</table>
+<p><code>LockTimeout</code> is one minute. Quartz has lock names of its own, so it does not wait for Marten or Wolverine.</p>
+<h2 id="limits-of-each-database">Limits of each database<a class="heading-anchor" href="#limits-of-each-database"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><strong>SQL Server:</strong> memory-optimized tables are refused. Use their script.</li>
+<li><strong>MySQL:</strong> 5.7 is not supported. A database named in the prefix is created when it is missing, which needs the <code>CREATE</code> privilege. Without one there, the connection string must name the database. If several databases on one server are changed at once, give each a <code>LockName</code>.</li>
+<li><strong>Oracle:</strong> for tables in another user's schema, the login needs <code>CREATE ANY TABLE</code>, <code>ALTER ANY TABLE</code>, <code>CREATE ANY INDEX</code>, <code>SELECT ANY TABLE</code> and <code>SELECT ANY DICTIONARY</code>.</li>
+<li><strong>Firebird:</strong> a prefix has at most 6 characters. Where Firebird 3 never opens the database, set <code>MaxIdentifierLength = 63</code> for up to 38. A UTF8 database needs a page size of 16384. A Quartz column you widened is refused.</li>
+<li><strong>SQLite:</strong> some changes rebuild a table. Your rows, columns and indexes are kept, and a rebuild that fails changes nothing.</li>
+</ul>
+<h2 id="inside-a-marten-store">Inside a Marten store<a class="heading-anchor" href="#inside-a-marten-store"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Marten can own the tables instead. Add them to its storage, and leave out <code>UseWeaselForPostgres()</code>:</p>
+<!-- Not a compiled sample: this repository does not reference Marten. -->
+<figure class="code code-code" data-language="csharp"><pre><code><span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">AddMarten</span><span style="--0:#24292E;--1:#E1E4E8">(connectionString).</span><span style="--0:#6F42C1;--1:#B392F0">ApplyAllDatabaseChangesOnStartup</span><span style="--0:#24292E;--1:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--0:#24292E;--1:#E1E4E8">builder.Services.</span><span style="--0:#6F42C1;--1:#B392F0">ConfigureMarten</span><span style="--0:#24292E;--1:#E1E4E8">((</span><span style="--0:#6F42C1;--1:#B392F0">services</span><span style="--0:#24292E;--1:#E1E4E8">, </span><span style="--0:#6F42C1;--1:#B392F0">options</span><span style="--0:#24292E;--1:#E1E4E8">) </span><span style="--0:#BF3441;--1:#F97583">=&gt;</span></span>
+<span class="line"><span class="indent">    </span><span style="--0:#24292E;--1:#E1E4E8">options.Storage.</span><span style="--0:#6F42C1;--1:#B392F0">Add</span><span style="--0:#24292E;--1:#E1E4E8">(QuartzPostgresFeatureSchema.</span><span style="--0:#6F42C1;--1:#B392F0">ForScheduler</span><span style="--0:#24292E;--1:#E1E4E8">(services)));</span></span>
+</code></pre><button class="code-copy" type="button" title="Copy" data-code="builder.Services.AddMarten(connectionString).ApplyAllDatabaseChangesOnStartup();&#xA;&#xA;builder.Services.ConfigureMarten((services, options) =&gt;&#xA;    options.Storage.Add(QuartzPostgresFeatureSchema.ForScheduler(services)));">Copy</button></figure>
+<ul>
+<li>Marten's own <code>AutoCreate</code> and lock then apply.</li>
+<li>Keep <code>ApplyAllDatabaseChangesOnStartup()</code>, or run <code>db-apply</code> before the first start. Otherwise the tables are missing and the scheduler does not start.</li>
+<li>Do not use <code>Storage.ExtendedSchemaObjects</code> for this. Marten's <code>CompletelyRemoveAllAsync</code> would then drop the tables.</li>
+<li>One Marten store can hold the tables of one scheduler.</li>
+</ul>
+<h2 id="move-to-weasel-10">Move to Weasel 10<a class="heading-anchor" href="#move-to-weasel-10"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>Marten 10 and Wolverine 7 use Weasel 10. Your Quartz code stays the same. Upgrade all <code>Weasel.*</code> packages, Marten and Wolverine in one step, because the versions cannot be mixed. These drivers move with them:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>At least</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JasperFx</code></td>
+<td>3.15.0</td>
+</tr>
+<tr>
+<td><code>Npgsql</code></td>
+<td>11.0.0. Remove <code>Multiplexing=true</code> from the connection string</td>
+</tr>
+<tr>
+<td><code>MySqlConnector</code></td>
+<td>3.0.0</td>
+</tr>
+<tr>
+<td><code>Microsoft.Data.SqlClient</code></td>
+<td>7.1.2</td>
+</tr>
+<tr>
+<td><code>Oracle.ManagedDataAccess.Core</code></td>
+<td>23.26.401</td>
+</tr>
+</tbody>
+</table>
+<p>Weasel's <a href="https://weasel.jasperfx.net/migration-guide-10">migration guide</a> has the rest.</p>
+<h2 id="move-from-weaselquartzpostgres">Move from Weasel.Quartz.Postgres<a class="heading-anchor" href="#move-from-weaselquartzpostgres"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p><a href="https://github.com/Hawxy/Weasel.Quartz">Weasel.Quartz.Postgres</a> was the first Weasel integration for Quartz.NET. The names of the tables are the same, so nothing is renamed or rebuilt.</p>
+<ol>
+<li>Remove the package <code>Weasel.Quartz.Postgres</code>.</li>
+<li>Replace <code>QuartzSchema.Create(…)</code> with <code>UseWeaselForPostgres()</code> on the store.</li>
+<li>With Marten, replace <code>ExtendedSchemaObjects.AddRange(QuartzSchema.AllTables())</code> with the feature shown above.</li>
+</ol>
+<aside aria-label="All servers in one deployment" class="aside aside--caution"><p class="aside__title" aria-hidden="true">All servers in one deployment</p>
+<div class="aside__content">
+<p>The old package drops columns it does not know. A server that still runs it would remove the columns of 4.x.</p>
+</div>
+</aside>
+<h2 id="next">Next<a class="heading-anchor" href="#next"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<ul>
+<li><a href="/docs/4.x/integrations/wolverine/">Wolverine</a></li>
+<li><a href="/docs/4.x/stores/database/">Set up a database store</a></li>
+<li><a href="/docs/4.x/stores/schema/">Tables and indexes</a></li>
+<li><a href="/docs/4.x/upgrade/schema/">Database schema changes</a></li>
+</ul>
+
+      </div>
+    </article>
+    
+<p class="page-info">
+  <span>Last updated <time datetime="2026-12-25">2026-12-25</time></span>
+</p>
+
+    
+<nav class="pager" aria-label="Previous and next pages">
+  <a class="pager__prev" rel="prev" href="/docs/4.x/stores/ef-core/"><span>Previous</span> EF Core migrations</a>
+  <a class="pager__next" rel="next" href="/docs/4.x/stores/redis-locks/"><span>Next</span> Redis locks</a>
+</nav>
+
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#apply-at-deployment-instead">Apply at deployment instead</a></li><li><a href="#what-weasel-changes">What Weasel changes</a></li><li><a href="#schema-and-lock">Schema and lock</a></li><li><a href="#limits-of-each-database">Limits of each database</a></li><li><a href="#inside-a-marten-store">Inside a Marten store</a></li><li><a href="#move-to-weasel-10">Move to Weasel 10</a></li><li><a href="#move-from-weaselquartzpostgres">Move from Weasel.Quartz.Postgres</a></li><li><a href="#next">Next</a></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

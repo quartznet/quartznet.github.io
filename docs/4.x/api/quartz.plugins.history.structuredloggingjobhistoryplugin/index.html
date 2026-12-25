@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StructuredLoggingJobHistoryPlugin class | Quartz.NET</title>
+  <meta name="description" content="Logs a history of all job executions (and execution vetoes) via structured logging.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/">
+
+
+  <meta property="og:title" content="StructuredLoggingJobHistoryPlugin class">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Logs a history of all job executions (and execution vetoes) via structured logging.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/" aria-current="true">Docs</a></li>
+  <li><a href="/docs/4.x/api/" aria-current="true">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>4.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/" aria-current="true" data-same-page>4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/">3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 4.x API">
+      <ul>
+        <li><a href="/docs/4.x/api/">Quartz.NET 4.x API</a></li>
+        <li><a href="/docs/4.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/4.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/4.x/api/quartz.diagnostics/">Quartz.<wbr>Diagnostics</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensibility/">Quartz.<wbr>Extensibility</a></li>
+        <li><a href="/docs/4.x/api/quartz.extensions.redis/">Quartz.<wbr>Extensions.<wbr>Redis</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/4.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.jobs/">Quartz.<wbr>Jobs</a></li>
+        <li><a href="/docs/4.x/api/quartz.listeners/">Quartz.<wbr>Listeners</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.<wbr>Plugins.<wbr>History</a>
+          <ul><li><a href="/docs/4.x/api/quartz.plugins.history.loggingjobhistoryplugin/">LoggingJobHistoryPlugin</a></li><li><a href="/docs/4.x/api/quartz.plugins.history.loggingtriggerhistoryplugin/">LoggingTriggerHistoryPlugin</a></li><li><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/" aria-current="page">StructuredLoggingJobHistoryPlugin</a></li><li><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingtriggerhistoryplugin/">StructuredLoggingTriggerHistoryPlugin</a></li></ul></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.json/">Quartz.<wbr>Plugins.<wbr>Json</a></li>
+        <li><a href="/docs/4.x/api/quartz.plugins.xml/">Quartz.<wbr>Plugins.<wbr>Xml</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft/">Quartz.<wbr>Serialization.<wbr>Newtonsoft</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.calendars/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.newtonsoft.triggers/">Quartz.<wbr>Serialization.<wbr>Newtonsoft.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.calendars/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Calendars</a></li>
+        <li><a href="/docs/4.x/api/quartz.serialization.systemtextjson.triggers/">Quartz.<wbr>Serialization.<wbr>SystemTextJson.<wbr>Triggers</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting/">Aspire.<wbr>Hosting</a></li>
+        <li><a href="/docs/4.x/api/aspire.hosting.applicationmodel/">Aspire.<wbr>Hosting.<wbr>ApplicationModel</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/4.x/api/">Quartz.NET 4.x API</a> <span aria-hidden="true">/</span> <a href="/docs/4.x/api/quartz.plugins.history/">Quartz.Plugins.History</a>
+</nav>
+<h1 id="structuredloggingjobhistoryplugin-class">StructuredLoggingJobHistoryPlugin class<a class="heading-anchor" href="#structuredloggingjobhistoryplugin-class"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<div class="api-summary">Logs a history of all job executions (and execution vetoes) via structured logging.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">sealed</span> <span class="api-keyword">class</span> <span class="api-name">StructuredLoggingJobHistoryPlugin</span> : <a href="/docs/4.x/api/quartz.extensibility.ischedulerplugin/">ISchedulerPlugin</a>, <a href="/docs/4.x/api/quartz.ijoblistener/">IJobListener</a></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/4.x/api/quartz.plugins.history/">Quartz.Plugins.History</a></dd>
+  <dt>Assembly</dt><dd>Quartz.Plugins</dd>
+  <dt>Inheritance</dt><dd><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a></code> → <code>StructuredLoggingJobHistoryPlugin</code></dd>
+  <dt>Implements</dt><dd><code><a href="/docs/4.x/api/quartz.extensibility.ischedulerplugin/">ISchedulerPlugin</a></code>, <code><a href="/docs/4.x/api/quartz.ijoblistener/">IJobListener</a></code></dd>
+  <dt>Source</dt><dd><a href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs">View source</a></dd>
+</dl>
+
+
+
+<h2 id="api-remarks">Remarks<a class="heading-anchor" href="#api-remarks"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<p>This is a structured logging alternative to <a href="/docs/4.x/api/quartz.plugins.history.loggingjobhistoryplugin/"><code>LoggingJobHistoryPlugin</code></a>. Unlike <a href="/docs/4.x/api/quartz.plugins.history.loggingjobhistoryplugin/"><code>LoggingJobHistoryPlugin</code></a>, message templates use named parameters (e.g. <code>{JobName}</code>, <code>{TriggerGroup}</code>) instead of index-based placeholders. This makes log output compatible with structured logging sinks like Serilog and NLog, and avoids template cache memory leaks.</p><p>Message templates can be customized via properties. The parameter names in the templates must match the default names exactly (they are positionally mapped).</p><h2 id="api-constructors">Constructors<a class="heading-anchor" href="#api-constructors"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#ctor"><code>StructuredLoggingJobHistoryPlugin()</code></a></td>
+      <td>Creates the plugin with the static logger and the system clock, for a plugin the loader built from a <code>quartz.plugin.&lt;name&gt;.type</code> key and so had nothing to inject into.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#ctor-microsoft.extensions.logging.ilogger-quartz.plugins.history.structuredloggingjobhistoryplugin--system.timeprovider"><code>StructuredLoggingJobHistoryPlugin(ILogger&lt;StructuredLoggingJobHistoryPlugin&gt;, TimeProvider)</code></a></td>
+      <td>Creates the plugin with the logger and clock a container resolved, which is what <code>UseStructuredJobLogging</code> uses.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="ctor">StructuredLoggingJobHistoryPlugin()<a class="heading-anchor" href="#ctor"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L67" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Creates the plugin with the static logger and the system clock, for a plugin the loader built from a <code>quartz.plugin.&lt;name&gt;.type</code> key and so had nothing to inject into.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-name">StructuredLoggingJobHistoryPlugin</span>()</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="ctor-microsoft.extensions.logging.ilogger-quartz.plugins.history.structuredloggingjobhistoryplugin--system.timeprovider">StructuredLoggingJobHistoryPlugin(ILogger&lt;StructuredLoggingJobHistoryPlugin&gt;, TimeProvider)<a class="heading-anchor" href="#ctor-microsoft.extensions.logging.ilogger-quartz.plugins.history.structuredloggingjobhistoryplugin--system.timeprovider"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L77" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Creates the plugin with the logger and clock a container resolved, which is what <code>UseStructuredJobLogging</code> uses.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-name">StructuredLoggingJobHistoryPlugin</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1">ILogger</a>&lt;<a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/">StructuredLoggingJobHistoryPlugin</a>&gt; logger,
+    <a href="https://learn.microsoft.com/dotnet/api/system.timeprovider">TimeProvider</a> timeProvider)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>logger</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1">ILogger</a>&lt;<a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/">StructuredLoggingJobHistoryPlugin</a>&gt;</code></td><td></td><td>Where the history events go.</td></tr>
+    <tr><td><code>timeProvider</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.timeprovider">TimeProvider</a></code></td><td></td><td>The clock the events are stamped with.</td></tr>
+  </tbody>
+</table>
+
+</section>
+
+<h2 id="api-properties">Properties<a class="heading-anchor" href="#api-properties"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#jobfailedmessage"><code>JobFailedMessage</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Gets or sets the message that is logged when a Job fails its execution.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#jobsuccessmessage"><code>JobSuccessMessage</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Gets or sets the message that is logged when a Job successfully completes its execution.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#jobtobefiredmessage"><code>JobToBeFiredMessage</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Gets or sets the message that is logged when a Job is about to be executed.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#jobwasvetoedmessage"><code>JobWasVetoedMessage</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Gets or sets the message that is logged when a Job execution is vetoed by a trigger listener.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#name"><code>Name</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Get the name of the <a href="/docs/4.x/api/quartz.ijoblistener/"><code>IJobListener</code></a>.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="jobfailedmessage">JobFailedMessage<a class="heading-anchor" href="#jobfailedmessage"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L98" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Gets or sets the message that is logged when a Job fails its execution.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobFailedMessage</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobsuccessmessage">JobSuccessMessage<a class="heading-anchor" href="#jobsuccessmessage"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L93" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Gets or sets the message that is logged when a Job successfully completes its execution.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobSuccessMessage</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobtobefiredmessage">JobToBeFiredMessage<a class="heading-anchor" href="#jobtobefiredmessage"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L88" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Gets or sets the message that is logged when a Job is about to be executed.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobToBeFiredMessage</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobwasvetoedmessage">JobWasVetoedMessage<a class="heading-anchor" href="#jobwasvetoedmessage"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L103" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Gets or sets the message that is logged when a Job execution is vetoed by a trigger listener.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">JobWasVetoedMessage</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="name">Name<a class="heading-anchor" href="#name"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L108" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Get the name of the <a href="/docs/4.x/api/quartz.ijoblistener/"><code>IJobListener</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">Name</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<h2 id="api-methods">Methods<a class="heading-anchor" href="#api-methods"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#initialize"><code>Initialize(string, IScheduler, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code></td>
+      <td>Called during creation of the <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> in order to give the <a href="/docs/4.x/api/quartz.extensibility.ischedulerplugin/"><code>ISchedulerPlugin</code></a> a chance to Initialize.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#jobexecutionvetoed"><code>JobExecutionVetoed(IJobExecutionContext, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code></td>
+      <td>Called by the <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> when a <a href="/docs/4.x/api/quartz.ijobdetail/"><code>IJobDetail</code></a> was about to be executed (an associated <a href="/docs/4.x/api/quartz.itrigger/"><code>ITrigger</code></a> has occurred), but a <a href="/docs/4.x/api/quartz.itriggerlistener/"><code>ITriggerListener</code></a> vetoed it&#39;s execution.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#jobtobeexecuted"><code>JobToBeExecuted(IJobExecutionContext, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code></td>
+      <td>Called by the <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> when a <a href="/docs/4.x/api/quartz.ijobdetail/"><code>IJobDetail</code></a> is about to be executed (an associated <a href="/docs/4.x/api/quartz.itrigger/"><code>ITrigger</code></a> has occurred).<p>This method will not be invoked if the execution of the Job was vetoed by a <a href="/docs/4.x/api/quartz.itriggerlistener/"><code>ITriggerListener</code></a>.</p></td>
+    </tr>
+    <tr>
+      <td><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#jobwasexecuted"><code>JobWasExecuted(IJobExecutionContext, JobExecutionException?, CancellationToken)</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code></td>
+      <td>Called by the <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> after a <a href="/docs/4.x/api/quartz.ijobdetail/"><code>IJobDetail</code></a> has been executed, and before the associated <a href="/docs/4.x/api/quartz.itrigger/"><code>ITrigger</code></a>&#39;s <a href="/docs/4.x/api/quartz.extensibility.ioperabletrigger/#triggered"><code>IOperableTrigger.Triggered</code></a> method has been called.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="initialize">Initialize(string, IScheduler, CancellationToken)<a class="heading-anchor" href="#initialize"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L119" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Called during creation of the <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> in order to give the <a href="/docs/4.x/api/quartz.extensibility.ischedulerplugin/"><code>ISchedulerPlugin</code></a> a chance to Initialize.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a> <span class="api-name">Initialize</span>(
+    <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> pluginName,
+    <a href="/docs/4.x/api/quartz.ischeduler/">IScheduler</a> scheduler,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>pluginName</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td><td></td><td></td></tr>
+    <tr><td><code>scheduler</code></td><td><code><a href="/docs/4.x/api/quartz.ischeduler/">IScheduler</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code></div>
+
+</section>
+
+<section class="api-member">
+<h3 id="jobexecutionvetoed">JobExecutionVetoed(IJobExecutionContext, CancellationToken)<a class="heading-anchor" href="#jobexecutionvetoed"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L226" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Called by the <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> when a <a href="/docs/4.x/api/quartz.ijobdetail/"><code>IJobDetail</code></a> was about to be executed (an associated <a href="/docs/4.x/api/quartz.itrigger/"><code>ITrigger</code></a> has occurred), but a <a href="/docs/4.x/api/quartz.itriggerlistener/"><code>ITriggerListener</code></a> vetoed it&#39;s execution.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a> <span class="api-name">JobExecutionVetoed</span>(
+    <a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a> context,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>context</code></td><td><code><a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code></div>
+
+<p class="api-label">See also</p>
+<ul><li><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#jobtobeexecuted">StructuredLoggingJobHistoryPlugin.JobToBeExecuted</a></li></ul>
+</section>
+
+<section class="api-member">
+<h3 id="jobtobeexecuted">JobToBeExecuted(IJobExecutionContext, CancellationToken)<a class="heading-anchor" href="#jobtobeexecuted"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L137" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Called by the <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> when a <a href="/docs/4.x/api/quartz.ijobdetail/"><code>IJobDetail</code></a> is about to be executed (an associated <a href="/docs/4.x/api/quartz.itrigger/"><code>ITrigger</code></a> has occurred).<p>This method will not be invoked if the execution of the Job was vetoed by a <a href="/docs/4.x/api/quartz.itriggerlistener/"><code>ITriggerListener</code></a>.</p></div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a> <span class="api-name">JobToBeExecuted</span>(
+    <a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a> context,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>context</code></td><td><code><a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a></code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code></div>
+
+<p class="api-label">See also</p>
+<ul><li><a href="/docs/4.x/api/quartz.plugins.history.structuredloggingjobhistoryplugin/#jobexecutionvetoed">StructuredLoggingJobHistoryPlugin.JobExecutionVetoed</a></li></ul>
+</section>
+
+<section class="api-member">
+<h3 id="jobwasexecuted">JobWasExecuted(IJobExecutionContext, JobExecutionException?, CancellationToken)<a class="heading-anchor" href="#jobwasexecuted"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+<a class="api-source" href="https://github.com/quartznet/quartznet/blob/0c511345ce4c69686a8896321d77a1903d5f48a0/src/Quartz.Plugins/Plugins/History/StructuredLoggingJobHistoryPlugin.cs#L170" data-search-ignore>Source</a>
+
+
+<div class="api-summary">Called by the <a href="/docs/4.x/api/quartz.ischeduler/"><code>IScheduler</code></a> after a <a href="/docs/4.x/api/quartz.ijobdetail/"><code>IJobDetail</code></a> has been executed, and before the associated <a href="/docs/4.x/api/quartz.itrigger/"><code>ITrigger</code></a>&#39;s <a href="/docs/4.x/api/quartz.extensibility.ioperabletrigger/#triggered"><code>IOperableTrigger.Triggered</code></a> method has been called.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a> <span class="api-name">JobWasExecuted</span>(
+    <a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a> context,
+    <a href="/docs/4.x/api/quartz.jobexecutionexception/">JobExecutionException</a>? jobException,
+    <a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a> cancellationToken = <span class="api-keyword">default</span>)</code></pre>
+
+
+<table class="api-table">
+  <caption>Parameters</caption>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>context</code></td><td><code><a href="/docs/4.x/api/quartz.ijobexecutioncontext/">IJobExecutionContext</a></code></td><td></td><td></td></tr>
+    <tr><td><code>jobException</code></td><td><code><a href="/docs/4.x/api/quartz.jobexecutionexception/">JobExecutionException</a>?</code></td><td></td><td></td></tr>
+    <tr><td><code>cancellationToken</code></td><td><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></code></td><td><code>default</code></td><td></td></tr>
+  </tbody>
+</table>
+<p class="api-label">Returns</p>
+<div><code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code></div>
+
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-remarks">Remarks</a></li><li><a href="#api-constructors">Constructors</a><ul><li><a href="#ctor">StructuredLoggingJobHistoryPlugin()</a></li><li><a href="#ctor-microsoft.extensions.logging.ilogger-quartz.plugins.history.structuredloggingjobhistoryplugin--system.timeprovider">StructuredLoggingJobHistoryPlugin(ILogger&lt;StructuredLoggingJobHistoryPlugin&gt;, TimeProvider)</a></li></ul></li><li><a href="#api-properties">Properties</a><ul><li><a href="#jobfailedmessage">JobFailedMessage</a></li><li><a href="#jobsuccessmessage">JobSuccessMessage</a></li><li><a href="#jobtobefiredmessage">JobToBeFiredMessage</a></li><li><a href="#jobwasvetoedmessage">JobWasVetoedMessage</a></li><li><a href="#name">Name</a></li></ul></li><li><a href="#api-methods">Methods</a><ul><li><a href="#initialize">Initialize(string, IScheduler, CancellationToken)</a></li><li><a href="#jobexecutionvetoed">JobExecutionVetoed(IJobExecutionContext, CancellationToken)</a></li><li><a href="#jobtobeexecuted">JobToBeExecuted(IJobExecutionContext, CancellationToken)</a></li><li><a href="#jobwasexecuted">JobWasExecuted(IJobExecutionContext, JobExecutionException?, CancellationToken)</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-4.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>

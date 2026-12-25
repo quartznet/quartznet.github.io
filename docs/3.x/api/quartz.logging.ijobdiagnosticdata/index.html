@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-copy="Copy" data-copied="Copied">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IJobDiagnosticData interface | Quartz.NET</title>
+  <meta name="description" content="Open-source job scheduling for .NET.">
+  
+<link rel="canonical" href="https://www.quartz-scheduler.net/docs/3.x/api/quartz.logging.ijobdiagnosticdata/">
+
+
+  <meta property="og:title" content="IJobDiagnosticData interface">
+  <meta property="og:site_name" content="Quartz.NET">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem("douze-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>:root{--accent:light-dark(#007a3a, #3ecf78);--on-accent:light-dark(#fff, #04210f);--background:light-dark(#fff, #0b1120);--surface:light-dark(#f5f7fa, #131c2e);--text:light-dark(#101828, #e7eaef);--muted:light-dark(#475467, #9aa7bd);--border:light-dark(#e4e8ef, #22304a);--control:light-dark(#7b879c, #66748d);--font:"Segoe UI Variable Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-heading:"Segoe UI Variable Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--radius:10px;}</style>
+  <script src="/assets/theme.js" defer></script>
+  
+<link rel="stylesheet" href="/assets/api.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://www.quartz-scheduler.net/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Quartz.NET">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Open-source job scheduling for .NET.">
+<link rel="alternate" type="application/rss+xml" title="Quartz.NET blog" href="/feed.xml">
+
+</head>
+<body>
+  <a class="skip-link" href="#theme:content">Skip to content</a>
+  <header class="header">
+  <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="theme:menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="/"><img class="only-light" src="/quartz-mark.svg" alt="" height="28"><img class="only-dark" src="/quartz-mark-dark.svg" alt="" height="28"><span>Quartz.NET</span></a>
+  <nav class="header__nav" aria-label="Main"><ul>
+  <li><a href="/docs/4.x/">Docs</a></li>
+  <li><a href="/docs/4.x/api/">API</a></li>
+  <li><a href="/blog/">Blog</a></li>
+  <li><a href="https://github.com/quartznet/quartznet/discussions">Discussions</a></li>
+</ul>
+</nav>
+  <div class="header__tools">
+    <button class="search-button" type="button" aria-haspopup="dialog" data-search-open>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Search</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
+    
+<details class="version-picker">
+  <summary>3.x</summary>
+  <ul>
+    <li><a href="/docs/4.x/api/">4.x <small>stable</small></a></li>
+    <li><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/" aria-current="true" data-same-page>3.x</a></li>
+    <li><a href="/docs/2.x/">2.x <small>unmaintained</small></a></li>
+    <li><a href="/docs/1.x/">1.x <small>unmaintained</small></a></li>
+  </ul>
+</details>
+<script>
+  // The same page keeps the query and the anchor.
+  document.currentScript.previousElementSibling.addEventListener("toggle", e => {
+    for (const link of e.target.querySelectorAll("a[data-same-page]")) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  });
+</script>
+
+
+    
+
+    <button class="icon-button theme-button" type="button" aria-pressed="false" aria-label="Dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="icon-button repo-button" href="https://github.com/quartznet/quartznet" aria-label="Source repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5.5" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="8.5" r="2.5"/><path d="M7 8v8M17 11c0 3.5-5 3-9 5.5"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="shell shell--api">
+  <div class="sidebar" id="theme:menu">
+    <nav aria-label="Quartz.NET 3.x API">
+      <ul>
+        <li><a href="/docs/3.x/api/">Quartz.NET 3.x API</a></li>
+        <li><a href="/docs/3.x/api/quartz/">Quartz</a></li>
+        <li><a href="/docs/3.x/api/quartz.aspnetcore/">Quartz.<wbr>AspNetCore</a></li>
+        <li><a href="/docs/3.x/api/quartz.converters/">Quartz.<wbr>Converters</a></li>
+        <li><a href="/docs/3.x/api/quartz.core/">Quartz.<wbr>Core</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components/">Quartz.<wbr>Dashboard.<wbr>Components</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.layout/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Layout</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.pages/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Pages</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.components.shared/">Quartz.<wbr>Dashboard.<wbr>Components.<wbr>Shared</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.hubs/">Quartz.<wbr>Dashboard.<wbr>Hubs</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.plugins/">Quartz.<wbr>Dashboard.<wbr>Plugins</a></li>
+        <li><a href="/docs/3.x/api/quartz.dashboard.services/">Quartz.<wbr>Dashboard.<wbr>Services</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl/">Quartz.<wbr>Impl</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.adojobstore/">Quartz.<wbr>Impl.<wbr>AdoJobStore</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.adojobstore.common/">Quartz.<wbr>Impl.<wbr>AdoJobStore.<wbr>Common</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.calendar/">Quartz.<wbr>Impl.<wbr>Calendar</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.matchers/">Quartz.<wbr>Impl.<wbr>Matchers</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.redis/">Quartz.<wbr>Impl.<wbr>Redis</a></li>
+        <li><a href="/docs/3.x/api/quartz.impl.triggers/">Quartz.<wbr>Impl.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.job/">Quartz.<wbr>Job</a></li>
+        <li><a href="/docs/3.x/api/quartz.listener/">Quartz.<wbr>Listener</a></li>
+        <li><a href="/docs/3.x/api/quartz.logging/">Quartz.<wbr>Logging</a>
+          <ul><li><a href="/docs/3.x/api/quartz.logging.diagnosticheaders/">DiagnosticHeaders</a></li><li><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/" aria-current="page">IJobDiagnosticData</a></li><li><a href="/docs/3.x/api/quartz.logging.ilogprovider/">ILogProvider</a></li><li><a href="/docs/3.x/api/quartz.logging.logcontext/">LogContext</a></li><li><a href="/docs/3.x/api/quartz.logging.loglevel/">LogLevel</a></li><li><a href="/docs/3.x/api/quartz.logging.logprovider/">LogProvider</a></li><li><a href="/docs/3.x/api/quartz.logging.logger/">Logger</a></li><li><a href="/docs/3.x/api/quartz.logging.operationname/">OperationName</a></li><li><a href="/docs/3.x/api/quartz.logging.operationname.job/">OperationName.Job</a></li><li><a href="/docs/3.x/api/quartz.logging.operationname.jobstore/">OperationName.JobStore</a></li></ul></li>
+        <li><a href="/docs/3.x/api/quartz.logging.logproviders/">Quartz.<wbr>Logging.<wbr>LogProviders</a></li>
+        <li><a href="/docs/3.x/api/quartz.opentelemetry.instrumentation/">Quartz.<wbr>OpenTelemetry.<wbr>Instrumentation</a></li>
+        <li><a href="/docs/3.x/api/quartz.opentracing/">Quartz.<wbr>OpenTracing</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.history/">Quartz.<wbr>Plugin.<wbr>History</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.interrupt/">Quartz.<wbr>Plugin.<wbr>Interrupt</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.json/">Quartz.<wbr>Plugin.<wbr>Json</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.management/">Quartz.<wbr>Plugin.<wbr>Management</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.timezoneconverter/">Quartz.<wbr>Plugin.<wbr>TimeZoneConverter</a></li>
+        <li><a href="/docs/3.x/api/quartz.plugin.xml/">Quartz.<wbr>Plugin.<wbr>Xml</a></li>
+        <li><a href="/docs/3.x/api/quartz.serialization.json.triggers/">Quartz.<wbr>Serialization.<wbr>Json.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.serialization.systemtextjson/">Quartz.<wbr>Serialization.<wbr>SystemTextJson</a></li>
+        <li><a href="/docs/3.x/api/quartz.simpl/">Quartz.<wbr>Simpl</a></li>
+        <li><a href="/docs/3.x/api/quartz.spi/">Quartz.<wbr>Spi</a></li>
+        <li><a href="/docs/3.x/api/quartz.triggers/">Quartz.<wbr>Triggers</a></li>
+        <li><a href="/docs/3.x/api/quartz.util/">Quartz.<wbr>Util</a></li>
+        <li><a href="/docs/3.x/api/quartz.xml/">Quartz.<wbr>Xml</a></li>
+        <li><a href="/docs/3.x/api/quartz.xml.jobschedulingdata20/">Quartz.<wbr>Xml.<wbr>JobSchedulingData20</a></li>
+        <li><a href="/docs/3.x/api/microsoft.extensions.dependencyinjection/">Microsoft.<wbr>Extensions.<wbr>DependencyInjection</a></li>
+        <li><a href="/docs/3.x/api/opentelemetry.trace/">OpenTelemetry.<wbr>Trace</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="doc" id="theme:content" tabindex="-1">
+    <article data-search-body><div class="prose">
+<div class="api">
+
+<nav class="api-breadcrumb" aria-label="Breadcrumb" data-search-ignore>
+  <a href="/docs/3.x/api/">Quartz.NET 3.x API</a> <span aria-hidden="true">/</span> <a href="/docs/3.x/api/quartz.logging/">Quartz.Logging</a>
+</nav>
+<h1 id="ijobdiagnosticdata-interface">IJobDiagnosticData interface<a class="heading-anchor" href="#ijobdiagnosticdata-interface"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h1>
+
+
+
+<pre class="api-signature"><code><span class="api-keyword">public</span> <span class="api-keyword">interface</span> <span class="api-name">IJobDiagnosticData</span></code></pre>
+
+<dl class="api-facts" data-search-ignore>
+  <dt>Namespace</dt><dd><a href="/docs/3.x/api/quartz.logging/">Quartz.Logging</a></dd>
+  <dt>Assembly</dt><dd>Quartz</dd>
+</dl>
+
+
+<h2 id="api-properties">Properties<a class="heading-anchor" href="#api-properties"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h2>
+<table class="api-table" data-search-ignore>
+  <thead data-search-ignore><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#fireinstanceid"><code>FireInstanceId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>Get the unique Id that identifies this particular firing instance of the trigger that triggered this job execution. It is unique to this JobExecutionContext instance as well.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#firetimeutc"><code>FireTimeUtc</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a></code></td>
+      <td>The actual time the trigger fired. For instance the scheduled time may have been 10:00:00 but the actual fire time may have been 10:00:03 if the scheduler was too busy.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#jobdetail"><code>JobDetail</code></a></td>
+      <td><code><a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a></code></td>
+      <td>Get the <a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#jobdetail"><code>IJobDiagnosticData.JobDetail</code></a> associated with the <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#jobruntime"><code>JobRunTime</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></code></td>
+      <td>The amount of time the job ran for. The returned value will be <a href="https://learn.microsoft.com/dotnet/api/system.timespan.minvalue"><code>TimeSpan.MinValue</code></a> until the job has actually completed (or thrown an exception), and is therefore generally only useful to <a href="/docs/3.x/api/quartz.ijoblistener/"><code>IJobListener</code></a>s and <a href="/docs/3.x/api/quartz.itriggerlistener/"><code>ITriggerListener</code></a>s.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#mergedjobdatamap"><code>MergedJobDataMap</code></a></td>
+      <td><code><a href="/docs/3.x/api/quartz.jobdatamap/">JobDataMap</a></code></td>
+      <td>Get the convenience <a href="/docs/3.x/api/quartz.jobdatamap/"><code>JobDataMap</code></a> of this execution context.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#nextfiretimeutc"><code>NextFireTimeUtc</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?</code></td>
+      <td>Gets the next fire time.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#previousfiretimeutc"><code>PreviousFireTimeUtc</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?</code></td>
+      <td>Gets the previous fire time.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#recovering"><code>Recovering</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></code></td>
+      <td>If the <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a> is being re-executed because of a &#39;recovery&#39; situation, this method will return <code>true</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#recoveringtriggerkey"><code>RecoveringTriggerKey</code></a></td>
+      <td><code><a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>?</code></td>
+      <td>Returns the <a href="/docs/3.x/api/quartz.triggerkey/"><code>TriggerKey</code></a> of the originally scheduled and now recovering job.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#refirecount"><code>RefireCount</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></code></td>
+      <td>Gets the refire count.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#result"><code>Result</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>?</code></td>
+      <td>Returns the result (if any) that the <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a> set before its execution completed (the type of object set as the result is entirely up to the particular job).</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#scheduledfiretimeutc"><code>ScheduledFireTimeUtc</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>?</code></td>
+      <td>The scheduled time the trigger fired for. For instance the scheduled time may have been 10:00:00 but the actual fire time may have been 10:00:03 if the scheduler was too busy.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#schedulerid"><code>SchedulerId</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>The instance Id of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#schedulername"><code>SchedulerName</code></a></td>
+      <td><code><a href="https://learn.microsoft.com/dotnet/api/system.string">string</a></code></td>
+      <td>The name of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</td>
+    </tr>
+    <tr>
+      <td><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#trigger"><code>Trigger</code></a></td>
+      <td><code><a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a></code></td>
+      <td>Get a handle to the <a href="/docs/3.x/api/quartz.itrigger/"><code>ITrigger</code></a> instance that fired the <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a>.</td>
+    </tr>
+  </tbody>
+</table>
+<section class="api-member">
+<h3 id="fireinstanceid">FireInstanceId<a class="heading-anchor" href="#fireinstanceid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Get the unique Id that identifies this particular firing instance of the trigger that triggered this job execution. It is unique to this JobExecutionContext instance as well.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">FireInstanceId</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">See also</p>
+<ul><li><a href="/docs/3.x/api/quartz.ischeduler/#interrupt-system.string-system.threading.cancellationtoken">IScheduler.Interrupt</a></li></ul>
+</section>
+
+<section class="api-member">
+<h3 id="firetimeutc">FireTimeUtc<a class="heading-anchor" href="#firetimeutc"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The actual time the trigger fired. For instance the scheduled time may have been 10:00:00 but the actual fire time may have been 10:00:03 if the scheduler was too busy.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a> <span class="api-name">FireTimeUtc</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">See also</p>
+<ul><li><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#scheduledfiretimeutc">IJobDiagnosticData.ScheduledFireTimeUtc</a></li></ul>
+</section>
+
+<section class="api-member">
+<h3 id="jobdetail">JobDetail<a class="heading-anchor" href="#jobdetail"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Get the <a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#jobdetail"><code>IJobDiagnosticData.JobDetail</code></a> associated with the <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/3.x/api/quartz.ijobdetail/">IJobDetail</a> <span class="api-name">JobDetail</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="jobruntime">JobRunTime<a class="heading-anchor" href="#jobruntime"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The amount of time the job ran for. The returned value will be <a href="https://learn.microsoft.com/dotnet/api/system.timespan.minvalue"><code>TimeSpan.MinValue</code></a> until the job has actually completed (or thrown an exception), and is therefore generally only useful to <a href="/docs/3.x/api/quartz.ijoblistener/"><code>IJobListener</code></a>s and <a href="/docs/3.x/api/quartz.itriggerlistener/"><code>ITriggerListener</code></a>s.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a> <span class="api-name">JobRunTime</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="mergedjobdatamap">MergedJobDataMap<a class="heading-anchor" href="#mergedjobdatamap"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Get the convenience <a href="/docs/3.x/api/quartz.jobdatamap/"><code>JobDataMap</code></a> of this execution context.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/3.x/api/quartz.jobdatamap/">JobDataMap</a> <span class="api-name">MergedJobDataMap</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>The <a href="/docs/3.x/api/quartz.jobdatamap/"><code>JobDataMap</code></a> found on this object serves as a convenience - it is a merge of the <a href="/docs/3.x/api/quartz.jobdatamap/"><code>JobDataMap</code></a> found on the <a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#jobdetail"><code>IJobDiagnosticData.JobDetail</code></a> and the one found on the <a href="/docs/3.x/api/quartz.itrigger/"><code>ITrigger</code></a>, with the value in the latter overriding any same-named values in the former. <i>It is thus considered a &#39;best practice&#39; that the Execute code of a Job retrieve data from the JobDataMap found on this object.</i></p><p>NOTE: Do not expect value &#39;set&#39; into this JobDataMap to somehow be set back onto a job&#39;s own JobDataMap.</p><p>Attempts to change the contents of this map typically result in an illegal state.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="nextfiretimeutc">NextFireTimeUtc<a class="heading-anchor" href="#nextfiretimeutc"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Gets the next fire time.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>? <span class="api-name">NextFireTimeUtc</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">Value</p>
+<div>The next fire time.</div>
+</section>
+
+<section class="api-member">
+<h3 id="previousfiretimeutc">PreviousFireTimeUtc<a class="heading-anchor" href="#previousfiretimeutc"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Gets the previous fire time.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>? <span class="api-name">PreviousFireTimeUtc</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">Value</p>
+<div>The previous fire time.</div>
+</section>
+
+<section class="api-member">
+<h3 id="recovering">Recovering<a class="heading-anchor" href="#recovering"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">If the <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a> is being re-executed because of a &#39;recovery&#39; situation, this method will return <code>true</code>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a> <span class="api-name">Recovering</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="recoveringtriggerkey">RecoveringTriggerKey<a class="heading-anchor" href="#recoveringtriggerkey"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Returns the <a href="/docs/3.x/api/quartz.triggerkey/"><code>TriggerKey</code></a> of the originally scheduled and now recovering job.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/3.x/api/quartz.triggerkey/">TriggerKey</a>? <span class="api-name">RecoveringTriggerKey</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div>When recovering a previously failed job execution this property returns the identity of the originally firing trigger. This recovering job will have been scheduled for the same firing time as the original job, and so is available via the <a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#scheduledfiretimeutc"><code>IJobDiagnosticData.ScheduledFireTimeUtc</code></a> property. The original firing time of the job can be accessed via the <a href="/docs/3.x/api/quartz.schedulerconstants/#failedjoboriginaltriggerfiretime"><code>SchedulerConstants.FailedJobOriginalTriggerFiretime</code></a> element of this job&#39;s <a href="/docs/3.x/api/quartz.jobdatamap/"><code>JobDataMap</code></a>.</div>
+</section>
+
+<section class="api-member">
+<h3 id="refirecount">RefireCount<a class="heading-anchor" href="#refirecount"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Gets the refire count.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <span class="api-name">RefireCount</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">Value</p>
+<div>The refire count.</div>
+</section>
+
+<section class="api-member">
+<h3 id="result">Result<a class="heading-anchor" href="#result"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Returns the result (if any) that the <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a> set before its execution completed (the type of object set as the result is entirely up to the particular job).</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.object">object</a>? <span class="api-name">Result</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">Remarks</p>
+<div><p>The result itself is meaningless to Quartz, but may be informative to <a href="/docs/3.x/api/quartz.ijoblistener/"><code>IJobListener</code></a>s or <a href="/docs/3.x/api/quartz.itriggerlistener/"><code>ITriggerListener</code></a>s that are watching the job&#39;s execution.</p>Set the result (if any) of the <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a>&#39;s execution (the type of object set as the result is entirely up to the particular job).<p>The result itself is meaningless to Quartz, but may be informative to <a href="/docs/3.x/api/quartz.ijoblistener/"><code>IJobListener</code></a>s or <a href="/docs/3.x/api/quartz.itriggerlistener/"><code>ITriggerListener</code></a>s that are watching the job&#39;s execution.</p></div>
+</section>
+
+<section class="api-member">
+<h3 id="scheduledfiretimeutc">ScheduledFireTimeUtc<a class="heading-anchor" href="#scheduledfiretimeutc"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The scheduled time the trigger fired for. For instance the scheduled time may have been 10:00:00 but the actual fire time may have been 10:00:03 if the scheduler was too busy.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>? <span class="api-name">ScheduledFireTimeUtc</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+<p class="api-label">See also</p>
+<ul><li><a href="/docs/3.x/api/quartz.logging.ijobdiagnosticdata/#firetimeutc">IJobDiagnosticData.FireTimeUtc</a></li></ul>
+</section>
+
+<section class="api-member">
+<h3 id="schedulerid">SchedulerId<a class="heading-anchor" href="#schedulerid"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The instance Id of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SchedulerId</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="schedulername">SchedulerName<a class="heading-anchor" href="#schedulername"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">The name of the <a href="/docs/3.x/api/quartz.ischeduler/"><code>IScheduler</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="https://learn.microsoft.com/dotnet/api/system.string">string</a> <span class="api-name">SchedulerName</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+<section class="api-member">
+<h3 id="trigger">Trigger<a class="heading-anchor" href="#trigger"><span aria-hidden="true">#</span><span class="sr-only">Link to this heading</span></a></h3>
+
+
+<div class="api-summary">Get a handle to the <a href="/docs/3.x/api/quartz.itrigger/"><code>ITrigger</code></a> instance that fired the <a href="/docs/3.x/api/quartz.ijob/"><code>IJob</code></a>.</div>
+<pre class="api-signature"><code><span class="api-keyword">public</span> <a href="/docs/3.x/api/quartz.itrigger/">ITrigger</a> <span class="api-name">Trigger</span> { <span class="api-keyword">get</span>; }</code></pre>
+
+
+
+</section>
+
+
+</div>
+
+
+    </div></article>
+  </main>
+  <nav class="outline" aria-labelledby="theme:outline">
+    <p id="theme:outline">On this page</p>
+    <ul><li><a href="#api-properties">Properties</a><ul><li><a href="#fireinstanceid">FireInstanceId</a></li><li><a href="#firetimeutc">FireTimeUtc</a></li><li><a href="#jobdetail">JobDetail</a></li><li><a href="#jobruntime">JobRunTime</a></li><li><a href="#mergedjobdatamap">MergedJobDataMap</a></li><li><a href="#nextfiretimeutc">NextFireTimeUtc</a></li><li><a href="#previousfiretimeutc">PreviousFireTimeUtc</a></li><li><a href="#recovering">Recovering</a></li><li><a href="#recoveringtriggerkey">RecoveringTriggerKey</a></li><li><a href="#refirecount">RefireCount</a></li><li><a href="#result">Result</a></li><li><a href="#scheduledfiretimeutc">ScheduledFireTimeUtc</a></li><li><a href="#schedulerid">SchedulerId</a></li><li><a href="#schedulername">SchedulerName</a></li><li><a href="#trigger">Trigger</a></li></ul></li></ul>
+  </nav>
+</div>
+
+  
+<footer class="footer">
+  <ul>
+    <li><a href="/license/">License</a></li>
+    <li><a href="https://github.com/quartznet/quartznet">GitHub</a></li>
+    <li><a href="https://www.nuget.org/packages/Quartz">NuGet</a></li>
+  </ul>
+  <p>Apache 2.0 licensed. Copyright © 2007-present Marko Lahma.</p>
+</footer>
+
+  <dialog class="search" aria-label="Search">
+  <div id="theme:search" data-base="/search/api-3.x/" data-label="Search" data-clear="Clear" data-results="Pages found for &quot;{query}&quot;: {count}" data-empty="No results for &quot;{query}&quot;." data-error="The search index could not be loaded."></div>
+  <p class="search__hint">Type to search, press the down arrow to move to the results, Escape to close.</p>
+</dialog>
+
+</body>
+</html>
