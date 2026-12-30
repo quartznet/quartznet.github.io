@@ -1,0 +1,166 @@
+# Upgrade to 4.11
+
+> Quartz.NET 4.x, the current version. What to check when you upgrade from Quartz.NET 4.10 to 4.11, and what is new.
+
+
+There is no database migration. Most applications only need to check alerts on job timeouts. From 4.10.0 or 4.10.1, also read what [4.10.1](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.10/index.html.md#changes-in-4-10-1) and [4.10.2](https://www.quartz-scheduler.net/docs/4.x/upgrade/4.10/index.html.md#changes-in-4-10-2) changed.
+
+## What to check
+
+### Job timeouts
+
+A run that is stopped by its timeout fails with a [`JobTimeoutException`](https://www.quartz-scheduler.net/docs/4.x/api/quartz.jobtimeoutexception/) inside the `JobExecutionException`. Change a listener that looked for `OperationCanceledException`:
+
+```csharp
+public sealed class TimeoutListener(ILogger<TimeoutListener> logger) : IJobListener
+{
+    public string Name => "timeouts";
+
+    public ValueTask JobWasExecuted(
+        IJobExecutionContext context,
+        JobExecutionException? jobException,
+        CancellationToken cancellationToken = default)
+    {
+        if (jobException?.InnerException is JobTimeoutException timeout)
+        {
+            logger.LogWarning("Stopped after {Timeout}", timeout.Timeout);
+        }
+
+        return ValueTask.CompletedTask;
+    }
+}
+```
+
+`error.type` in traces and metrics, and `ExceptionType` in the history, are now `Quartz.JobTimeoutException`. They were `Quartz.JobExecutionException`. Change alerts and queries that use the old name.
+
+### Starting a database store
+
+:::caution[A store that is not clustered]
+Such a scheduler now refuses to start while a clustered node with the same scheduler name is alive. After a crash of a clustered node it first waits until the node's check-in has expired, about 15 seconds with the defaults. Give it a name of its own, or turn on clustering.
+:::
+
+| Changed | What to check |
+|---|---|
+| `RetryableActionErrorLogThreshold` below `1` | It stops the start. `1` reports every failure |
+| Log events `3526` to `3529` | They say that a start waits, was refused or goes on, and that a running store found a clustered node |
+
+### Files that are watched
+
+[`FileScanJob`](https://www.quartz-scheduler.net/docs/4.x/integrations/quartz-jobs/index.html.md#watch-one-file) and a [schedule file](https://www.quartz-scheduler.net/docs/4.x/configuration/schedule-files/index.html.md) with a `ScanInterval` now report a change only when the file has not changed for `MinimumUpdateAge`. That is 5 seconds by default, and always for schedule files. 4.10 ignored the setting and reported the change at once, even while the file was being written.
+
+### Your own transaction on SQLite
+
+A scheduler call in a transaction you enlisted no longer waits for another scheduler operation. In 4.10 both could wait for each other until one failed with "database is locked".
+
+Await each call before you make the next, as on every other database. 4.10 ran calls made at the same time one after the other. Now:
+
+- Two in one `EnlistTransaction` block are refused.
+- Two through an `EnlistmentSource` use your connection at the same time, and nothing refuses them.
+
+See [Schedule in your own transaction](https://www.quartz-scheduler.net/docs/4.x/stores/transactions/index.html.md#sqlite).
+
+### Triggers
+
+| Changed | What to check |
+|---|---|
+| A trigger that misfires less than half a second before its next time, and skips the missed run | `ScheduledFireTimeUtc` is the next time. It was the missed one |
+| Your own trigger class derived from `RecurrenceTriggerImpl`, with `HasAdditionalProperties` as `true`, in a database | Its extra properties are now stored; 4.10 lost them. It needs a [serializer or a delegate](https://www.quartz-scheduler.net/docs/4.x/extend/trigger-type/index.html.md#derive), and without one it cannot be stored |
+| Your own store that wraps another without `DelegatingJobStore` | Implement `ReplaceTriggerWith` and forward it. Otherwise a paused trigger that is due can fire once at a start |
+| Your own scheduler wrapper without `DelegatingScheduler` | The same for `RescheduleJobWith` |
+| Test doubles that watch `RescheduleJob` at a start | A start calls `RescheduleJobWith` |
+| `ResumeTriggerGroups` and `ResumeJobGroups` | They also return a paused group that holds nothing, and listeners hear of it. The in-memory store also returns a group of jobs that were paused one by one |
+
+### Paused groups on the event stream
+
+Pausing or resuming a group, or everything, now sends an [event](https://www.quartz-scheduler.net/docs/4.x/http-api/events/index.html.md): `TriggersPaused`, `TriggersResumed`, `JobsPaused` or `JobsResumed`. The new member `group` names the group, and `null` means every group.
+
+:::caution[Upgrade old clients first]
+In `Quartz.HttpClient` 4.3 or earlier, such an event ends the stream. Upgrade that client, or the dashboard that uses it, before the host.
+:::
+
+A reader of your own must skip kinds it does not know. The dashboard's SignalR hub does not send the new kinds.
+
+### Errors and history
+
+| Changed | What to check |
+|---|---|
+| `SchedulerError` for a failed completion in the store | It is raised at the first failure, and also for one that the next attempt cures. It was raised at the fourth. Alerts may come more often |
+| SQLite disk I/O errors | They are retried, with log warning `3038` |
+| A typed input that cannot be read | The message of the `JsonSerializationException` says where the JSON failed and no longer quotes it, because it can hold secrets |
+| Stored job data, a trigger or a calendar that cannot be read from the database | The message of the `JobPersistenceException` no longer quotes the stored JSON. Its inner exception still does |
+| Your own report class with a public property `Items` of type `IReadOnlyList<JobRunItem>` | Its items are recorded once you compile against 4.11 |
+| A process that only reads the history | It shows all stored rows, not only one day. Set `Retention` to something other than 24 hours to limit it |
+
+### Cluster observers and attached databases
+
+These apply to a process with `UseClusterObserver()`, and to a dashboard that shows a [database](https://www.quartz-scheduler.net/docs/4.x/dashboard/database/index.html.md).
+
+- It locks with the database, as the nodes do.
+- On memory-optimized tables of SQL Server it needs the same lock handler as the nodes: `UseLockHandler<SqlServerMemoryOptimizedUpdateRowLockHandler>()`. Otherwise the first change fails.
+- It cannot write history. `AddExecution` and `AddMisfire` throw `NotSupportedException`.
+- Log event `3531` warns when the database has nothing under its scheduler name, and lists the names it has.
+
+### Dashboard and MCP
+
+A paused trigger stays paused when you reschedule it, with its reason and date. The MCP tool `reschedule` used to resume it.
+
+[Inside your own Blazor layout](https://www.quartz-scheduler.net/docs/4.x/dashboard/embed/index.html.md#inside-your-blazor-layout), the dashboard now chooses a scheduler and shows the result of an action. If your layout has a `<ToastHost />` of the dashboard's, remove it, or each result shows twice.
+
+The pages have the dashboard's look there once your app [links its stylesheet](https://www.quartz-scheduler.net/docs/4.x/dashboard/embed/index.html.md#inside-your-blazor-layout). If your layout already draws an element with the class `qz-dashboard` around them, that element still sets their theme, size and padding.
+
+The policy that opens the dashboard is asked again when the visitor of an open page changes. A visitor it refuses sees *Not authorized*, and the page stops.
+
+| Changed | What to check |
+|---|---|
+| Sign-out while a page is open | Open pages follow only when your app's `AuthenticationStateProvider` [reports it](https://www.quartz-scheduler.net/docs/4.x/dashboard/embed/index.html.md#when-a-visitor-signs-out) |
+| A policy that needs the `HttpContext` or its own authentication scheme | It still opens the dashboard beside your pages. Another visitor in an open page is refused until they load it again |
+| Your own components that call `IQuartzApiClient` | `UnauthorizedAccessException` if a dashboard page was opened in the same connection and the policy refuses the visitor who is there now |
+| Your own class derived from `DashboardPage` | It no longer compiles, and one that is not rebuilt cannot be created. Only the dashboard's own pages derive from it. `Refused` is gone |
+| A lost connection | Pages do not update until the browser is back |
+| An open [Schedulers](https://www.quartz-scheduler.net/docs/4.x/dashboard/pages/index.html.md#schedulers) page | It is read again every 30 seconds, and asks each scheduler for its overdue triggers and job health. One that takes more than 2 seconds shows `No answer within 2 seconds.` |
+
+## Mixed versions
+
+A 4.11 dashboard or HTTP client keeps the pause on a 4.10 host with separate calls, so the pause gets a new date. A 4.10 host ignores the new pause options of the reschedule route. A host older than 4.11.1 ignores `ignoreCase`.
+
+## What is new
+
+### Schedules
+
+| New | What it does |
+|---|---|
+| `SchedulingOptions.ExistingTriggers`, `WithExistingTriggerHandling` | `Keep` leaves stored triggers alone at a start, so an operator's change [survives a restart](https://www.quartz-scheduler.net/docs/4.x/configuration/restarts/index.html.md#keep-what-was-changed-at-run-time) |
+| `RescheduleJobWith` | [Reschedules](https://www.quartz-scheduler.net/docs/4.x/triggers/reschedule/index.html.md#change-the-schedule) and keeps the pause, or stores the trigger paused |
+
+### Dashboard pages
+
+| New | What it does |
+|---|---|
+| [Schedulers](https://www.quartz-scheduler.net/docs/4.x/dashboard/pages/index.html.md#schedulers) | Says which schedulers need attention. One that does not answer holds up only its own row |
+| [History](https://www.quartz-scheduler.net/docs/4.x/dashboard/history/index.html.md) | Choose a column of the run chart to see its runs. **By job** ranks the jobs by failures or total time |
+| [Search](https://www.quartz-scheduler.net/docs/4.x/dashboard/pages/index.html.md) | Can also search the other schedulers. Ctrl+K, or ⌘K on a Mac, goes to it |
+| [Cron schedules](https://www.quartz-scheduler.net/docs/4.x/dashboard/edit/index.html.md) | Common schedules to choose from. The preview says when the clock changes between two runs |
+
+### Runs
+
+| New | What it does |
+|---|---|
+| `context.GetCancellationCause()` | Why a job was asked to [stop](https://www.quartz-scheduler.net/docs/4.x/jobs/timeouts/index.html.md#cause): interrupt, shutdown, timeout or your own token |
+| `trigger.GetFiringOrigin()`, `GetRequestedBy()` | Why a stored trigger will fire, and [who asked for it](https://www.quartz-scheduler.net/docs/4.x/jobs/run-once/index.html.md#record-who-asked) |
+| `scheduler.GetExecutionHistoryStore()` | The [history](https://www.quartz-scheduler.net/docs/4.x/operations/history/index.html.md#read-it) of a scheduler, also a remote one |
+| `IExecutionHistoryStore.QueryJobExecutionStatistics` | [Ranks the jobs](https://www.quartz-scheduler.net/docs/4.x/operations/history/index.html.md#find-the-jobs-that-fail-most-or-run-longest) that failed most or ran longest |
+| `IJobRunReport.Items` | Items from your own [report class](https://www.quartz-scheduler.net/docs/4.x/jobs/results/index.html.md#own-type) |
+| `JobExecutionException.FromReport`, `FromTimeout` | Build the same failures in a [test](https://www.quartz-scheduler.net/docs/4.x/jobs/testing/index.html.md) of a listener |
+
+### Dashboard and HTTP API
+
+| New | What it does |
+|---|---|
+| `MaskedJobDataKeys` in `QuartzDashboardOptions`, `QuartzHttpApiOptions` and `DashboardAgentOptions`, and `Quartz:Dashboard:MaskedJobDataKeys` in the container | [Hides the values](https://www.quartz-scheduler.net/docs/4.x/operations/security/index.html.md#keep-secrets-out-of-job-data) of the job data keys you name. None by default |
+| `JobQuery.IgnoreCase`, `TriggerQuery.IgnoreCase`, and `ignoreCase=true` on the HTTP API (4.11.1) | [Finds](https://www.quartz-scheduler.net/docs/4.x/triggers/query/index.html.md#queries) groups and names in upper or lower case. The lists and the search of the dashboard now always do, and so does `groupContains` of [`upcoming-fires`](https://www.quartz-scheduler.net/docs/4.x/http-api/jobs-and-triggers/index.html.md#look-ahead) |
+| `IQuartzApiClient.QueryJobExecutionStatistics` | Ranks the jobs for the dashboard. A client of your own throws `NotSupportedException` until it implements it |
+
+## Next
+
+- [Upgrade between 4.x releases](https://www.quartz-scheduler.net/docs/4.x/upgrade/releases/index.html.md)
+- [Schema changes in 4.x releases](https://www.quartz-scheduler.net/docs/4.x/upgrade/schema/4x-releases/index.html.md)
